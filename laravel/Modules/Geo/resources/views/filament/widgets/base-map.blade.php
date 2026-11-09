@@ -10,7 +10,6 @@ declare(strict_types=1);
  * @var string $map_height
  * @var array{aria_label: string, fullscreen: string, fullscreen_exit: string, locate: string, layer_satellite: string, footer: string} $map_strings
  */
-
 $mapId = 'geo-map-'.\Illuminate\Support\Str::random(8);
 ?>
 
@@ -84,10 +83,6 @@ $mapId = 'geo-map-'.\Illuminate\Support\Str::random(8);
             border-radius: 0;
         }
         /*
-         * Controlli come L.Control dentro .leaflet-bar: Leaflet li impila
-         * verticalmente nella corner senza overlap (zoom, fullscreen, ...).
-         */
-        /*
          * Fullscreen come controllo Leaflet (.leaflet-bar) nella corner:
          * Leaflet lo impila senza sovrapporre zoom/layers. Nessun fixed.
          */
@@ -103,6 +98,7 @@ $mapId = 'geo-map-'.\Illuminate\Support\Str::random(8);
             background: #fff;
             text-decoration: none;
             cursor: pointer;
+            position: relative;
         }
         .base-map-fs-btn:hover,
         .leaflet-bar a.base-map-fs-btn:hover {
@@ -149,6 +145,7 @@ $mapId = 'geo-map-'.\Illuminate\Support\Str::random(8);
             tabindex="0"
             style="height: {{ $map_height }}; width: 100%; border-radius: 0.5rem;"
         ></div>
+
 
     </div>
     <div class="text-xs text-gray-500 mt-2">
@@ -473,7 +470,7 @@ $mapId = 'geo-map-'.\Illuminate\Support\Str::random(8);
             }
 
             const FullscreenControl = window.L.Control.extend({
-                options: { position: 'topright' },
+                options: { position: 'bottomright' },
                 onAdd: function () {
                     const bar = window.L.DomUtil.create('div', 'leaflet-bar');
                     link = window.L.DomUtil.create('a', 'base-map-fs-btn', bar);
