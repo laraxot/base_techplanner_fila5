@@ -171,3 +171,4 @@ laravel/Themes/*/docs/visual-comparison/
 
 # Fixcity e' un modulo di base_fixcity_fila5: non appartiene a techplanner
 laravel/Modules/Fixcity/
+.claude-plugin
