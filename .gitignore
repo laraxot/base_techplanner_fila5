@@ -175,3 +175,4 @@ laravel/Modules/Fixcity/
 .harness
 .qwen
 .planning
+.playwright-mcp
