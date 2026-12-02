@@ -180,3 +180,4 @@ build
 skill-observations
 .claudeignore
 .opencode
+.qwen-phpstan-now.raw
