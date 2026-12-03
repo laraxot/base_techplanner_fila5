@@ -4,8 +4,8 @@ type: story
 status: review
 theme: Two
 epic: public-pages-health
-updated: 2026-10-30
-tags: [two, folio, blocks, 500, profile, auth, filament, cms]
+updated: 2026-12-02
+tags: [two, folio, blocks, 500, 404, profile, auth, filament, cms]
 related:
   - container0-routes-and-pub-theme-namespace.story.md
   - wcag-aaa-site-audit.story.md
@@ -127,3 +127,10 @@ Esito (stesso host, `http://192.168.1.40:8000`, solo GET da ospite, dopo `php ar
 - **Segnalato dall'agente sul guscio di Two e non riprodotto:** `/it/blog/safety-dental-practices` risponde ora 404 (l'agente aveva visto un 500 `Class "Carbon\Unit" not found`); `lang/it/navigation.php` ha una chiave ripetuta (conteggio per riga, da confermare). Non toccati.
 
 Misura di partenza (sessione 97f16a39, 2026-10-30, `http://192.168.1.40:8000`): `/it` 200, `/it/about` 200, `/it/contatti` 200, `/it/services` 200, `/it/blog` 200, `/it/cookies` 200, `/it/auth/login` 200; `/it/faq` 500, `/it/cookie` 500, `/it/profile` 500, `/it/auth/register` 500, `/it/cookie-policy` 404.
+
+## Aggiornamento 2026-12-02: la 404 del tema rispondeva 500
+
+- **Causa:** `errors/404.blade.php` include direttamente la vista `cms::components.head`, che usa anche `$stylesheet` (prop del componente); l'include non la passava e ogni pagina inesistente rispondeva 500.
+- **Correzione:** l'include passa anche `stylesheet`. La vista condivisa di Cms non cambia: il suo test di contratto fissa quella riga.
+- **Verifica:** `Modules/TechPlanner/tests/Feature/NotFoundPageTest.php` da fallito a passato; suite del modulo TechPlanner 157 passati, 1 saltato.
+- **Contratto protetto dal test (issue `laraxot/base_techplanner_fila5#119`):** `noindex, follow`, nessun canonical ne' alternative linguistiche, link a home, servizi e contatti nel corpo della pagina.
