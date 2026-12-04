@@ -3,7 +3,7 @@ title: "sottana.com: piano per il primo posto su Google"
 type: plan
 status: active
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-12-04
 tags: [seo, google, local-seo, sottana.com, tema-two, techplanner]
 qmd: "sottana.com seo google primo posto ricerca locale radioprotezione elettromedicali Treviso"
 related:
@@ -26,6 +26,8 @@ indicizzato, la scheda Google Business Profile e qualche recensione il primo pos
 | Ricerca | Pagina che deve uscire |
 |---|---|
 | Sottana Service, sottana.com | home |
+| **controllo (di) apparecchiature radiografiche in Veneto**, controllo apparecchi RX studio dentistico | `/it/services/controllo-apparecchiature-radiografiche` |
+| controlli di qualità apparecchiature radiologiche, prova di accettazione RX, CBCT/OPT | `/it/services/controllo-apparecchiature-radiografiche` |
 | radioprotezione studio dentistico Treviso / Venezia / Padova / Veneto | `/it/services/radioprotezione` |
 | esperto di radioprotezione studio dentistico Treviso | `/it/services/radioprotezione` |
 | verifiche elettromedicali studio dentistico Treviso, CEI EN 62353 | `/it/services/elettromedicali` |
@@ -45,6 +47,34 @@ indicizzato, la scheda Google Business Profile e qualche recensione il primo pos
 | Sitemap senza `lastmod` | Google non sa quando ripassare | Corretto: data da `updated_at` della pagina |
 | Home: redirect `/` → `/it` con 302 | — | Corretto così: per la scelta della lingua Google raccomanda 302 + `x-default` |
 | Pagine inglesi dei servizi senza testo | — | Già `noindex` e fuori dalla sitemap: va bene |
+
+## Ricerca «controllo di apparecchiature radiografiche in Veneto» (2026-12-04)
+
+**SERP:** per questa ricerca Google mostra soprattutto PDF di enti e tesi universitarie (piani provinciali, manuali
+di qualità regionali, brochure); nessun fornitore ha una pagina dedicata. Una pagina mirata può arrivare in cima.
+
+**Fatto nel codice:**
+- Nuova pagina `/it/services/controllo-apparecchiature-radiografiche`: title e H1 con la ricerca esatta, meta description
+  con RX endorali, OPT, CBCT e province, circa 1.000 parole (prova di accettazione, controlli di qualità di norma annuali,
+  Allegato XXVIII come modificato dal D.Lgs 203/2022, sorveglianza fisica art. 130, cosa si misura, come si svolge,
+  zone servite) e 6 domande frequenti.
+- **Le pagine dei servizi erano orfane:** nessun link da home, pagina Servizi, menu o footer (solo sitemap). Ora:
+  card della home e della pagina Servizi puntano alle pagine dei servizi; il footer elenca i quattro servizi con link
+  (il componente `footer/v1` accetta voci `{label, url}`); radioprotezione ed elettromedicali linkano la nuova pagina.
+- JSON-LD: offerta «Controllo apparecchiature radiografiche in Veneto» nel catalogo `ProfessionalService` e due voci
+  in `knowsAbout`.
+
+**Da fare fuori dal codice (Marco):**
+1. Search Console → Controllo URL → `https://sottana.com/it/services/controllo-apparecchiature-radiografiche` →
+   «Richiedi indicizzazione», dopo il deploy.
+2. Google Business Profile: aggiungere il servizio «Controllo apparecchiature radiografiche» con la stessa descrizione
+   e il link alla pagina.
+3. Articolo del blog collegato: «Controlli di qualità sugli apparecchi RX dopo il D.Lgs 203/2022» con link alla pagina.
+4. Dopo 4–6 settimane: Search Console → Rendimento, filtro query «apparecchiature radiografiche», controllare posizione
+   e CTR; se il CTR è basso, provare un title più invitante.
+
+**Locale:** `/sitemap.xml` risponde 500 perché il database locale (sqlite) non ha la tabella `articles`; non dipende da
+queste modifiche, va verificato in produzione con `curl -I https://sottana.com/sitemap.xml`.
 
 ## Cosa deve fare Marco (fuori dal codice), in ordine di impatto
 

@@ -70,6 +70,8 @@ return [
         'knowsAbout' => [
             'Radioprotezione',
             'D.Lgs 101/2020',
+            'Controllo apparecchiature radiografiche',
+            'Controlli di qualità delle apparecchiature radiologiche',
             'Verifiche di sicurezza elettrica CEI EN 62353',
             'Apparecchiature elettromedicali',
             'Autorizzazioni sanitarie',
@@ -81,6 +83,7 @@ return [
             'name' => 'Servizi per studi dentistici e cliniche veterinarie',
             'itemListElement' => [
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Radioprotezione per studi dentistici e veterinari', 'url' => 'https://sottana.com/it/services/radioprotezione']],
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Controllo apparecchiature radiografiche in Veneto (RX endorali, OPT, CBCT)', 'url' => 'https://sottana.com/it/services/controllo-apparecchiature-radiografiche']],
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Verifiche di sicurezza elettrica degli elettromedicali (CEI EN 62353)', 'url' => 'https://sottana.com/it/services/elettromedicali']],
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Documentazione e autorizzazioni sanitarie', 'url' => 'https://sottana.com/it/services/documentazione']],
             ],
