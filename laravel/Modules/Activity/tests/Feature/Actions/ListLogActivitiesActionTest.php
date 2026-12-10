@@ -46,10 +46,16 @@ test('action generates a log-activity URL containing record key', function (): v
 // esiste in questo progetto. Il corpo e' nel repo Activity al commit b88f43dd.
 $actionHelpersNotImplemented = 'ListLogActivitiesAction resource/content helpers not implemented';
 
-test('action can find resource class')->skip($actionHelpersNotImplemented);
-test('action can extract field labels')->skip($actionHelpersNotImplemented);
-test('action handles missing resource')->skip($actionHelpersNotImplemented);
-test('action handles record without activities')->skip($actionHelpersNotImplemented);
-test('action generates content for record with activities')->skip($actionHelpersNotImplemented);
-test('action can navigate')->skip($actionHelpersNotImplemented);
-test('action can extract class from file')->skip($actionHelpersNotImplemented);
+foreach ([
+    'action can find resource class',
+    'action can extract field labels',
+    'action handles missing resource',
+    'action handles record without activities',
+    'action generates content for record with activities',
+    'action can navigate',
+    'action can extract class from file',
+] as $testName) {
+    test($testName, function () use ($actionHelpersNotImplemented): never {
+        Assert::markTestSkipped($actionHelpersNotImplemented);
+    });
+}

@@ -6,6 +6,7 @@ namespace Modules\Cms\View\Components;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\View\View as ViewContract;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
 use Modules\Cms\Actions\BuildPageSchemaAction;
@@ -53,7 +54,7 @@ final class Metatags extends Component
         }
         $path = request()->path();
 
-        $authUser = auth()->user();
+        $authUser = Auth::user();
         $user = $authUser instanceof Authenticatable ? $authUser : null;
         $siteTitle = $metatag->getBrandName();
         $pageTitle = $this->pageValue($this->title, ResolvePageMetaAction::TITLE);

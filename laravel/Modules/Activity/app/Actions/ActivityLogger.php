@@ -55,8 +55,7 @@ class ActivityLogger
             $userId = is_int($authId) || is_string($authId) ? $authId : null;
         }
 
-        /** @var Activity $activity */
-        $activity = Activity::create([
+        $activity = Activity::typedQuery()->create([
             'log_name' => 'default',
             'description' => $description ?? $type,
             'subject_type' => $subject ? $subject::class : null,

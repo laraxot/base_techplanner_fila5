@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use function Safe\file_get_contents;
+use PHPUnit\Framework\Assert;
 
 /**
  * Behaviour: ActivityServiceProvider must not call Folio::path (Cms owns mounts).
@@ -13,10 +14,10 @@ use function Safe\file_get_contents;
  */
 test('activity service provider source does not mount Folio paths', function (): void {
     $path = dirname(__DIR__, 3).'/app/Providers/ActivityServiceProvider.php';
-    expect(is_file($path))->toBeTrue();
+    Assert::assertFileExists($path);
 
     $contents = (string) file_get_contents($path);
 
-    expect($contents)->not->toContain('use Laravel\\Folio\\Folio');
-    expect($contents)->not->toContain('Folio::path(');
+    Assert::assertStringNotContainsString('use Laravel\\Folio\\Folio', $contents);
+    Assert::assertStringNotContainsString('Folio::path(', $contents);
 });
