@@ -12,7 +12,7 @@ use Modules\Xot\Enums\MultiFactorAuthenticationModeEnum;
  * Test puro: niente database, il Panel si costruisce in memoria.
  *
  * @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
- * @see Modules/Xot/docs/bmad/stories/0182-mfa-configurabile-per-dominio.story.md
+ * @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
  */
 
 function panelWithMfaMode(MultiFactorAuthenticationModeEnum $mode): Panel

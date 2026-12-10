@@ -8,7 +8,6 @@ title: "Autenticazione a due fattori dei pannelli scelta per dominio (xra.php)"
 type: decision
 qmd: "ADR Xot 0047 MFA multi factor authentication due fattori dominio xra.php disabled optional required XotBasePanelProvider ApplyMultiFactorAuthenticationToPanelAction"
 related:
-  - ../bmad/stories/0182-mfa-configurabile-per-dominio.story.md
   - 0049-mfa-challenge-on-every-panel-entry.md
 ---
 
@@ -42,12 +41,23 @@ prima di poter lavorare, mentre per altri progetti la stessa scelta e' un requis
 - Trade (dominio `local/trade`, sviluppo/screenshot): `optional` in
   `laravel/config/local/trade/xra.php` — il reindirizzo forzato al set-up rompeva le catture
   dei manuali (#82/#83/#90). Con ordini reali o accesso fuori dalla rete di casa si passa a `required`.
+- TechPlanner (dominio `local/techplanner`): `optional` in
+  `laravel/config/local/techplanner/xra.php` — l'app di autenticazione resta disponibile,
+  ma l'utente la attiva dal profilo senza essere forzato al set-up.
 
 ## Conseguenze
 
 - Ogni dominio sceglie con una riga di config; nessun progetto cambia comportamento senza volerlo.
 - `BaseUser` resta pronto (`HasAppAuthentication*`): riattivare e' solo config.
 - `optional` si attiva dalla pagina profilo, che `XotBasePanelProvider` registra (`->profile(EditProfile::class)`).
+- Nel dominio TechPlanner la pagina `/admin/multi-factor-authentication/set-up` non e' il
+  primo ingresso obbligatorio: il percorso previsto e' il profilo, dove l'utente sceglie
+  di configurare l'app e i codici di recupero.
+- Nel pannello principale (`XotBaseMainPanelProvider`) il profilo non e' quello di Filament (`->profile(null)`): la gestione
+  e' `MyProfilePage` (`/admin/my-profile-page`). La voce «Il mio profilo» del menu utente puntava a `#` (commento «Temporaneamente
+  disabilitato per debug tenancy», presente fin dal primo commit del repo), quindi con `optional` la pagina esisteva ma nessuno ci arrivava. Ora l'URL e' una closure
+  risolta al render (al boot del provider le rotte non esistono): test
+  `TechPlanner/tests/Unit/Filament/AdminPanelProfileLinkTest.php`, gruppo `TECHPLANNER-MFA-PROFILE-LINK-INV-1`.
 - Con `optional` e `required` la tabella `users` deve avere `app_authentication_secret` e
   `app_authentication_recovery_codes` (migrazione User `2026_12_03_200000_...`, module_user_fila5#125): senza, la
   configurazione dell'app fallisce e con `required` si resta fuori da tutti i pannelli.

@@ -118,35 +118,16 @@ Riferimento: workshop laravelday-harness (R. Gallea) + OpenAI / Böckeler / Anth
 
 ## Condotta dell'agente: linee guida Karpathy adattate (decisione, 2026-12-10)
 
-**Contesto.** Il repo `multica-ai/andrej-karpathy-skills` (un solo `CLAUDE.md` di 4 principi, più una skill e una regola Cursor con lo
-stesso testo) era stato incollato in `AGENTS.md` tale e quale: 65 righe in inglese, sempre caricate, in un file che il progetto vuole
-ridotto a stub on-demand. Una `CURSOR.md` upstream, non versionata, rimanda a `.cursor/rules/karpathy-guidelines.mdc` e a
-`skills/karpathy-guidelines/SKILL.md`, che qui non esistono.
+Una sola fonte: il canon `bashscripts/ai/wiki/rules/karpathy-guidelines.md` (4 principi, cosa cambia qui, chi li fa già rispettare).
+La story MADR dell'adozione sta nel modulo AI, perché Xot è al tetto dei 100 `.md`: qui non si duplica nulla.
 
-**Opzioni.** (1) lasciare il testo come incollato; (2) installare la skill/regola upstream (`.cursor` e `.claude` sono symlink a
-`bashscripts/ai/.agents`, condiviso con altri progetti, e le regole sempre attive sono per policy solo 3); (3) blocco breve in
-italiano in `AGENTS.md` con le sole correzioni necessarie; (4) riscrivere il canon `agent-conduct.md` (2348 righe, condiviso).
+Lato `AGENTS.md`, misurato con `wc -l`: il testo upstream incollato tale e quale (65 righe in inglese, sempre caricate) è stato
+sostituito da 4 righe in italiano che portano le correzioni da avere sempre in mente: default reversibile al posto di «chiedi e
+fermati», pulizie come blocchi dichiarati con la propria story, architettura imposta diversa da astrazione speculativa, Pint solo sui
+file propri (la regola Boost `--dirty` riformatta i file degli altri agenti). Il file passa da 96 a 41 righe. Nessun test Pest legge
+`AGENTS.md`: la verifica è documentale.
 
-**Scelta: (3).** Motivo: i quattro principi coincidono con ciò che il progetto già chiede, ma tre cose di upstream contraddicono ordini
-permanenti dell'utente e non vanno prese alla lettera:
-
-| Upstream | Ordine del progetto | Adattamento |
-| --- | --- | --- |
-| «Se non è chiaro, fermati e chiedi» | niente conferme, non fermarsi, `[ATTESA-UMANO]` solo per ciò che non si disfa | assunzione dichiarata, default reversibile, stop solo per dati, produzione, segreti, cancellazioni |
-| «Non toccare il codice vicino, non rimuovere il codice morto» | campagna su ridondanza, DRY e pulizia delle docs | la pulizia esiste, ma come blocco dichiarato con la sua story; il codice morto altrui si segnala |
-| «Niente astrazioni per uso singolo» | logica solo in Actions, XotBase, Folio/Volt, Data | le astrazioni imposte dall'architettura non sono speculative |
-
-Aggiunto un conflitto emerso in questa sessione e non previsto da upstream: la regola Boost `pint --dirty` riformatta i file degli
-altri agenti sulla stessa working copy (migliaia di file modificati non propri): Pint solo sui file propri.
-
-**Non fatto, di proposito.** Nessuna skill o regola Cursor nuova (policy «solo 3 sempre attive»); nessuna modifica a `bashscripts`
-(condiviso); `CURSOR.md` non toccato né cancellato (non è mio, ma i suoi riferimenti sono morti); `@laravel/CLAUDE.md` in coda ad
-`AGENTS.md` lasciato com'era (carica sempre le linee guida Boost, costo da valutare a parte).
-
-**Debito visto passando.** La regola Harness di `AGENTS.md` cita `Modules/Xot/docs/concepts/agent-harness-guide.md`, cancellata nel
-commit `fd2cb95736`: link morto anche in `docs/README.md` e `docs/rules/action-behavioral-contract.md` di Xot. Il ripristino da git
-aggiungerebbe un `.md` a Xot, già sopra il tetto (`DocsCeilingTest` rosso): decisione dell'utente.
-
-**Conferma.** `AGENTS.md`: da 96 a 41 righe misurate con `wc -l`; i 4 principi e le 3 correzioni sono nel blocco; nessun altro file di
-istruzioni citava Karpathy o `pint --dirty` (ricerca sui quattro file di istruzioni). Non esiste un test Pest che legga `AGENTS.md`:
-la verifica è documentale.
+**Debito visto passando, non risolto.** La regola Harness di `AGENTS.md` cita `Modules/Xot/docs/concepts/agent-harness-guide.md`,
+cancellata nel commit `fd2cb95736`: link morto anche in `docs/README.md` e `docs/rules/action-behavioral-contract.md` di Xot. Il
+ripristino da git aggiungerebbe un `.md` a Xot, sopra il tetto (`DocsCeilingTest` rosso): decide l'utente. In coda ad `AGENTS.md`
+resta `@laravel/CLAUDE.md`, che carica sempre le linee guida Boost: costo da valutare a parte.

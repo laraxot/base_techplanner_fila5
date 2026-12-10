@@ -6,7 +6,7 @@ tags:
   - qmd
   - techplanner
 created: "2026-06-06"
-updated: "2026-11-01"
+updated: "2026-12-10"
 qmd: "tp-wiki-root"
 issues:
   - "https://github.com/laraxot/base_techplanner_fila5/issues/11"
@@ -15,6 +15,13 @@ discussions:
 ---
 
 # TechPlanner LLM Wiki Log
+
+## 2026-12-10
+
+- **Linee guida Karpathy adattate, non installate** — richiesta «studia multica-ai/andrej-karpathy-skills e adottalo e adattalo al meglio»: i 4 principi (pensa prima, semplicita', modifiche chirurgiche, obiettivi verificabili) coincidono con cio' che il progetto gia' chiede, ma 3 punti upstream contraddicono ordini permanenti (chiedere se incerto, non toccare il codice vicino, niente astrazioni per un solo uso). Scelta: digest di 4 righe in `AGENTS.md` (da 96 a 41 righe) + canone on-demand `bashscripts/ai/wiki/rules/karpathy-guidelines.md` + stub + riga «Condotta» in trigger map; niente plugin ne' regola Cursor sempre accesa. Story: `laravel/Modules/AI/docs/bmad/stories/0001-linee-guida-karpathy-adattate-al-progetto.story.md`. Aperti per l'utente: `CURSOR.md` con riferimenti morti, link morto a `agent-harness-guide.md` in `AGENTS.md`.
+- **2FA di techplanner facoltativa, scelta per dominio** — richiesta «configurata a livello di dominio in `laravel/config/local/techplanner`, poi da profilo uno sceglie se abilitarla, abilita anche l'app di autenticazione»: la chiave `multi_factor_authentication` mancava (default `required` = set-up forzato a ogni accesso) ed erano assenti le colonne `app_authentication_*` su `users` (connessione `user`, non quella di default). Ora `optional` in `xra.php`, applicata solo quella migrazione al DB di sviluppo e a `test_data.sqlite` (`xot:build-test-sqlite`), link «Profilo» del menu corretto (era `#`). Nessun enrollment lato server. Story: `laravel/Modules/User/docs/bmad/stories/0177-enrollment-2fa-amministratore.story.md` (sezione «Esito: dominio techplanner»); ADR Xot 0047. Non provato: il flusso con QR in un browser autenticato.
+- **400 su `192.168.1.40:8000` = host non attendibile** — `trustHosts()` in `bootstrap/app.php` risponde 400 a ogni rotta dinamica con host diverso da `APP_URL` quando `APP_ENV` non e' `local`; la configurazione ora e' `local` ma i due `artisan serve` gia' in vita (`:8000`, `:8080`) tengono la variabile vecchia: vanno riavviati. Story: `laravel/Modules/Cms/docs/bmad/stories/0001-host-diverso-da-app-url-400-in-sviluppo.story.md`.
+- **Dashboard techplanner: colonna `next_verification_date` mancante** — richiesta: l'errore SQL incollato su `/techplanner/admin`. Causa misurata: `device_verifications` sul DB di sviluppo aveva ancora lo schema 2024 (0 righe); la migrazione che la descrive per intero era pendente e `tableCreate()` salta le tabelle esistenti, quindi non aggiungeva le colonne (stessa trappola per qualunque create rinominata). Fix: migrazione additiva `2026_12_10_000001_align_device_verifications_schema` (nullable, `$model_class` dichiarato: senza, `getModelClass()` muore per il nome non `create_*_table`), applicata da sola al DB dev. Servono tre schermate (widget scadenze, overview, lista apparecchi). Aperto: `medical_directors` senza `fiscal_code`/`license_expiry`. Dettagli: story TechPlanner `device-verifications-fix`.
 
 ## 2026-11-01
 

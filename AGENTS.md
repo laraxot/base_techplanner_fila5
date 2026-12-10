@@ -36,6 +36,6 @@ Origine: `multica-ai/andrej-karpathy-skills`, 4 principi contro gli errori tipic
 3. **Modifiche chirurgiche.** Ogni riga cambiata risale alla richiesta; il codice morto altrui si segnala, non si toglie; mai cancellare file. Le pulizie (ridondanza, DRY, docs) sono blocchi dichiarati con la propria story, non righe infilate in un altro diff. Pint solo sui file propri: `--dirty` (regola Boost) riformatta i file degli altri agenti.
 4. **Obiettivi verificabili.** Trasforma il compito in un controllo eseguibile (Pest, PHPStan a 0) e cicla finché passa; «fatto» solo con l'output. Bug: prima il test che lo riproduce.
 
-Funziona se: diff piccoli, meno riscritture, domande solo dove il dato è irreversibile. Motivazioni e mappatura: story Xot `harness-adr-e-contratti-in-ogni-pacchetto`.
+Funziona se: diff piccoli, meno riscritture, domande solo dove il dato è irreversibile. Fonte unica, da leggere prima di scrivere codice: [karpathy-guidelines](bashscripts/ai/wiki/rules/karpathy-guidelines.md).
 
 @laravel/CLAUDE.md

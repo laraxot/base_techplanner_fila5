@@ -11,7 +11,7 @@ use function Safe\file_get_contents;
  * MFA facoltativa: il pannello principale applica la modalita' del dominio e il profilo la rende attivabile.
  * Test puro (lettura sorgente + reflection), nessun DB.
  *
- * @see Modules/Xot/docs/bmad/stories/0183-mfa-facoltativa-personale2022.story.md
+ * @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
  */
 
 test('the main panel applies the domain MFA mode like the module panels', function (): void {
@@ -35,6 +35,8 @@ test('the profile page exposes the MFA management schema', function (): void {
 
 const PERSONALE2022_XRA = __DIR__.'/../../../../../config/local/tv/prov/personale2022/xra.php';
 
+const TECHPLANNER_XRA = __DIR__.'/../../../../../config/local/techplanner/xra.php';
+
 test('the personale2022 domain declares optional MFA in its xra.php', function (): void {
     /** @var array<string, mixed> $xra */
     $xra = require PERSONALE2022_XRA;
@@ -44,3 +46,10 @@ test('the personale2022 domain declares optional MFA in its xra.php', function (
     // Xot e' condiviso: il dominio esiste solo nel progetto che lo serve.
     ->skip(! is_file(PERSONALE2022_XRA), 'dominio personale2022 non presente in questo progetto')
     ->group('XOT-MFA-OPTIONAL-INV-3');
+
+test('the TechPlanner domain declares optional MFA in its xra.php', function (): void {
+    /** @var array<string, mixed> $xra */
+    $xra = require TECHPLANNER_XRA;
+
+    expect($xra['multi_factor_authentication'] ?? null)->toBe('optional');
+})->group('XOT-MFA-OPTIONAL-INV-4');

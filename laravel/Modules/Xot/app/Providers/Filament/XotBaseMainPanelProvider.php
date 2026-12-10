@@ -59,7 +59,7 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
             ->profile(null, true);
 
         // Stessa modalita' MFA del dominio dei pannelli modulo: qui c'e' il profilo, da cui la si attiva se facoltativa.
-        // @see Modules/Xot/docs/bmad/stories/0183-mfa-facoltativa-personale2022.story.md
+        // @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
         $panel = app(ApplyMultiFactorAuthenticationToPanelAction::class)
             ->execute($panel, XotData::make()->multi_factor_authentication);
 
@@ -158,9 +158,9 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
          */
         $panel->navigationItems($navs);
 
-        // Temporaneamente disabilitato per debug tenancy
-        // $profile_url = MyProfilePage::getUrl(panel: $panel->getId());
-        $profile_url = '#';
+        // L'URL si risolve al render: al boot del provider le rotte non ci sono ancora e `getUrl()` fallirebbe.
+        // Con l'MFA facoltativa e' da questa pagina che l'utente la attiva (ADR Xot 0047).
+        $panelId = $panel->getId();
 
         $profileLabelRaw = __('user::default.profile.my_profile');
         $profileLabel = is_string($profileLabelRaw) ? $profileLabelRaw : null;
@@ -168,7 +168,7 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
         $panel->userMenuItems([
             Action::make('profile')
                 ->label($profileLabel)
-                ->url($profile_url)
+                ->url(static fn (): string => MyProfilePage::getUrl(panel: $panelId))
                 ->icon('heroicon-o-user'),
         ]);
 

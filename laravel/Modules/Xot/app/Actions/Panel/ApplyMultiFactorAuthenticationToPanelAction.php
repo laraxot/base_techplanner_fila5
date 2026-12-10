@@ -15,7 +15,7 @@ use Spatie\QueueableAction\QueueableAction;
  * `Disabled` non registra provider: Filament non crea le rotte di set-up e non chiede il codice al login.
  *
  * @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
- * @see Modules/Xot/docs/bmad/stories/0182-mfa-configurabile-per-dominio.story.md
+ * @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
  */
 final class ApplyMultiFactorAuthenticationToPanelAction
 {

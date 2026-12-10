@@ -14,6 +14,7 @@ related:
   - ../../app/Filament/Resources/DeviceResource/RelationManagers/DeviceVerificationsRelationManager.php
   - ../../database/migrations/2026_11_05_220010_create_device_verifications_table.php
   - ../../tests/Feature/DeviceVerificationTest.php
+  - ../../database/migrations/2026_12_10_000001_align_device_verifications_schema.php
 ---
 
 # TechPlanner - verifiche periodiche degli apparecchi
@@ -52,6 +53,11 @@ Device`): la FK era corretta. Il blocco che la «riparava» è stato tolto prima
 - Appuntamenti e chiamate: `Select` del cliente (ragione sociale, ricerca), nascosto dentro i relation manager del
   cliente; `PhoneCall::client()`; colonne `client.company_name` negli elenchi.
 
+**Riallineamento degli ambienti esistenti.** Un database installato prima della migrazione completa può avere ancora
+`device_verifications.status` senza `next_verification_date`, `result`, `verification_type`, `exposure_parameters` e
+`notes`. La migrazione additiva `2026_12_10_000001_align_device_verifications_schema` aggiunge solo le colonne mancanti,
+con valori nullable, conserva `status` e non altera i dati storici.
+
 ## Rischi e decisioni
 
 - **`->change()` in produzione.** Rendere nullable `exposure_parameters` modifica la colonna: va provato su una copia
@@ -77,3 +83,39 @@ Device`): la FK era corretta. Il blocco che la «riparava» è stato tolto prima
 - Pest `Modules/TechPlanner/tests`: 48 passati. I 12 test nuovi sul codice originale: 9 falliti, 3 passati.
 - PHPStan livello max sui 14 file toccati: 0 errori (esclusi i `method.internalClass` di Pest, comuni a tutti i test).
 - Pint applicato. Dettagli e limiti dell'ambiente: `docs/audit/TEST_RESULTS.md` nella root del repo.
+
+## Esito: applicazione al DB di sviluppo (claude f5, 2026-12-10)
+
+Causa e fix sono nella sezione seguente; qui solo ciò che ha fatto la sessione f5.
+
+- **Schermate colpite.** Lo scope `withNextVerificationDate` serve il widget «Apparecchi in scadenza»,
+  `VerificationOverviewWidget` e la lista Apparecchi: tre schermate, non una.
+- **Applicata** al DB di sviluppo da sola (`migrate --path`, senza `--force`, le altre pendenti no). Colonne verificate sul DB
+  reale; la query esatta del paste (stessi scope, data 2027-01-09) gira, 0 righe: nessuna verifica registrata. Conteggi del
+  `VerificationOverviewWidget` calcolabili (0 scadute, 0 in scadenza). `status` e le righe sono rimaste. Registrata in `migrations`.
+- **Perché nullable.** Una riga vecchia non ha un valore da dare, e MySQL rifiuta un `date NOT NULL` senza default su righe
+  esistenti: in un database con righe una colonna obbligatoria avrebbe fatto fallire la migrazione.
+- **Non fatto / aperti.** Pagina non provata nel browser (server sulla 8000 spento al momento della verifica, nessuna
+  credenziale). **Difetto gemello:** `medical_directors`, form e modello usano `fiscal_code` e `license_expiry`, nel DB mancano
+  (con `notes`); la pendente `220020` aggiunge solo `license_expiry`, perché `fiscal_code` sta solo nel `create`: da trattare in
+  una story a parte. Restano pendenti `220000`, `220020`, `2026_11_10_000000` (non applicate). Su altri ambienti, prima del
+  rilascio, guardare lo schema di `device_verifications`.
+
+## Esito del riallineamento (2026-12-10, sessione claude)
+
+Errore visto sulla dashboard `/techplanner/admin`: `Unknown column 'device_verifications.next_verification_date'`.
+Causa misurata: `techplanner_data.device_verifications` ha la forma 2024 (`id`, `device_id`, `verification_date`,
+`status` + audit, 0 righe) e `tableCreate()` salta una tabella che esiste.
+
+- Unica fonte delle colonne: `2026_12_10_000001_align_device_verifications_schema.php` (additiva, nullable, `hasColumn`).
+  Alla prima prova moriva nel costruttore («Expected an existing class name»: `XotBaseMigration` deriva il modello solo
+  da `create_*_table`): aggiunto `protected ?string $model_class = DeviceVerification::class;`.
+- Provato e scartato un secondo blocco identico dentro la vecchia `2026_11_05_220010_...`: duplicava le stesse cinque
+  colonne e non raggiunge gli ambienti dove quella migrazione e' gia' stata applicata. La vecchia resta com'era.
+- Test: `tests/Feature/DeviceVerificationsLegacyTableTest.php` (tabella 2024 con una riga, le due migrazioni
+  nell'ordine reale, nessuna colonna ne' riga persa, doppia esecuzione, stessa query del widget). Provato rosso prima
+  (`no such column: device_verifications.next_verification_date`), verde dopo; con i quattro test che importano la
+  migrazione vecchia: 39 passati, PHPStan 0.
+- Non applicato al DB di sviluppo da questa sessione: lo fa la sessione f5 con `migrate --path` su questo solo file.
+- Debito non mio, visto dal gate `Xot/tests/Unit/Database/MigrationsDeclareTheirModelTest.php`:
+  `2026_11_10_000000_ensure_soft_delete_columns_on_techplanner_tables.php` non dichiara il modello.

@@ -85,3 +85,39 @@ abilitarsi o meno la auth a 2 fattori; deve esserci abilitabile la app di autent
   con il QR. Un segreto generato lato server che non è nel suo telefono lo chiude fuori, e consegnarlo in chat o in un
   file annulla la protezione. Se è già stato fatto: `ResetAppAuthenticationAction` sul suo utente.
 - Il flusso del profilo è stato provato in un browser vero con l'operatore dimostrativo (vedi resoconto di claude).
+
+## Esito: dominio techplanner (claude, 2026-12-10)
+
+Richiesta del proprietario: «la cosa dei 2 fattori deve essere configurata a livello di dominio percio' da una configurazione
+dentro laravel/config/local/techplanner, poi da profilo uno si sceglie se abilitare o meno la 2 fattori, devi abilitare anche la
+app di autenticazione». Sintomo: `/admin/multi-factor-authentication/set-up` imposto a ogni accesso.
+
+**Cause (due, indipendenti).**
+
+1. `config/local/techplanner/xra.php` non aveva la chiave `multi_factor_authentication`: vale il default di `XotData`, `required`.
+2. Le colonne `app_authentication_secret` e `app_authentication_recovery_codes` mancavano dalla tabella `users` (connessione
+   `user`, database `techplanner_user`): la migrazione `2026_12_03_200000_...` era pendente. Senza, l'app non si poteva configurare.
+   Lo stesso difetto teneva rossi 6 test di questo modulo (`no such column: app_authentication_secret`).
+
+**Fatto.**
+
+- `xra.php`: `'multi_factor_authentication' => 'optional'`. Il pannello registra `AppAuthentication` con codici di recupero e non
+  la impone (ADR Xot 0047). La pagina di set-up obbligatorio non esiste più: `/admin/multi-factor-authentication/set-up` risponde 404.
+- Applicata **solo** quella migrazione (additiva, `hasColumn`) al database di sviluppo e al file sqlite dei test
+  (`xot:build-test-sqlite`, senza `--fresh`; copia di riserva fatta prima). Le altre migrazioni pendenti (AI, SSO, `otp_expires_at`)
+  non sono state toccate: non c'entrano.
+- Dal profilo il proprietario attiva o no l'app: `/admin/my-profile-page`, sezione «Autenticazione a due fattori (2FA)»,
+  «Disabilitato» → «Configurazione» (QR e codice). Il link «Profilo» del menu utente puntava a `#`: corretto dall'altra sessione.
+- Test: `TechPlanner/tests/Unit/Config/MultiFactorAuthenticationDomainTest.php` (la chiave è `optional`, il pannello offre
+  l'app e non impone il set-up), `User/tests/Feature/MyProfilePageMfaTest.php` (il profilo mostra l'app e come attivarla; un
+  utente nuovo non è iscritto), `TechPlanner/tests/Unit/Filament/AdminPanelProfileLinkTest.php` (link al profilo).
+
+**Non fatto, di proposito.** Nessun enrollment lato server sull'account del proprietario (vedi STOP sopra): il segreto lo genera
+il suo telefono. Il flusso autenticato con QR **non** è stato provato in un browser: non ho credenziali e non ne creo.
+
+**Verifica (2026-12-10).** 19 test MFA verdi (1 saltato) tra TechPlanner, Xot e User; PHPStan `No errors` sui tre file nuovi/toccati;
+`GET /admin/my-profile-page` e `/admin` rispondono con redirect al login, nessun errore nel log dopo la correzione del link.
+
+**Aperti.** `ProfilePageTest` ha 3 test su `quaeris::admin`, pannello assente in questo progetto (preesistente, non toccato);
+`MyProfilePage` ha testi fissi in inglese («Profile Information», «Update Password»); `Xot/lang/it/ensure_multi_factor_challenge_passed.php`
+è un segnaposto generato in automatico e non referenziato da nessun codice; restano pendenti altre migrazioni sul database di sviluppo.

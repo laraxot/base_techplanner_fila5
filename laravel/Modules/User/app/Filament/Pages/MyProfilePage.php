@@ -77,7 +77,7 @@ class MyProfilePage extends XotBasePage implements HasSchemas
      * Gestione MFA (attiva/disattiva, codici di recupero) quando il dominio la rende facoltativa o obbligatoria.
      * Stesso componente di Filament `SetUpRequiredMultiFactorAuthentication`; vuoto se il pannello non ha MFA.
      *
-     * @see Modules/Xot/docs/bmad/stories/0183-mfa-facoltativa-personale2022.story.md
+     * @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
      */
     public function multiFactorAuthenticationForm(Schema $schema): Schema
     {
