@@ -6,7 +6,6 @@ namespace Modules\Geo\Tests\Unit\Services;
 
 use Modules\Geo\Services\GeoService;
 use Modules\Geo\Services\GoogleMapsService;
-use Modules\Geo\Services\HereService;
 use Modules\Geo\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -24,8 +23,10 @@ test('GoogleMapsService can be instantiated', function () {
     Assert::assertInstanceOf(GoogleMapsService::class, $service);
 });
 
-test('HereService can be instantiated', function () {
-    $service = app(HereService::class);
-
-    Assert::assertInstanceOf(HereService::class, $service);
-});
+/*
+ * `HereService` non c'e' piu' (#247): era morta — nessun chiamante di produzione, un solo
+ * metodo, `getDurationAndLength()`, e il suo successore `Actions/Here/GetHereRouteSummaryAction`
+ * lo dichiara nel proprio docblock. Il test che stava qui asseriva che la classe si potesse
+ * istanziare, quindi e' sparito con lei senza perdita di copertura: cio' che conta e' coperto da
+ * `tests/Unit/Actions/Here/`.
+ */

@@ -60,6 +60,23 @@ Cricchetto `Modules/Xot/tests/Unit/Filament/XotBaseSubclassesDoNotDeclareViewTes
 
 `Modules/Xot/tests/Unit/Filament/XotBaseSubclassesDoNotDeclareViewTest.php` verde (rosso verificato abbassando il limite); 23 pagine/campi concreti risolvono la stessa view esistente senza `$view`.
 
+## Regola complementare: navigationIcon
+
+Chi estende una classe XotBase non dichiara neppure la proprietà statica
+navigationIcon. Le icone sono risolte dalle basi Xot e dalle traduzioni del modulo
+(`navigation.icon`), così il metadato resta localizzabile e non viene duplicato nelle
+classi foglia. La verifica statica deve lasciare zero dichiarazioni di
+`protected static ... $navigationIcon` nelle classi applicative che estendono XotBase.
+
+## Semantica delle classi e `@see`
+
+Ogni classe concreta che rappresenta un'eccezione, una fixture o un punto di estensione
+deve avere un docblock immediatamente prima della dichiarazione con un `@see` semantico.
+Il riferimento deve spiegare quale base, contratto, test o decisione rende la classe
+comprensibile; non vale un riferimento alla classe stessa e non si aggiunge documentazione
+ornamentale alle classi senza un significato specifico. In questo modo il codice AI-assisted
+conserva il legame tra nome, responsabilità e regola architetturale.
+
 ## Nota di unione e correzione (2026-12-09)
 
 Un altro agente, in parallelo, aveva scritto `0050-non-ridefinire-view-in-xot-base-pagine.md` togliendo `$view`
@@ -230,3 +247,11 @@ e' stata trovata solo da `BreakerProfileThresholdsTest` nella suite intera (ross
 Regola: la rimozione di una `$view` taglia **solo** quella riga (e il suo docblock se parla solo di lei); dopo la rimozione si
 confrontano le **proprieta' e i metodi** della classe prima/dopo (`git diff` delle righe `-` con `public|protected|private`), non solo `getView()`.
 Scansione fatta su tutti i moduli: nessun altro caso (le altre righe sparite appartengono ai file cancellati con la rimozione delle sfide).
+
+## Addendum 2026-12-10: il nome con il suffisso `Widget`
+
+`GetViewByClassAction::execute()` toglie dal nome della classe il suffisso della cartella (`checkPrev`: `GeoMapWidget` in `Widgets` diventa `geo-map`). Dieci widget con la vista chiamata col suffisso (`geo-map-widget.blade.php`: Employee x6, Geo, TechPlanner, UI x2) non la trovavano e cadevano in silenzio su `xot::filament.widgets.base`: senza `$view` dichiarata, la vista propria non veniva mai usata (misurato con `executeInHierarchy` su tutti i `XotBaseWidget` concreti: 46 risolti, 10 no).
+
+Decisione: dopo i due candidati senza suffisso (`pub_theme::` e `{modulo}::`) l'azione prova **gli stessi due con il suffisso**. Viene dopo, quindi non scavalca mai un nome senza suffisso che esiste; cambia l'esito solo per le classi che prima lanciavano. Nessuna `$view` da dichiarare e nessun file Blade da rinominare. Prova: `Modules/Xot/tests/Unit/Actions/View/GetViewByClassActionTest.php` (quattro widget reali, la precedenza, l'elenco dei candidati nell'errore); dopo il fix i widget con vista propria ignorata sono 0. Story: [0196](../bmad/stories/0196-composer-update-w-e-toolchain-phpstan.story.md).
+
+Effetto da conoscere: quei dieci widget ora mostrano la loro vista vera (prima mostravano la generica). Le dieci viste compilano; il rendering con dati reali non e' provato da un test che giri qui.

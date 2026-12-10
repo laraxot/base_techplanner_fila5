@@ -44,7 +44,6 @@ abstract class BaseSettingPage extends XotBasePage
     use NavigationLabelTrait;
     use SuperAdminOnlyTrait;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-cog-6-tooth';
 
     // URL uguale in ogni pannello: /{modulo}/admin/setting (default Filament: setting-page).
     protected static ?string $slug = 'setting';

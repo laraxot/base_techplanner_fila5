@@ -157,7 +157,7 @@ $eventUrl = $this->localizedUrl('/events/'.$routeParameters['slug0']);
                 ->find($publicIdentifier);
         }
 
-        if (! $publicUser instanceof Authenticatable && $user instanceof Authenticatable) {
+        if (! $publicUser instanceof Authenticatable && $user instanceof Model) {
             $publicUser = $user->loadMissing('profile');
         }
 

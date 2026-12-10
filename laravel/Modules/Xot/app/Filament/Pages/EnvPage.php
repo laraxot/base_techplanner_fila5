@@ -20,7 +20,6 @@ class EnvPage extends XotBasePage
     use NavigationLabelTrait;
     use SuperAdminOnlyTrait;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-home';
 
     /**
      * @return array<class-string>

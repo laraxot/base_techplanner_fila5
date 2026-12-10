@@ -25,30 +25,6 @@ return [
     ],
     'fields' => [
         'name' => [
-<<<<<<< HEAD
-            'label' => 'name',
-        ],
-        'code' => [
-            'label' => 'code',
-        ],
-        'type' => [
-            'label' => 'type',
-        ],
-        'category' => [
-            'label' => 'category',
-        ],
-        'is_active' => [
-            'label' => 'is_active',
-        ],
-        'version' => [
-            'label' => 'version',
-        ],
-        'created_at' => [
-            'label' => 'created_at',
-        ],
-        'updated_at' => [
-            'label' => 'updated_at',
-=======
             'label' => 'Nome',
         ],
         'code' => [
@@ -74,7 +50,6 @@ return [
         ],
         'id' => [
             'label' => 'ID',
->>>>>>> laraxot/dev
         ],
     ],
 ];

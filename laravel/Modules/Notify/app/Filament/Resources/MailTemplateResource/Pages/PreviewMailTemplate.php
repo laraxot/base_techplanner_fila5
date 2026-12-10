@@ -11,16 +11,12 @@ use Modules\Xot\Filament\Resources\Pages\XotBaseResourcePage;
 
 /**
  * @property MailTemplate $record
+ * @see ../../../../../../docs/factory.md
  */
 class PreviewMailTemplate extends XotBaseResourcePage
 {
     protected static string $resource = MailTemplateResource::class;
 
-<<<<<<< HEAD
-    protected string $view = 'notify::filament.resources.mail-template-resource.pages.preview-mail-template';
-
-=======
->>>>>>> laraxot/dev
     public function getTitle(): string
     {
         return __('notify::mail.template.preview.title');

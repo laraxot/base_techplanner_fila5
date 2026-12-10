@@ -8,10 +8,7 @@ use Filament\Facades\Filament;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-<<<<<<< HEAD
-=======
 use Modules\Notify\Models\Notification;
->>>>>>> laraxot/dev
 use Modules\Notify\Models\NotificationLog;
 use Modules\Notify\Models\TenantNotifiable;
 use Webmozart\Assert\Assert;
@@ -19,11 +16,7 @@ use Webmozart\Assert\Assert;
 /**
  * Notifiche tenant-aware: morph verso NotificationLog, scope `forTenant`, boot tenant_id.
  *
-<<<<<<< HEAD
- * Consumer di dominio: {@see TenantNotifiable}.
-=======
  * Consumer di dominio: {@see TenantNotifiable} e {@see Notification}.
->>>>>>> laraxot/dev
  * Log multi-tenant (NotificationLog), non le database notifications Laravel.
  * Evitare di combinarlo con Illuminate\Notifications\Notifiable sullo stesso modello
  * (collisioni su notifications() / unreadNotifications()).
@@ -31,17 +24,11 @@ use Webmozart\Assert\Assert;
  * Generics: MorphMany/Builder usano `$this` (non TModel) perche morphMany()
  * restituisce MorphMany<Related, $this> e TModel concreto diverge da $this in PHPStan.
  *
-<<<<<<< HEAD
- * @property string|int|null $tenant_id
- *
- * @see Modules/Notify/docs/contracts/index.md
-=======
  * Richiede che il modello ospite esponga la colonna `tenant_id`.
  *
  * @property string|int|null $tenant_id
  *
  * @see Modules/Notify/docs/contracts/has-tenant-notifications.md
->>>>>>> laraxot/dev
  */
 trait HasTenantNotifications
 {

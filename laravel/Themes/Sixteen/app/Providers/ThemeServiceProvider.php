@@ -15,7 +15,7 @@ use Themes\Sixteen\Actions\SpidAuthAction;
 use Themes\Sixteen\Adapters\ThemeAdapter;
 use Themes\Sixteen\Console\Commands\SixteenInstallCommand;
 use Themes\Sixteen\Console\Commands\SixteenPublishCommand;
-use Themes\Sixteen\Contracts\MenuFilterInterface;
+use Themes\Sixteen\Contracts\MenuFilterContract;
 use Themes\Sixteen\Filters\ActiveMenuFilter;
 use Themes\Sixteen\Filters\GateMenuFilter;
 use Themes\Sixteen\Filters\HrefMenuFilter;
@@ -154,7 +154,7 @@ class ThemeServiceProvider extends XotBaseThemeServiceProvider
         ], 'sixteen.menu.filters');
 
         // Register the interface binding for extension
-        $this->app->bind(MenuFilterInterface::class, HrefMenuFilter::class);
+        $this->app->bind(MenuFilterContract::class, HrefMenuFilter::class);
     }
 
     /**

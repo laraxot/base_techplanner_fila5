@@ -8,12 +8,9 @@ use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Support\Facades\Log;
-<<<<<<< HEAD
-use Modules\Notify\Contracts\WhatsAppProviderActionInterface;
-=======
 use Modules\Notify\Contracts\WhatsAppProviderActionContract;
->>>>>>> laraxot/dev
 use Modules\Notify\Datas\WhatsAppData;
+use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\json_decode;
@@ -22,19 +19,12 @@ use function Safe\json_decode;
  * @see docs/contracts/send-twilio-whatsapp-action.md
  *
  * @contract docs/contracts/send-twilio-whatsapp-action.md
-<<<<<<< HEAD
- */
-final class SendTwilioWhatsAppAction implements WhatsAppProviderActionInterface
-=======
  *
  * @see Modules/Xot/docs/adr/0046-contracts-suffix-contract-not-interface.md
  */
 final class SendTwilioWhatsAppAction implements WhatsAppProviderActionContract
->>>>>>> laraxot/dev
 {
     use QueueableAction;
-
-    protected bool $debug;
 
     protected int $timeout;
 
@@ -75,8 +65,8 @@ final class SendTwilioWhatsAppAction implements WhatsAppProviderActionContract
         // Parametri a livello di root
         $sender = config('whatsapp.from');
         $this->defaultSender = is_string($sender) ? $sender : null;
-        $this->debug = (bool) config('whatsapp.debug', false);
-        $this->timeout = is_numeric(config('whatsapp.timeout', 30)) ? (int) config('whatsapp.timeout', 30) : 30;
+        $this->timeout = app(SafeIntCastAction::class)
+            ->execute(config('whatsapp.timeout'), 30);
     }
 
     /**

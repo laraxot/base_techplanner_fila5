@@ -6,13 +6,10 @@ return [
     'fields' => [
         'mail_template_slug' => [
             'tooltip' => '',
-<<<<<<< HEAD
-=======
             'label' => 'mail_template_slug',
         ],
         'x' => [
             'label' => 'x',
->>>>>>> laraxot/dev
         ],
     ],
     'label' => 'Mail Template Select',

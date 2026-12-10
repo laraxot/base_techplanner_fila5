@@ -77,6 +77,11 @@ Regole che valgono sempre:
 * **`@see` su ogni `const` che resta.** Una riga di docblock `/** ... @see <riferimento> */` che dice perche' resta
   costante: l'ADR, la story, il contratto del vendor, la documentazione dell'API, la pre-registrazione. Vale anche per
   ogni `mixed` che resta (vedi ADR 0015): il `@see` e' il punto dove il riferimento si trova.
+* **`@see` semantico sulle classi di dominio e sulle eccezioni.** Una classe aggiunta o
+  modificata durante una correzione deve collegarsi, nel docblock della classe, alla base,
+  al contratto, al test o all'ADR che ne spiega il ruolo. Il riferimento deve aumentare la
+  comprensione dell'agente e del manutentore; non è un'etichetta generica né un link alla
+  classe stessa.
 * **Una sola definizione.** Se lo stesso nome con lo stesso valore compare in due file, uno e' il proprietario e gli
   altri lo leggono; se non c'e' un proprietario naturale lo si crea (un enum, una classe di supporto).
 * **Mai `const` globali**, nemmeno nei file Pest. Nei test: dataset, closure, helper o una classe di fixture.

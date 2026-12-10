@@ -16,7 +16,8 @@ use function Safe\json_decode;
 /**
  * Carica e espone gerarchia regioni/province/città da JSON comuni.
  *
- * Sostituisce GeoDataService.
+ * Sostituiva `GeoDataService`, cancellata il 2026-12-03 (#247): i suoi cinque metodi
+ * pubblici sono i cinque `execute*` qui sotto, uno per uno.
  */
 final class LoadGeoHierarchyAction
 {

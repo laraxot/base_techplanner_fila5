@@ -13,7 +13,6 @@ class CommentResource extends XotBaseResource
 {
     protected static ?string $model = Comment::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
     #[Override]
     public static function getRelations(): array

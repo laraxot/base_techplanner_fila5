@@ -6,7 +6,7 @@ namespace Themes\Sixteen\Actions;
 
 use Illuminate\Support\Collection;
 use Spatie\QueueableAction\QueueableAction;
-use Themes\Sixteen\Contracts\MenuFilterInterface;
+use Themes\Sixteen\Contracts\MenuFilterContract;
 
 class MenuBuilderAction
 {
@@ -153,7 +153,7 @@ class MenuBuilderAction
         }
 
         foreach ($this->filters as $filter) {
-            if ($filter instanceof MenuFilterInterface) {
+            if ($filter instanceof MenuFilterContract) {
                 $item = $filter->filter($item);
 
                 if ($item === false) {

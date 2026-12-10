@@ -21,7 +21,6 @@ use Modules\Xot\Filament\Forms\Components\XotBaseField;
  */
 class AddressInput extends XotBaseField
 {
-    protected string $view = 'geo::filament.forms.components.address-input';
 
     /** Path to the SVG sprite for icons; null = resolve from active theme */
     protected ?string $spritePath = null;

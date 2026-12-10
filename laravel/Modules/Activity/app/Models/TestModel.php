@@ -6,11 +6,13 @@ namespace Modules\Activity\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Modules\Activity\Traits\HasEvents;
 
 /**
  * Test model for Activity module tests.
  *
  * @property string|null $name
+ * @see Modules/Activity/Traits/HasEvents
  *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TestModel newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TestModel newQuery()
@@ -29,6 +31,8 @@ use Illuminate\Support\Carbon;
  */
 final class TestModel extends Model
 {
+    use HasEvents;
+
     protected $table = 'test_models';
 
     protected $fillable = ['name'];

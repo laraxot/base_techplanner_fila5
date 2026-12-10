@@ -40,8 +40,6 @@ class JobStatusWidget extends XotBaseWidget
     #[Locked]
     public string $old_value = '';
 
-    /** @var view-string */
-
     protected int|string|array $columnSpan = 'full';
 
     public function mount(): void
@@ -171,7 +169,7 @@ class JobStatusWidget extends XotBaseWidget
         $this->authorizeSuperAdmin();
 
         for ($i = 0; $i < 1000; $i++) {
-            /** @var \Modules\Job\Actions\DummyAction $action */
+            /** @var DummyAction $action */
             $action = app(DummyAction::class)->onQueue();
             $action->execute();
         }

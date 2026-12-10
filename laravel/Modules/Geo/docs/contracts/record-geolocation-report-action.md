@@ -3,7 +3,7 @@ type: contract
 status: accepted
 action: Modules\Geo\Actions\Geolocation\RecordGeolocationReportAction
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Esito anonimo di una richiesta di posizione — contratto comportamentale
@@ -18,6 +18,9 @@ Perche': [ADR 0006](../adr/0006-mobile-geolocation-strategy.md), punto «sapere 
 - Corpo JSON mandato da `reportLocationOutcome()` (`geolocation-strategy.js`): `outcome` (`precise`, `approximate`,
   `error`), `error_code` (1-3), `accuracy` (metri), `stage` (`fast`, `precise`, `refine`), `permission` (`granted`,
   `prompt`, `denied`, `unknown`), `duration_ms` (0-120000), `in_app`, `native`, `explicit` (booleani).
+- Gli elenchi ammessi sono backed enum (ADR Xot 0053): `GeolocationOutcomeEnum`, `GeolocationStageEnum`,
+  `GeolocationPermissionEnum` in `app/Enums/`. Nel log va il valore stringa (`->value`), identico a prima; etichette in
+  `lang/{it,en,de,es,fr,pl}/geolocation_*_enum.php`, verificate da `tests/Unit/Enums/GeolocationReportEnumsTest.php`.
 - User agent dall'intestazione della richiesta.
 - Qualsiasi altro campo (anche coordinate) viene ignorato.
 

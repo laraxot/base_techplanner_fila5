@@ -25,6 +25,7 @@ use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
 /**
  * @property Schema $whatsappForm
+ * @see ../../../../../docs/whatsapp-integration.md
  */
 class SendWhatsAppPage extends XotBasePage
 {
@@ -33,13 +34,7 @@ class SendWhatsAppPage extends XotBasePage
     /** @var array<string, mixed>|null */
     public ?array $whatsappData = [];
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
-<<<<<<< HEAD
-    protected string $view = 'notify::filament.pages.send-whatsapp';
-
-=======
->>>>>>> laraxot/dev
     protected static ?string $cluster = Test::class;
 
     /**
@@ -57,10 +52,7 @@ class SendWhatsAppPage extends XotBasePage
         $this->fillForms();
     }
 
-<<<<<<< HEAD
-=======
     /** @return array<int|string, string|Schema> */
->>>>>>> laraxot/dev
     protected function getForms(): array
     {
         return [

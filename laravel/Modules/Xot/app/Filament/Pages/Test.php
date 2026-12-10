@@ -10,5 +10,4 @@ class Test extends XotBasePage
 {
     use NavigationPageLabelTrait;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 }

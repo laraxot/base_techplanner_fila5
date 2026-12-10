@@ -29,6 +29,7 @@ use function Safe\json_encode;
 
 /**
  * @property Schema $notificationForm
+ * @see ../../../../../docs/contracts/send-push-notification-page.md
  */
 class SendPushNotificationPage extends XotBasePage
 {
@@ -40,13 +41,7 @@ class SendPushNotificationPage extends XotBasePage
     public ?array $notificationData = [];
 
     // protected static ?string $navigationIcon = 'heroicon-o-envelope';
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
 
-<<<<<<< HEAD
-    protected string $view = 'notify::filament.pages.send-push-notification';
-
-=======
->>>>>>> laraxot/dev
     protected static ?string $cluster = Test::class;
 
     public function mount(): void
@@ -200,10 +195,7 @@ class SendPushNotificationPage extends XotBasePage
             ->send();
     }
 
-<<<<<<< HEAD
-=======
     /** @return array<int|string, string|Schema> */
->>>>>>> laraxot/dev
     protected function getForms(): array
     {
         return [

@@ -19,7 +19,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Facades\Schedule;
 use Illuminate\Validation\Rules\Password;
 use Modules\Notify\Emails\SpatieEmail;
 use Modules\User\Actions\Auth\BuildActiveUserProviderAction;
@@ -52,7 +51,6 @@ class UserServiceProvider extends XotBaseServiceProvider
         $this->registerPulse();
         $this->registerMailsNotification();
         $this->registerPolicies();
-        $this->registerRetentionSchedules();
     }
 
     #[\Override]
@@ -63,30 +61,30 @@ class UserServiceProvider extends XotBaseServiceProvider
         // $this->registerTeamModelBindings();
     }
 
-    /**
-     * Retention log accessi e activity log (module_quaeris_fila5#165, REQ-27).
+    /*
+     * Retention dei log di accesso e di attivita' (REQ-27, module_quaeris_fila5#165):
+     * sta in `laravel/routes/console.php`, non qui.
      *
-     * `AuthenticationLog::prunable()` usa `user.retention.authentication_log_days` (default 365).
-     * Senza schedule le righe restavano per sempre.
+     * Qui c'era un `registerRetentionSchedules()` che schedulava gli stessi due comandi,
+     * `model:prune` su `AuthenticationLog` e `activitylog:clean`, chiamato da `boot()`.
+     * Erano quindi schedulati **due volte**, e la copia che stava qui era quella rotta:
+     *
+     * - `activitylog:clean` senza `['--force' => true]`. Il comando di Spatie chiede
+     *   conferma, e dallo scheduler non c'e' nessuno che risponda: non cancellava niente
+     *   e scriveva la domanda in `storage/logs/activitylog-clean.log`. La retention che
+     *   la issue chiedeva non era attiva, pur sembrando configurata.
+     * - senza `onOneServer()`: su piu' di un server lo stesso prune girava N volte.
+     * - il commento accanto diceva «solo se il comando e' registrato nel progetto», ma
+     *   nel codice non c'era alcuna condizione del genere.
+     *
+     * La versione in `routes/console.php` ha `--force`, `onOneServer()` e orari fissi
+     * (04:00 e 04:15), e quella e' la sola che resta.
+     *
+     * Per un altro progetto che monti questo modulo: la retention va schedulata nel suo
+     * `routes/console.php`. Non si rimette qui, perche' un modulo che schedula da se'
+     * non si puo' disattivare dall'applicazione che lo usa, e qualunque host che abbia
+     * gia' la propria riga si ritroverebbe di nuovo il doppione.
      */
-    protected function registerRetentionSchedules(): void
-    {
-        Schedule::command('model:prune', [
-            '--model' => [
-                \Modules\User\Models\AuthenticationLog::class,
-            ],
-        ])
-            ->daily()
-            ->withoutOverlapping()
-            ->appendOutputTo(storage_path('logs/model-prune.log'));
-
-        // Spatie activitylog: solo se il comando è registrato nel progetto.
-        Schedule::command('activitylog:clean')
-            ->daily()
-            ->withoutOverlapping()
-            ->appendOutputTo(storage_path('logs/activitylog-clean.log'));
-    }
-
     public function registerMailsNotification(): void
     {
         // Vendor contract: toMailUsing callback receives mixed $notifiable.

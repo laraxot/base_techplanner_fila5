@@ -33,6 +33,8 @@ use function Safe\json_decode;
  */
 abstract class TestCase extends XotBaseTestCase
 {
+    use DatabaseTransactions;
+
     protected function setUp(): void
     {
         // Prima di parent::setUp(): DatabaseTransactions apre le transazioni subito; senza questo la
@@ -42,15 +44,16 @@ abstract class TestCase extends XotBaseTestCase
         parent::setUp();
     }
 
-    use DatabaseTransactions;
-
     /**
      * Connessioni da riportare indietro dopo ogni test. Prima elencava `fixcity`, la connessione di
      * un altro progetto: in ogni altro progetto ogni test falliva con «connection [fixcity] not configured».
      *
+     * Il metodo del trait DatabaseTransactions non dichiara un tipo di ritorno nativo, quindi
+     * aggiungere `: array` qui e' covariante e lecito.
+     *
      * @return list<string>
      */
-    protected function connectionsToTransact()
+    protected function connectionsToTransact(): array
     {
         $default = config('database.default');
 

@@ -1,5 +1,4 @@
 ---
-<<<<<<< HEAD
 title: "ADR — Notify possiede l'orchestrazione della consegna"
 status: proposed
 type: decision
@@ -66,7 +65,6 @@ Il codice segue la decisione; due test citati dalla versione precedente non prov
 - `cd laravel && vendor/bin/pest Modules/Notify/tests --group=NOTIFY-RECIPIENT-INV-1` (e `-2`, `-3`): invio a destinatario con validazione dell'indirizzo (`SendNotificationToRecipientActionTest.php`).
 - Confine HTTP, review ripetibile: `cd laravel && rg -n '^Route::' Modules/Notify/routes/web.php` non deve trovare nulla; `Modules/Notify/routes/api.php` ha solo `/inbound/{provider}/{token}` e `/notify/mailjet/events/{token}`.
 - Nessuna conferma automatica per l'isolamento dei canali (NOTIFY-SEND-INV-3, non dimostrato); proposta: un test con tre canali di cui uno fallisce.
-=======
 title: "ADR — Notify possiede il contratto di delivery"
 type: decision
 status: accepted
@@ -102,4 +100,3 @@ Buono: unificazione e riuso. Debito: da migrazioni future per i vecchi contratti
 ## Stato attuale
 
 Il codice segue la decisione dal 2026-11-26; la verifica Pest è in corso di completamento.
->>>>>>> laraxot/dev

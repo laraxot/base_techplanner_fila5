@@ -95,31 +95,13 @@ class GenerateFormByFileAction
         return $inputCount;
     }
 
-    /**
-     * Mostra informazioni di debug su un file.
-     *
-     * @param  File  $file  Il file da analizzare
+
+    /*
+     * Qui c'era `ddFile(File $file): void`, un metodo **pubblico il cui corpo era interamente
+     * un blocco di commento**: non faceva niente, e nessuno lo chiamava
+     * (`grep -rn ddFile Modules/` → zero chiamanti). Non era codice di debug eseguito, era API
+     * pubblica morta, e l'elenco di `get*()` che conteneva serviva a chi, anni fa, stava
+     * capendo cosa offre `Symfony\Component\Finder\SplFileInfo`: quella domanda si risponde
+     * oggi con la documentazione di Symfony, non con un metodo lasciato nel modulo (#9).
      */
-    public function ddFile(File $file): void
-    {
-        // Debug information - commented out for production
-        /*
-        dd([
-            'getRelativePath' => $file->getRelativePath(), // =  ""
-            'getRelativePathname' => $file->getRelativePathname(), //  AssenzeResource.php
-            'getFilenameWithoutExtension' => $file->getFilenameWithoutExtension(), // AssenzeResource
-            // 'getContents' => $file->getContents(),
-            'getPath' => $file->getPath(),
-            'getFilename' => $file->getFilename(), // = AssenzeResource.php
-            'getExtension' => $file->getExtension(), // php
-            'getBasename' => $file->getBasename(), // AssenzeResource.php
-            'getPathname' => $file->getPathname(),
-            'isFile' => $file->isFile(), // true
-            'getRealPath' => $file->getRealPath(),
-            // 'getFileInfo' => $file->getFileInfo(),
-            // 'getPathInfo' => $file->getPathInfo(),
-            'methods' => get_class_methods($file),
-        ]);
-        */
-    }
 }

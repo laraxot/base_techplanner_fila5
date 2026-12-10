@@ -6,6 +6,7 @@ return [
     'navigation' => [
         'label' => 'Invio Email (Spatie)',
         'group' => 'Notifiche',
+        'icon' => 'heroicon-o-paper-airplane',
     ],
     'fields' => [
         'body_html' => [

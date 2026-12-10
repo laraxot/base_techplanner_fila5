@@ -6,14 +6,10 @@ return [
     'fields' => [
         'html_layout_path' => [
             'tooltip' => '',
-<<<<<<< HEAD
-            'label' => 'html_layout_path',
-=======
             'label' => 'Layout HTML',
         ],
         'x' => [
             'label' => 'x',
->>>>>>> laraxot/dev
         ],
     ],
     'label' => 'Html Layout Path Select',

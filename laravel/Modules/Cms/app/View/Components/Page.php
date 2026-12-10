@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Cms\View\Components;
 
-use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\View\Component;
 use Modules\Cms\Actions\ResolvePageAction;
@@ -138,9 +137,13 @@ final class Page extends Component
     }
 
     /**
+     * Solo la vista: `view()` con un nome restituisce sempre una View, mai la Factory, e chi chiama
+     * render() ne legge getData(). Con `ViewContract|Factory` PHPStan lo segnala dall'aggiornamento
+     * del 10/12 (Xot story 0192).
+     *
      * @see Modules/Cms/docs/components/page-component-data-contract.md
      */
-    public function render(): ViewContract|Factory
+    public function render(): ViewContract
     {
         $viewName = 'cms::components.page';
 

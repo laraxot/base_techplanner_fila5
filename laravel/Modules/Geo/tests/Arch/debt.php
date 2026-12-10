@@ -31,14 +31,31 @@ return [
     // base_quaeris_fila5#247) e nessun chiamante di produzione, ma sono ancora sul disco insieme a
     // tests/Unit/Services: la lista descrive il disco di oggi. Quando le cartelle verranno cancellate la chiave
     // diventa [] e le due voci Services di 'security' spariscono.
+    // 2026-12-03: da otto a quattro. Cancellate HereService, BaseGeoService, GeoDataService e
+    // GeoDataValidator, ciascuna dopo aver verificato per conto proprio che il successore
+    // copra **tutti** i suoi metodi pubblici e che non avesse chiamanti — non in blocco, perche'
+    // l'affermazione che stava qui («le otto hanno gia' un'Action successore e nessun
+    // chiamante») e' vera sui successori ma non basta a decidere: GeoDataValidator era usata da
+    // GeoDataService, quindi andava cancellata dopo, e GeoService ha una Facade
+    // (app/Facades/GeoServiceFacade.php) e un binding nel proprio provider, quindi cancellarla
+    // con le altre romperebbe qualcosa.
+    //
+    // Cio' che e' stato verificato, una per una:
+    // - HereService: un metodo, zero riferimenti, successore GetHereRouteSummaryAction.
+    // - BaseGeoService: `abstract`, soli membri protected, e **nessuna sottoclasse** — codice
+    //   irraggiungibile, non istanziabile e senza eredi. Successore GoogleMapsHttpAction.
+    // - GeoDataService: cinque metodi, tutti e cinque coperti da LoadGeoHierarchyAction
+    //   (getRegions/getProvinces/getCities/getCap/clearCache -> executeRegions/...).
+    // - GeoDataValidator: tre metodi; `checkIntegrity()` e' `ValidateGeoDataIntegrityAction::execute()`
+    //   con lo stesso corpo, `getErrors()` ha lo stesso nome, `validate()` e' diventato privato
+    //   dentro l'Action e non aveva chiamanti esterni.
+    //
+    // Le quattro che restano hanno 9, 3, 4 e 4 metodi pubblici contro 2, 2, 1 e 3 Action che
+    // dichiarano di sostituirle: nessuna e' coperta per intero, ed e' il lavoro di #247.
     'services' => [
-        'Modules\Geo\Services\BaseGeoService',
-        'Modules\Geo\Services\GeoDataService',
-        'Modules\Geo\Services\GeoDataValidator',
         'Modules\Geo\Services\GeoService',
         'Modules\Geo\Services\GeocodingService',
         'Modules\Geo\Services\GoogleMapsService',
-        'Modules\Geo\Services\HereService',
         'Modules\Geo\Services\MapService',
     ],
 ];

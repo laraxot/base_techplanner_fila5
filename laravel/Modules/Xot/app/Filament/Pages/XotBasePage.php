@@ -18,6 +18,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Modules\Xot\Actions\File\SvgExistsAction;
 use Modules\Xot\Actions\View\GetViewByClassAction;
 use Modules\Xot\Filament\Traits\TransTrait;
 
@@ -64,7 +65,7 @@ abstract class XotBasePage extends Page implements HasForms
 
     /**
      * Vista predefinita per la pagina.
-     * Deve essere sovrascritta nelle classi figlie.
+     * Le classi figlie non la dichiarano: la base la risolve per convenzione.
      */
     protected string $view = '';
 
@@ -130,6 +131,29 @@ abstract class XotBasePage extends Page implements HasForms
     public static function getNavigationGroup(): \UnitEnum|string|null
     {
         return static::transFunc(__FUNCTION__);
+    }
+
+    /**
+     * Icona di navigazione dalla chiave lang `navigation.icon` della pagina.
+     *
+     * Stessa risoluzione di `NavigationLabelTrait` (Resources e Cluster): la foglia non dichiara
+     * `protected static $navigationIcon` (ADR Xot 0050, regola complementare). Le classi che usano
+     * `NavigationLabelTrait` nella catena mantengono la risoluzione del trait (precedenza PHP:
+     * il metodo del trait nella classe discendente vince su quello ereditato dalla base).
+     *
+     * @see Modules/Xot/docs/adr/0050-view-per-convenzione-mai-dichiarata.md
+     */
+    public static function getNavigationIcon(): \BackedEnum|string|null
+    {
+        $default = 'heroicon-o-question-mark-circle';
+
+        $icon = static::transFunc(__FUNCTION__);
+
+        if (app(SvgExistsAction::class)->execute($icon)) {
+            return $icon;
+        }
+
+        return $default;
     }
 
     /**

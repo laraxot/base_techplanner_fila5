@@ -26,7 +26,7 @@ $action = match ($driver) {
 
 ```php
 // In SmsData.php
-public function getAction(): SmsActionInterface
+public function getAction(): SmsActionContract
 {
     $driver = Config::get('sms.default', 'smsfactor');
     
@@ -85,7 +85,7 @@ Un terzo pattern, che potrebbe offrire il miglior equilibrio, è l'utilizzo di u
 // In SmsActionFactory.php
 class SmsActionFactory
 {
-    public function create(?string $driver = null): SmsActionInterface
+    public function create(?string $driver = null): SmsActionContract
     {
         $driver = $driver ?? Config::get('sms.default', 'smsfactor');
         

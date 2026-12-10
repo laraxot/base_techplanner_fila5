@@ -54,7 +54,7 @@ abstract class XotBaseWidget extends FilamentWidget implements HasActions, HasFo
 
     /**
      * Vista predefinita per widget che estendono XotBaseWidget.
-     * Deve essere sovrascritta nelle classi figlie.
+     * Le classi figlie non la dichiarano: la base la risolve per convenzione.
      *
      * Non tipizzare come `view-string`: i namespace modulo (`job::`, `ui::`, …)
      * non sono verificabili staticamente da Larastan; `resolveView()` valida

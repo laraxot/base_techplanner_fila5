@@ -48,14 +48,12 @@ use Override;
  * @method static Builder<static>|JobManager whereQueue($value)
  * @method static Builder<static>|JobManager whereStartedAt($value)
  * @method static Builder<static>|JobManager whereUpdatedAt($value)
- *
- * @mixin \Eloquent
- */
-/**
  * @property-read ProfileContract|null $creator
  * @property-read string $status
  * @property-read ProfileContract|null $updater
  * @property-read ProfileContract|null $deleter
+ *
+ * @mixin \Eloquent
  */
 class JobManager extends BaseModel
 {

@@ -16,8 +16,6 @@ class UserCalendarWidget extends XotBaseSchemaWidget
 {
     public string $type;
 
-    /** @var view-string */
-    protected string $view;
 
     public function __construct()
     {

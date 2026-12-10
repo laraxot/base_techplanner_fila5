@@ -7,6 +7,9 @@ namespace Modules\Xot\Actions\View;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
+use Modules\Xot\Filament\Pages\XotBasePage;
+use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Widgets\XotBaseWidget;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\class_parents;
@@ -56,10 +59,17 @@ class GetViewByClassAction
         });
 
         $implode = Arr::join(array_values($mapped), '.');
-        $views = [
+        // Ripiego: il nome con il suffisso. `GeoMapWidget` ha `geo-map-widget.blade.php`, ma checkPrev toglie `Widget` e
+        // cerca `geo-map`: senza questo candidato la classe cadeva sulla vista generica (10 widget, 2026-12-10).
+        // Viene dopo, quindi non scavalca mai un nome senza suffisso che esiste.
+        $withSuffix = Str::contains($implode, '.') ? Str::beforeLast($implode, '.').'.' : '';
+        $withSuffix .= Str::of(class_basename($class))->kebab()->slug()->toString();
+        $views = array_values(array_unique([
             'pub_theme::'.$implode.$suffix,
             $module_low.'::'.$implode.$suffix,
-        ];
+            'pub_theme::'.$withSuffix.$suffix,
+            $module_low.'::'.$withSuffix.$suffix,
+        ]));
         $view = Arr::first($views, view()->exists(...));
         if ($view === null) {
             throw new \Exception('View not found: '.implode(', ', $views));
@@ -83,15 +93,19 @@ class GetViewByClassAction
      *
      * @throws \Exception se nessuna classe della gerarchia ha una vista
      *
-     * @see \Modules\Xot\Filament\Pages\XotBasePage::getView()
-     * @see \Modules\Xot\Filament\Widgets\XotBaseWidget
-     * @see \Modules\Xot\Filament\Traits\ResolvesViewByClass
+     * @see XotBasePage::getView()
+     * @see XotBaseWidget
+     * @see ResolvesViewByClass
      */
     public function executeInHierarchy(string $class, string $suffix = ''): string
     {
         $firstError = null;
+        // Safe\class_parents() e' tipizzata `array` senza tipo dei valori: la guardia is_string() e' la stessa di
+        // XotBasePage::getView() e vale con ogni versione di thecodingmachine/safe.
         foreach ([$class, ...array_values(class_parents($class))] as $candidate) {
-            if (! str_starts_with($candidate, 'Modules\\') || str_starts_with(class_basename($candidate), 'XotBase')) {
+            if (! is_string($candidate)
+                || ! str_starts_with($candidate, 'Modules\\')
+                || str_starts_with(class_basename($candidate), 'XotBase')) {
                 continue;
             }
             try {

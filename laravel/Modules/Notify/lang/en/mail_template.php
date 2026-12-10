@@ -163,20 +163,13 @@ return [
     ],
     'actions' => [
         'create' => [
-<<<<<<< HEAD
-            'label' => 'New Template',
-=======
             'label' => 'New template',
->>>>>>> laraxot/dev
             'modal' => [
                 'heading' => 'Create Email Template',
                 'description' => 'Enter the details for the new email template',
                 'submit' => 'Create',
             ],
-<<<<<<< HEAD
-=======
             'tooltip' => 'New template',
->>>>>>> laraxot/dev
         ],
         'edit' => [
             'label' => 'Edit',
@@ -293,11 +286,6 @@ return [
     'model' => [
         'label' => 'mail template.model',
     ],
-<<<<<<< HEAD
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
-=======
     'label' => 'Mail template',
     'plural_label' => 'Mail templates',
->>>>>>> laraxot/dev
 ];

@@ -22,8 +22,6 @@ final class SendTwilioSMSAction implements SmsActionContract
 {
     use QueueableAction;
 
-    protected bool $debug;
-
     protected ?string $defaultSender = null;
 
     private TwilioData $twilioData;
@@ -51,7 +49,6 @@ final class SendTwilioSMSAction implements SmsActionContract
         // Parametri a livello di root
         $sender = config('sms.from');
         $this->defaultSender = is_string($sender) ? $sender : null;
-        $this->debug = (bool) config('sms.debug', false);
     }
 
     /**

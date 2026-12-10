@@ -64,10 +64,11 @@ Totale: **45** ADR, di cui **34** canonici e **11** superseded (nessun file canc
 | 0047 | Autenticazione a due fattori dei pannelli scelta per dominio (`xra.php`) | accepted | canonico | [0047-mfa-mode-per-domain.md](0047-mfa-mode-per-domain.md) |
 | 0048 | I comandi console si autoregistrano: nessun provider li elenca | accepted | canonico | [0048-console-commands-are-autoregistered.md](0048-console-commands-are-autoregistered.md) |
 | 0049 | MFA facoltativa si', aggirabile no: il codice si chiede a ogni ingresso nei pannelli | accepted | canonico | [0049-mfa-challenge-on-every-panel-entry.md](0049-mfa-challenge-on-every-panel-entry.md) |
-| 0050 | View per convenzione, mai `$view` nella sottoclasse XotBase | accepted | canonico | [0050-view-per-convenzione-mai-dichiarata.md](0050-view-per-convenzione-mai-dichiarata.md) |
+| 0050 | Proprietà Filament per convenzione: mai `$view` o `$navigationIcon` nella sottoclasse XotBase | accepted | canonico | [0050-view-per-convenzione-mai-dichiarata.md](0050-view-per-convenzione-mai-dichiarata.md) |
 | 0051 | Relation Manager verso Pesi per Rating (sostituita da Progressioni 0015 e Rating 0007) | superseded | storico | [0051-relation-manager-pesi-ratings.md](0051-relation-manager-pesi-ratings.md) |
 | 0052 | Many-to-many solo con `belongsToManyX`/`morphToManyX` | accepted | canonico | [0052-many-to-many-solo-via-relation-x.md](0052-many-to-many-solo-via-relation-x.md) |
 | 0053 | const solo come ultima spiaggia: enum per gli stati, config per i valori regolabili, il proprietario per il resto, @see su cio' che resta | accepted | canonico | [0053-const-solo-come-ultima-spiaggia.md](0053-const-solo-come-ultima-spiaggia.md) |
+| [0054-docblock-di-classe-scopo-e-see-in-un-solo-blocco](0054-docblock-di-classe-scopo-e-see-in-un-solo-blocco.md) | accepted | Ogni classe: docblock con scopo e `@see` in UN solo blocco (un secondo docblock stacca `@property`/`@method`); guardia statica `ClassDocblockIsSingleTest` |
 
 ## Note sui duplicati
 

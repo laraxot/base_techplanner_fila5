@@ -6,7 +6,7 @@ module: Notify
 status: accepted
 tags: [contract, action, notify, mail, message, theme]
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-03
 ---
 
 # BuildMailMessageAction
@@ -35,6 +35,7 @@ da un `NotifyTheme` (via `NotifyTheme\Get`) con from/subject/view e allegati opz
 | NOTIFY-MAILMSG-INV-3 | `subject` esplicito in `view_params` vince su `$theme->subject`. | — (non dimostrato) |
 | NOTIFY-MAILMSG-INV-4 | `body_html` e `subject` passano da `decodeRichText`: entita' HTML decodificate e fix ISO-8859-1 → UTF-8 (rilevato da `Ã`/`Â` o `mb_check_encoding`). | — (non dimostrato) |
 | NOTIFY-MAILMSG-INV-5 | La view e' sempre `notify::email`; gli allegati sono attaccati in ordine con `as`/`mime` da `AttachmentData`. | — (non dimostrato) |
+| NOTIFY-MAILMSG-INV-6 | Il mittente si risolve nell'ordine `view_params['from_email']`, `$theme->from_email`, `config('mail.from.address')`; il primo valore che e' una stringa non vuota vince. `MailMessage::from()` non riceve mai `null`. | `NOTIFY-MAILMSG-INV-6` |
 
 ## Effetti collaterali
 
@@ -44,6 +45,9 @@ da un `NotifyTheme` (via `NotifyTheme\Get`) con from/subject/view e allegati opz
 ## Errori
 
 - Errori di `Get` (DB) propagano; `html_entity_decode`/`mb_convert_encoding` non lanciano.
+- `Exception` se nessuna delle tre fonti del mittente da' una stringa non vuota: e' un errore di
+  configurazione (tema senza `from_email` e `mail.from.address` vuoto) e il messaggio nomina il
+  tema. Prima di #728 questo caso arrivava a `MailMessage::from(null)` come `TypeError`.
 
 ## Non fa
 

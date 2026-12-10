@@ -19,7 +19,8 @@ Sorgente: `app/Actions/SMS/SendGammuSMSAction.php`. Invio SMS via Gammu CLI
 
 - `SmsData $smsData`: `recipient`, `body`.
 - Costruttore richiede `GammuData::make()` con `path` e `config` configurati
-  (`sms.php`), piu' `sms.from`, `sms.debug`, `sms.timeout`.
+  (`sms.php`), piu' `sms.from`, `sms.timeout`. Non legge `sms.debug`: la proprieta'
+  `$debug` e' stata rimossa nella #800 perche' nessun ramo la consultava.
 
 ## Output
 

@@ -23,7 +23,6 @@ final class OauthPersonalAccessClientResource extends XotBaseResource
 
     protected static \UnitEnum|string|null $navigationGroup = 'API';
 
-    protected static \BackedEnum|string|null $navigationIcon = 'heroicon-o-key';
 
     /**
      * Configure the model query.

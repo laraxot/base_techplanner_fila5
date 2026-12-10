@@ -23,7 +23,6 @@ class LatitudeLongitudeInput extends XotBaseField implements CoordinatePickerArr
 {
     use HasCoordinatePicker;
 
-    protected string $view = 'geo::filament.forms.components.latitude-longitude-input';
 
     protected function setUp(): void
     {

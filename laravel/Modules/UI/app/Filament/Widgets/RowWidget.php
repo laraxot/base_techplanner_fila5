@@ -19,8 +19,6 @@ abstract class RowWidget extends XotBaseSchemaWidget
     /** @var array<int, class-string> */
     public array $widgets = [];
 
-    /** @var view-string */
-
     protected int|string|array $columnSpan = 'full';
 
     /**

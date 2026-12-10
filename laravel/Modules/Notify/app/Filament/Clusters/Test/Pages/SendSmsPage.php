@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Modules\Notify\Enums\SmsDriverEnum;
 use Modules\Notify\Filament\Clusters\Test;
-use Modules\Notify\Models\MailTemplate;
+use Modules\Notify\Filament\Forms\Components\MailTemplateSelect;
 use Modules\Notify\Notifications\RecordNotification;
 use Modules\Notify\Notifications\SmsNotification;
 use Modules\Xot\Filament\Pages\XotBasePage;
@@ -27,6 +27,7 @@ use Webmozart\Assert\Assert;
 
 /**
  * @property Schema $smsForm
+ * @see ../../../../../docs/contracts/send-sms-page.md
  */
 class SendSmsPage extends XotBasePage
 {
@@ -35,13 +36,7 @@ class SendSmsPage extends XotBasePage
     /** @var array<string, mixed>|null */
     public ?array $smsData = [];
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-device-phone-mobile';
 
-<<<<<<< HEAD
-    protected string $view = 'notify::filament.pages.send-sms';
-
-=======
->>>>>>> laraxot/dev
     protected static ?string $cluster = Test::class;
 
     /**
@@ -59,10 +54,7 @@ class SendSmsPage extends XotBasePage
         $this->fillForms();
     }
 
-<<<<<<< HEAD
-=======
     /** @return array<int|string, string|Schema> */
->>>>>>> laraxot/dev
     protected function getForms(): array
     {
         return [
@@ -80,7 +72,7 @@ class SendSmsPage extends XotBasePage
     }
 
     /**
-     * @return array<string, TextInput|Select>
+     * @return array<string, TextInput|Select|MailTemplateSelect>
      */
     public function getSmsFormSchema(): array
     {
@@ -98,9 +90,9 @@ class SendSmsPage extends XotBasePage
                 ->default(config('sms.default'))
                 ->required()
                 ->helperText(__('notify::sms.fields.driver.helper_text')),
-            'template_slug' => Select::make('template_slug')
-                ->options(MailTemplate::all()->pluck('slug', 'slug'))
-                ->required()];
+            // MailTemplateSelect carica le opzioni con una closure, quindi la query parte quando
+            // serve il campo e non a ogni costruzione del form come faceva MailTemplate::all().
+            'template_slug' => MailTemplateSelect::make('template_slug')];
     }
 
     public function sendSMS(): void

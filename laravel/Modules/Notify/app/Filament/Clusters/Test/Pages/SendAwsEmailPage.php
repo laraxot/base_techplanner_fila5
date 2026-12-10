@@ -13,10 +13,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification as FilamentNotification;
 use Filament\Panel;
-<<<<<<< HEAD
-=======
 use Filament\Schemas\Components\Component;
->>>>>>> laraxot/dev
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
@@ -29,6 +26,7 @@ use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
 /**
  * @property Schema $emailForm
+ * @see ../../../../../docs/contracts/send-aws-email-page.md
  */
 class SendAwsEmailPage extends XotBasePage
 {
@@ -37,13 +35,7 @@ class SendAwsEmailPage extends XotBasePage
     /** @var array<string, mixed>|null */
     public ?array $emailData = [];
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-envelope';
 
-<<<<<<< HEAD
-    protected string $view = 'notify::filament.pages.send-email';
-
-=======
->>>>>>> laraxot/dev
     protected static ?string $cluster = Test::class;
 
     /**
@@ -61,17 +53,10 @@ class SendAwsEmailPage extends XotBasePage
         $this->fillForms();
     }
 
-<<<<<<< HEAD
-    protected function getForms(): array
-    {
-        return [
-            'emailForm'];
-=======
     /** @return array<int|string, string|Schema> */
     protected function getForms(): array
     {
         return ['emailForm'];
->>>>>>> laraxot/dev
     }
 
     protected function fillForms(): void
@@ -85,11 +70,7 @@ class SendAwsEmailPage extends XotBasePage
     }
 
     /**
-<<<<<<< HEAD
-     * @return array<string, TextInput|RichEditor|Select|Toggle>
-=======
      * @return array<string, Component>
->>>>>>> laraxot/dev
      */
     public function getEmailFormSchema(): array
     {

@@ -23,7 +23,6 @@ class PlacePicker extends XotBaseField implements CoordinatePickerArrayShapes
 {
     use HasCoordinatePicker;
 
-    protected string $view = 'geo::filament.forms.components.place-picker';
 
     protected function setUp(): void
     {

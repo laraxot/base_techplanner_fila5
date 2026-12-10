@@ -7,18 +7,13 @@ qmd: "digest ceiling 100 footer-ui"
 
 # Topic footer-ui
 
-Sintesi automatica di 3 documenti (chiave `footer-ui`).
+Sintesi automatica di 7 documenti (chiave `footer-ui`).
 
-## Storico unito da `footer-ui-ux-analysis.md`
+## Footer UI/UX Analysis - [DATE]
 
-_Fonte: `footer-ui-ux-analysis.md`_
+_Fonte: `footer-ui-ux-analysis-.md`_
 
-See canonical documentation: ../../../Themes/docs/shared-components/footer-ui-ux-analysis.md
-
-
-## Storico unito da `footer-ui-ux-analysis.md`
-
-### Footer UI/UX Analysis - [DATE]
+# Footer UI/UX Analysis - [DATE]
 
 ## Critical Issues Identified
 
@@ -42,6 +37,50 @@ See canonical documentation: ../../../Themes/docs/shared-components/footer-ui-ux
 4. **Layout Organization**
    - Current: 4 columns (brand, normative, services, contact)
    - Target: 4 columns but with better spacing and hierarchy
+   - Additional sections below: testimonials, certifications, quick actions, legal
+
+## Target Site Footer Characteristics
+
+Based on user feedback:
+
+## footer-ui-ux-analysis
+
+_Fonte: `footer-ui-ux-analysis.md`_
+
+See canonical documentation: ../../../Themes/docs/shared-components/footer-ui-ux-analysis-.md
+
+## Footer UI/UX Correction Summary - [DATE]
+
+_Fonte: `footer-ui-ux-correction-sumy-.md`_
+
+# Footer UI/UX Correction Summary - [DATE]
+
+## 🎯 Obiettivo Completato
+
+Ho corretto tutti i problemi UI/UX del footer identificati dall'utente. Il footer ora ha:
+
+- ✅ **Sfondo blu più chiaro** (prima: blu scuro difficile da leggere)
+- ✅ **Testo con contrasto migliorato** (WCAG AA compliant)
+- ✅ **4 colonne ben organizzate** con spaziatura aumentata
+- ✅ **Sezione legale prominente** con Privacy Policy e Termini e Condizioni
+- ✅ **Apparenza professionale** e leggibile
+
+## 📝 Modifiche Applicate
+
+### 1. Sfondo Principale
+**Prima**: `from-[#1e3a8a] via-[#2c5282] to-[#1a365d]` (blu scuro)
+**Dopo**: `from-[#1e40af] via-[#2563eb] to-[#1d4ed8]` (blu più chiaro)
+
+### 2. Colori Testo Migliorati
+- Brand subtitle: `text-blue-100` → `text-cyan-100`
+- Descrizioni: `text-blue-50` → `text-gray-200`
+- Titoli normative: `text-cyan-400` → `text-cyan-300`
+- Testo servizi: `text-blue-100` → `text-gray-200`
+- Contatti: `text-blue-100` → `text-gray-200`
+
+### 3. Bordi Più Visibili
+- Tutti i bordi aggiornati da `border-white/10` a `border-white/20`
+- P.IVA/REA border: `border-blue-300/20` → `border-white/30`
 
 ## Footer UI/UX Correction Summary - [DATE]
 
@@ -76,16 +115,11 @@ Ho corretto tutti i problemi UI/UX del footer identificati dall'utente. Il foote
 - Tutti i bordi aggiornati da `border-white/10` a `border-white/20`
 - P.IVA/REA border: `border-blue-300/20` → `border-white/30`
 
-## Storico unito da `footer-ui-ux-fixes-applied.md`
+## Footer UI/UX Fixes Applied - [DATE]
 
-_Fonte: `footer-ui-ux-fixes-applied.md`_
+_Fonte: `footer-ui-ux-fixes-applied-.md`_
 
-See canonical documentation: ../../../Themes/docs/shared-components/footer-ui-ux-fixes-applied.md
-
-
-## Storico unito da `footer-ui-ux-fixes-applied.md`
-
-### Footer UI/UX Fixes Applied - [DATE]
+# Footer UI/UX Fixes Applied - [DATE]
 
 ## Summary
 
@@ -109,3 +143,47 @@ bg-gradient-to-br from-[#1e40af] via-[#2563eb] to-[#1d4ed8]
 - Lighter blue background (improved contrast)
 - Better readability
 - More professional appearance
+
+### 2. Text Colors Improved
+
+**Brand Section:**
+- Subtitle: `text-blue-100` → `text-cyan-100`
+
+## footer-ui-ux-fixes-applied
+
+_Fonte: `footer-ui-ux-fixes-applied.md`_
+
+See canonical documentation: ../../../Themes/docs/shared-components/footer-ui-ux-fixes-applied-.md
+
+## Topic footer-ui
+
+_Fonte: `wiki/topics/footer-ui.md`_
+
+# Topic footer-ui
+
+Sintesi automatica di 3 documenti (chiave `footer-ui`).
+
+## Storico unito da `footer-ui-ux-analysis.md`
+
+_Fonte: `footer-ui-ux-analysis.md`_
+
+See canonical documentation: ../../../Themes/docs/shared-components/footer-ui-ux-analysis.md
+
+
+## Storico unito da `footer-ui-ux-analysis.md`
+
+### Footer UI/UX Analysis - [DATE]
+
+## Critical Issues Identified
+
+### Current Footer Problems
+
+1. **Background Color Too Dark**
+   - Current: `bg-gradient-to-br from-[#1e3a8a] via-[#2c5282] to-[#1a365d]` (dark blue)
+   - Target: Lighter blue background
+   - Impact: Poor contrast, difficult to read
+
+2. **Missing Legal Section**
+   - Current: Privacy/Terms links in bottom footer only
+   - Target: Dedicated section below main footer with Privacy Policy and Terms & Conditions links
+   - Impact: Legal links are not prominent enough

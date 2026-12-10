@@ -10,13 +10,14 @@ use Modules\Xot\Filament\Schemas\Components\XotBaseSection;
 
 // use Squire\Models\Country;
 
+/**
+ * Reusable contact form section backed by Notify contact types.
+ *
+ * @see ../../../../../docs/notification_channels_implementation.md
+ */
+
 class ContactSection extends XotBaseSection
 {
-<<<<<<< HEAD
-    // protected string $view = 'filament-forms::components.group';
-
-=======
->>>>>>> laraxot/dev
     protected bool $disableLiveUpdates = false;
 
     protected function setUp(): void

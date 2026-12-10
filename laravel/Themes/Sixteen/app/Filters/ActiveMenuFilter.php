@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Themes\Sixteen\Filters;
 
 use Illuminate\Support\Facades\Request;
-use Themes\Sixteen\Contracts\MenuFilterInterface;
+use Themes\Sixteen\Contracts\MenuFilterContract;
 use function Safe\parse_url;
 use function Safe\preg_match;
 
@@ -13,7 +13,7 @@ use function Safe\preg_match;
  * Filtro menu per determinare elementi attivi
  * Marca come attivi gli elementi del menu basati sull'URL corrente
  */
-class ActiveMenuFilter implements MenuFilterInterface
+class ActiveMenuFilter implements MenuFilterContract
 {    /**
      * @param  array<array-key, mixed>  $item
      * @return array<array-key, mixed>|false

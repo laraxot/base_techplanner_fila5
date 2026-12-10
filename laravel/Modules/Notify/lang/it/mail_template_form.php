@@ -5,27 +5,6 @@ declare(strict_types=1);
 return [
     'fields' => [
         'mailable' => [
-<<<<<<< HEAD
-            'label' => 'mailable',
-        ],
-        'slug' => [
-            'label' => 'slug',
-        ],
-        'subject' => [
-            'label' => 'subject',
-        ],
-        'html_template' => [
-            'label' => 'html_template',
-        ],
-        'text_template' => [
-            'label' => 'text_template',
-        ],
-        'sms_from' => [
-            'label' => 'sms_from',
-        ],
-        'sms_template' => [
-            'label' => 'sms_template',
-=======
             'label' => 'Classe email',
         ],
         'slug' => [
@@ -51,7 +30,6 @@ return [
         ],
         'html_layout_path' => [
             'label' => 'Layout HTML',
->>>>>>> laraxot/dev
         ],
     ],
 ];

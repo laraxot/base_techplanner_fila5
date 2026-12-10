@@ -25,6 +25,7 @@ use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
 /**
  * @property Schema $telegramForm
+ * @see ../../../../../docs/telegram-integration.md
  */
 class SendTelegramPage extends XotBasePage
 {
@@ -35,13 +36,7 @@ class SendTelegramPage extends XotBasePage
     /** @var array<string, mixed>|null */
     public ?array $telegramData = [];
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
 
-<<<<<<< HEAD
-    protected string $view = 'notify::filament.pages.send-telegram';
-
-=======
->>>>>>> laraxot/dev
     protected static ?string $cluster = Test::class;
 
     public function mount(): void
@@ -128,10 +123,7 @@ class SendTelegramPage extends XotBasePage
         }
     }
 
-<<<<<<< HEAD
-=======
     /** @return array<int|string, string|Schema> */
->>>>>>> laraxot/dev
     protected function getForms(): array
     {
         return [

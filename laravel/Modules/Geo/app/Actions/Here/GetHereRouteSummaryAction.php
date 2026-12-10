@@ -11,7 +11,14 @@ use Spatie\QueueableAction\QueueableAction;
 /**
  * Durata e lunghezza percorso via HERE Routing API v8.
  *
- * Sostituisce HereService::getDurationAndLength().
+ * Sostituiva `HereService::getDurationAndLength()`, cancellata il 2026-12-03 (#247).
+ *
+ * Nota sul ramo «nessuna rotta» qui sotto: `HereService` in quel punto aveva un `dddx($json)`
+ * vivo, che scarica la variabile e **termina la richiesta**, rendendo irraggiungibile il
+ * `return null` che la seguiva. Ci si entra ogni volta che HERE risponde senza `routes` — chiave
+ * non valida, quota esaurita, nessun percorso fra i due punti — quindi un errore del servizio
+ * esterno faceva morire la pagina (#9). Qui `return null` e basta, che e' il comportamento
+ * giusto: chi chiama sa gia' trattare il `null`.
  */
 final class GetHereRouteSummaryAction
 {

@@ -2,11 +2,14 @@
 
 declare(strict_types=1);
 
-use Modules\Progressioni\Models\Rating;
 use Modules\Rating\Filament\Resources\RatingResource\Pages\BaseEditRating;
+use Modules\Rating\Models\Rating;
+use Modules\Rating\Tests\TestCase;
 use Webmozart\Assert\Assert;
 
 use function Safe\json_encode;
+
+uses(TestCase::class);
 
 /*
  * Modificare un criterio (es. il testo) non deve cancellare le chiavi di `extra_attributes` che il form non mostra
@@ -17,7 +20,7 @@ use function Safe\json_encode;
  */
 
 it('unisce extra_attributes del form a quelli salvati', function (): void {
-    $rating = new Rating;
+    $rating = new Rating();
     $rating->setRawAttributes([
         'id' => 3,
         'extra_attributes' => json_encode([
@@ -29,7 +32,7 @@ it('unisce extra_attributes del form a quelli salvati', function (): void {
         ]),
     ]);
 
-    $page = new class extends BaseEditRating {};
+    $page = new class() extends BaseEditRating {};
     $page->record = $rating;
 
     $method = new ReflectionMethod($page, 'mutateFormDataBeforeSave');

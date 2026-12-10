@@ -25,7 +25,6 @@ class MetatagPage extends XotBasePage
 
     public array $data = [];
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
     public function mount(): void
     {

@@ -23,7 +23,6 @@ class MapPositioner extends XotBaseField implements CoordinatePickerArrayShapes
 {
     use HasCoordinatePicker;
 
-    protected string $view = 'geo::filament.forms.components.map-positioner';
 
     protected function setUp(): void
     {

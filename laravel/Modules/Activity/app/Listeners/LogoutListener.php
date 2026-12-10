@@ -11,6 +11,11 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Request;
 use Modules\Activity\Models\Activity;
 
+/**
+ * Records a logout in the append-only activity log.
+ *
+ * @see Modules/Activity/Models/Activity
+ */
 class LogoutListener
 {
     /**
@@ -60,7 +65,7 @@ class LogoutListener
             $activity->causer()->associate($event->user);
         }
 
-        $activity->properties = $properties;
+        $activity->setAttribute('properties', $properties);
         $activity->save();
     }
 }

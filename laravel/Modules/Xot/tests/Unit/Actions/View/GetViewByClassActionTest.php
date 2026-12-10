@@ -51,3 +51,25 @@ it('non eredita nulla dalle basi XotBase ne da classi fuori da Modules', functio
     expect(fn (): string => app(GetViewByClassAction::class)->executeInHierarchy(stdClass::class))
         ->toThrow(Exception::class);
 });
+
+it('trova la vista con il suffisso quando quella senza suffisso non esiste', function (string $class, string $view): void {
+    // Widget come GeoMapWidget hanno `geo-map-widget.blade.php`: togliere `Widget` dal nome (checkPrev) cerca `geo-map`,
+    // che non esiste. Senza questo ripiego la classe cadeva sulla vista generica `xot::filament.widgets.base`.
+    expect(app(GetViewByClassAction::class)->executeInHierarchy($class))->toBe($view);
+})->with([
+    'Geo' => [Modules\Geo\Filament\Widgets\GeoMapWidget::class, 'geo::filament.widgets.geo-map-widget'],
+    'Employee' => [Modules\Employee\Filament\Widgets\TodoWidget::class, 'employee::filament.widgets.todo-widget'],
+    'UI' => [Modules\UI\Filament\Widgets\RedirectWidget::class, 'ui::filament.widgets.redirect-widget'],
+    'TechPlanner' => [Modules\TechPlanner\Filament\Widgets\CoordinatesWidget::class, 'techplanner::filament.widgets.coordinates-widget'],
+]);
+
+it('preferisce il nome senza suffisso quando esiste', function (): void {
+    // `BaseSettingPage` ha `base-setting` (senza `-page`): il ripiego con il suffisso non deve scavalcarlo.
+    expect(app(GetViewByClassAction::class)->execute(Modules\Xot\Filament\Pages\BaseSettingPage::class))
+        ->toBe('xot::filament.pages.base-setting');
+});
+
+it('elenca anche il nome con il suffisso quando nessuna vista esiste', function (): void {
+    expect(fn (): string => app(GetViewByClassAction::class)->execute('Modules\\Xot\\Filament\\Widgets\\NonEsisteWidget'))
+        ->toThrow(Exception::class, 'xot::filament.widgets.non-esiste-widget');
+});

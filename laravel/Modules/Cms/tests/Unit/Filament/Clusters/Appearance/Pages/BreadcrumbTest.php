@@ -6,6 +6,8 @@ use Modules\Cms\Filament\Clusters\Appearance\Pages\Breadcrumb;
 use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
+use function Safe\file_get_contents;
+
 // Senza questo binding le closure di `test()`/`it()` restano legate a
 // PHPUnit\Framework\TestCase, cioe' a un caso di test SENZA applicazione
 // Laravel: `app()`, `config()` e le facade non si risolvono. Era la causa di

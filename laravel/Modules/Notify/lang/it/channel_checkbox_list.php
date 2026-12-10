@@ -6,13 +6,10 @@ return [
     'fields' => [
         'channels' => [
             'tooltip' => '',
-<<<<<<< HEAD
-=======
             'label' => 'channels',
         ],
         'x' => [
             'label' => 'x',
->>>>>>> laraxot/dev
         ],
     ],
     'label' => 'Channel Checkbox List',

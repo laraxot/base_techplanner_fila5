@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace Themes\Sixteen\Filters;
 
 use Illuminate\Support\Facades\Gate;
-use Themes\Sixteen\Contracts\MenuFilterInterface;
+use Themes\Sixteen\Contracts\MenuFilterContract;
 
 /**
  * Filtro menu per autorizzazioni Laravel Gate
  * Nasconde elementi del menu basati su permessi utente
  */
-class GateMenuFilter implements MenuFilterInterface
+class GateMenuFilter implements MenuFilterContract
 {    /**
      * @param  array<array-key, mixed>  $item
      * @return array<array-key, mixed>|false

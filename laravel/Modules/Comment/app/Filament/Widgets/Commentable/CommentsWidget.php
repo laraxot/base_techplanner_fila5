@@ -33,7 +33,6 @@ class CommentsWidget extends XotBaseSchemaWidget
     // Callers: Themes/Sixteen blog/detail + events/detail + Fixcity ticket-comments
     // (@livewire CommentsWidget). Unique FO comments UI; schema Comment morph.
     // User: «al posto di aggiungere i commenti non si vede piu' il contenuto».
-    protected string $view = 'comment::filament.widgets.commentable.comments';
 
     public ?Model $model = null;
 

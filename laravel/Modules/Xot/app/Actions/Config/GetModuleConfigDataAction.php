@@ -36,7 +36,6 @@ class GetModuleConfigDataAction
     }
 
     /**
-     * `Modules\Progressioni\Models\Scheda` => `Modules\Progressioni\Datas\ProgressioniConfigData`.
      *
      * @return class-string<Data>|null
      */

@@ -52,9 +52,6 @@ return [
             'label' => 'Oggetto',
             'tooltip' => 'Oggetto della notifica',
             'placeholder' => 'es: Promemoria appuntamento',
-<<<<<<< HEAD
-            'helper_text' => 'Oggetto visualizzato nella notifica (es. oggetto email]',
-=======
             'helper_text' => 'Oggetto visualizzato nella notifica (es. oggetto email)',
             'description' => '',
         ],
@@ -80,7 +77,6 @@ return [
             'help' => 'I dati usati per mostrare l\'anteprima',
             'tooltip' => 'Formato JSON',
             'helper_text' => '',
->>>>>>> laraxot/dev
             'description' => '',
         ],
         'content' => [
@@ -146,11 +142,6 @@ return [
         'template_created' => 'Il template è stato creato con successo',
         'template_updated' => 'Il template è stato aggiornato con successo',
         'template_deleted' => 'Il template è stato eliminato con successo',
-<<<<<<< HEAD
-    ],
-    'label' => 'Template',
-    'plural_label' => 'Template (Plurale)',
-=======
         'errors' => [
             'not_found' => 'Template non trovato',
             'unauthorized' => 'Non autorizzato',
@@ -158,7 +149,6 @@ return [
     ],
     'label' => 'Template',
     'plural_label' => 'Template',
->>>>>>> laraxot/dev
     'form' => [
         'name' => [
             'helper' => 'Nome interno del modello, per ritrovarlo',

@@ -56,7 +56,11 @@ uses(TestCase::class);
 function viewGuardPhpFiles(): array
 {
     $files = [];
+    // Safe\glob() e Safe\class_parents() restituiscono `array` senza tipo dei valori: si filtra con is_string().
     foreach (glob(base_path('Modules/*/app'), GLOB_ONLYDIR) as $app) {
+        if (! is_string($app)) {
+            continue;
+        }
         $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($app, RecursiveDirectoryIterator::SKIP_DOTS));
         foreach ($iterator as $file) {
             if ($file instanceof \SplFileInfo && $file->getExtension() === 'php') {
@@ -147,7 +151,7 @@ function viewGuardBaseAppliesConvention(string $class): bool
         }
     }
     foreach (class_parents($class) as $parent) {
-        if (in_array(ResolvesViewByClass::class, class_uses($parent), true)) {
+        if (is_string($parent) && in_array(ResolvesViewByClass::class, class_uses($parent), true)) {
             return true;
         }
     }

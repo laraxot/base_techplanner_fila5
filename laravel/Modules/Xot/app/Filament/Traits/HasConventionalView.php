@@ -34,7 +34,7 @@ trait HasConventionalView
     }
 
     /**
-     * `Modules\Progressioni\Filament\...\CompilaSchedaDip` → `progressioni::filament.pages.compila-scheda-dip`.
+     * ...
      */
     public static function conventionalView(string $class): string
     {

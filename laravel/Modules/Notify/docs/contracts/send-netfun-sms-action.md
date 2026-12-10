@@ -20,7 +20,8 @@ detezione dell'esito nel campo `error` del body JSON.
 
 - `SmsData $smsData`: `recipient`, `body`, `from` opzionale.
 - Costruttore richiede `sms.drivers.netfun.token` (stringa), `api_url` opzionale,
-  `sms.from`, `sms.debug`, `sms.timeout`.
+  `sms.from`, `sms.timeout`. Non legge `sms.debug`: la proprieta' `$debug` e' stata
+  rimossa nella #800 perche' nessun ramo la consultava.
 
 ## Output
 

@@ -15,13 +15,33 @@ use PHPUnit\Framework\Assert;
 // (base_quaeris_fila5#228).
 uses(TestCase::class);
 
-test('it uses user language with highest priority', function (): void {
-    LaravelLocalization::shouldReceive('setLocale')->once()->with('fr');
+test('it lets a supported url locale override the saved user language', function (): void {
+    LaravelLocalization::shouldReceive('getSupportedLanguagesKeys')
+        ->once()
+        ->andReturn(['it', 'en', 'de', 'fr']);
+    LaravelLocalization::shouldReceive('setLocale')->once()->with('en');
 
     $request = Request::create('/en/some-page', 'GET');
     $request->setUserResolver(fn (): object => (object) ['lang' => 'fr']);
 
-    $middleware = new SetFolioLocale;
+    $middleware = new SetFolioLocale();
+    $response = $middleware->handle($request, fn (Request $req) => response('ok'));
+
+    Assert::assertSame(200, $response->getStatusCode());
+
+    Assert::assertSame('en', app()->getLocale());
+});
+
+test('it uses the saved user language when the url has no locale prefix', function (): void {
+    LaravelLocalization::shouldReceive('getSupportedLanguagesKeys')
+        ->once()
+        ->andReturn(['it', 'en', 'de', 'fr']);
+    LaravelLocalization::shouldReceive('setLocale')->once()->with('fr');
+
+    $request = Request::create('/some-page', 'GET');
+    $request->setUserResolver(fn (): object => (object) ['lang' => 'fr']);
+
+    $middleware = new SetFolioLocale();
     $response = $middleware->handle($request, fn (Request $req) => response('ok'));
 
     Assert::assertSame(200, $response->getStatusCode());
@@ -40,7 +60,7 @@ test('it uses first url segment when locale is supported', function (): void {
     $request = Request::create('/de/some-page', 'GET');
     $request->setUserResolver(fn () => null);
 
-    $middleware = new SetFolioLocale;
+    $middleware = new SetFolioLocale();
     $response = $middleware->handle($request, fn (Request $req) => response('ok'));
 
     Assert::assertSame(200, $response->getStatusCode());
@@ -61,7 +81,7 @@ test('it falls back to default app locale when url segment is not supported', fu
     $request = Request::create('/blog/post-1', 'GET');
     $request->setUserResolver(fn () => null);
 
-    $middleware = new SetFolioLocale;
+    $middleware = new SetFolioLocale();
     $response = $middleware->handle($request, fn (Request $req) => response('ok'));
 
     Assert::assertSame(200, $response->getStatusCode());

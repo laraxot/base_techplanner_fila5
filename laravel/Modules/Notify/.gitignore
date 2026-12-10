@@ -17,15 +17,12 @@ cache/
 # --- Cache & temporary ---
 # Deduplicated .gitignore - generated from original
 
-<<<<<<< HEAD
 ._*
 agentdb.rvf
 .agents/
 archive/
 audit-coverage/
-=======
 .agents/
->>>>>>> laraxot/dev
 # LARAXOT MODULE: NOTIFY — .gitignore
 # Unione bonificata dei due lati del merge (HEAD + laraxot/dev), dedup e gruppi.
 # Regole: una sezione per tema, nessun marker di conflitto.
@@ -100,7 +97,6 @@ notification_test_data.json
 *.backup.*
 *.bak
 *.bakcup
-<<<<<<< HEAD
 /build/
 *.cache
 cache/
@@ -210,13 +206,10 @@ notification_test_data.json
 notify.code-workspace
 notify_test_data.json
 npm-debug.log*
-=======
->>>>>>> laraxot/dev
 *.old
 *.old*
 *.old1
 *.old2
-<<<<<<< HEAD
 # --- Old directories (legacy cleanup) ---
 .opencode/
 *.orig
@@ -227,8 +220,6 @@ package-lock.json
 .php-cs-fixer.php
 phpinsights.php
 .phpintel
-=======
->>>>>>> laraxot/dev
 *.orig
 *.rej
 *.new
@@ -242,15 +233,12 @@ resources/views/Components_old/
 archive/
 audit-coverage/
 legacy/
-<<<<<<< HEAD
-=======
 database/Factories_old/
 database/Migrations_old/
 database_old/
 database/Seeders_old/
 # --- Dependencies & packages ---
 # --- Development tools / quality configs (forbidden at module root) ---
->>>>>>> laraxot/dev
 _docs/
 docs/archive/
 docs/cache/
@@ -259,8 +247,6 @@ docs/screenshots/
 docs/graphify
 docs/project/visual-comparison/
 docs/visual-comparison/
-<<<<<<< HEAD
-=======
 # --- End of NOTIFY .gitignore ---
 # --- Environment & configuration ---
 *.fila2
@@ -320,7 +306,6 @@ phpinsights.php
 resources/views/Components_old/
 
 # --- Archivi / scratch locali ---
->>>>>>> laraxot/dev
 
 # --- Coverage / risultati test ---
 tests/AuditCoverage/
@@ -342,16 +327,12 @@ storage/queue/
 .phpstorm.meta.php
 .phpunit.result.cache
 phpinsights.php
-<<<<<<< HEAD
-=======
 .phpstorm.meta.php
 .phpunit.result.cache
->>>>>>> laraxot/dev
 phpmd*
 phpmd.ruleset.xml
 phpmd.ruleset.xml.bak
 phpstan*
-<<<<<<< HEAD
 .phpstorm.meta.php
 .phpunit.result.cache
 phpunit.xml
@@ -408,13 +389,11 @@ notify.code-workspace
 docs/graphify
 resources/lang
 .github/issue_content/
-=======
 # BMAD stories/docs named phpstan-* must remain trackable
 !docs/**/phpstan*.md
 !docs/**/phpstan*.story.md
 .phpstorm.meta.php
 .phpunit.result.cache
->>>>>>> laraxot/dev
 # ...ma le story/doc phpstan del modulo restano tracciabili
 !docs/**/phpstan*.md
 !docs/**/phpstan*.story.md
@@ -449,7 +428,6 @@ resources/lang
 .qwen/
 .php-cs-fixer.php
 .php-cs-fixer.dist.php
-<<<<<<< HEAD
 .github/ISSUE_CONTENT/
 .github/agents/
 
@@ -463,7 +441,6 @@ docs/screenshots/
 graphify-out/
 
 # Niente cartelle di backup/archivio in docs: lo storico e' git (ADR Xot 0041)
-=======
 tests/coverage-*.*
 docs/screenshots/
 .github/ISSUE_CONTENT/
@@ -484,7 +461,6 @@ docs/**/wiki-archive/
 docs/**/historical/
 
 # No docs archive folders — restore via Git only (Xot ADR 0041)
->>>>>>> laraxot/dev
 docs/archivio/
 docs/**/archivio/
 docs/archive/
@@ -499,14 +475,12 @@ docs/backup/
 docs/**/backup/
 docs/backups/
 docs/**/backups/
-<<<<<<< HEAD
 docs/**/*backup*/
 docs/**/wiki-archive/
 .docs-archive/
 
 # Indice vettoriale locale (non versionare)
 ruvector.db
-=======
 .docs-archive/
 phpunit.xml
 phpunit.xml.dist
@@ -545,4 +519,3 @@ vendor/
 # Never commit the Test SMTP screenshot: it previously leaked real Mailtrap
 # credentials (laraxot/base_quaeris_fila5#284).
 **/test-smtp-page.jpg
->>>>>>> laraxot/dev

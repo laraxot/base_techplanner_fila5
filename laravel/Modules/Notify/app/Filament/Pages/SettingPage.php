@@ -20,13 +20,7 @@ use Modules\Xot\Filament\Widgets\EnvWidget;
  */
 class SettingPage extends BaseSettingPage
 {
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
-<<<<<<< HEAD
-    protected string $view = 'notify::filament.pages.setting';
-
-=======
->>>>>>> laraxot/dev
     /**
      * Pulizia dei log ed endpoint FCM. Il segreto `fcm.server_key` non
      * e' un campo: EnvWidget (header) gestisce solo le chiavi `.env` selezionate.

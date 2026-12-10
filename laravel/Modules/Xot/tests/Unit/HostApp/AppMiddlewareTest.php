@@ -10,11 +10,11 @@ use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
+use Modules\Xot\Tests\Support\HostAppValue;
 use Modules\Xot\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -40,9 +40,9 @@ test('trust hosts trusts every subdomain of the application url', function (): v
         $this->markTestSkipped('Host app senza App\Http\Middleware\TrustHosts.');
     }
 
-    // Host app tipizza hosts(): array<int, string|null>; su host senza stub il ritorno e' mixed.
-    // Arr::wrap accetta entrambi senza un controllo che su questo host PHPStan giudica ridondante.
-    $rawHosts = Arr::wrap((new TrustHosts(app()))->hosts());
+    // Host app tipizza hosts(): array<int, string|null>; su host senza la classe il tipo e' sconosciuto.
+    // HostAppValue::toArray() accetta entrambi; Arr::wrap() non risolve il suo template dove la classe manca.
+    $rawHosts = HostAppValue::toArray((new TrustHosts(app()))->hosts());
     $hosts = array_values(array_filter(
         $rawHosts,
         static fn (mixed $host): bool => is_string($host) && $host !== '',

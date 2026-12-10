@@ -27,27 +27,6 @@ return [
     ],
     'fields' => [
         'name' => [
-<<<<<<< HEAD
-            'label' => 'name',
-        ],
-        'mailable' => [
-            'label' => 'mailable',
-        ],
-        'slug' => [
-            'label' => 'slug',
-        ],
-        'counter' => [
-            'label' => 'counter',
-        ],
-        'version' => [
-            'label' => 'version',
-        ],
-        'created_at' => [
-            'label' => 'created_at',
-        ],
-        'updated_at' => [
-            'label' => 'updated_at',
-=======
             'label' => 'Nome',
         ],
         'mailable' => [
@@ -73,7 +52,6 @@ return [
         ],
         'subject' => [
             'label' => 'Oggetto',
->>>>>>> laraxot/dev
         ],
     ],
 ];

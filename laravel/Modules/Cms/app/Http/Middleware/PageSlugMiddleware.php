@@ -300,13 +300,9 @@ class PageSlugMiddleware
      */
     protected function resolveMiddlewareClass(string $middleware): string
     {
-        // Get middleware aliases from HTTP kernel
-        // $kernel = app(\Illuminate\Contracts\Http\Kernel::class);
-
-        // Try to get from route middleware (custom middleware)
-        // method_exists will always be true for Http\Kernel, so we can remove the check
+        // `getRouteMiddleware()` e' deprecato: si chiama `getMiddlewareAliases()` direttamente. Niente `method_exists()`:
+        // sul mock del contratto e' falso, gli alias sparirebbero e la protezione dichiarata dalla pagina non si risolverebbe.
         /** @var array<string, class-string> $routeMiddleware */
-        // `getRouteMiddleware()` e' deprecato e delega a `getMiddlewareAliases()`.
         $routeMiddleware = $this->kernel->getMiddlewareAliases();
         if (isset($routeMiddleware[$middleware])) {
             /* @var class-string */

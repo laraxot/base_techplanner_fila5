@@ -49,8 +49,18 @@ stories:
     epic: "Salute delle Blade"
     story: "../../User/docs/stories/blade-templates-that-do-not-compile.story.md"
     notes: "Corrette hero (User) e contact-column (Notify); le due partials di Cms sono copie troncate non richiamate, lasciate. Controllo: bashscripts/tools/blade-compile-check.php."
-\n  "Sixteen/blade-i18n-no-hardcoded-text-pass-2-20261030":
+  "Sixteen/blade-i18n-no-hardcoded-text-pass-2-20261030":
     status: review
     epic: "Salute delle Blade"
     story: "../../../Themes/Sixteen/docs/stories/blade-i18n-no-hardcoded-text.story.md"
     notes: "Passata 2 testi fissi: scanner 2840 -> 2228 occorrenze (555 -> 506 file), chiavi mancanti 332 -> 274, Blade rotte 18 -> 2. Sezione 'Passata 2026-10-30' nelle story di Sixteen, TwentyOne, Two, Meetup, Zero (nuova), Geo, UI, User, Cms, Notify (nuova), Xot, Gdpr, Lang (nuova), Tenant (nuova) e altri moduli piccoli. Residui: pages_old* di Sixteen (545, codice morto), chiavi fixcity:: inesistenti, Notify/Employee it da rileggere."
+  "Xot/contract-suffix-guard-20261210":
+    status: review
+    epic: "Naming dei contratti: suffisso Contract, guardia statica su tutti i moduli e temi"
+    story: "bmad/stories/0194-contract-suffix-fuori-da-notify-e-guardia-statica.story.md"
+    notes: "Sixteen MenuFilterContract, Seo senza app/Interfaces, guardia NoInterfaceSuffixTest (statica, verificata in negativo), ADR 0046 MADR aggiornato (PSR: nessun suffisso imposto fuori da Psr), docs Notify corrette (54 file). Notify app/tests/adr e' della 0114, $view/$navigationIcon della 0193."
+  "Xot/phpstan-toolchain-docblock-20261210":
+    status: review
+    epic: "PHPStan Modules a zero a cache pulita: toolchain, vista dei widget, docblock di classe in un solo blocco"
+    story: "bmad/stories/0196-composer-update-w-e-toolchain-phpstan.story.md"
+    notes: "composer update -W (framework v13.46.0, 9 estensioni PHPStan): 14536 errori fantasma -> 11 veri -> 54 (secondo docblock su Activity/Snapshot) -> 0 a freddo. GetViewByClassAction prova anche il nome col suffisso Widget (10 widget con vista ignorata, 3 test), ADR 0054 + ClassDocblockIsSingleTest, Notify ADR 0005 in MADR inglese. Aperti, non di questa story: AdrsAreMadrFormatTest rosso su 4 ADR in HEAD, DocsCeilingTest su 9 aree (Xot 119: 49 ADR e 25 story attive protetti, serve decisione), 717 riferimenti docs rotti, 58 story non MADR."

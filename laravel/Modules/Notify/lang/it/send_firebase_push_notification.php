@@ -6,6 +6,7 @@ return [
     'navigation' => [
         'label' => 'Invio Push Notification',
         'group' => 'Notifiche',
+        'icon' => 'heroicon-o-bell-alert',
     ],
     'label' => 'Send Firebase Push Notification',
     'plural_label' => 'Send Firebase Push Notification (Plurale)',

@@ -25,8 +25,6 @@ final class SendGammuSMSAction implements SmsActionContract
 {
     use QueueableAction;
 
-    protected bool $debug;
-
     protected ?string $defaultSender = null;
 
     private GammuData $gammuData;
@@ -54,7 +52,6 @@ final class SendGammuSMSAction implements SmsActionContract
         // Parametri a livello di root
         $sender = config('sms.from');
         $this->defaultSender = is_string($sender) ? $sender : null;
-        $this->debug = (bool) config('sms.debug', false);
     }
 
     /**

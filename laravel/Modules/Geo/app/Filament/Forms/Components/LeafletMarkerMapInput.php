@@ -23,7 +23,6 @@ class LeafletMarkerMapInput extends XotBaseField implements CoordinatePickerArra
 {
     use HasCoordinatePicker;
 
-    protected string $view = 'geo::filament.forms.components.leaflet-marker-map-input';
 
     protected function setUp(): void
     {
