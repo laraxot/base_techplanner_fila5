@@ -3,6 +3,10 @@ title: "cleanup notify 2026 09 22.story"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-09-26
 qmd: "cleanup notify 2026 09 22.story"
 issues: []
@@ -25,5 +29,9 @@ discussions: []
 
 ## References
 - Notify/docs/architecture.md
+<<<<<<< HEAD
 - Notify/docs/INDEX.md
+=======
+- Notify/docs/index-2.md
+>>>>>>> laraxot/dev
 - Notify/notification agents

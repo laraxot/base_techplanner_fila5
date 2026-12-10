@@ -3,7 +3,7 @@ title: "handoff xot git conflicts phpstan"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "handoff xot git conflicts phpstan"
 issues: []
 discussions: []

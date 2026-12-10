@@ -3,7 +3,11 @@ title: "00 index"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "00 index"
 issues: []
 discussions: []
@@ -45,8 +49,11 @@ status: draft
 |------|-------|
 | [accessor-auto-persistence.md](./accessor-auto-persistence.md) | Pattern SACRO Accessor con Auto-Persistenza |
 | [ai-agents/index.md](./ai-agents/index.md) | Master index regole condivise Claude/Gemini/Qwen |
+<<<<<<< HEAD
 | [ai-agents/shared/accessor-mutator.md](./ai-agents/shared/accessor-mutator.md) | Pattern Accessor/Mutator — Livelli 1–4, auto-persistenza |
 | [ai-agents/shared/critical-rules.md](./ai-agents/shared/critical-rules.md) | PHPStan L10, array syntax, DI, MCP |
+=======
+>>>>>>> laraxot/dev
 | [ai-agents/shared/accessor-mutator.md](./ai-agents/shared/accessor-mutator.md) | Pattern Accessor/Mutator: Livelli 1–4, auto-persistenza |
 | [ai-agents/shared/critical-rules.md](critical-rules.md) | PHPStan L10, array syntax, DI, MCP |
 | [ai-agents/shared/critical-rules.md](./critical-rules.md) | PHPStan L10, array syntax, DI, MCP |
@@ -58,6 +65,7 @@ status: draft
 - [Agents overview](./agents-overview.md)
 - [AGENTS.md](../../../AGENTS.md)
 - [CLAUDE.md](../../../CLAUDE.md)
+<<<<<<< HEAD
 - [gemini.md](../../../gemini.md)
 - [qwen.md](../../../qwen.md)
 - [Predict docs index](../../../laravel/Modules/Predict/docs/00-index.md)
@@ -66,6 +74,16 @@ status: draft
 - [CLAUDE.md](../../../../claude.md)
 - [gemini.md](../../../../gemini.md)
 - [qwen.md](../../../qwen.md)
+=======
+- [gemini-2.md](../wiki/integrations/_da-riconciliare/gemini-2.md)
+- [qwen-2.md](../wiki/integrations/_da-riconciliare/qwen-2.md)
+- [Predict docs index](../../../laravel/Modules/Predict/docs/00-index.md)
+- [TwentyOne docs index](../../../laravel/Themes/TwentyOne/docs/00-index.md)
+- [AGENTS.md](../../../../AGENTS.md)
+- [CLAUDE.md](../../../Geo/docs/root-md-files/claude.md)
+- [gemini-2.md](../wiki/integrations/_da-riconciliare/gemini-2.md)
+- [qwen-2.md](../wiki/integrations/_da-riconciliare/qwen-2.md)
+>>>>>>> laraxot/dev
 - [Predict docs index](../../../laravel/Modules/Predict/docs/00-index.md)
 - [TwentyOne docs index](../../../../Themes/TwentyOne/docs/00-index.md)
 - [Frontend rules index](../rules/frontend/00-index.md)

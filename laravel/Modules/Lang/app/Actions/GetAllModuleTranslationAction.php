@@ -15,6 +15,7 @@ use function Safe\glob;
  *
  * @see Modules/Lang/docs/translation-files.md
  * @see docs/contracts/get-all-module-translation-action.md
+ *
  * @contract docs/contracts/get-all-module-translation-action.md
  */
 class GetAllModuleTranslationAction

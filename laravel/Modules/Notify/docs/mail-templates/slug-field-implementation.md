@@ -3,7 +3,11 @@ title: "slug field implementation"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "slug field implementation"
 issues: []
 discussions: []
@@ -177,7 +181,13 @@ L'implementazione del campo `slug` nella tabella `mail_templates` segue le migli
 
 ## Riferimenti
 
+<<<<<<< HEAD
 - [Migration Structure](./migration_structure.md)
 - [Email Templates](../email_templates.md)
 - [Spatie Email Usage Guide](../spatie_email_usage_guide.md)
+=======
+- [Migration Structure](./migration-structure-2.md)
+- [Email Templates](../email-templates-2.md)
+- [Spatie Email Usage Guide](../spatie-email-usage-guide-2.md)
+>>>>>>> laraxot/dev
 - [Spatie Email Usage Guide](../spatie-email-usage-guide.md)

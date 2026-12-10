@@ -50,5 +50,5 @@ related:
 
 ## Collegamenti
 
-- [00-index-1.md](./README.md)
+- [00-index-1.md](./00-index-indice-documentazione-modulo-user.md)
 - [Xot audit](../../Xot/docs/ponytail-audit-over-engineering.md)

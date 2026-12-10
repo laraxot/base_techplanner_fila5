@@ -7,7 +7,7 @@ created: 2026-11-24
 updated: 2026-11-24
 qmd: "harness engineering agenti perche come usare adr contracts invarianti guard lessons bmad second brain ecc laravelday gallea openai fowler anthropic"
 related:
-  - ../adr/0018-agent-harness.md
+  - ../adr/agent-harness.md
   - ../rules/action-behavioral-contract.md
   - ../../../../../.harness/memory/lessons.md
 ---

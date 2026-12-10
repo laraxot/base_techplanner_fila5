@@ -11,8 +11,11 @@ class PreviewNotificationTemplate extends XotBaseResourcePage
 {
     protected static string $resource = NotificationTemplateResource::class;
 
+<<<<<<< HEAD
     protected string $view = 'notify::filament.resources.notification-template-resource.pages.preview-notification-template';
 
+=======
+>>>>>>> laraxot/dev
     public function getTitle(): string
     {
         return __('notify::template.preview.title');

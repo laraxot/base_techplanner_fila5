@@ -171,7 +171,11 @@ gh run list --repo laraxot/<nome repitory>
 
 ## 📚 Related Documentation
 
+<<<<<<< HEAD
 - [Multi-Agent Collaboration Guide](multi-agent-collaboration-guide.md)
+=======
+- [Multi-Agent Collaboration Guide](../../../multi-agent-collaboration-guide.md)
+>>>>>>> laraxot/dev
 - [Multi-Agent Collaboration Guide](../../../multi-agent-collaboration-guide.md)
 - [GitHub Sync Rule](github-sync-rule.md)
 - [AI Rules](../.qwen/ai-rules-critical.md)

@@ -11,8 +11,8 @@ declare(strict_types=1);
 <li class="language-switcher-container">
         <details class="dropdown">
             <summary
-                class="btn btn-ghost btn-sm m-1 hover:bg-emerald-50 hover:bg-opacity-20 focus:outline-none focus:ring-2 focus:ring-emerald-300 focus:ring-opacity-50"
-                aria-label="@lang('lang::widgets.language_switcher.select_language')"
+                class="btn btn-ghost btn-sm m-1 hover:bg-emerald-50 hover:bg-opacity-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                aria-label="@lang('lang::widgets.language_switcher.select_language'): {{ $current_locale }}"
             >
                 @php
                     $currentLanguage = $available_locales->firstWhere('code', $current_locale);
@@ -48,7 +48,7 @@ declare(strict_types=1);
                                     {{ $locale['native_name'] }}
                                 </span>
                                 @if ($locale['native_name'] !== $locale['name'])
-                                    <span class="text-xs text-gray-500 dark:text-gray-400">
+                                    <span class="text-xs text-gray-600 dark:text-gray-300">
                                         {{ $locale['name'] }}
                                     </span>
                                 @endif

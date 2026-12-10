@@ -12,7 +12,6 @@ qmd: "ui documentazione indice naming debt kebab-case wiki bmad"
 Ingresso del modulo UI. Nomi: kebab-case, **senza date** nel filename
 ([55-md-conventions](../../../../bashscripts/docs/prompts/55-md-conventions.md)).
 `INDEX.md` (maiuscolo) e' stub superseded → questo file.
-`index.md` (maiuscolo) e' stub superseded → questo file.
 
 ## Orientamento
 
@@ -30,9 +29,9 @@ canonico senza data via [docs-clean.md](../../../../bashscripts/docs/prompts/doc
 - `audits/quality-gates.md`
 - `bugfix-*-2025-01-27.md` (+ copie in `archive/`)
 - `phpstan-fixes.md` (canon; snapshot month → `*-historical.md` + stub)
-- `translations-update.md`
+- `translations-update.md` / `translations-update-january.md`
 - `wiki/troubleshooting/*-2026-*.md`
-- collisione case: `ARCHITECTURE_2025.md` / `architecture.md` / `architecture_2025.md`
+- collisione case: `ARCHITECTURE_2025.md` / `architecture-2025.md` / `architecture_2025.md`
 
 ```bash
 python3 -I bashscripts/tools/docs/md-filenames.py check --paths laravel/Modules/UI/docs

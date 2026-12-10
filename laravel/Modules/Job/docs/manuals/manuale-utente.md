@@ -4,7 +4,7 @@ type: user-manual
 status: active
 module: Job
 screenshot: assets/job-admin-dashboard.webp
-updated: 2026-11-25
+updated: 2026-12-01
 qmd: "manuale utente job"
 ---
 
@@ -154,3 +154,20 @@ Ogni difetto è riportato con evidenza (screenshot o file:riga).
 - Form Schedulatore: `app/Filament/Resources/ScheduleResource/Schemas/ScheduleForm.php`, `lang/it/schedule_form.php`
 - Comando di controllo: `app/Console/Commands/WorkerCheck.php`
 - Cattura: `docs/manuals/screenshots.json` e `docs/manuals/assets/*.webp`
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/Job/app/Providers/Filament/AdminPanelProvider.php
+@see laravel/Modules/Job/app/Filament/Pages/Dashboard.php
+@see laravel/Modules/Job/app/Filament/Pages/JobMonitor.php
+@see laravel/Modules/Job/app/Filament/Pages/JobStatus.php
+@see laravel/Modules/Job/app/Filament/Pages/SettingPage.php
+@see laravel/Modules/Job/app/Filament/Widgets/JobStatusWidget.php
+@see laravel/Modules/Job/app/Filament/Resources/JobResource
+@see laravel/Modules/Job/app/Filament/Resources/FailedJobResource
+@see laravel/Modules/Job/app/Filament/Resources/JobBatchResource
+@see laravel/Modules/Job/app/Filament/Resources/JobManagerResource
+@see laravel/Modules/Job/app/Filament/Resources/ScheduleResource
+@see laravel/Modules/Job/app/Console/Commands/WorkerCheck.php
+@see laravel/Modules/Job/lang/it/schedule_form.php
+@see laravel/Modules/Job/docs/manuals/screenshots.json

@@ -3,11 +3,16 @@ title: "🧘 Zen of Documentation - Filosofia Unificata"
 type: concept
 tags: [zen, documentation]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "zen-of-documentation 🧘 zen of documentation - filosofia unificata"
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
 related:
+<<<<<<< HEAD
   - "./00-index.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -21,6 +26,8 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions.md"
   - "./action-plan-immediate.md"
+=======
+>>>>>>> laraxot/dev
 status: draft
 ---
 
@@ -89,7 +96,11 @@ Ogni documento deve essere:
 # Hero Block
 
 **Posizione**: CMS → Blocks → Content Blocks
+<<<<<<< HEAD
 **Genitore**: [Content Blocks System](../content-blocks-system.md)
+=======
+**Genitore**: [Content Blocks System](../../../../../Cms/docs/content-blocks-system-2.md)
+>>>>>>> laraxot/dev
 **Figli**: [Hero Block Test](../../tests/blocks/hero-block.md)
 **Correlati**: [BlockData Class](../../datas/BlockData.md)
 ```
@@ -145,13 +156,21 @@ La documentazione è progettata per **AI agents multipli**:
 
 ```
 livello-0/ (Root)
+<<<<<<< HEAD
 └── docs/MASTER_documentation-index.md
+=======
+└── ../../../master-documentation-index-2.md
+>>>>>>> laraxot/dev
 
 livello-1/ (Module)
 └── Modules/Cms/docs/00-index.md
 
 livello-2/ (Category)
+<<<<<<< HEAD
 └── Modules/Cms/docs/blocks/00-index.md
+=======
+└── Modules/Cms/docs/00-index-2.md
+>>>>>>> laraxot/dev
 
 livello-3/ (Specific)
 └── Modules/Cms/docs/blocks/hero-block.md
@@ -159,7 +178,11 @@ livello-3/ (Specific)
 
 ### Regole di Indicizzazione
 
+<<<<<<< HEAD
 1. **Ogni livello ha UN indice** → `00-index.md`
+=======
+1. **Ogni livello ha UN indice** → `00-index-2.md`
+>>>>>>> laraxot/dev
 2. **L'indice punta ai figli** → Lista completa
 3. **I figli puntano al genitore** → Breadcrumb
 4. **Cross-reference laterali** → Documenti correlati
@@ -394,9 +417,15 @@ python scripts/run.py ask_question.py \
 ## 📚 Risorse Correlate
 
 - [Documentation Governance](../../docs/documentation-governance.md)
+<<<<<<< HEAD
 - [Multi-Agent Collaboration](../../docs/multi-agent-collaboration.md)
 - [Multi-Agent Collaboration](../../../multi-agent-collaboration.md)
 - [Documentation Governance](../../../documentation-governance.md)
+=======
+- [Multi-Agent Collaboration](../../../multi-agent-collaboration.md)
+- [Documentation Governance](../../../documentation-governance.md)
+- [Multi-Agent Collaboration](../../../multi-agent-collaboration.md)
+>>>>>>> laraxot/dev
 - [Filament Blocks System](../blocks/content-blocks-system.md)
 - [OpenViking Global Context](../../bashscripts/ai/openviking.md)
 

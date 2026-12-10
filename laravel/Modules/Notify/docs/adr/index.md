@@ -4,10 +4,19 @@ type: index
 module: Notify
 status: active
 updated: 2026-11-26
+<<<<<<< HEAD
+=======
+qmd: "Notify adr index stato decisioni"
+>>>>>>> laraxot/dev
 ---
 
 # Indice degli ADR — Notify
 
+<<<<<<< HEAD
+=======
+Stato letto dalla frontmatter di ciascun file. Formato e regole: [README.md](README.md).
+
+>>>>>>> laraxot/dev
 | ADR | Stato | Perché | Conferma |
 |---|---|---|---|
 | [0001-mail-delivery-outcomes-are-events](0001-mail-delivery-outcomes-are-events.md) | accepted | Gli esiti delle email sono un evento Laravel (`MailDeliveryEventReceived`): il modulo non scrive nulla. | Sì: `--group=NOTIFY-MAILJET-INV-2`, `-3` |

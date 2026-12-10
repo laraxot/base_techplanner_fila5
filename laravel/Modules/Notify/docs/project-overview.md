@@ -557,7 +557,11 @@ php artisan serve
 - GitHub Discussions (features)
 
 ### Contributing
+<<<<<<< HEAD
 See `CONTRIBUTING.md`
+=======
+See `contributing-2.md`
+>>>>>>> laraxot/dev
 
 ### License
 MIT (to be confirmed)

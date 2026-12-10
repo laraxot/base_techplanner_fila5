@@ -3,7 +3,11 @@ title: "roadmap master index"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "roadmap master index"
 issues: []
 discussions: []
@@ -235,7 +239,11 @@ status: draft
 ## 📚 DOCUMENTAZIONE CORRELATA
 
 ### Session Reports
+<<<<<<< HEAD
 - [📊 Session Summary 2025-10-01](./phpstan/session-summary.md)
+=======
+- [📊 Session Summary 2025-10-01](wiki/session-summary-2.md)
+>>>>>>> laraxot/dev
 - [📝 Final Report 2025-10-01](./phpstan/final-report-session.md)
 - [🛠️ Fixes Session](./phpstan/filament-v4-fixes-session.md)
 

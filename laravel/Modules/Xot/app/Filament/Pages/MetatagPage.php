@@ -27,8 +27,6 @@ class MetatagPage extends XotBasePage
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
-    protected string $view = 'xot::filament.pages.metatag';
-
     public function mount(): void
     {
         $config = config('metatag');

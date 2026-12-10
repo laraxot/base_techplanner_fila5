@@ -1,3 +1,4 @@
+
 ---
 title: "Contratto — LanguageSwitcher (componente Blade: dati alla vista)"
 type: contract

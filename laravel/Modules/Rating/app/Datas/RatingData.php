@@ -152,6 +152,71 @@ class RatingData extends Data
     }
 
     /**
+     * @deprecated Usare {@see self::getXlsFieldsForYear()} con `$type = null`: stesso risultato,
+     *             (niente prefisso tipo: il type e' colonna della riga).
+     *
+     * @param  class-string<BaseRating>  $ratingClass
+     * @return array<string, string>
+     *
+     * @see Modules/Rating/docs/adr/0005-xls-fields-grouped-by-type.md
+     */
+    public static function getXlsFieldsGroupedByType(int $anno, string $ratingClass): array
+    {
+        return self::getXlsFieldsForYear($anno, $ratingClass);
+    }
+
+    /**
+     * Catalogo XLS/XLSX dei criteri di un anno (path => label), per qualsiasi lista schede.
+     *
+     * Con `$type` (lista filtrata o resource figlio STI) i criteri di quel type; con `null`
+     * (lista base STI, dove `classToAlias()` torna il FQCN) quelli di tutti i type dell'anno.
+     * Le intestazioni restano i soli titoli Compila (`Totale Punti`, criteri, …): **mai**
+     * prefisso `dip -` / `polizia -`. Il tipo lavoratore e' gia' una colonna della riga
+     * (`type` in getXlsFields host); prefissare e' rumore e confonde chi legge l'Excel.
+     *
+     * Una sola query per anno (`type` e `anno` vivono in `extra_attributes` schemaless, non
+     * in colonna): il raggruppamento e' in memoria, il catalogo di un anno sono poche decine
+     * di righe.
+     *
+     * @param  class-string<BaseRating>  $ratingClass
+     * @param  string|null  $type  type singolo (lista filtrata o figlio STI); null = tutti quelli del catalogo
+     * @return array<string, string>
+     */
+    public static function getXlsFieldsForYear(int|string $anno, string $ratingClass, ?string $type = null): array
+    {
+        Assert::implementsInterface($ratingClass, RatingContract::class);
+
+        $where = ['anno' => $anno];
+        if ($type !== null && $type !== '') {
+            $where['type'] = $type;
+        }
+
+        /** @var EloquentCollection<int, BaseRating> $ratings */
+        $ratings = $ratingClass::withExtraAttributes($where)->ordered()->get();
+        $ratings->loadMissing('children');
+
+        return self::criteriaToXlsFieldsByType($ratings);
+    }
+
+    /**
+     * Colonne XLS/XLSX di criteri (anche di piu' `type`) con intestazioni Compila pulite.
+     *
+     * Funzione pura: nessuna query. I path restano distinti per `rating.id` (dip e polizia
+     * hanno cataloghi diversi); le label **non** vengono prefissate col type — sulla riga
+     * host c'e' gia' `type` (ADR Rating 0003, correzione 2026-11-25). Prefissare era
+     * un errore di modello mentale: confondeva dominio colonna con dominio riga.
+     *
+     * @param  iterable<int, RatingContract>  $ratings
+     * @return array<string, string>
+     */
+    public static function criteriaToXlsFieldsByType(iterable $ratings): array
+    {
+        // Stesso catalogo di criteriaToXlsFields: l'alias ByType resta per i call site
+        // che raggruppavano per type; il comportamento label e' identico (no prefix).
+        return self::criteriaToXlsFields($ratings);
+    }
+
+    /**
      * @param  iterable<int, RatingContract>  $ratings
      * @return array<string, string>
      *

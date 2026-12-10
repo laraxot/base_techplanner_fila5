@@ -32,3 +32,22 @@ it('handles singular previous parts correctly', function (): void {
     // Test checkPrev logic directly
     Assert::assertSame('User', $action->checkPrev('UserResource', 'Resources'));
 });
+
+it('risale al genitore Modules quando la classe non ha una vista propria', function (): void {
+    // `Xot\Filament\Pages\SettingPage` non ha un blade suo: eredita quello di `BaseSettingPage`, che e' una Modules\* non XotBase.
+    expect(app(GetViewByClassAction::class)->executeInHierarchy(Modules\Xot\Filament\Pages\SettingPage::class))
+        ->toBe('xot::filament.pages.base-setting');
+});
+
+it('preferisce la vista della classe a quella del genitore', function (): void {
+    expect(app(GetViewByClassAction::class)->executeInHierarchy(Modules\Xot\Filament\Pages\BaseSettingPage::class))
+        ->toBe('xot::filament.pages.base-setting');
+});
+
+it('non eredita nulla dalle basi XotBase ne da classi fuori da Modules', function (): void {
+    // Le XotBase* sono il ripiego (GENERIC_VIEW), non una vista da ereditare: senza vista propria si lancia.
+    expect(fn (): string => app(GetViewByClassAction::class)->executeInHierarchy(Modules\Xot\Filament\Pages\XotBasePage::class))
+        ->toThrow(Exception::class);
+    expect(fn (): string => app(GetViewByClassAction::class)->executeInHierarchy(stdClass::class))
+        ->toThrow(Exception::class);
+});

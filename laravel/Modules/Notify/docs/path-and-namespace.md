@@ -162,7 +162,11 @@ Per le regole generali e condivise tra tutti i moduli, consulta anche:
 ## Collegamenti
 
 - [Regole Generali per i Namespace](/laravel/modules/xot/docs/namespace-rules.md)
+<<<<<<< HEAD
 - [Convenzioni di Codice](/laravel/modules/xot/docs/code-conventions.md)
+=======
+- [Convenzioni di Codice](/laravel/Modules/User/docs/code-conventions-3.md)
+>>>>>>> laraxot/dev
 - [Struttura dei Moduli](/laravel/modules/xot/docs/module-structure.md)
 - [Collegamento Bidirezionale: Documentazione Root](../../../../../docs/links.md)
 
@@ -330,7 +334,11 @@ Per le regole generali e condivise tra tutti i moduli, consulta anche:
 ## Collegamenti
 
 - [Regole Generali per i Namespace](/laravel/modules/xot/docs/namespace-rules.md)
+<<<<<<< HEAD
 - [Convenzioni di Codice](/laravel/modules/xot/docs/code-conventions.md)
+=======
+- [Convenzioni di Codice](/laravel/Modules/User/docs/code-conventions-3.md)
+>>>>>>> laraxot/dev
 - [Struttura dei Moduli](/laravel/modules/xot/docs/module-structure.md)
 - [Collegamento Bidirezionale: Documentazione Root](../../../../../docs/links.md)
 

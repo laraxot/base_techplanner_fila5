@@ -29,15 +29,33 @@ class TransArrayAction
      */
     public function execute(array $array, ?string $transKey): array
     {
-        // Arr::map conserva le chiavi e sia cast() sia trans() restituiscono gia' string:
-        // nessun filtro a valle serve.
         if ($transKey === null) {
-            return Arr::map($array, SafeStringCastAction::cast(...));
+            $result = Arr::map($array, SafeStringCastAction::cast(...));
+            if (is_array($result)) {
+                $stringResult = [];
+                foreach ($result as $key => $value) {
+                    $stringResult[$key] = is_string($value) ? $value : '';
+                }
+
+                return $stringResult;
+            }
+
+            return [];
         }
 
         $this->transKey = $transKey;
 
-        return Arr::map($array, $this->trans(...));
+        $result = Arr::map($array, $this->trans(...));
+        if (is_array($result)) {
+            $stringResult = [];
+            foreach ($result as $key => $value) {
+                $stringResult[$key] = is_string($value) ? $value : '';
+            }
+
+            return $stringResult;
+        }
+
+        return [];
     }
 
     /**

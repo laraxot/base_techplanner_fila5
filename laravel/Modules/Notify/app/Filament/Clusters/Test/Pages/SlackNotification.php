@@ -14,7 +14,10 @@ class SlackNotification extends XotBasePage
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
 
+<<<<<<< HEAD
     protected string $view = 'notify::filament.clusters.test.pages.slack-notification';
 
+=======
+>>>>>>> laraxot/dev
     protected static ?string $cluster = Test::class;
 }

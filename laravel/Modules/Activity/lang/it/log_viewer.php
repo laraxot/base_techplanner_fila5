@@ -34,6 +34,9 @@ return [
         'profile' => [
             'label' => 'profile',
         ],
+        'download' => [
+            'label' => 'download',
+        ],
     ],
     'messages' => [
         'no_files' => 'Nessun file di log trovato in storage/logs.',

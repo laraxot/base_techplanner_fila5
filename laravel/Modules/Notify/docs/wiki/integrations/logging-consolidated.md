@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # logging — Consolidated Documentation
@@ -41,10 +45,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -278,7 +289,11 @@ Log::info('Batch completed', ['count' => $count]); // ✅ ONE LOG
 
 ## logging-best-practices
 
+<<<<<<< HEAD
 *Consolidated from: `logging-best-practices.md`*
+=======
+*Consolidated from: `logging-best-practices-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Executive Summary
@@ -762,7 +777,11 @@ By removing excessive logging and implementing proper audit trails:
 
 ## logging-optimization-summary-
 
+<<<<<<< HEAD
 *Consolidated from: `logging-optimization-summary-.md`*
+=======
+*Consolidated from: `logging-optimization-summary-2.md`*
+>>>>>>> laraxot/dev
 
 title: "LOGGING_OPTIMIZATION_SUMMARY_2026-03-02.deprecated"
 type: concept
@@ -775,10 +794,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -802,10 +828,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -1261,7 +1294,11 @@ LOG_LEVEL=debug
 
 ### Documentation
 - `laravel/Modules/Xot/docs/LOGGING_BEST_PRACTICES_2026-03-02.md`
+<<<<<<< HEAD
 - `docs/LOGGING-OPTIMIZATION-SUMMARY-.md.md`
+=======
+- `../../logging-optimization-summary-4.md`
+>>>>>>> laraxot/dev
 - `AGENTS.md` - Updated with logging rules
 
 ### Laravel Documentation
@@ -1322,10 +1359,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 

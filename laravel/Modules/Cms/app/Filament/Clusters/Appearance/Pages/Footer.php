@@ -37,8 +37,6 @@ class Footer extends XotBasePage
      */
     public array $data = [];
 
-    protected string $view = 'cms::filament.clusters.appearance.pages.headernav';
-
     protected static ?string $cluster = Appearance::class;
 
     protected static ?int $navigationSort = 2;
@@ -60,15 +58,15 @@ class Footer extends XotBasePage
 
         return $schema
             ->components([
-                ColorPicker::make('background_color')->label(trans_string('Background Color')),
-                FileUpload::make('background')->label(trans_string('Background Image')),
-                ColorPicker::make('overlay_color')->label(trans_string('Overlay Color')),
-                Select::make('view')->options($options)->label(trans_string('View Template')),
+                ColorPicker::make('background_color'),
+                FileUpload::make('background'),
+                ColorPicker::make('overlay_color'),
+                Select::make('view')->options($options),
                 /*
                  * RadioImage::make('_tpl')
                  * ->options($options)
                  * ->columnSpanFull()
-                 * ->label(trans_string('Template Selection')),
+                 * ,
                  */
             ])
             ->columns(2)
@@ -86,12 +84,12 @@ class Footer extends XotBasePage
             app(SaveFooterConfigAction::class)->execute($data);
 
             Notification::make()
-                ->title(trans_string('Saved successfully'))
+                ->title(static::trans('messages.saved'))
                 ->success()
                 ->send();
         } catch (Halt $exception) {
             Notification::make()
-                ->title(trans_string('Error!'))
+                ->title(static::trans('messages.error'))
                 ->danger()
                 ->body($exception->getMessage())
                 ->persistent()
@@ -124,7 +122,7 @@ class Footer extends XotBasePage
     protected function getUpdateFormActions(): array
     {
         return [
-            Action::make('updateAction')->label(trans_string('Save Changes'))->submit('updateData'),
+            Action::make('updateAction')->submit('updateData'),
         ];
     }
 }

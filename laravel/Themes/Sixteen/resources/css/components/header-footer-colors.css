@@ -61,6 +61,16 @@
   filter: brightness(0) invert(1) !important;
 }
 
+/* Stemma dell'ente (istanza di un Comune, config('ente.logo')): resta a colori. Partial brand-mark, invert=false.
+ * @see ../../../../Modules/Fixcity/docs/adr/0007-city-tenant-domains-and-provisioning.md */
+/* Specificita' sopra le regole del marchio bianco (anche quelle del bundle Design Comuni caricato dopo). */
+.it-brand-wrapper svg.icon.fc-brand-mark.fc-brand-mark--color,
+.it-brand-wrapper svg.icon.fc-brand-mark.fc-brand-mark--color image,
+.logo-hamburger svg.icon.fc-brand-mark.fc-brand-mark--color,
+.logo-hamburger svg.icon.fc-brand-mark.fc-brand-mark--color image {
+  filter: none !important;
+}
+
 /* Header Center - Verde (#007A52) per parità con sfondo Logo */
 .it-header-center-wrapper {
   background-color: var(--color-italia) !important;

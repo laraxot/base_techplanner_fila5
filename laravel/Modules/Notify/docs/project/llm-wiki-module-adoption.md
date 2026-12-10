@@ -3,7 +3,11 @@ title: "llm wiki module adoption"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "llm wiki module adoption"
 issues: []
 discussions: []
@@ -24,7 +28,11 @@ Il pattern originale di Karpathy usa tre cartelle distinte alla root del progett
 project/
 ├── raw/     # fonti immutabili
 ├── wiki/    # conoscenza compilata dall'LLM
+<<<<<<< HEAD
 └── schema/  # CLAUDE.md / AGENTS.md
+=======
+└── schema/  # CLAUDE.md / agents-2.md
+>>>>>>> laraxot/dev
 ```
 
 Nel nostro caso, ogni modulo e tema ha già una cartella `docs/`. Il mapping naturale è:

@@ -162,12 +162,19 @@ cd /var/www/_bases/<nome repitory>_mono/laravel
 3. **[User Roadmap](../Modules/User/docs/roadmap-and-issues.md)** - Errori dettagliati User
 
 ### Fine Giornata (update)
+<<<<<<< HEAD
 4. **[Master Roadmap](./roadmap-master-index.md)** - Aggiornare status
+=======
+>>>>>>> laraxot/dev
 4. **[Master Roadmap](../../../roadmap-master-index.md)** - Aggiornare status
 2. **[Xot Roadmap](../../../roadmap-and-issues.md)** - Errori dettagliati Xot
 3. **[User Roadmap](../../../roadmap-and-issues.md)** - Errori dettagliati User
 
 ### Fine Giornata (update)
+<<<<<<< HEAD
+=======
+4. **[Master Roadmap](../../../roadmap-master-index.md)** - Aggiornare status
+>>>>>>> laraxot/dev
 5. **[Analisi Completa](./analisi-completa.md)** - Executive summary
 
 ---
@@ -426,14 +433,21 @@ cd /var/www/_bases/<nome repitory>_mono/laravel
 3. **[User Roadmap](../Modules/User/docs/roadmap-and-issues.md)** - Errori dettagliati User
 
 ### Fine Giornata (update)
+<<<<<<< HEAD
 4. **[Master Roadmap](./roadmap-master-index.md)** - Aggiornare status
 5. **[Analisi Completa](./ANALISI-COMPLETA-2025-10-01.md)** - Executive summary
+=======
+>>>>>>> laraxot/dev
 4. **[Master Roadmap](../../../roadmap-master-index.md)** - Aggiornare status
 5. **[Analisi Completa](./ANALISI-COMPLETA.md)** - Executive summary
 2. **[Xot Roadmap](../../../roadmap-and-issues.md)** - Errori dettagliati Xot
 3. **[User Roadmap](../../../roadmap-and-issues.md)** - Errori dettagliati User
 
 ### Fine Giornata (update)
+<<<<<<< HEAD
+=======
+4. **[Master Roadmap](../../../roadmap-master-index.md)** - Aggiornare status
+>>>>>>> laraxot/dev
 5. **[Analisi Completa](../../../analisi-completa-ottobre-data.md)** - Executive summary
 
 ---

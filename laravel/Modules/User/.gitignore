@@ -39,12 +39,16 @@ package-lock.json
 yarn.lock
 yarn-error.log
 composer.lock
+
 # BUILD & COMPILED FILES
 /build
 /build/
 build/
-*.cache
+dist/
+
 # CACHE & TEMPORARY FILES
+
+*.cache
 # Auto-generated forbidden paths — do not edit manually
 # Reason: root cleanup policy (see docs/wiki/rules/root-cleanup-policy.md)
 .circleci
@@ -68,7 +72,6 @@ database/Seeders_old
 database/Seeders_old/
 .devcontainer
 .devcontainer/
-dist/
 _docs
 docs/_archive
 docs/**/archive/
@@ -119,9 +122,11 @@ lerna-debug.log*
 scripts
 test-results
 tests/.claude-audit
+
 # LARAXOT MODULE: USER — .gitignore
 # Grouped, deduped. See docs/wiki/rules/module-theme-root-cleanup.md
 # --- Dependencies & packages ---
+# --- Build & compiled ---
 node_modules
 npm-debug.log
 npm-debug.log*
@@ -130,7 +135,6 @@ npm-debug.log*
 *.old2
 .opencode/
 *.orig
-# --- Build & compiled ---
 *.phar
 .php-cs-fixer.cache
 .php-cs-fixer.php
@@ -139,15 +143,23 @@ phpinsights.php
 .phpintel
 .phpstorm.meta.php
 .phpunit.result.cache
+
 # --- Logs ---
 yarn-error.log*
 # --- Laravel runtime ---
+
 # LOG FILES
+
 # LARAVEL SPECIFIC
+
+
+
 public/storage
 public/hot
 public_html
 public_html/hot
+storage/*.key
+
 public_html/storage
 .qwen/
 /rector.php
@@ -163,7 +175,6 @@ ruvector.db
 storage/framework/cache/
 storage/framework/sessions/
 storage/framework/views/
-storage/*.key
 *.swo
 *.swp
 tests/AuditCoverage/
@@ -171,18 +182,35 @@ tests/coverage-*.*
 tests/graphify-out/
 tests/Unit/graphify-out/
 # --- Environment & IDE ---
+
+
 # ENVIRONMENT & CONFIGURATION
+
+
+
 /.vagrant
+
 .windsurf/
 .vscode/
 # --- Git leftovers (merge/rebase/editor) ---
 # --- System files ---
+
 # GIT SPECIFIC
+
 # SYSTEM FILES
+
+
+
 .Trashes
 Thumbs.db
+
 # --- Backup / old files ---
+
 # BACKUP FILES
+
+
+
+
 # --- Legacy directories (historic cleanup) ---
 # --- Project-specific (User) ---
 test_users.json
@@ -192,16 +220,36 @@ user_test_data.csv
 # See docs/wiki/rules/module-theme-root-cleanup.md
 # Patterns cover both module root and nested occurrences (docs/**).
 # Laraxot — IDE folders forbidden at module/theme root (see module-theme-root-hygiene)
+
+
+
 # Laraxot — quality tool configs forbidden in module/theme root (use laravel/phpinsights.php, laravel/rector.php)
+
+
 # DEVELOPMENT TOOLS
+
 # DOCUMENTATION CACHE
+
 # OLD DIRECTORIES (LEGACY CLEANUP)
+
 # MODULE SPECIFIC - USER
 # File di configurazione locale
+
 # Cache autenticazione
 # File di test temporanei
+
+
+
 # END OF USER .GITIGNORE
 # 🚫 File specifici del progetto
+
+
+
+
+
+
+
+
 *.tmp
 tools/
 v8-compile-cache-*
@@ -216,29 +264,15 @@ v8-compile-cache-*
 *:Zone.Identifier
 # graphify-out: generated AST/knowledge graph — never commit (no git-lfs; rebuild with graphify update)
 # module-root-hygiene (story module-root-hygiene)
-/.github/skills/
-docs/graphify
-resources/lang
-.merge_file_*
-audit-coverage/
 
 # Tooling locale e config agenti (module-theme-root-hygiene)
-.agents/
-.codex/
-.opencode/
-.qwen/
-.php-cs-fixer.php
 .php-cs-fixer.dist.php
 
-# screenshot di comparazione visiva (artefatti locali)
-docs/project/visual-comparison/
-docs/visual-comparison/
-docs/legacy/
-tests/coverage-*.*
-docs/screenshots/
-# screenshot di comparazione visiva (artefatti locali)
-# Regole portate dal remoto laraxot/dev (sync del 24/11), unite alla base senza perdere nulla
 # graphify lanciato su tests/ scrive tests/graphify-out/: output rigenerabile, mai committare
+docs/screenshots/
+
+# screenshot di comparazione visiva (artefatti locali)
+
 # fila5-guard: mai nel repo di un modulo/tema
 /laravel/
 /tests/coverage/
@@ -246,11 +280,13 @@ docs/screenshots/
 /tests/*coverage*.xml
 docs/archivio/
 docs/**/archivio/
+
 # Niente cartelle di backup/archivio in docs: lo storico e' git (ADR Xot 0041)
 docs/**/_archive/
 docs/**/*backup*/
 docs/**/wiki-archive/
 docs/**/historical/
+
 # No docs archive folders — restore via Git only (Xot ADR 0041)
 docs/_archive/
 docs/archived/

@@ -36,7 +36,7 @@ class GeoService
     public static function getInstance(): self
     {
         if (! self::$_instance instanceof GeoService) {
-            self::$_instance = new self;
+            self::$_instance = new self();
         }
 
         return self::$_instance;
@@ -163,7 +163,7 @@ class GeoService
     /**
      * Undocumented function.
      *
-     * @param  array<mixed>  $polygon
+* @param  array<mixed>  $polygon
      */
     public static function is_in_polygon(float $latitude, float $longitude, array $polygon): bool
     {

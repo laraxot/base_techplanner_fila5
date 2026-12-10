@@ -1,12 +1,14 @@
 ---
-title: "Contratto: LogModelUpdatedAction"
+title: "Contratto — LogModelUpdatedAction"
 type: contract
 module: Activity
 owner: Activity
 status: accepted
+created: 2026-11-24
 updated: 2026-11-26
-action: "Modules\\Activity\\Actions\\LogModelUpdatedAction"
-qmd: "contract LogModelUpdatedAction activity evento updated modello old new changes redazione segreti"
+action: "Modules\Activity\Actions\LogModelUpdatedAction"
+tags: [contract, action, activity, gdpr]
+qmd: "contratto log model updated action activity evento updated modello old new changes redazione segreti"
 related:
   - ../../app/Actions/LogModelUpdatedAction.php
   - ../../tests/Unit/Actions/LogModelUpdatedActionTest.php
@@ -15,11 +17,11 @@ related:
 
 # LogModelUpdatedAction
 
-Registra l'evento `updated` di un modello Eloquent con valori precedenti, nuovi e modificati. Le sorelle `LogModelCreatedAction` e `LogModelDeletedAction` seguono la stessa regola sui segreti.
+Registra l'evento `updated` di un modello Eloquent con valori precedenti, nuovi e modificati. Le sorelle `LogModelCreatedAction` e `LogModelDeletedAction` seguono la stessa regola sui segreti. Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`.
 
 ## Input
 
-- Costruttore: `?Model $model`, `?Model $user`. `execute(?Model $model = null)`: se passato, prevale sul costruttore.
+- Costruttore: `?Model $model`, `?Model $user` (il causer, facoltativo). `execute(?Model $model = null)`: se passato, prevale sul costruttore; senza modello: `InvalidArgumentException`.
 
 ## Output
 
@@ -35,16 +37,16 @@ Registra l'evento `updated` di un modello Eloquent con valori precedenti, nuovi 
 
 ## Effetti collaterali
 
-- Un `INSERT` in `activity_log` tramite `LogActivityAction`. Il modello non viene modificato.
+- Un `INSERT` in `activity_log` tramite `LogActivityAction` (connessione `activity`). Il modello non viene modificato.
 
 ## Errori
 
-- `InvalidArgumentException` (INV-1).
+- `InvalidArgumentException('A model is required')` (INV-2).
 
 ## Non fa
 
 - Non decide quando viene chiamata ne' quali modelli loggare: lo fa chi la invoca (observer, listener).
-- Non toglie altri dati personali oltre ai segreti elencati (email e nome restano); per aggiungerne si estende `RedactModelAttributesAction`.
+- Non toglie altri dati personali oltre ai segreti elencati (email e nome restano); per aggiungerne si estende `RedactModelAttributesAction`, non si filtra qui.
 
 ## Riconciliazione documentale (2026-11-27)
 

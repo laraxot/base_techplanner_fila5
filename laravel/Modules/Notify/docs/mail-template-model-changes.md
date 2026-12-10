@@ -3,7 +3,11 @@ title: "mail template model changes"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "mail template model changes"
 issues: []
 discussions: []
@@ -141,9 +145,15 @@ protected $casts = [
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Modifiche Migrazione](./migration_changes.md)
 - [Regole Migrazioni](./migration_rules.md)
 - [Documentazione Template](./email_templates.md)
+=======
+- [Modifiche Migrazione](./migration-changes-2.md)
+- [Regole Migrazioni](./migration-rules-2.md)
+- [Documentazione Template](./email-templates-2.md)
+>>>>>>> laraxot/dev
 - [Best Practices](./best-practices.md)
 
 ## Note Importanti

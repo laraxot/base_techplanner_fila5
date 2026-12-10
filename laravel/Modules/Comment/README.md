@@ -1,84 +1,61 @@
 ---
-title: "README"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "README"
-issues: []
-discussions: []
+title: "Comment"
+type: module-readme
+status: active
+created: 2026-12-05
+updated: 2026-12-05
+tags: [comments, moderation, notifications, laravel-module]
 ---
 
-# 💬 Comment
+# Comment
 
-[![Stars](https://img.shields.io/github/stars/laraxot/module_comment_fila5?style=plastic&color=yellow)]()
-[![Forks](https://img.shields.io/github/forks/laraxot/module_comment_fila5?style=plastic&color=green)]()
-[![Issues](https://img.shields.io/github/issues/laraxot/module_comment_fila5?style=plastic&color=red)]()
-[![License](https://img.shields.io/github/license/laraxot/module_comment_fila5?style=plastic&color=blue)]()
-[![Last Commit](https://img.shields.io/github/last-commit/laraxot/module_comment_fila5?style=plastic&color=purple)]()
-[![Release](https://img.shields.io/github/v/release/laraxot/module_comment_fila5?style=plastic&color=orange&display_name=release)]()
-[![PHP](https://img.shields.io/badge/PHP-8.4+-777BB4?style=for-the-badge)](https://php.net/)
-[![Filament](https://img.shields.io/badge/Filament-5-ffab00?style=for-the-badge)](https://filamentphp.com/)
-[![Laravel](https://img.shields.io/badge/Laravel-13-red?style=for-the-badge)](https://laravel.com/)
-[![Architecture](https://img.shields.io/badge/Architecture-Modular-purple?style=plastic)]()
-]()
+**Commenti, reazioni e moderazione per applicazioni Laravel**
 
-> **Commenti e recensioni senza configurazione**  
-> Commenti e recensioni con supporto moderazione, notifiche e integrazioni.
+[![PHP](https://img.shields.io/badge/PHP-%5E8.1-777BB4.svg)](https://php.net)
+[![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20.svg)](https://laravel.com)
+[![Livewire](https://img.shields.io/badge/Livewire-4.x-4E56A6.svg)](https://livewire.laravel.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contribuire)
 
-## 🎯 La Visione
+Modulo Laravel per la gestione completa dei commenti: thread contestuali, reazioni, moderazione multi-livello, notifiche opt-in e protezione anti-spam.
 
-Crediamo che il software debba essere **chiaro, modulare e potente**. Ogni modulo è stato pensato per risolvere problemi reali con soluzioni eleganti.
+È un package standalone: l'applicazione ospite decide quali modelli sono commentabili (tramite i contratti `Commentable`/`CanComment`), branding, ruoli e configurazione. Il modulo resta owner della persistenza, delle policy e dell'interfaccia di moderazione.
 
-## Perché esiste questo modulo?
+## Cosa fa
 
-**Commenti e recensioni con supporto moderazione, notifiche e integrazioni.**
+- **Thread di commenti** su qualunque modello che implementi `Commentable`
+- **Reazioni** e **menzioni** agli utenti
+- **Moderazione**: approvazione/rifiuto, azioni in `app/Actions/`, approvazione via URL firmato
+- **Notifiche opt-in** con sottoscrizioni e opt-out (`comment_notification_subscriptions`)
+- **Sanificazione** del testo (`symfony/html-sanitizer`, `spatie/laravel-markdown`)
+- **Interfaccia**: `CommentResource` Filament, widget Livewire, componenti `CommentsComponent`/`CommentComponent`
 
-In un mondo dove la complessità è l'avere, abbiamo scritto codice semplice. Questo modulo non è solo una libreria: è una **promessa di qualità** mantenuta.
+## Documentazione
 
-## 🧘 I Principi Zen (e la nostra filosofia)
+| Risorsa | Link |
+|---|---|
+| Indice della documentazione | [docs/index.md](docs/index.md) |
+| Ingresso del modulo | [docs/README.md](docs/README.md) |
+| Mappa cartelle | [docs/00-index.md](docs/00-index.md) |
+| Decisioni architetturali (ADR) | [docs/adr/](docs/adr/) |
+| Contratti | [docs/contracts/](docs/contracts/) |
+| Changelog | [CHANGELOG.md](CHANGELOG.md) |
+| Leggi del repository | [.github/README.md](.github/README.md) |
 
-1. **Semplicità vince sulla complessità** - Il codice chiaro è più potente di mille righe di commenti.
-2. **Modulare è dare vita** - Ogni pezzo può vivere da solo, ma insieme diventa un universo.
-3. **Documentare è onniscienza** - La mancanza di documentazione è la paura del futuro.
-4. **Testare è fidarsi** - Non fidarsi del proprio codice è fidarsi del caos.
-5. **Rifattorizzare è crescere** - Lentamente, incrementalmente, diventiamo migliori.
+## Sviluppo
 
-## 💎 Le sue Superpoteri
+- Branch di lavoro: `dev` (mai creare branch aggiuntivi)
+- Stack: PHP ^8.1, Laravel 13, Livewire, Filament 5
+- PHPStan con la configurazione dell'applicazione ospite; i test girano nel contesto Laravel host
+- Documentazione in `docs/`: massimo 100 file `.md`, nomi in kebab-case senza date nel filename
 
-- **Architettura modulare** - Separazione netta tra logica di business e presentazione
-- **PHPStan Level 10** - Massima sicurezza tipizzazione
-- **PSR-12** - Codice che parla lo stesso linguaggio del mondo
-- **Filament 5** - Admin panel d'eccellenza
-- **XotBase** - Pattern consolidati che funzionano
+## Contribuire
 
-## 📖 Documentazione
-
-| Lingua | Link |
-|--------|------|
-| 🇮🇹 Presentazione | Questo file (`README.md`) |
-| 🇬🇧 Business card | [docs/readme-en.md](./docs/readme-en.md) |
-| 📚 Wiki tecnica | [./docs/wiki/](./docs/) |
-| 🎯 Esempi | [docs/examples/](./docs/examples/) |
-
-## 🔧 Tecnologie chiave
-
-**Stack principale:** Laravel 13, Livewire, Filament 5
-
-**Keywords:** Comments, Reviews, Moderation
-
-## 🚀 Pronte all'uso
-
-Importa, installa, configura. Il resto ci penseremo noi.
+1. Apri una issue su [GitHub](https://github.com/laraxot/module_comment_fila5/issues) per proporre modifiche
+2. Commit con [Conventional Commits](https://www.conventionalcommits.org/) citando l'issue: `docs(readme): ... (#N)`
+3. I test vengono eseguiti nell'applicazione Laravel ospite
+4. Le decisioni architetturali vanno registrate in `docs/adr/`; i contratti in `docs/contracts/`
 
 ---
 
-title: "README"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "README"
-issues: []
-discussions: []
-**Modulo** `Comment` · **Laraxot** · PHPStan 10 · Filament 5
+**Modulo** `comment` · **Laraxot ecosystem** · MIT

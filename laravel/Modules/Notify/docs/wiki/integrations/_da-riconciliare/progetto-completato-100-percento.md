@@ -354,7 +354,11 @@ Result: {"totals":{"errors":0,"file_errors":0}}
 **[→ ANALISI COMPLETA](./analisi-completa.md)** - Executive Summary del progetto
 
 ### 🗺️ ROADMAP
+<<<<<<< HEAD
 **[→ Master Roadmap Index](./roadmap-master-index.md)** - Indice completo roadmap moduli
+=======
+**[→ Master Roadmap Index](../../../roadmap-master-index.md)** - Indice completo roadmap moduli
+>>>>>>> laraxot/dev
 **[→ Master Roadmap Index](../../../roadmap-master-index.md)** - Indice completo roadmap moduli
 
 ### 📊 TECHNICAL
@@ -574,7 +578,11 @@ php artisan queue:work --queue=high,notifications,default
 ## 🔗 LINK FINALI
 
 - [← Torna all'Indice](./index.md)
+<<<<<<< HEAD
 - [← Master Roadmap](./roadmap-master-index.md)
+=======
+- [← Master Roadmap](../../../roadmap-master-index.md)
+>>>>>>> laraxot/dev
 - [← Master Roadmap](../../../roadmap-master-index.md)
 - [← Analisi Completa](./analisi-completa.md)
 
@@ -938,11 +946,18 @@ Result: {"totals":{"errors":0,"file_errors":0}}
 **[→ ANALISI COMPLETA](./ANALISI-COMPLETA.md)** - Executive Summary del progetto
 
 ### 🗺️ ROADMAP
+<<<<<<< HEAD
 **[→ Master Roadmap Index](./roadmap-master-index.md)** - Indice completo roadmap moduli
+=======
+>>>>>>> laraxot/dev
 **[→ Master Roadmap Index](../../../roadmap-master-index.md)** - Indice completo roadmap moduli
 **[→ ANALISI COMPLETA](../../../analisi-completa-ottobre-data.md)** - Executive Summary del progetto
 
 ### 🗺️ ROADMAP
+<<<<<<< HEAD
+=======
+**[→ Master Roadmap Index](../../../roadmap-master-index.md)** - Indice completo roadmap moduli
+>>>>>>> laraxot/dev
 
 ### 📊 TECHNICAL
 **[→ Session Summary](./phpstan/session-summary.md)** - Dettagli tecnici sessione
@@ -1165,10 +1180,16 @@ php artisan queue:work --queue=high,notifications,default
 ## 🔗 LINK FINALI
 
 - [← Torna all'Indice](./index.md)
+<<<<<<< HEAD
 - [← Master Roadmap](./roadmap-master-index.md)
 - [← Analisi Completa](./ANALISI-COMPLETA-2025-10-01.md)
 - [← Master Roadmap](../../../roadmap-master-index.md)
 - [← Analisi Completa](./ANALISI-COMPLETA.md)
+=======
+- [← Master Roadmap](../../../roadmap-master-index.md)
+- [← Analisi Completa](./ANALISI-COMPLETA.md)
+- [← Master Roadmap](../../../roadmap-master-index.md)
+>>>>>>> laraxot/dev
 - [← Analisi Completa](../../../analisi-completa-ottobre-data.md)
 
 ---

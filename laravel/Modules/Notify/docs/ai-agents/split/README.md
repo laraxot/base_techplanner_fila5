@@ -4,7 +4,11 @@ type: index
 tags: [notify, docs, ai-agents, split]
 module: Notify
 created: 2026-07-20
+<<<<<<< HEAD
 updated: 2026-07-20
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "notify documentazione ai agents split readme ai assistant documentation index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -32,6 +36,7 @@ status: draft
 |-----------|--------------|----|----|
 | BMad Agents | [AGENTS.md](../../../AGENTS.md) | 32 files | [agents/index.md](agents/index.md) + [tasks/index.md](tasks/index.md) |
 | Claude/Laravel Boost | [CLAUDE.md](../../claude.md) | 21 files | [claude/index.md](claude/index.md) |
+<<<<<<< HEAD
 | Gemini | [gemini.md](../../../laravel/gemini.md) | 14 files | [gemini/index.md](gemini/index.md) |
 | BMad Agents | [AGENTS.md](../../../AGENTS.md) | 32 files | [agents/index.md](agents/index.md) + [tasks/index.md](tasks/index.md) |
 | Claude/Laravel Boost | [CLAUDE.md](../../claude.md) | 21 files | [claude/index.md](claude/index.md) |
@@ -44,6 +49,20 @@ status: draft
 | Claude/Laravel Boost | [CLAUDE.md](../../claude.md) | 21 files | [claude/index.md](claude/index.md) |
 | Gemini | [gemini.md](../../../../../gemini.md) | 14 files | [gemini/index.md](gemini/index.md) |
 | Qwen | [qwen.md](../../qwen.md) | 1 file (no split needed) |: |
+=======
+| Gemini | [gemini-2.md](../../wiki/integrations/_da-riconciliare/gemini-2.md) | 14 files | [gemini/index.md](gemini/index.md) |
+| BMad Agents | [AGENTS.md](../../../AGENTS.md) | 32 files | [agents/index.md](agents/index.md) + [tasks/index.md](tasks/index.md) |
+| Claude/Laravel Boost | [CLAUDE.md](../../claude.md) | 21 files | [claude/index.md](claude/index.md) |
+| Gemini | [gemini-2.md](../../wiki/integrations/_da-riconciliare/gemini-2.md) | 14 files | [gemini/index.md](gemini/index.md) |
+| Qwen | [qwen-2.md](../../wiki/integrations/_da-riconciliare/qwen-2.md) | 1 file (no split needed) |: |
+| BMad Agents | [AGENTS.md](../../agents.md) | 32 files | [agents/index.md](agents/index.md) + [tasks/index.md](tasks/index.md) |
+| Claude/Laravel Boost | [CLAUDE.md](../../claude.md) | 21 files | [claude/index.md](claude/index.md) |
+| Gemini | [gemini-2.md](../../wiki/integrations/_da-riconciliare/gemini-2.md) | 14 files | [gemini/index.md](gemini/index.md) |
+| BMad Agents | [AGENTS.md](../../agents.md) | 32 files | [agents/index.md](agents/index.md) + [tasks/index.md](tasks/index.md) |
+| Claude/Laravel Boost | [CLAUDE.md](../../claude.md) | 21 files | [claude/index.md](claude/index.md) |
+| Gemini | [gemini-2.md](../../wiki/integrations/_da-riconciliare/gemini-2.md) | 14 files | [gemini/index.md](gemini/index.md) |
+| Qwen | [qwen-2.md](../../qwen.md) | 1 file (no split needed) |: |
+>>>>>>> laraxot/dev
 
 **Total**: 68 split files across 4 assistants
 
@@ -86,7 +105,11 @@ status: draft
 │   ├── foundation-rules.md
 │   ├── ... (11 more)
 └── qwen/                       ← Qwen rules (no split needed)
+<<<<<<< HEAD
     └── (referenced from ../../../qwen.md)
+=======
+    └── (referenced from ../../wiki/integrations/_da-riconciliare/qwen-2.md)
+>>>>>>> laraxot/dev
 ```
 
 ---
@@ -96,7 +119,11 @@ status: draft
 The original files were very large:
 - **AGENTS.md**: 5,349 lines → 32 focused files
 - **CLAUDE.md**: 833 lines → 21 focused files
+<<<<<<< HEAD
 - **gemini.md**: 581 lines → 14 focused files
+=======
+- **gemini-2.md**: 581 lines → 14 focused files
+>>>>>>> laraxot/dev
 
 Splitting improves:
 - **Readability**: Each file focuses on one topic
@@ -111,7 +138,10 @@ Splitting improves:
 ### Bidirectional Links
 Every split file contains links back to:
 - Its section index (e.g., `agents/index.md`)
+<<<<<<< HEAD
 - Its section index (e.g., `agents/index.md`)
+=======
+>>>>>>> laraxot/dev
 - The master index (`index.md`)
 - The original source file
 
@@ -142,8 +172,13 @@ Every split file contains links back to:
 ### Changelog
 | Date | Change | Author |
 |------|--------|--------|
+<<<<<<< HEAD
 | 2026-04-11 | Initial split of AGENTS.md, CLAUDE.md, gemini.md | Qwen |
 | 2026-04-11 | Initial split of AGENTS.md, CLAUDE.md, gemini.md | Qwen |
+=======
+| 2026-04-11 | Initial split of AGENTS.md, CLAUDE.md, gemini-2.md | Qwen |
+| 2026-04-11 | Initial split of AGENTS.md, CLAUDE.md, gemini-2.md | Qwen |
+>>>>>>> laraxot/dev
 
 ---
 

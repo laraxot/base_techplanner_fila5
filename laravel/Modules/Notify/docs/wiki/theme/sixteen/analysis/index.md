@@ -1,4 +1,5 @@
 ---
+<<<<<<< HEAD
 title: "Theme Sixteen Analysis Index"
 type: index
 tags: [notify, docs, theme, sixteen, analysis]
@@ -39,3 +40,18 @@ related:
 
 *Last Updated: 2026-04-07*
 *Category: theme-analysis*
+=======
+title: "index.md (alias)"
+status: superseded
+superseded_by: "../../../../theme/sixteen/analysis/index.md"
+type: alias
+updated: 2026-11-25
+qmd: "index.md alias superseded consolidate"
+---
+
+# Alias (superseded)
+
+Canonico: [`../../../../theme/sixteen/analysis/index.md`](../../../../theme/sixteen/analysis/index.md).
+
+Questo path resta solo per link storici; non aggiungere contenuto qui.
+>>>>>>> laraxot/dev

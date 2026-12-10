@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Modules\Lang\Actions\TransArrayAction;
+use Modules\Xot\Actions\Export\GetEffectiveTableFiltersAction;
 use Modules\Xot\Actions\GetTransKeyAction;
 use OpenSpout\Common\Entity\Cell;
 use OpenSpout\Common\Entity\Row;
@@ -142,9 +143,15 @@ abstract class XotBaseExporter extends Exporter
             return [];
         }
 
+        // SSoT filtri export (applied + deferred + query anni) — ADR Xot 0043 / 0042.
+        $filters = app(GetEffectiveTableFiltersAction::class)->execute(
+            $livewire,
+            $livewire->getFilteredSortedTableQuery(),
+        );
+
         return static::resolveColumns(
             $livewire->getResource(),
-            $livewire->tableFilters ?? [],
+            $filters,
             $livewire::class,
         );
     }

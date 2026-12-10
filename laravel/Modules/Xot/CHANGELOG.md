@@ -171,4 +171,3 @@ e questo progetto aderisce a [Semantic Versioning](https://semver.org/spec/v2.0.
 **Format:** [Keep a Changelog](https://keepachangelog.com/)
 **Versioning:** [Semantic Versioning](https://semver.org/)
 
----

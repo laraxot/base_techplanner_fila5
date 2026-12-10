@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 ?>
 <x-filament::page>
-    @if(count($data))
+    @if(count($themes))
     <div class="grid grid-cols-3 gap-3">
-        @foreach ($data as $theme)
+        @foreach ($themes as $theme)
         <div>
             <div>
                 {{ $theme['info']['name'] }}

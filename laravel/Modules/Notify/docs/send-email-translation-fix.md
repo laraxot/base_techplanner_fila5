@@ -3,7 +3,11 @@ title: "send email translation fix"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "send email translation fix"
 issues: []
 discussions: []
@@ -136,6 +140,7 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Documentazione Root](../../docs/translation_standards_links.md)
 - [Regole Helper Text](../../docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
@@ -144,6 +149,16 @@ Ogni campo ora ha la struttura espansa completa:
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)
 - [Documentazione Root](../project_docs/translation_standards_links.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
+=======
+- [Documentazione Root](../../docs/translation-standards-links-2.md)
+- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../Lang/docs/translation-standards-links-2.md)
+- [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
+- [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
+- [Documentazione Root](../../Lang/docs/translation-standards-links-2.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../Lang/docs/translation-standards-links-2.md)
+>>>>>>> laraxot/dev
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 

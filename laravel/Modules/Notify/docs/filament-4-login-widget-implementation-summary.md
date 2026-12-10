@@ -3,6 +3,10 @@ title: "🎯 Riepilogo Implementazione Login Widget Filament 4"
 type: concept
 tags: [filament, login, widget, implementation]
 created: 2026-07-14
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-07-14
 qmd: "filament-4-login-widget-implementation-summary 🎯 riepilogo implementazione login widget filament 4"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
@@ -15,6 +19,14 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -234,7 +246,11 @@ TextInput::make('email') // Label da user::fields.email.label
 ### Interna
 - [Filament 4 Login Widget Implementation](../laravel/Themes/Sixteen/docs/filament-4-login-widget-implementation.md)
 - [Filament 4 Widget Rendering Guide](../laravel/Modules/User/docs/filament-4-widget-rendering-guide.md)
+<<<<<<< HEAD
 - [Auth Widget Rules](../laravel/Modules/User/docs/auth_widget_rules.md)
+=======
+- [Auth Widget Rules](../laravel/Modules/User/docs/auth-widget-rules-2.md)
+>>>>>>> laraxot/dev
 - [Laraxot Architecture Rules](../laravel/Modules/Xot/docs/laraxot-architecture-rules.md)
 
 ### Esterna

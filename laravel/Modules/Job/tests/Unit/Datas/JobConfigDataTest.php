@@ -46,7 +46,7 @@ test('the worker command is byte for byte the old one until someone saves', func
     FakeTenantJobConfig::bind([]);
 
     expect(app(BuildQueueWorkerCommandAction::class)->execute())
-        ->toBe(' /usr/local/bin/php '.base_path().'/artisan queue:work --timeout=60 --sleep=5 --tries=3 > /dev/null & echo $!');
+        ->toBe(' '.escapeshellarg(PHP_BINARY).' '.escapeshellarg(base_path().'/artisan').' queue:work --timeout=60 --sleep=5 --tries=3 > /dev/null & echo $!');
 })->group('JOB-WORKER-CMD-INV-1');
 
 test('the worker command carries the saved flags', function (): void {

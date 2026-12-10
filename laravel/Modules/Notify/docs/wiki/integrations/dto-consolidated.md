@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # dto — Consolidated Documentation
@@ -46,10 +50,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -221,7 +232,11 @@ Prima di creare un nuovo DTO, verificare che:
 
 ## dto-structure-conventions
 
+<<<<<<< HEAD
 *Consolidated from: `dto-structure-conventions.md`*
+=======
+*Consolidated from: `dto-structure-conventions-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
@@ -404,10 +419,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -532,7 +554,11 @@ related:
 
 ## dto-structure-rules
 
+<<<<<<< HEAD
 *Consolidated from: `dto-structure-rules.md`*
+=======
+*Consolidated from: `dto-structure-rules-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Directory e Namespace
@@ -790,10 +816,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -985,7 +1018,11 @@ Basandoci sull'analisi percentuale:
 
 ## dto-vs-factory-analysis
 
+<<<<<<< HEAD
 *Consolidated from: `dto-vs-factory-analysis.md`*
+=======
+*Consolidated from: `dto-vs-factory-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 Questo documento analizza in dettaglio i vantaggi e gli svantaggi di posizionare la logica di selezione del driver SMS all'interno del DTO `SmsData`, confrontando questo approccio con il pattern Factory implementato e con l'approccio originale (nel canale).
@@ -1363,7 +1400,11 @@ Basandoci sull'analisi percentuale:
 
 ## dto_structure_conventions
 
+<<<<<<< HEAD
 *Consolidated from: `dto_structure_conventions.md`*
+=======
+*Consolidated from: `dto-structure-conventions-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
@@ -1532,7 +1573,11 @@ Prima di creare un nuovo DTO, verificare che:
 
 ## dto_structure_rules
 
+<<<<<<< HEAD
 *Consolidated from: `dto_structure_rules.md`*
+=======
+*Consolidated from: `dto-structure-rules-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Directory e Namespace
@@ -1654,7 +1699,11 @@ Prima di creare un nuovo DTO, verificare che:
 
 ## dto_vs_factory_analysis
 
+<<<<<<< HEAD
 *Consolidated from: `dto_vs_factory_analysis.md`*
+=======
+*Consolidated from: `dto-vs-factory-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 Questo documento analizza in dettaglio i vantaggi e gli svantaggi di posizionare la logica di selezione del driver SMS all'interno del DTO `SmsData`, confrontando questo approccio con il pattern Factory implementato e con l'approccio originale (nel canale).

@@ -74,8 +74,25 @@ Misurato il 2026-11-26:
 
 La decisione resta valida; lo stato reale è debito: le cartelle fuori da Xot appartengono a moduli altrui e non si toccano da qui, e per quelle tracciate serve prima la mappa dei link che le citano.
 
+## Aggiornamento 2026-11-30: perimetro esteso ai root di modulo e tema
+
+Ordine dell'utente: «cartelle di archivio tipo "archive" vanno eliminate». Il divieto vale **anche fuori da `docs/`**: il consolidamento docs (#63, tetto ≤100 `.md`) aveva creato `<modulo>/archive/docs-legacy/` e `<tema>/archive/docs-legacy/`, che il test non vedeva perche' controllava solo i percorsi sotto `docs/`.
+
+Fatto il 2026-11-30:
+
+- Eliminate **19 cartelle di primo livello** (`Modules/{Blog,Cms,Comment,Fixcity,Geo,Lang,Notify,User,Xot}/archive`, `Themes/{Barthelemy,Civic,Sixteen,TwentyOne}/archive` e le sei sotto `docs/`), 26 contando le annidate: circa 220 MB (152 MB solo `Themes/Sixteen/archive`, di cui 1556 JSON di `graphify-out`, output rigenerabile).
+- Ripristino: la storia di ciascun repo annidato (`git show <revisione>:<percorso>`). `Themes/Barthelemy` non ha repo proprio: la storia e' nella radice.
+- Verificato prima di cancellare: i `.md` presenti solo su disco (ignorati) esistono tutti nella storia git, **tranne 52 file di `Notify/archive`** (stories, manuali, phpstan). Salvati fuori dal progetto in `~/notify-archive-orphans-not-in-git.tar.gz` (2,6 MB); si possono eliminare quando si vuole.
+- `NoDocsArchiveFoldersTest` controlla ora anche `Modules/<M>/<nome>` e `Themes/<T>/<nome>` per i nomi vietati.
+
+Debito lasciato (misurato dopo la cancellazione):
+
+- **2496 link `.md` morti in 142 documenti vivi** verso le cartelle eliminate (User 1512, Xot 482, TwentyOne 147, Civic 68, Fixcity 58, Geo 58, Cms 46, UI 25). Riparabili in modo meccanico (togliere il link e tenere il testo), da fare con la mappa dei link e senza toccare file in modifica altrui.
+- **670 `@see`/`@contract` nel codice** puntano a documenti che non esistono dove dichiarato; **540** esistevano solo nell'archivio (Lang, Cms, Notify le piu' colpite). Erano gia' rotti dal consolidamento #63; ora il testo e' solo nella storia git. Da decidere: ripristinare i documenti referenziati in `docs/` (spingendo oltre il tetto ≤100) o riscrivere i riferimenti.
+- Resta un'unica cartella vietata: `Geo/docs/amministrazione/backup/` (guida «Backup il progetto»). E' documentazione di una funzione, non un archivio, ma il nome `backup` e' nell'elenco: serve rinominarla (4 documenti la citano) o restringere l'elenco.
+
 ## Conferma
 
-- Da `laravel/`: `find Modules Themes -type d \( -name archivio -o -name archive -o -name _archive -o -name archived -o -name historical -o -name backup -o -name backups \) -path '*/docs/*'` deve restare vuoto (oggi: 15 risultati, vedi «Stato attuale»).
+- Da `laravel/`: `find Modules Themes -type d \( -name archivio -o -name archive -o -name _archive -o -name archived -o -name historical -o -name backup -o -name backups \) -path '*/docs/*'` deve restare vuoto (oggi: 15 risultati, vedi «Stato attuale»; al 2026-11-30 resta solo `Geo/docs/amministrazione/backup`).
 - Il `.gitignore` del modulo contiene il blocco di ignore: `grep -n "ADR Xot 0041" Modules/Xot/.gitignore` trova la riga 227 (presente il 2026-11-26).
-- Nessun test automatico verifica l'assenza delle cartelle; proposta: un test source-level in `Modules/Xot/tests/Unit/Docs/` che esegua il `find` sopra con una allowlist per le cartelle tracciate da migrare.
+- `Modules/Xot/tests/Unit/Docs/NoDocsArchiveFoldersTest.php` esegue il controllo (sotto `docs/` e, dal 2026-11-30, anche nei root di modulo e tema) e verifica le voci del `.gitignore` di Xot. Oggi e' rosso per la sola `Geo/docs/amministrazione/backup`.

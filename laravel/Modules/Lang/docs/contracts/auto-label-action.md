@@ -4,8 +4,17 @@ type: contract
 action: "Modules\\Lang\\Actions\\Filament\\AutoLabelAction"
 module: Lang
 status: accepted
-updated: 2026-11-26
+tags: [contract, action, filament, translations, labels]
+created: 2026-11-24
+updated: 2026-12-03
 qmd: "AutoLabelAction etichetta automatica Filament componente chiave traduzione chiamante stack debug_backtrace label helperText icon LANG-AUTOLABEL"
+related:
+  - ../adr/0004-filament-labels-from-module-translation-files.md
+  - ../adr/0003-filament-labels-are-autoconfigured-by-lang-provider.md
+  - ../adr/0004-filament-labels-from-module-translation-files.md
+  - ../../app/Actions/Filament/AutoLabelAction.php
+  - ../../app/Providers/LangServiceProvider.php
+  - ../../tests/Feature/AutoLabelActionContractTest.php
 ---
 
 # AutoLabelAction
@@ -42,7 +51,7 @@ un oggetto o una classe `Modules\…` concreta diversa dal componente (`:76-97`)
 | LANG-AUTOLABEL-INV-2 | Una chiave mancante si chiede di salvarla (`SaveTransAction::execute`) solo per `label` (`:216`): mai per placeholder, testo d'aiuto, descrizione; e quei testi restano vuoti. Se cade, nei campi compare il nome del campo come testo d'aiuto. | `LANG-AUTOLABEL-INV-2` |
 | LANG-AUTOLABEL-INV-3 | Un testo ausiliario (placeholder, helperText, …) uguale al nome del campo non si applica (`:219-221`). | `LANG-AUTOLABEL-INV-3` |
 | LANG-AUTOLABEL-INV-4 | Una sezione senza titolo usa il segmento `empty` ma salva il valore vuoto, mai la parola «empty» (`:176-184`). Se cade, la sezione mostra «empty» come intestazione. | — (non dimostrato) |
-| LANG-AUTOLABEL-INV-5 | Un'azione la cui traduzione è uguale al nome (`edit`, `delete`) tiene l'etichetta già tradotta di Filament (`:224-226`). | — (non dimostrato) |
+| LANG-AUTOLABEL-INV-5 | Un'etichetta uguale al nome del componente (`executed_price`, `edit`) non si applica: resta quella di Filament; vale per tutti i tipi tranne `icon` (che per le azioni resta compreso). Se cade, nei form compaiono nomi di colonna (module_trade_fila5#36). | `LANG-AUTOLABEL-INV-5` |
 | LANG-AUTOLABEL-INV-6 | Una traduzione che è un array, non una stringa, produce l'etichetta `FIX:<chiave>`, visibile, invece di un errore (`:227-231`). | — (non dimostrato) |
 
 ## Effetti collaterali
@@ -76,7 +85,7 @@ In ordine:
 
 - La chiave dipende dalla posizione nello stack: spostare un form in un'altra classe, o cambiare lo scarto `2` di
   `findCallerFrame()` (`:74`), riscrive le chiavi e quindi i file di lingua su disco.
-- INV-4, INV-5 e INV-6 non hanno un test che le provi: i test esistenti che esercitano quei rami
+- INV-4 e INV-6 non hanno un test che le provi: i test esistenti che esercitano quei rami
   (`tests/Unit/LangFinalGapsTest.php:321`, `LangCoverageGapsTest.php:359`, `LangHundredPercentCoverageTest.php:438`) asseriscono solo
   che `execute()` restituisca lo stesso oggetto componente, cosa che vale in ogni ramo.
 

@@ -42,7 +42,10 @@ class SendPushNotification extends XotBasePage
     // protected static ?string $navigationIcon = 'heroicon-o-envelope';
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
 
+<<<<<<< HEAD
     protected string $view = 'notify::filament.pages.send-push-notification';
+=======
+>>>>>>> laraxot/dev
 
     protected static ?string $cluster = Test::class;
 
@@ -197,6 +200,10 @@ class SendPushNotification extends XotBasePage
             ->send();
     }
 
+<<<<<<< HEAD
+=======
+    /** @return array<int|string, string|Schema> */
+>>>>>>> laraxot/dev
     protected function getForms(): array
     {
         return [

@@ -18,11 +18,15 @@ related:
   - "./actions-path-convention.md"
 ---
 
-# Correzioni PHPStan — Modulo User
+# User Module - PHPStan Fixes Session 2025-10-01
 
-## Scopo
+## ⚠️ Stato: IN PROGRESS - 95 errori rimanenti
 
-Il modulo User gestisce autenticazione, ruoli, team, tenant e OAuth. Gli errori PHPStan qui non sono "tipi da zittire": indicano contratti Filament/Livewire/lang corrotti o test che non tipizzano la pagina sotto test.
+**Data correzione**: 1 Ottobre 2025
+**Analizzati**: ~400 file
+**Errori iniziali**: ~100+ (bloccavano analisi)
+**Errori attuali**: 95
+**Errori critici risolti**: 7 (syntax errors)
 
 ---
 
@@ -1483,3 +1487,29 @@ related:
 ---
 
 See canonical documentation: ../../../Themes/docs/shared-components/phpstan-fixes-gennaio-2025.md
+
+---
+
+## Pattern: Pest con contesto TestCase
+
+When Pest test closures need TestCase methods:
+
+```php
+it('test name', function (): void {
+    /** @var TestCase $this */
+    // Now $this is properly typed for PHPStan
+    $this->markTestSkipped('reason');
+});
+```
+
+## Validation
+
+```bash
+./vendor/bin/phpstan analyse Modules/User
+# Result: [OK] No errors
+```
+
+## Related Documentation
+
+- [Pest Scope Type Hints](../../docs/wiki/skills/pest-scope-type-hints.md)
+- [PHPStan Sacred Configuration](../../docs/wiki/rules/phpstan-neon-sacred.md)

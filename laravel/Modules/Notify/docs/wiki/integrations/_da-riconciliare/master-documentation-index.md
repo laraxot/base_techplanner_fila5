@@ -41,17 +41,28 @@ status: draft
 
 ### Per Sviluppatori
 - [Architecture Overview](./architecture/README.md)
+<<<<<<< HEAD
 - [Getting Started](./GETTING_STARTED.md)
+=======
+>>>>>>> laraxot/dev
 - [Getting Started](../../../GETTING_STARTED.md)
 3. [Multi-Agent Collaboration](../../../multi-agent-collaboration.md) - Come lavorare con AI agents
 
 ### Per Sviluppatori
 - [Architecture Overview](./architecture/README.md)
+<<<<<<< HEAD
+=======
+- [Getting Started](../../../GETTING_STARTED.md)
+>>>>>>> laraxot/dev
 - [Coding Standards](./conventions/README.md)
 
 ### Per AI Agents
 - [Project Context](./project/project.md)
+<<<<<<< HEAD
 - [Agent Coordination](./multi-agent-collaboration.md)
+=======
+- [Agent Coordination](../../../multi-agent-collaboration.md)
+>>>>>>> laraxot/dev
 - [Agent Coordination](../../../multi-agent-collaboration.md)
 - [OpenViking Context](../bashscripts/ai/openviking.md)
 
@@ -78,7 +89,11 @@ status: draft
 - [Naming Conventions](./conventions/naming.md)
 
 ### 🤖 AI Tools
+<<<<<<< HEAD
 - [Multi-Agent Guide](./multi-agent-collaboration.md)
+=======
+- [Multi-Agent Guide](../../../multi-agent-collaboration.md)
+>>>>>>> laraxot/dev
 - [Multi-Agent Guide](../../../multi-agent-collaboration.md)
 - [BMAD Framework](./bmad/README.md)
 - [GSD Workflow](./gsd/README.md)
@@ -87,7 +102,11 @@ status: draft
 
 ### 📊 Reports
 - [Status Reports](./reports/README.md)
+<<<<<<< HEAD
 - [Quality Reports](./reports/quality.md)
+=======
+- [Quality Reports](../../../roadmap/quality.md)
+>>>>>>> laraxot/dev
 - [Quality Reports](../../../roadmap/quality.md)
 - [Performance Reports](./reports/performance.md)
 

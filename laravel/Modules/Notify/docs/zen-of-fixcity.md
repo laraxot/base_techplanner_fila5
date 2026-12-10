@@ -3,7 +3,11 @@ title: "🧘 Zen of FixCity - Complete Philosophy"
 type: concept
 tags: [zen, fixcity]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "zen-of-fixcity 🧘 zen of fixcity - complete philosophy"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
@@ -230,7 +234,11 @@ new class extends Component {
 **Struttura**:
 ```
 docs/                              # Root (SSOT)
+<<<<<<< HEAD
 ├── MASTER_documentation-index.md
+=======
+├── master-documentation-index-2.md
+>>>>>>> laraxot/dev
 ├── zen-of-documentation.md
 ├── architecture/
 ├── guides/

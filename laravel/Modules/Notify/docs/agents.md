@@ -3,7 +3,11 @@ title: "agents"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "agents"
 issues: []
 discussions: []
@@ -11,7 +15,11 @@ discussions: []
 
 # Project Agents (Modular)
 
+<<<<<<< HEAD
 This file provides guidance and memory for Codex CLI. The content has been split into modular files for better efficiency.
+=======
+Questo file fornisce guida e memoria per le sessioni di Codex CLI. I contenuti sono stati suddivisi in file modulari per maggiore efficienza.
+>>>>>>> laraxot/dev
 
 ## Overview & Directory
 
@@ -74,6 +82,7 @@ docs/
 
 ---
 
+<<<<<<< HEAD
 title: "agents"
 type: note
 tags: [documentation]
@@ -82,6 +91,8 @@ updated: 2026-09-26
 qmd: "agents"
 issues: []
 discussions: []
+=======
+>>>>>>> laraxot/dev
 ## Reusable Tasks
 
 - [Task: validate-next-story](./.agents/docs/main-rules/task-validate-next-story.md)
@@ -101,7 +112,10 @@ discussions: []
 
 *Ultimo aggiornamento: Aprile 2026*
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> laraxot/dev
 <claude-mem-context>
 # Memory Context
 
@@ -114,6 +128,7 @@ No previous sessions found.
 ---
 
 <!-- Merged from AGENTS.md, which collided with this file on case-insensitive filesystems. -->
+<<<<<<< HEAD
 
 # Project Agents (Modular)
 
@@ -207,3 +222,5 @@ docs/
 
 No previous sessions found.
 </claude-mem-context>
+=======
+>>>>>>> laraxot/dev

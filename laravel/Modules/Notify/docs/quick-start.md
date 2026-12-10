@@ -466,7 +466,11 @@ Ogni modulo ha la sua documentazione in `Modules/ModuleName/docs/`:
 - **README.md**: Panoramica modulo
 - **ROADMAP_2025.md**: Roadmap dettagliata
 - **structure.md**: Struttura file
+<<<<<<< HEAD
 - **technical.md**: Dettagli tecnici
+=======
+- **technical-2.md**: Dettagli tecnici
+>>>>>>> laraxot/dev
 
 **Esempio**: [Fixcity Module Docs](./laravel/Modules/Fixcity/docs/)
 
@@ -516,7 +520,10 @@ Ogni modulo ha la sua documentazione in `Modules/ModuleName/docs/`:
 
 ### Regole Progetto
 - **[Laraxot Rules](./.windsurf/rules/user_15338591596331277449.md)**
+<<<<<<< HEAD
 - **[Code Quality](./.windsurf/rules/code-quality.md)**
+=======
+>>>>>>> laraxot/dev
 - **[Code Quality](ai-agents/code-quality.md)**
 - **[Code Quality](./ai-agents/code-quality.md)**
 - **[Project Rules](./.windsurf/rules/project-rules.md)**

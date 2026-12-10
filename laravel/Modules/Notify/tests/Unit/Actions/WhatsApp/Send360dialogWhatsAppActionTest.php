@@ -59,7 +59,11 @@ describe('Send360dialogWhatsAppAction', function () {
         $content = TestCase::notifyReflectionSource(new \ReflectionClass(Send360dialogWhatsAppAction::class));
 
         Assert::assertStringContainsString('declare(strict_types=1)', $content);
+<<<<<<< HEAD
         Assert::assertStringContainsString('use Modules\\Notify\\Contracts\\WhatsAppProviderActionInterface;', $content);
+=======
+        Assert::assertStringContainsString('use Modules\\Notify\\Contracts\\WhatsAppProviderActionContract;', $content);
+>>>>>>> laraxot/dev
         Assert::assertStringContainsString('use Modules\\Notify\\Datas\\WhatsAppData;', $content);
         Assert::assertStringContainsString('use Spatie\\QueueableAction\\QueueableAction;', $content);
         Assert::assertStringContainsString('use Modules\\Xot\\Actions\\Cast\\SafeIntCastAction;', $content);

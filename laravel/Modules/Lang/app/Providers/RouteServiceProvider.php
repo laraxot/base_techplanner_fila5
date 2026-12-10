@@ -86,6 +86,7 @@ class RouteServiceProvider extends XotBaseRouteServiceProvider
         // produzione e fa smettere al codice di dire una cosa falsa
         // (base_quaeris_fila5#234).
         $segment = request()->segment(1);
+
         if (\is_string($segment) && \in_array($segment, $langs, true)) {
             app()->setLocale($segment);
         }

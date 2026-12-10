@@ -4,7 +4,7 @@ type: user-manual
 status: active
 module: Xot
 screenshots: assets/*.webp (catturati 2026-11-25 dall'istanza di prova isolata, DB senza dati)
-updated: 2026-11-25
+updated: 2026-12-01
 qmd: "manuale utente xot pannello admin"
 ---
 
@@ -188,3 +188,23 @@ host, porta, cifratura, utente, password, mittente). Il salvataggio chiama
   `app/Filament/Resources/{ModuleResource,LogResource,CacheResource,CacheLockResource,SessionResource}/Tables/*.php`,
   `User/app/Models/Traits/HasModules.php`, `lang/it/{health,setting,sessions,cache_locks}.php`.
 - Route: `php artisan route:list --path=xot/admin` (prefisso `filament.xot::admin.*`).
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/Xot/app/Filament/Pages/MainDashboard.php
+@see laravel/Modules/Xot/app/Filament/Pages/HealthPage.php
+@see laravel/Modules/Xot/app/Filament/Pages/SettingPage.php
+@see laravel/Modules/Xot/app/Filament/Pages/EnvPage.php
+@see laravel/Modules/Xot/app/Filament/Pages/ArtisanCommandsManager.php
+@see laravel/Modules/Xot/app/Filament/Widgets/EnvWidget.php
+@see laravel/Modules/Xot/app/Filament/Resources/ModuleResource
+@see laravel/Modules/Xot/app/Filament/Resources/LogResource
+@see laravel/Modules/Xot/app/Filament/Resources/CacheResource
+@see laravel/Modules/Xot/app/Filament/Resources/CacheLockResource
+@see laravel/Modules/Xot/app/Filament/Resources/SessionResource
+@see laravel/Modules/Xot/lang/it/health.php
+@see laravel/Modules/Xot/lang/it/setting.php
+@see laravel/Modules/Xot/lang/it/sessions.php
+@see laravel/Modules/Xot/lang/it/cache_locks.php
+@see laravel/Modules/User/app/Models/Traits/HasModules.php
+@see laravel/Modules/Xot/docs/manuals/screenshots.json

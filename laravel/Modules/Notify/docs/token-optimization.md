@@ -3,7 +3,11 @@ title: "token optimization"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "token optimization"
 issues: []
 discussions: []
@@ -68,14 +72,22 @@ discussions: []
 |------|-------|--------------------|
 | `segnalazione-parity.css` | ~3900 | `Grep pattern` → `Read offset+limit` |
 | `app.css` | ~700 | `Grep pattern` se basta |
+<<<<<<< HEAD
 | `laravel/CLAUDE.md` | ~825 | Già in contesto automaticamente |
+=======
+| `laravel/Modules/Geo/docs/root-md-files/claude.md` | ~825 | Già in contesto automaticamente |
+>>>>>>> laraxot/dev
 | `sprint-status.yaml` | ~170 | `Read offset+limit` per epic specifico |
 
 ## Strategia CLAUDE.md/qwen.md ottimale
 
 Mantenere ≤ 2,000 token (≈ 1,500 parole). Il file root `CLAUDE.md` attuale è ~200 parole: dentro il limite.
 
+<<<<<<< HEAD
 `laravel/CLAUDE.md` è ~10,000 token ma è auto-generato da Laravel Boost — non modificabile.
+=======
+`laravel/Modules/Geo/docs/root-md-files/claude.md` è ~10,000 token ma è auto-generato da Laravel Boost — non modificabile.
+>>>>>>> laraxot/dev
 
 ## Fonti
 

@@ -58,8 +58,13 @@ return [
         'success' => 'SMS inviato con successo',
         'error' => 'Si è verificato un errore durante l\'invio dell\'SMS',
     ],
+<<<<<<< HEAD
     'label' => 'Sms',
     'plural_label' => 'Sms (Plurale)',
+=======
+    'label' => 'SMS',
+    'plural_label' => 'SMS',
+>>>>>>> laraxot/dev
     'form' => [
         'to' => [
             'label' => 'Destinatario',

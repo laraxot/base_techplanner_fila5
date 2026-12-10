@@ -5,6 +5,7 @@ title: "CHANGELOG-docs-update-2025-10-01"
 type: concept
 tags: [deprecated]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
 qmd: "changelog-docs-update-2025-10-01 deprecated"
 status: deprecated
@@ -15,6 +16,18 @@ related:
   - "./CHANGELOG-docs-update.md"
   - "./changelog-docs-update-1.md"
   - "./code-quality-improvements.md"
+=======
+updated: 2026-11-23
+qmd: "changelog-docs-update-2025-10-01 deprecated"
+status: deprecated
+related:
+  - "./agid-analysis-implementation-4.md"
+  - "./agid-analysis-implementation-1.md"
+  - "./agid-analysis-implementation.md"
+  - "./changelog-docs-update-3.md"
+  - "./changelog-docs-update-1.md"
+  - "./code-quality-improvements-4.md"
+>>>>>>> laraxot/dev
   - "./code-quality-improvements-1.md"
   - "./code-quality-improvements.md"
 ---

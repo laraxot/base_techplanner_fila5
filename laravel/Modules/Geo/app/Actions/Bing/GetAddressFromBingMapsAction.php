@@ -45,6 +45,7 @@ class GetAddressFromBingMapsAction
     }
 
     /**
+    /**
      * Get the Bing Maps API key from configuration.
      *
      *

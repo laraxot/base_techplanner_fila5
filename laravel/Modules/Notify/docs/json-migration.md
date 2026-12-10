@@ -3,7 +3,11 @@ title: "json migration"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "json migration"
 issues: []
 discussions: []
@@ -155,10 +159,17 @@ if ($validRecords !== $totalRecords) {
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Documentazione Migrazioni](./migration-rules.md)
 - [Documentazione Migrazioni](./migration-rules.md)
 - [Best Practices JSON](./json_best_practices.md)
 - [Gestione Errori](./error_handling.md)
+=======
+- [Documentazione Migrazioni](./migration-rules-2.md)
+- [Documentazione Migrazioni](./migration-rules.md)
+- [Best Practices JSON](./json-best-practices-2.md)
+- [Gestione Errori](../../User/docs/error-handling-2.md)
+>>>>>>> laraxot/dev
 
 ## Note Importanti
 

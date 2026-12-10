@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # 🐄 SUPER MUCCA - Analisi Completa Documentazione
@@ -154,7 +158,11 @@ touch laravel/Modules/Seo/docs/README.md
 
 1. README.md (56 occorrenze)
 2. structure.md (34 occorrenze)
+<<<<<<< HEAD
 3. links.md (32 occorrenze)
+=======
+3. links-2.md (32 occorrenze)
+>>>>>>> laraxot/dev
 4. roadmap.md (31 occorrenze)
 5. best-practices.md (24 occorrenze)
 6. filament.md (22 occorrenze)

@@ -23,8 +23,12 @@ use Modules\User\Filament\Pages\MyProfilePage;
 use Modules\Xot\Actions\Filament\GetModulesNavigationItems;
 use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
+use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
+use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
+use Modules\Xot\Filament\Pages\Auth\PanelLogin;
 use Modules\Xot\Filament\Pages\MainDashboard;
+use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 
 abstract class XotBaseMainPanelProvider extends PanelProvider
@@ -42,8 +46,8 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
             : false;
 
         if (! $hasCms) {
-            // $panel->login(Login::class);
-            $panel->login();
+            // Stesso login dei pannelli modulo: segna la sessione dopo il codice MFA (ADR Xot 0049).
+            $panel->login(PanelLogin::class);
         }
 
         $panel = $panel
@@ -53,6 +57,11 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
             ->sidebarFullyCollapsibleOnDesktop()
             ->spa()
             ->profile(null, true);
+
+        // Stessa modalita' MFA del dominio dei pannelli modulo: qui c'e' il profilo, da cui la si attiva se facoltativa.
+        // @see Modules/Xot/docs/bmad/stories/0183-mfa-facoltativa-personale2022.story.md
+        $panel = app(ApplyMultiFactorAuthenticationToPanelAction::class)
+            ->execute($panel, XotData::make()->multi_factor_authentication);
 
         $panel = app(ApplyMetatagToPanelAction::class)->execute(panel: $panel);
 
@@ -107,6 +116,8 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
             // Lingua preferita dell'utente (users.lang): persistente, vale anche per le richieste Livewire.
             ->authMiddleware([
                 SetPanelLocaleFromUserMiddleware::class,
+                // Chi ha l'MFA attiva entra solo dopo il codice, da qualunque login arrivi (ADR Xot 0049).
+                EnsureMultiFactorChallengePassedMiddleware::class,
             ], isPersistent: true)
             // Fix "This page has expired" (Livewire) sulla pagina di login del
             // panel admin principale: vedi spiegazione e riproduzione in

@@ -6,12 +6,11 @@ use Illuminate\Contracts\Console\Kernel;
 use Modules\Job\Filament\Widgets\ScheduleStatusWidget;
 use Modules\Job\Tests\TestCase;
 use PHPUnit\Framework\Assert;
-use Mockery;
 
 uses(TestCase::class);
 
 test('ScheduleStatusWidget espone solo comandi schedule in whitelist', function (): void {
-    $kernel = Mockery::mock(Kernel::class);
+    $kernel = \Mockery::mock(Kernel::class);
     $kernel->shouldReceive('call')->never();
     app()->instance(Kernel::class, $kernel);
 

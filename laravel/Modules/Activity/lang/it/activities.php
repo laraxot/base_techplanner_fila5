@@ -67,6 +67,9 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'batch_uuid' => [
+            'label' => 'batch_uuid',
+        ],
     ],
     'actions' => [
         'create' => [

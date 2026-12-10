@@ -3,7 +3,11 @@ title: "Redundancy Analysis"
 type: concept
 tags: [redundancy, analysis]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "redundancy-analysis redundancy analysis"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
@@ -15,7 +19,17 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
   - "./action-plan-immediate.md"
 ---
 
 Redundancy analysis available: docs/analysis/redundancies/summary.md
+=======
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
+  - "./action-plan-immediate.md"
+---
+
+Redundancy analysis available: bugs/summary-2.md
+>>>>>>> laraxot/dev

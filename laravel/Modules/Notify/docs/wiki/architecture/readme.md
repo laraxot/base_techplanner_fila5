@@ -4,7 +4,11 @@ type: index
 tags: [notify, docs, architecture]
 module: Notify
 created: 2026-07-20
+<<<<<<< HEAD
 updated: 2026-07-20
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "notify documentazione architecture readme architettura progetto - indice index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -46,7 +50,11 @@ e
    - Alternative considerate e scartate
    - Raccomandazione finale: ✅ IMPLEMENTARE
 
+<<<<<<< HEAD
 2. **[Strategia di Implementazione](./xotbasepivot-strategy.md)** 📋
+=======
+2. **[Strategia di Implementazione](../../architecture/xotbasepivot-strategy.md)** 📋
+>>>>>>> laraxot/dev
 2. **[Strategia di Implementazione](../../architecture/xotbasepivot-strategy.md)** 📋
    - Piano step-by-step (3-4 ore)
    - Moduli impattati (13 moduli, 26 file)
@@ -56,8 +64,11 @@ e
    - Success metrics
 
 3. **Documentazione Moduli Specifici:**
+<<<<<<< HEAD
    - **[User Module](../../Modules/User/docs/models/xotbasepivot-migration.md)** 🔴 Priorità ALTA
    - **[User Module](../../../../User/docs/models/xotbasepivot-migration.md)** 🔴 Priorità ALTA
+=======
+>>>>>>> laraxot/dev
      - 7 Pivot concreti
      - 45 minuti effort
      - Permission system, Teams, Devices
@@ -118,9 +129,15 @@ e
 Leggere in ordine:
 1. [xotbasepivot-analysis.md](./xotbasepivot-analysis.md) - Capire il WHY
 2. [xotbasepivot-strategy.md](../../architecture/xotbasepivot-strategy.md) - Capire il HOW
+<<<<<<< HEAD
 3. [User/xotbasepivot-migration.md](../../Modules/User/docs/models/xotbasepivot-migration.md) - Vedere esempio pratico
 2. [xotbasepivot-strategy.md](../../architecture/xotbasepivot-strategy.md) - Capire il HOW
 3. [User/xotbasepivot-migration.md](../../../../User/docs/models/xotbasepivot-migration.md) - Vedere esempio pratico
+=======
+3. User/xotbasepivot-migration.md - Vedere esempio pratico
+2. [xotbasepivot-strategy.md](../../architecture/xotbasepivot-strategy.md) - Capire il HOW
+3. User/xotbasepivot-migration.md - Vedere esempio pratico
+>>>>>>> laraxot/dev
 
 ### 2. Team Alignment (30 min)
 
@@ -131,7 +148,11 @@ Leggere in ordine:
 
 ### 3. Implementation (3-4 ore)
 
+<<<<<<< HEAD
 Seguire [xotbasepivot-strategy.md](./xotbasepivot-strategy.md) step-by-step:
+=======
+Seguire [xotbasepivot-strategy.md](../../architecture/xotbasepivot-strategy.md) step-by-step:
+>>>>>>> laraxot/dev
 Seguire [xotbasepivot-strategy.md](../../architecture/xotbasepivot-strategy.md) step-by-step:
 
 1. ✅ Creare XotBasePivot (30 min)

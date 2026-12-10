@@ -239,7 +239,11 @@ class Schedule extends BaseModel
                 continue;
             }
 
-            $result[$normalizedKey] = '--'.(string) $value;
+            // Le opzioni senza valore sono flag: la chiave e' il nome dell'opzione
+            // ('verbose' => '--verbose'), cosi' il chiamante puo' verificare la
+            // presenza del flag invece di dipendere dalla posizione numerica.
+            $optionName = is_string($key) ? $key : (string) $value;
+            $result[$optionName] = '--'.$optionName;
         }
 
         return $result;

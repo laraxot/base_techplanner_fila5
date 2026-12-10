@@ -1,11 +1,13 @@
 ---
-title: "Contratto: LogActivityAction"
+title: "Contratto — LogActivityAction"
 type: contract
 module: Activity
 owner: Activity
 status: accepted
+created: 2026-11-24
 updated: 2026-11-26
-action: "Modules\\Activity\\Actions\\LogActivityAction"
+action: "Modules\Activity\Actions\LogActivityAction"
+tags: [contract, action, activity-log, audit]
 qmd: "contract LogActivityAction activity activity_log causer subject properties type description"
 related:
   - ../adr/0002-activity-models-on-dedicated-connection.md
@@ -17,6 +19,8 @@ related:
 # LogActivityAction
 
 Scrive una riga in `activity_log` (modello `Modules\Activity\Models\Activity`, connessione `activity`). E' il mattone di `LogModel*Action`, `LogUser*Action` e dell'adapter `ActivityLogger`. Si costruisce con `new`, non con `app()`.
+
+Test: `cd laravel && vendor/bin/pest Modules/Activity/tests/Unit/Actions/LogActivityActionConstructorTest.php Modules/Activity/tests/Unit/Actions/LogActivityActionExecuteValidationTest.php`.
 
 ## Input
 
@@ -43,11 +47,13 @@ Scrive una riga in `activity_log` (modello `Modules\Activity\Models\Activity`, c
 ## Errori
 
 - `InvalidArgumentException` (INV-1, INV-2). Gli errori di database si propagano.
+- Errori del DB (tabella mancante, colonna `attribute_changes` assente con Spatie v4+) escono: chi scrive in un contesto che non deve fallire (registrazione utente) verifica prima con `IsActivityLogSchemaWritableAction`.
 
 ## Non fa
 
-- Non redige le `properties` (lo fanno le Action `LogModel*`).
+- Non redige le `properties` (lo fanno le Action `LogModel*`; `RedactModelAttributesAction` esiste ma nessuna Action la chiama oggi: debito — `LogModelUpdatedAction` passa `getOriginal()` e `getAttributes()` interi, password e token compresi).
 - Non verifica che la classe del subject esista.
+- Non controlla `activitylog.enabled` e non accoda: scrive in modo sincrono nella richiesta corrente.
 - Incoerenze note: `causer_id` puo' valorizzarsi da `Auth::id()` con `causer_type = null` (INV-3), e l'attivita' non compare in `GetUserActivitiesAction`; `log_name` vale il tipo qui mentre `Actions\ActivityLogger::log()` e `RecordSubjectActivityAction` usano `default`.
 
 ## Riconciliazione documentale (2026-11-27)

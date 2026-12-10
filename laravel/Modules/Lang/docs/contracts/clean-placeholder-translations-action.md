@@ -4,8 +4,15 @@ type: contract
 action: "Modules\\Lang\\Actions\\CleanPlaceholderTranslationsAction"
 module: Lang
 status: accepted
+tags: [contract, action, translations, lang-files, cleanup]
+created: 2026-11-24
 updated: 2026-11-26
 qmd: "CleanPlaceholderTranslationsAction segnaposto helper_text placeholder label uguale al nome campo file lingua pulizia LANG-CLEAN"
+related:
+  - auto-label-action.md
+  - ../../app/Actions/CleanPlaceholderTranslationsAction.php
+  - ../../app/Console/Commands/CleanPlaceholderTranslationsCommand.php
+  - ../../tests/Feature/CleanPlaceholderTranslationsActionTest.php
 ---
 
 # CleanPlaceholderTranslationsAction

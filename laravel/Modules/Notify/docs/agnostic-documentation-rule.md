@@ -3,6 +3,10 @@ title: "Agnostic Documentation Rule"
 type: rule
 tags: [agnostic, documentation, rule]
 created: 2026-07-14
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-07-14
 qmd: "agnostic-documentation-rule agnostic documentation rule"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
@@ -15,6 +19,14 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -153,7 +165,11 @@ Before committing documentation changes, verify:
 
 ## Related Documents
 
+<<<<<<< HEAD
 - [Documentation Standards](../../../docs/documentation_standards.md)
+=======
+- [Documentation Standards](../../../docs/documentation-standards-2.md)
+>>>>>>> laraxot/dev
 - [Module Development Guidelines](./module-development.md)
 - [Naming Conventions](./naming-conventions.md)
 
@@ -172,7 +188,11 @@ Modules/
 │   └── docs/
 │       ├── README.md              # Generic CMS module docs
 │       ├── pages-content-blocks.md  # No "FixCity" references
+<<<<<<< HEAD
 │       └── content-management.md  # Project-agnostic
+=======
+│       └── content-management-2.md  # Project-agnostic
+>>>>>>> laraxot/dev
 └── User/
     └── docs/
         └── README.md              # Generic user management docs

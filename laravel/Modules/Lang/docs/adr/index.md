@@ -19,9 +19,10 @@ An ADR records a difficult-to-reverse or surprising choice with a real trade-off
 - [0005-lang-owns-localization-data](0005-lang-owns-localization-data.md)
 - [0006-language-switcher-standalone-view](0006-language-switcher-standalone-view.md)
 - [0007-missing-translations-written-only-in-local](0007-missing-translations-written-only-in-local.md)
+- [0008-voci-di-traduzione-non-si-cancellano](0008-voci-di-traduzione-non-si-cancellano.md)
 
-Stub superseded (puntano al canonico numerato): [lang-owns-localization-data](lang-owns-localization-data.md),
-[language-switcher-standalone-view](language-switcher-standalone-view.md).
+Stub superseded (puntano al canonico numerato): [lang-owns-localization-data](0005-lang-owns-localization-data.md),
+[language-switcher-standalone-view](0006-language-switcher-standalone-view.md).
 
 ## Authoring
 

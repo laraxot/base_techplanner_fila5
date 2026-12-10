@@ -3,6 +3,10 @@ title: "analisi completa progetto fixcity"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-09-26
 qmd: "analisi completa progetto fixcity"
 issues: []
@@ -171,7 +175,11 @@ Manutenzione Stradale • Illuminazione • Rifiuti • Verde Pubblico • Fogna
 | **Xot** | 9 | Type safety, contracts | 2.5h |
 | **User** | 95 | Property access, types | 6h |
 
+<<<<<<< HEAD
 **Dettagli**: [Session Summary](./phpstan/session-summary.md)
+=======
+**Dettagli**: [Session Summary](wiki/session-summary-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
@@ -410,7 +418,11 @@ Manutenzione Stradale • Illuminazione • Rifiuti • Verde Pubblico • Fogna
 ### 📊 Reports & Analysis
 - **[Master Roadmap Index](./roadmap-master-index.md)** ⭐ START HERE
 - **[Project Analysis & Roadmap](./project-analysis-and-roadmap.md)** ⭐ BUSINESS VIEW
+<<<<<<< HEAD
 - **[Session Summary 2025-10-01](./phpstan/session-summary.md)** ⭐ TECHNICAL
+=======
+- **[Session Summary 2025-10-01](wiki/session-summary-2.md)** ⭐ TECHNICAL
+>>>>>>> laraxot/dev
 - **[Final Report 2025-10-01](./phpstan/final-report-session.md)**
 - **[Questo Documento](./analisi-completa-progetto-fixcity.md)** ⭐ EXECUTIVE
 

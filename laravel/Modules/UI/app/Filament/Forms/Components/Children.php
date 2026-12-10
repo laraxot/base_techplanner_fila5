@@ -10,8 +10,6 @@ use Modules\Xot\Filament\Forms\Components\XotBaseViewField;
 
 final class Children extends XotBaseViewField
 {
-    protected string $view = 'ui::filament.forms.components.navigation-builder';
-
     /*
      * public static function make($livewire): static
      * {

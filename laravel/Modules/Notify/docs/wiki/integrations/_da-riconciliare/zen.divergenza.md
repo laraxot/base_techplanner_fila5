@@ -7,7 +7,11 @@ module: Notify
 type: note
 tags: [xot-5.39, riconciliazione, docs-ownership]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # Divergenza: `ZEN.md`
@@ -24,7 +28,11 @@ Vedi [XOT-5.39](../../../stories/5.39.wiki-integrations-ownership.story.md).
 
 ---
 
+<<<<<<< HEAD
 ## Contenuto assorbito da `zen.DIVERGENZA.md`
+=======
+## Contenuto assorbito da `zen-2.divergenza.md`
+>>>>>>> laraxot/dev
 
 # Divergenza: `zen-of-ptv.md`
 

@@ -39,11 +39,6 @@ class PasswordExpiredWidget extends XotBaseSchemaWidget
     /** @var array<string, mixed>|null */
     public ?array $data = [];
 
-    /**
-     * The view for this widget.
-     */
-    protected string $view = 'user::filament.widgets.password-expired';
-
     protected static bool $shouldRegisterNavigation = false;
 
     /**

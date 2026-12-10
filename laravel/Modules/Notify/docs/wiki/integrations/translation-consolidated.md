@@ -60,7 +60,11 @@ Consolidated from **51** individual files.
 - [Piano di Implementazione per la Standardizzazione delle Traduzioni](#translation_implementation_plan)
 - [Best Practices per le Chiavi di Traduzione](#translation_keys_best_practices)
 - [---](#translation_keys_rules)
+<<<<<<< HEAD
 - [<<<<<<< HEAD](#translation_standards)
+=======
+- [Translation Standards](#translation_standards)
+>>>>>>> laraxot/dev
 - [Progresso Standardizzazione Traduzioni](#translation_standards_progress)
 - [Stato dell'Implementazione delle Traduzioni nel Modulo Notify](#translations-implementation-status-1)
 - [---](#translations-implementation-status-2)
@@ -3387,13 +3391,20 @@ return [
 
 ### Riferimenti
 - [TRANSLATION_KEYS_RULES.md](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
+<<<<<<< HEAD
 - [TRANSLATION_KEYS_BEST_PRACTICES.md](../../Lang/docs/TRANSLATION_KEYS_BEST_PRACTICES.md) 
 - [TRANSLATION_KEYS_RULES.md](../../lang/docs/translation-keys-rules-1.md)
 - [TRANSLATION_KEYS_BEST_PRACTICES.md](../../lang/docs/translation-keys-best-practices-1.md) 
+=======
+>>>>>>> laraxot/dev
 - [TRANSLATION_KEYS_BEST_PRACTICES.md](../../Lang/docs/TRANSLATION_KEYS_BEST_PRACTICES.md)
 - [TRANSLATION_KEYS_RULES.md](../../lang/docs/translation-keys-rules.md)
 - [TRANSLATION_KEYS_RULES.md](../../../../Lang/docs/translation_keys_rules.md)
 - [TRANSLATION_KEYS_BEST_PRACTICES.md](../../../../Lang/docs/translation_keys_best_practices.md)
+<<<<<<< HEAD
+=======
+- [TRANSLATION_KEYS_RULES.md](../../lang/docs/translation-keys-rules.md)
+>>>>>>> laraxot/dev
 - [TRANSLATION_KEYS_BEST_PRACTICES.md](../../lang/docs/translation-keys-best-practices.md)
 ---
 
@@ -3840,7 +3851,11 @@ Amen.
 - [ticket.php (dominio corretto)](../../Modules/App/lang/it/ticket.php)
 - [ticket.php (dominio corretto)](../../Modules/<nome progetto>/lang/it/ticket.php)
 - [Laravel Localization](https://laravel.com/docs/localization)
+<<<<<<< HEAD
 - [No Hardcoded Language Religion](../../docs/no-hardcoded-language-religion.md)
+=======
+- [No Hardcoded Language Religion](../../no-hardcoded-language-religion.md)
+>>>>>>> laraxot/dev
 - [No Hardcoded Language Religion](../../no-hardcoded-language-religion.md)
 
 ---

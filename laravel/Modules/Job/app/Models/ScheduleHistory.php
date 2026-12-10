@@ -69,6 +69,7 @@ class ScheduleHistory extends BaseModel
         'params',
         'output',
         'options',
+        'schedule_id',
     ];
 
     /*

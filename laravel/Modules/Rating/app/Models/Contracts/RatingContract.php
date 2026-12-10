@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Rating\Enums\RuleEnum;
 use Modules\Xot\Contracts\HasRecursiveRelationshipsContract;
+use Spatie\SchemalessAttributes\SchemalessAttributes;
 
 /**
  * Il criterio di valutazione, visto da chi lo consuma.
@@ -50,6 +51,7 @@ use Modules\Xot\Contracts\HasRecursiveRelationshipsContract;
  * @property int|null $order_column
  * @property Collection<int, Model> $children
  * @property RuleEnum $rule
+ * @property SchemalessAttributes|null $extra_attributes `anno` e `type` del catalogo vivono qui, non in colonna
  */
 interface RatingContract extends HasRecursiveRelationshipsContract
 {
@@ -61,4 +63,11 @@ interface RatingContract extends HasRecursiveRelationshipsContract
      * dedurre il comportamento dal testo e' il difetto che questo modulo ha gia' pagato.
      */
     public function getLabel(): string;
+
+    /**
+     * Testo del criterio da mostrare come HTML (`txt`, se vuoto il `title` escapato).
+     *
+     * @see Modules/Ptv/docs/adr/0013-pagine-compilazione-dry-kiss-clean-code.md
+     */
+    public function getTxtHtml(): string;
 }

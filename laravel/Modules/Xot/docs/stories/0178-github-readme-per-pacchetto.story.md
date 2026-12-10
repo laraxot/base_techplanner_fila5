@@ -67,3 +67,18 @@ Fatto il 2026-11-26:
 - Rosso riprodotto su un albero di prova (scratchpad): un pacchetto senza README, uno senza titolo e uno con link `../docs/` rotto sono segnalati tutti e tre; il pacchetto in regola no.
 - Comando di presenza nella «Confirmation» dell'ADR: nessuna riga stampata.
 - PHPStan sul file di test: «No errors». Pint: passed.
+
+## 2026-11-30 README, badge, link, milestone (issue #9)
+
+Ordine dell'utente: «tutti i files README.md devono essere fatti bene coi badge coi links corretti» e almeno 10 milestone su `laraxot/base_trade_fila5`.
+
+- **Misura**: auditor di sessione (30 README: 8 senza difetti, 26 con) → dopo, 34 su 34 senza difetti. Difetti trovati: link relativi a file tolti dal taglio dei docs, badge PHP diversi dal `composer.json`, badge che puntava all'immagine stessa (Gdpr, Job, Lang, Media), immagine `raw.githubusercontent` inesistente (Media) o su repo privato (radice), README della radice scritto come «modulo base», tabella di milestone inventata, `.github/README.md` mancante in Trade, Four e bashscripts.
+- **Regole applicate**: badge PHP = `php` del `composer.json` del pacchetto (altrimenti `^8.4` della radice); badge statici sui repo privati (radice, bashscripts, Trade: nessuna `LICENSE`, quindi niente badge MIT); link solo a pagine che esistono.
+- **Notify**: `.github/README.md` era stato committato con marcatori di conflitto del sync, mescolando la pagina Design Comuni (404 righe) e il README standard. Il testo Design Comuni vive già in `design-comuni-issue-tracking.md` (differenza: una riga e un frontmatter), quindi nulla è andato perso; riscritto col modello standard. Altri tre file `.github` con marcatori (`copilot-instructions.md`, `DISCUSSIONS/…`, `ISSUES/…`) risolti tenendo il lato `HEAD`, coerente con le righe che seguono il blocco.
+- **Milestone**: 12 create su GitHub (numeri 1–12, elenco in `.github/README.md` della radice), le issue #1–#6, #8, #9 assegnate; nessuno stato copiato nei README.
+
+### Confirmation (2026-11-30)
+
+- `PackagesHaveGithubReadmeTest` + `DocsCeilingTest`: 3 passati, 5 asserzioni.
+- Marcatori `<<<<<<<` in `Modules/*/.github`: 0.
+- Aperto, non fatto: nessun commit né push dei README (nei repo annidati restano file modificati o non tracciati); `copilot-instructions.md` di Notify cita ancora un percorso `Modules/Geo/docs/root-md-files/claude.md` che qui non esiste; Four e UI sono pubblici ma GitHub non riconosce una licenza (Four non ha `LICENSE`).

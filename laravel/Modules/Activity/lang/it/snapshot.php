@@ -63,5 +63,8 @@ return [
         'reorder' => [
             'label' => 'reorder',
         ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
     ],
 ];

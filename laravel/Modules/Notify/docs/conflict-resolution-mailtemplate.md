@@ -3,6 +3,10 @@ title: "conflict resolution mailtemplate"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-09-26
 qmd: "conflict resolution mailtemplate"
 issues: []
@@ -77,9 +81,15 @@ Verificare che:
 
 ## Collegamenti
 - [Notify Module Documentation](README.md)
+<<<<<<< HEAD
 - [SMS Implementation Guide](sms_implementation.md)
 - [Mail Templates Structure](architecture/mail-templates-structure.md)
 - [Translation Standards](archive/historical/translation-standards.md)
+=======
+- [SMS Implementation Guide](sms-implementation-2.md)
+- [Mail Templates Structure](mail-templates-structure-2.md)
+- [Translation Standards](translation-standards-2.md)
+>>>>>>> laraxot/dev
 - [Root Conflict Resolution Guidelines](../../../../docs/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -151,9 +161,15 @@ Verificare che:
 
 ## Collegamenti
 - [Notify Module Documentation](README.md)
+<<<<<<< HEAD
 - [SMS Implementation Guide](sms_implementation.md)
 - [Mail Templates Structure](architecture/mail-templates-structure.md)
 - [Translation Standards](archive/historical/translation-standards.md)
+=======
+- [SMS Implementation Guide](sms-implementation-2.md)
+- [Mail Templates Structure](mail-templates-structure-2.md)
+- [Translation Standards](translation-standards-2.md)
+>>>>>>> laraxot/dev
 - [Root Conflict Resolution Guidelines](../../../../docs/project/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*

@@ -3,7 +3,7 @@ title: "ADR del modulo Geo"
 type: index
 tags: [adr, decisioni, geo]
 created: 2026-11-18
-updated: 2026-11-26
+updated: 2026-12-08
 ---
 
 # ADR del modulo Geo
@@ -25,8 +25,7 @@ un nuovo ADR e segna il precedente `superseded` o `deprecated`. Se il codice di 
 riscrive: si aggiunge `## Stato attuale` con la prova (file e riga). Regole: [action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md)
 e [ADR di Xot](../../../Xot/docs/adr/README.md).
 
-Leggili prima di: far chiamare al browser un servizio di mappe esterno, spostare la scelta dei provider in config o
-aggiungerne uno, scrivere o copiare un componente mappa JS.
+## Formato
 
 Frontmatter: `title`, `type: decision`, `status`, `module`, `decision-makers`, `created`, `updated`. Sezioni in quest'ordine
 ([modello](0000-template.md)):
@@ -48,13 +47,19 @@ Frontmatter: `title`, `type: decision`, `status`, `module`, `decision-makers`, `
 | [0003-osm-proxy-tile-nominatim](0003-osm-proxy-tile-nominatim.md) | accepted | Tile e geocoding OpenStreetMap passano dal nostro server: il browser parla solo con il nostro dominio. | Pest `OsmProxyTest` e `NoThirdPartyBeforeConsentTest` dei temi |
 | [0004-no-service-geo-integrations](0004-no-service-geo-integrations.md) | accepted | Le integrazioni geografiche sono Queueable Actions, non Services; `BaseGeoService` va rimosso. | Pest `NoServicesTest` e Arch (oggi violata, vedi sotto) |
 | [0005-route-cache-includes-proxy](0005-route-cache-includes-proxy.md) | accepted | Il deploy rigenera la cache delle rotte con `route:trans:cache`; un 404 HTML su una tile segnala una cache obsoleta. | controllo di deploy (`route:list`) e `OsmProxyTest` |
+| [0006-mobile-geolocation-strategy](0006-mobile-geolocation-strategy.md) | accepted | Una sola strategia per la posizione: prima quella di rete, poi il GPS per 15 s; prompt automatico solo se il permesso non e' negato; avviso sopra 500 m. | `node --test Modules/Geo/tests/js/geolocation-strategy.test.mjs` |
 | [geo-uses-proxy-for-osm](geo-uses-proxy-for-osm.md) | superseded | Stub: la versione breve di 0003, tenuta solo per i link storici. | - |
+| [map-components-lit-light-dom](map-components-lit-light-dom.md) | accepted | Variante senza numero di 0001. | - |
+| [geocoding-preferred-provider-with-fallback](geocoding-preferred-provider-with-fallback.md) | accepted | Variante senza numero di 0002. | - |
+| [osm-proxy-tile-nominatim](osm-proxy-tile-nominatim.md) | accepted | Variante senza numero di 0003. | - |
+| [no-service-geo-integrations](no-service-geo-integrations.md) | accepted | Variante senza numero di 0004. | - |
+| [route-cache-includes-proxy](route-cache-includes-proxy.md) | accepted | Variante senza numero di 0005. | - |
 | [0000-template](0000-template.md) | - | Modello per i nuovi ADR. | - |
 | [INDEX](INDEX.md), [index](index.md) | - | Inventari machine-readable della cartella. | - |
 
 ## Stato di copertura
 
-- 5 ADR vivi e 1 stub superseded; tutti hanno le sei sezioni in italiano e la `Conferma` (verificato con
+- Al 2026-11-26: 5 ADR vivi e 1 stub superseded (le varianti senza numero della tabella, presenti il 2026-12-08, non sono nel conteggio); tutti hanno le sei sezioni in italiano e la `Conferma` (verificato con
   `python3 -I <scratchpad>/audit_docs.py Modules/Geo`: nessun ADR con sezioni mancanti, salvo la frontmatter dello stub, ora completa).
 - Conferma automatica che esiste: 0002 (3 invarianti con group Pest), 0003 (`OsmProxyTest` e i test dei temi), 0004 (Pest e Arch,
   ma la decisione e' violata). 0005 ha solo un controllo di deploy; 0001 nessuna conferma automatica.
@@ -68,17 +73,20 @@ Frontmatter: `title`, `type: decision`, `status`, `module`, `decision-makers`, `
   Serve una decisione del lead: cancellarli oppure segnare l'ADR superseded.
 - **0002**: esiste un secondo dispatcher, `GetCoordinatesByAddressAction`, che ignora `geo.driver` (senza chiamanti di produzione).
 
-## Indice
+## Decisioni precedenti (formato libero, non ancora ADR)
 
-- [Tile e geocoding OpenStreetMap passano dal nostro server](0003-osm-proxy-tile-nominatim.md) — il browser parla solo con il nostro dominio; il server rispetta cache, User-Agent e 1 richiesta/s di OSMF.
-- [Geocodifica: provider preferito da configurazione, poi fallback letterale](0002-geocoding-preferred-provider-with-fallback.md) — `geo.driver` sceglie il primo provider; la mappa resta nel metodo per restare tipizzata.
-- [Componenti mappa Lit in Light DOM con pane Leaflet protetto](0001-map-components-lit-light-dom.md) — `createRenderRoot`, `guard([])` e `ResizeObserver` per mappe che sopravvivono a step, tab e Livewire.
+- [geo-geocoding-driver-consolidation](../wiki/decisions/geo-geocoding-driver-consolidation.md)
+- [standardized-geo-architecture](../wiki/decisions/standardized-geo-architecture.md)
 
-## Harness minimo: ownership, evidenza e recupero (2026-11-27)
+<!-- harness:owner-map:v1 -->
 
-Questo indice appartiene a **module_geo_fila5**: ogni decisione su codice, dominio o tema va nell'ADR del package owner; il root registra soltanto i vincoli di composizione. Un ADR richiede una scelta reale con alternative e conseguenze, più una **Conferma** ripetibile (oppure la dichiarazione esplicita che manca). Non creare ADR fittizi per riempire un indice.
+## Harness: ownership, evidenza e recupero (2026-11-27)
 
-- [Confine LaravelDay/harness Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/adr/0042-laravel-day-harness-adoption-boundary.md); [ownership root](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/adr/0001-harness-minimo-e-ownership.md).
-- **BMAD**: la story owner-local conserva `scope`, `must_not_change`, `evidence`, `approval_required` nei cambi rischiosi.
-- **ECC**: nessun marker di merge; distinguere la prova eseguita dal semplice riferimento a un test; se la conferma non è disponibile segnare `non eseguita`.
-- **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie degli ADR. [Runbook](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/harness/README.md) · [Rollout #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).
+Owner: **Modules/Geo** (repository Git `module_geo_fila5`, potenzialmente indipendente). Ogni decisione su codice, dominio o tema di questo package sta in questa cartella; il root registra soltanto i vincoli di composizione. Un ADR richiede una scelta reale, difficile da invertire, con alternative e conseguenze, più una **Conferma** ripetibile (oppure la dichiarazione esplicita che manca). Non creare ADR fittizi per riempire un indice e non sostituire quelli esistenti. Ogni promessa nuova richiede riscontro nel codice owner e prova Pest o browser.
+
+Riferimenti: [decisione harness del progetto](https://github.com/festionali/base_restaurant_fila5/blob/dev/docs/adr/harness-adoption.md) · [esecuzione dell'harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/.harness/README.md) · [Xot ADR 0018, harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0018-agent-harness.md) · [Xot ADR 0012, governance dei contratti](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0012-behavioral-contract-governance.md) · [confine LaravelDay/harness Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/adr/0042-laravel-day-harness-adoption-boundary.md) · [issue #95](https://github.com/festionali/base_restaurant_fila5/issues/95) · [contratti del package](../contracts/README.md).
+
+- **BMAD**: la Story dell'owner è il Task Contract; prima di cambiare una decisione o una promessa fissa `scope`, `must_not_change`, `evidence`, `approval_required` nei task rischiosi.
+- **Verifica**: `php .harness/bin/verify` dalla root controlla solo la struttura; la prova funzionale (Pest dell'owner, browser E2E) è separata. Senza group Pest o con suite non eseguita lo stato è **NON DIMOSTRATO**, mai PASS presunto.
+- **ECC**: un indice con marker di merge è invalido; citare una suite non significa averla eseguita (`pass`, `fail`, `non eseguito`).
+- **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie degli ADR.

@@ -2,22 +2,26 @@
 title: "Contratti — modulo User"
 type: index
 module: User
-tags: [contracts, actions, user, autenticazione]
+tags: [contracts, actions, interfaces, user, autenticazione]
 created: 2026-11-18
-updated: 2026-11-26
+updated: 2026-12-08
 owner: User
 qmd: "User contract comportamentali autenticazione ruoli permessi SPID CIE invarianti pest group copertura backlog"
 ---
 
 # Contratti del modulo User
 
-Un contratto descrive cosa **promette** un'Action (input, output, invarianti con ID stabile, effetti collaterali, errori, cosa non fa) e distingue il
-**promesso** dal **dimostrato**: la colonna `Group Pest` contiene l'ID solo se esiste un test con `->group('<ID>')`
-(`cd laravel && vendor/bin/pest --group=<ID>`), altrimenti «— (non dimostrato)». Regola e formato:
-[action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md), ADR [0012](../../../Xot/docs/adr/0012-behavioral-contract-governance.md).
-Un file per Action, nome in kebab-case della classe, sei sezioni nell'ordine `Input`, `Output`, `Invarianti`, `Effetti collaterali`, `Errori`, `Non fa`;
-il docblock della classe contiene `@see` e `@contract docs/contracts/<file>.md`. Scheletro: [_template](_template.md). Perché le scelte di User sono quelle:
-[ADR del modulo](../adr/README.md).
+Cosa promettono le Action di User che scrivono utenti, token, log o mandano email, e le interfacce di `app/Contracts` documentate qui. Un contratto descrive una singola operazione pubblica (input, output, invarianti con ID stabile, effetti collaterali, errori, cosa non fa), senza trasformare ogni metodo interno in un contratto, e distingue il **promesso** dal **dimostrato**: la colonna `Group Pest` contiene l'ID solo se esiste un test con `->group('<ID>')` (`cd laravel && vendor/bin/pest --group=<ID>`), altrimenti «— (non dimostrato)».
+
+Leggili prima di chiamare, modificare o imitare un'Action di autenticazione. Perché le scelte di User sono quelle: [ADR del modulo](../adr/README.md).
+
+## Formato
+
+Un file per Action, nome in kebab-case della classe, sei sezioni nell'ordine `Input`, `Output`, `Invarianti`, `Effetti collaterali`, `Errori`, `Non fa`. ID invariante nel formato `USER-INV-N` o, per operazione, `USER-<OPERAZIONE>-INV-<N>`.
+
+Il docblock della classe contiene `@see` e il marker `@contract docs/contracts/<file>.md`, quello verificato dai test; la riga legacy `Contratto di comportamento: docs/contracts/<file>.md` può restare. Contratto, codice e test cambiano nello stesso commit.
+
+Regola e formato: [action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md), ADR [0012](../../../Xot/docs/adr/0012-behavioral-contract-governance.md). Scheletro: [_template](_template.md).
 
 ## Stato di copertura (misurato il 2026-11-26)
 
@@ -184,20 +188,18 @@ Per le bozze ereditate, gli ID senza group sono elencati nella tabella `Invarian
 
 ## Altri file della cartella
 
-- [INDEX](INDEX.md): inventario machine-readable di tutti i contratti. [index](index.md): registro operativo di tutti i contratti con invarianti e comandi per i group. L'elenco storico resta in [../../archive/docs-legacy/contracts/INDEX.md](../../archive/docs-legacy/contracts/INDEX.md).
-- `hasteamsandusercontract.md` e `teamcontract.md` (con le copie `.bak`): appunti sulle interfacce `HasTeamsAndUserContract` e `TeamContract`, `type: concept` e senza invarianti: non sono contratti di Action e l'audit li segnala. Proposta: spostarli in `docs/models/` (non spostati in questo passaggio).
+- [INDEX](INDEX.md): inventario machine-readable di tutti i contratti. [index](index.md): registro operativo di tutti i contratti con invarianti e comandi per i group. L'elenco storico `archive/docs-legacy/contracts/INDEX.md` non è più nel repository (verificato il 2026-12-08).
+- [HasTeamsAndUserContract](hasteamsandusercontract.md) e [TeamContract](teamcontract.md): appunti sulle due interfacce, `type: concept` e senza invarianti: non sono contratti di Action e l'audit li segnala. Proposta: spostarli in `docs/models/` (non spostati).
 
-## Harness minimo: ownership, evidenza e recupero (2026-11-27)
+<!-- harness:owner-map:v1 -->
 
-I contratti di **module_user_fila5** restano accanto alle Action, interfacce o superfici di questo package; root e Xot definiscono lo standard, non copiano le promesse. Un contratto comportamentale esplicita **Input, Output, Invarianti, Effetti collaterali, Errori, Non fa**; ogni ID di invariante punta a un group Pest effettivo oppure segnala `non dimostrata`. Se esiste la classe, il docblock deve rimandare al file con `@contract` e `@see`; per temi senza classi PHP non inventare Action/contratti.
+## Harness: ownership, evidenza e recupero (2026-11-27)
 
-- [Standard Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/contracts/contract-authoring-standard.md) · [ownership root](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/adr/0001-harness-minimo-e-ownership.md) · [runbook ECC/Second Brain](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/harness/README.md).
-- **BMAD**: prima di cambiare una promessa, fissa nella story owner scope, esclusioni, evidenza e approvazioni richieste.
-- **ECC**: i marker di merge rendono invalido l'indice; citare una suite non significa averla eseguita. Distingui `pass`, `fail`, `non eseguito` e registra il debito in [rollout #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).
+Owner: **Modules/User** (repository Git `module_user_fila5`, potenzialmente indipendente). I contratti restano accanto alle Action, interfacce o superfici di questo package: root e Xot definiscono lo standard, non copiano le promesse. Il formato dei contratti è quello descritto sopra. Ogni ID di invariante è stabile e punta a un `->group('<ID>')` Pest effettivo, oppure è segnato `non dimostrata`; senza classe PHP non si inventano Action o contratti. Ogni promessa nuova richiede riscontro nel codice owner e prova Pest o browser.
 
-## Documenti del package da riconciliare nell'indice
+Riferimenti: [decisione harness del progetto](https://github.com/festionali/base_restaurant_fila5/blob/dev/docs/adr/harness-adoption.md) · [esecuzione dell'harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/.harness/README.md) · [Xot ADR 0018, harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0018-agent-harness.md) · [Xot ADR 0012, governance dei contratti](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0012-behavioral-contract-governance.md) · [standard di authoring Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/contracts/contract-authoring-standard.md) · [issue #95](https://github.com/festionali/base_restaurant_fila5/issues/95) · [ADR del package](../adr/README.md).
 
-I seguenti file **esistono nel repository su `dev`** e non erano tutti collegati nel ramo d'indice più recente. Sono preservati come puntatori documentali; il loro stato di approvazione, la copertura e l'eventuale sostituzione con ADR numerati devono essere verificati nell'owner. Nessuna prova di esecuzione è implicita.
-
-- [HasTeamsAndUserContract](./hasteamsandusercontract.md)
-- [TeamContract](./teamcontract.md)
+- **BMAD**: la Story dell'owner è il Task Contract; prima di cambiare una decisione o una promessa fissa `scope`, `must_not_change`, `evidence`, `approval_required` nei task rischiosi.
+- **Verifica**: `php .harness/bin/verify` dalla root controlla solo la struttura; la prova funzionale (Pest dell'owner, browser E2E) è separata. Senza group Pest o con suite non eseguita lo stato è **NON DIMOSTRATO**, mai PASS presunto.
+- **ECC**: un indice con marker di merge è invalido; citare una suite non significa averla eseguita (`pass`, `fail`, `non eseguito`).
+- **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie dei contratti.

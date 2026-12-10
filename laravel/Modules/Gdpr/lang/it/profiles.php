@@ -31,6 +31,21 @@ return [
         'type' => [
             'label' => 'Tipo',
         ],
+        'full_name' => [
+            'label' => 'Nome completo',
+        ],
+        'user_id' => [
+            'label' => 'Utente',
+        ],
+        'created_by' => [
+            'label' => 'Creato da',
+        ],
+        'updated_by' => [
+            'label' => 'Modificato da',
+        ],
+        'deleted_by' => [
+            'label' => 'Eliminato da',
+        ],
         'name' => [
             'label' => 'name',
         ],

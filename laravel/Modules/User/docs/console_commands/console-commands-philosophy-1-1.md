@@ -11,9 +11,8 @@ related:
   - "./assign-module-command.md"
   - "./change-password-command.md"
   - "./console-commands-philosophy.md"
-  - "./console-commands-philosophy.md"
-  - "./console-commands-philosophy.md"
   - "./console-commands.md"
+  - "./readme.md"
   - "./README.md"
 ---
 
@@ -475,8 +474,5 @@ private function getPasswordLegacy(): string
 - ✅ **Maintenance Policy**: Versioning, changelog e deprecation
 
 *Ultimo aggiornamento: 2025-01-27*
-
-
-
 
 

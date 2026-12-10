@@ -11,13 +11,12 @@ use Modules\Xot\Filament\Forms\Components\XotBaseField;
 
 class TranslationEditor extends XotBaseField
 {
-    protected string $view = 'lang::filament.forms.components.translation-editor';
-
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->afterStateHydrated(function (TranslationEditor $component, $state): void {
+        // `mixed` per contratto: lo stato di un campo Filament puo' essere un array, null o altro; si normalizza subito.
+        $this->afterStateHydrated(function (TranslationEditor $component, mixed $state): void {
             $component->state($state ?? []);
         });
     }

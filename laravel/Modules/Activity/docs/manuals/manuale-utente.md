@@ -3,7 +3,7 @@ title: "Manuale utente — Pannello Activity"
 type: user-manual
 status: active
 module: Activity
-updated: 2026-11-25
+updated: 2026-12-01
 qmd: "manuale utente activity pannello admin"
 ---
 
@@ -140,4 +140,19 @@ Modifica applicata durante la verifica: le etichette del form Attività (`lang/i
 - Pagine: `app/Filament/Pages/` (Dashboard, LogViewer, SettingPage, ListLogActivities).
 - Risorse e form: `app/Filament/Resources/` (ActivityResource, SnapshotResource, StoredEventResource).
 - Traduzioni: `lang/it/activity_form.php`, `lang/it/setting.php`.
-- Screenshot e metadati di cattura: `docs/manuals/screenshots.json` e `docs/manuals/assets/`.
+- Metadati di cattura degli screenshot: `docs/manuals/screenshots.json`. La cartella
+  `docs/manuals/assets/` **non esiste**: le immagini vanno aggiunte prima di citarla,
+  perche' un manuale senza figure non spiega niente a chi parte da zero.
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/Activity/app/Filament/Pages/Dashboard.php
+@see laravel/Modules/Activity/app/Filament/Pages/LogViewer.php
+@see laravel/Modules/Activity/app/Filament/Pages/SettingPage.php
+@see laravel/Modules/Activity/app/Filament/Pages/ListLogActivities.php
+@see laravel/Modules/Activity/app/Filament/Resources/ActivityResource
+@see laravel/Modules/Activity/app/Filament/Resources/SnapshotResource
+@see laravel/Modules/Activity/app/Filament/Resources/StoredEventResource
+@see laravel/Modules/Activity/lang/it/activity_form.php
+@see laravel/Modules/Activity/lang/it/setting.php
+@see laravel/Modules/Activity/docs/manuals/screenshots.json

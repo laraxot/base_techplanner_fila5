@@ -7,6 +7,7 @@ use Modules\Xot\Actions\Arr\SaveJsonArrayAction;
 use Modules\Xot\Actions\Arr\SavePhpArrayAction;
 use Modules\Xot\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+use RuntimeException;
 
 use function Safe\json_decode;
 use function Safe\tempnam;
@@ -53,4 +54,14 @@ it('saves array via SaveArrayAction dispatcher', function (): void {
 
     File::delete($filenamePhp);
     File::delete($filenameJson);
+});
+
+it('refuses to write under config/ while testing', function (): void {
+    $path = base_path('config/localhost/password.php');
+
+    expect(fn () => app(SaveArrayAction::class)->execute([], $path, 'php'))
+        ->toThrow(RuntimeException::class);
+
+    expect(fn () => app(SavePhpArrayAction::class)->execute([], $path))
+        ->toThrow(RuntimeException::class);
 });

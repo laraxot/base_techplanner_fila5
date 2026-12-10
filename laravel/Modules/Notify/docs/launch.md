@@ -3,7 +3,11 @@ title: "launch"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "launch"
 issues: []
 discussions: []
@@ -51,4 +55,8 @@ Ogni rilascio di modulo o feature core deve seguire questa checklist non negozia
 ## 4. References
 - [prd.md](prd.md)
 - [roadmap.md](roadmap.md)
+<<<<<<< HEAD
 - [CONTRIBUTING.md](contributing.md)
+=======
+- [contributing-2.md](contributing.md)
+>>>>>>> laraxot/dev

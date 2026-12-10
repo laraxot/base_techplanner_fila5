@@ -3,7 +3,11 @@ title: "01 GSD Workflow"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "01 GSD Workflow"
 issues: []
 discussions: []
@@ -11,6 +15,15 @@ discussions: []
 
 # 🚀 GSD Workflow (Get Shit Done)
 
+<<<<<<< HEAD
+=======
+**Part of**: [00-INDEX.md](00-index.md) — AI Agents Coordination  
+**Related**: [02-bmad-workflow-2.md](02-bmad-workflow.md) — BMAD Method
+
+---
+
+title: "01 gsd workflow"
+>>>>>>> laraxot/dev
 **Part of**: [00-index.md](00-index.md) — AI Agents Coordination  
 **Related**: [02-bmad-workflow.md](02-bmad-workflow.md) — BMAD Method
 
@@ -21,7 +34,11 @@ type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< HEAD
 qmd: "01 GSD WORKFLOW"
+=======
+qmd: "01 gsd workflow"
+>>>>>>> laraxot/dev
 issues: []
 discussions: []
 ## 📋 Overview
@@ -150,11 +167,19 @@ GSD maintains these files always loaded in context:
 |------|---------|
 | `PROJECT.md` | Project vision |
 | `research/` | Ecosystem knowledge |
+<<<<<<< HEAD
 | `REQUIREMENTS.md` | Scoped requirements v1/v2 |
 | `roadmap.md` | Where you're going |
 | `STATE.md` | Decisions, blockers, memory |
 | `plan.md` | Atomic task with XML structure |
 | `summary.md` | What happened, commit history |
+=======
+| `requirements-2.md` | Scoped requirements v1/v2 |
+| `roadmap.md` | Where you're going |
+| `state-2.md` | Decisions, blockers, memory |
+| `plan-2.md` | Atomic task with XML structure |
+| `summary-2.md` | What happened, commit history |
+>>>>>>> laraxot/dev
 
 ---
 
@@ -179,7 +204,11 @@ GSD maintains these files always loaded in context:
 - ✅ Use `/gsd:discuss-phase` before planning
 - ✅ Verify with `/gsd:verify-work` before shipping
 - ✅ Create atomic commits per task
+<<<<<<< HEAD
 - ✅ Update STATE.md after each session
+=======
+- ✅ Update state-2.md after each session
+>>>>>>> laraxot/dev
 
 ### DON'T
 - ❌ Skip discussion phase

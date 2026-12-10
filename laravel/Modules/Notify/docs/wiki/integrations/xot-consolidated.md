@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 status: draft
 ---
 
@@ -33,7 +37,11 @@ Consolidated from **11** individual files.
 
 ## xot-base-classes-analysis-1
 
+<<<<<<< HEAD
 *Consolidated from: `xot-base-classes-analysis.md`*
+=======
+*Consolidated from: `xot-base-classes-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Analisi: Utilizzo delle Classi Base Xot"
 type: concept
@@ -48,7 +56,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -220,7 +232,11 @@ Questa convenzione dovrebbe essere seguita rigorosamente in tutto il progetto pe
 
 ## xot-base-classes-analysis
 
+<<<<<<< HEAD
 *Consolidated from: `xot-base-classes-analysis.md`*
+=======
+*Consolidated from: `xot-base-classes-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto
@@ -382,7 +398,11 @@ Questa convenzione dovrebbe essere seguita rigorosamente in tutto il progetto pe
 
 ## xot-base-classes-checklist-1
 
+<<<<<<< HEAD
 *Consolidated from: `xot-base-classes-checklist.md`*
+=======
+*Consolidated from: `xot-base-classes-checklist-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Checklist: Verifica Classi Base Xot"
 type: concept
@@ -397,7 +417,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -492,7 +516,11 @@ Per correggere automaticamente i file che non seguono queste convenzioni:
 
 ## xot-base-classes-checklist
 
+<<<<<<< HEAD
 *Consolidated from: `xot-base-classes-checklist.md`*
+=======
+*Consolidated from: `xot-base-classes-checklist-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 1. Import
@@ -577,7 +605,11 @@ Per correggere automaticamente i file che non seguono queste convenzioni:
 
 ## xot-base-classes-convention-1
 
+<<<<<<< HEAD
 *Consolidated from: `xot-base-classes-convention.md`*
+=======
+*Consolidated from: `xot-base-classes-convention-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Convenzioni per le Classi Base Xot"
 type: concept
@@ -592,7 +624,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -701,7 +737,11 @@ class SendSMSPage extends XotBasePage implements HasForms  // Estensione corrett
 
 ## xot-base-classes-convention
 
+<<<<<<< HEAD
 *Consolidated from: `xot-base-classes-convention.md`*
+=======
+*Consolidated from: `xot-base-classes-convention-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Regola di Estensione
@@ -966,7 +1006,11 @@ Questa convenzione dovrebbe essere seguita rigorosamente in tutto il progetto pe
 
 ## xot_base_classes_analysis
 
+<<<<<<< HEAD
 *Consolidated from: `xot_base_classes_analysis.md`*
+=======
+*Consolidated from: `xot-base-classes-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto
@@ -1128,7 +1172,11 @@ Questa convenzione dovrebbe essere seguita rigorosamente in tutto il progetto pe
 
 ## xot_base_classes_checklist
 
+<<<<<<< HEAD
 *Consolidated from: `xot_base_classes_checklist.md`*
+=======
+*Consolidated from: `xot-base-classes-checklist-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 1. Import
@@ -1213,7 +1261,11 @@ Per correggere automaticamente i file che non seguono queste convenzioni:
 
 ## xot_base_classes_convention
 
+<<<<<<< HEAD
 *Consolidated from: `xot_base_classes_convention.md`*
+=======
+*Consolidated from: `xot-base-classes-convention-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Regola di Estensione
@@ -1327,7 +1379,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"

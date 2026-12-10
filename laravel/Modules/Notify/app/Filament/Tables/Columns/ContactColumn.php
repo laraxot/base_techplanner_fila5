@@ -26,11 +26,14 @@ use Modules\Xot\Filament\Tables\Columns\XotBaseViewColumn;
  */
 class ContactColumn extends XotBaseViewColumn
 {
+<<<<<<< HEAD
     /**
      * View Blade per il rendering della colonna
      */
     protected string $view = 'notify::filament.tables.columns.contact';
 
+=======
+>>>>>>> laraxot/dev
     protected function setUp(): void
     {
         parent::setUp();

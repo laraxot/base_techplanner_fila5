@@ -9,6 +9,7 @@ use Filament\Facades\Filament;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use function Safe\preg_replace;
 
 /**
  * Avatar predefinito dei pannelli Filament, generato in locale (DCP-139, DCP-137).

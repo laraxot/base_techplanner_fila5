@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
-
+use function Safe\preg_match_all;
 /**
  * Replaces Modules\Xot\Services\ArtisanService::errorShow().
  *

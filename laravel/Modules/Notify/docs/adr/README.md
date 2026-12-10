@@ -5,16 +5,27 @@ module: Notify
 status: active
 tags: [adr, decisioni, notify]
 created: 2026-11-18
+<<<<<<< HEAD
 updated: 2026-11-26
 qmd: "Notify adr architecture decision records madr formato"
+=======
+updated: 2026-12-08
+qmd: "Notify adr architecture decision records madr formato"
+decision-makers: [team back office]
+>>>>>>> laraxot/dev
 ---
 
 # ADR del modulo Notify
 
+<<<<<<< HEAD
 Il **perche'** delle scelte di Notify: una decisione per file, con le alternative scartate. Il nome del file e' `NNNN-argomento` in
 kebab-case (prefisso numerico del formato harness MADR), senza date (la data sta nella frontmatter). Formato e regole:
 [ADR 0012 di Xot](../../../Xot/docs/adr/0012-behavioral-contract-governance.md) e
 [ADR di Xot](../../../Xot/docs/adr/README.md). Elenco con stato: [index.md](index.md).
+=======
+Il **perche'** delle scelte di Notify: una decisione per file, con le alternative scartate. Il nome del file e' `NNNN-argomento` in kebab-case (prefisso numerico del formato harness MADR), senza date (la data sta nella frontmatter). Formato e regole:
+[ADR di Xot](../../../Xot/docs/adr/README.md).
+>>>>>>> laraxot/dev
 
 Quando leggerli: prima di aggiungere un webhook o un fornitore (email, SMS), di far scrivere al modulo dati che appartengono al
 progetto, di leggere configurazione con `env()` o di far inviare notifiche fuori dalle Action di consegna.
@@ -31,8 +42,13 @@ Le decisioni si verificano contro codice e test correnti. Una modifica sostanzia
 ## Formato
 
 Frontmatter: `title`, `type: decision`, `status` (`proposed` | `accepted` | `superseded` | `deprecated`), `created`, `updated`,
+<<<<<<< HEAD
 `decision-makers` (facoltativo), `module`, `qmd`, `issues`. Template: [0000-template.md](0000-template.md) (copia locale di
 `Modules/Xot/docs/adr/0000-template.md`); guard: `Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php`.
+=======
+`decision-makers` (facoltativo), `module`, `qmd`, `issues`. Template: [0000-template.md](0000-template.md); guard:
+`Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php`.
+>>>>>>> laraxot/dev
 
 ```markdown
 ---
@@ -90,12 +106,17 @@ ADR: 4. Con conferma automatica (test o comando eseguibile da `laravel/`): 3. AD
 - `laravel/config/notify-env.php:18` riporta `noreply@fixcity.eu` come default del mittente e sovrascrive il default neutro del modulo (ADR 0002).
 - Riscrivere i due test obsoleti di `SendNotificationActionTest.php` (righe 94 e 115) e aggiungere un test sull'isolamento dei canali (ADR 0003).
 - Un limite di frequenza sulle due rotte dei webhook (ADR 0004, debito dichiarato).
+<<<<<<< HEAD
 - Le copie senza numero (`mail-delivery-outcomes-are-events.md`, `webhooks-authenticate-with-a-token-in-the-path.md`) erano duplicate dei canonici numerati e sono state eliminate; il file `NNNN-` è l'unico ADR per decisione.
+=======
+- Le copie senza numero (`mail-delivery-outcomes-are-events.md`, `notify-config-is-centralized.md`, `notify-owns-delivery-contract.md`, `webhooks-authenticate-with-a-token-in-the-path.md`) erano duplicate dei canonici numerati e sono state eliminate (non risultano in cartella il 2026-12-08); il file `NNNN-` è l'unico ADR per decisione.
+>>>>>>> laraxot/dev
 - `0000-template.md` è il modello, non una decisione.
 
 ## Decisioni precedenti (formato libero, non ancora ADR)
 
 - [Consolidamento migrazioni notification_logs](../wiki/decisions/notification-logs-migration-consolidation.md) — lo schema del modello `NotificationLog` vince sulle due migrazioni duplicate.
+<<<<<<< HEAD
 - [Consolidamento delle Action SMS](../wiki/index.md) — nota deprecata.
 - [Consolidamento delle Action SMS (copia con trattino finale)](../wiki/index.md) — nota deprecata.
 
@@ -107,3 +128,19 @@ Questo indice appartiene a **module_notify_fila5**: ogni decisione su codice, do
 - **BMAD**: la story owner-local conserva `scope`, `must_not_change`, `evidence`, `approval_required` nei cambi rischiosi.
 - **ECC**: nessun marker di merge; distinguere la prova eseguita dal semplice riferimento a un test; se la conferma non è disponibile segnare `non eseguita`.
 - **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie degli ADR. [Runbook](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/harness/README.md) · [Rollout #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).
+=======
+- [Consolidamento delle Action SMS](../wiki/index.md) — nota deprecata (ne esisteva anche una copia con trattino finale).
+
+<!-- harness:owner-map:v1 -->
+
+## Harness: ownership, evidenza e recupero (2026-11-27)
+
+Owner: **Modules/Notify** (repository Git `module_notify_fila5`, potenzialmente indipendente). Ogni decisione su codice, dominio o tema di questo package sta in questa cartella; il root registra soltanto i vincoli di composizione. Un ADR richiede una scelta reale, difficile da invertire, con alternative e conseguenze, più una **Conferma** ripetibile (oppure la dichiarazione esplicita che manca). Non creare ADR fittizi per riempire un indice e non sostituire quelli esistenti. Ogni promessa nuova richiede riscontro nel codice owner e prova Pest o browser.
+
+Riferimenti: [decisione harness del progetto](https://github.com/festionali/base_restaurant_fila5/blob/dev/docs/adr/harness-adoption.md) · [esecuzione dell'harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/.harness/README.md) · [Xot ADR 0018, harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0018-agent-harness.md) · [Xot ADR 0012, governance dei contratti](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0012-behavioral-contract-governance.md) · [confine LaravelDay/harness Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/adr/0042-laravel-day-harness-adoption-boundary.md) · [issue #95](https://github.com/festionali/base_restaurant_fila5/issues/95) · [contratti del package](../contracts/README.md).
+
+- **BMAD**: la Story dell'owner è il Task Contract; prima di cambiare una decisione o una promessa fissa `scope`, `must_not_change`, `evidence`, `approval_required` nei task rischiosi.
+- **Verifica**: `php .harness/bin/verify` dalla root controlla solo la struttura; la prova funzionale (Pest dell'owner, browser E2E) è separata. Senza group Pest o con suite non eseguita lo stato è **NON DIMOSTRATO**, mai PASS presunto.
+- **ECC**: un indice con marker di merge è invalido; citare una suite non significa averla eseguita (`pass`, `fail`, `non eseguito`).
+- **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie degli ADR.
+>>>>>>> laraxot/dev

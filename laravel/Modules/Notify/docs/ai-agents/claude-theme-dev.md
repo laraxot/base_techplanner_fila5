@@ -100,5 +100,9 @@ ForecastController@index   ← FORBIDDEN!
 ## 🔗 Link
 
 - [Indice CLAUDE](./claude-split-index.md)
+<<<<<<< HEAD
 - [CLAUDE.md originale](../../CLAUDE.md)
+=======
+- [CLAUDE.md originale](../../../Geo/docs/root-md-files/claude.md)
+>>>>>>> laraxot/dev
 - [Index principale](./index.md)

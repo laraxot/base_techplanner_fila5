@@ -3,7 +3,11 @@ title: "roadmap documentation"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "roadmap documentation"
 issues: []
 discussions: []
@@ -372,15 +376,25 @@ paths:
 
 ### Modulo Xot (Framework Base)
 - [x] **README.md**: Panoramica e installazione
+<<<<<<< HEAD
 - [x] **API.md**: Documentazione API completa
 - [x] **Examples.md**: Esempi di utilizzo
 - [x] **Changelog.md**: Log delle modifiche
+=======
+- [x] **api-2.md**: Documentazione API completa
+- [x] **Examples.md**: Esempi di utilizzo
+- [x] **changelog.md**: Log delle modifiche
+>>>>>>> laraxot/dev
 - [ ] **Migration.md**: Guide di migrazione
 - [ ] **Troubleshooting.md**: Risoluzione problemi
 
 ### Modulo User (Gestione Utenti)
 - [x] **README.md**: Panoramica e funzionalità
+<<<<<<< HEAD
 - [x] **API.md**: API per gestione utenti
+=======
+- [x] **api-2.md**: API per gestione utenti
+>>>>>>> laraxot/dev
 - [x] **Authentication.md**: Sistema autenticazione
 - [x] **Authorization.md**: Sistema autorizzazione
 - [ ] **Profiles.md**: Gestione profili
@@ -389,7 +403,11 @@ paths:
 ### Modulo Fixcity (Core Business)
 ### Modulo App (Core Business)
 - [x] **README.md**: Panoramica sistema ticket
+<<<<<<< HEAD
 - [x] **API.md**: API per gestione ticket
+=======
+- [x] **api-2.md**: API per gestione ticket
+>>>>>>> laraxot/dev
 - [x] **Workflow.md**: Flusso di lavoro ticket
 - [x] **Models.md**: Documentazione modelli
 - [ ] **Filament.md**: Integrazione Filament
@@ -405,7 +423,11 @@ paths:
 
 ### Modulo Geo (Geolocalizzazione)
 - [ ] **README.md**: Panoramica geolocalizzazione
+<<<<<<< HEAD
 - [ ] **API.md**: API geografiche
+=======
+- [ ] **api-2.md**: API geografiche
+>>>>>>> laraxot/dev
 - [ ] **Maps.md**: Integrazione mappe
 - [ ] **Geocoding.md**: Geocoding e reverse
 - [ ] **Zones.md**: Gestione zone
@@ -413,11 +435,19 @@ paths:
 
 ### Modulo Media (Gestione File)
 - [ ] **README.md**: Panoramica gestione media
+<<<<<<< HEAD
 - [ ] **API.md**: API per upload/download
 - [ ] **Storage.md**: Configurazione storage
 - [ ] **Processing.md**: Elaborazione file
 - [ ] **CDN.md**: Integrazione CDN
 - [ ] **Security.md**: Sicurezza file
+=======
+- [ ] **api-2.md**: API per upload/download
+- [ ] **Storage.md**: Configurazione storage
+- [ ] **Processing.md**: Elaborazione file
+- [ ] **CDN.md**: Integrazione CDN
+- [ ] **security-2.md**: Sicurezza file
+>>>>>>> laraxot/dev
 
 ### Modulo Notify (Notifiche)
 - [ ] **README.md**: Sistema notifiche
@@ -429,7 +459,11 @@ paths:
 
 ### Modulo Comment (Commenti)
 - [ ] **README.md**: Sistema commenti
+<<<<<<< HEAD
 - [ ] **API.md**: API commenti
+=======
+- [ ] **api-2.md**: API commenti
+>>>>>>> laraxot/dev
 - [ ] **Moderation.md**: Moderazione commenti
 - [ ] **Threading.md**: Threading commenti
 - [ ] **Notifications.md**: Notifiche commenti
@@ -437,7 +471,11 @@ paths:
 
 ### Modulo Rating (Valutazioni)
 - [ ] **README.md**: Sistema rating
+<<<<<<< HEAD
 - [ ] **API.md**: API valutazioni
+=======
+- [ ] **api-2.md**: API valutazioni
+>>>>>>> laraxot/dev
 - [ ] **Types.md**: Tipi di valutazione
 - [ ] **Analytics.md**: Analytics rating
 - [ ] **Moderation.md**: Moderazione rating
@@ -445,7 +483,11 @@ paths:
 
 ### Modulo Activity (Audit Trail)
 - [ ] **README.md**: Sistema audit trail
+<<<<<<< HEAD
 - [ ] **API.md**: API attività
+=======
+- [ ] **api-2.md**: API attività
+>>>>>>> laraxot/dev
 - [ ] **Events.md**: Eventi tracciati
 - [ ] **Logging.md**: Sistema logging
 - [ ] **Analytics.md**: Analytics attività
@@ -453,7 +495,11 @@ paths:
 
 ### Modulo Blog (Content Management)
 - [ ] **README.md**: Sistema blog
+<<<<<<< HEAD
 - [ ] **API.md**: API contenuti
+=======
+- [ ] **api-2.md**: API contenuti
+>>>>>>> laraxot/dev
 - [ ] **Editor.md**: Editor contenuti
 - [ ] **SEO.md**: Ottimizzazione SEO
 - [ ] **Categories.md**: Gestione categorie
@@ -461,7 +507,11 @@ paths:
 
 ### Modulo Cms (Content Management)
 - [ ] **README.md**: Sistema CMS
+<<<<<<< HEAD
 - [ ] **API.md**: API contenuti
+=======
+- [ ] **api-2.md**: API contenuti
+>>>>>>> laraxot/dev
 - [ ] **Pages.md**: Gestione pagine
 - [ ] **Blocks.md**: Blocchi contenuto
 - [ ] **Templates.md**: Template pagine
@@ -469,7 +519,11 @@ paths:
 
 ### Modulo Gdpr (Compliance)
 - [ ] **README.md**: Compliance GDPR
+<<<<<<< HEAD
 - [ ] **API.md**: API privacy
+=======
+- [ ] **api-2.md**: API privacy
+>>>>>>> laraxot/dev
 - [ ] **Consent.md**: Gestione consensi
 - [ ] **Data.md**: Gestione dati personali
 - [ ] **Export.md**: Export dati utente
@@ -477,7 +531,11 @@ paths:
 
 ### Modulo Tenant (Multi-tenancy)
 - [ ] **README.md**: Sistema multi-tenant
+<<<<<<< HEAD
 - [ ] **API.md**: API tenant
+=======
+- [ ] **api-2.md**: API tenant
+>>>>>>> laraxot/dev
 - [ ] **Isolation.md**: Isolamento tenant
 - [ ] **Configuration.md**: Configurazione tenant
 - [ ] **Billing.md**: Billing per tenant
@@ -485,7 +543,11 @@ paths:
 
 ### Modulo Seo (Ottimizzazione)
 - [ ] **README.md**: Ottimizzazione SEO
+<<<<<<< HEAD
 - [ ] **API.md**: API SEO
+=======
+- [ ] **api-2.md**: API SEO
+>>>>>>> laraxot/dev
 - [ ] **Meta.md**: Meta tags
 - [ ] **Sitemap.md**: Sitemap XML
 - [ ] **Analytics.md**: Analytics SEO
@@ -493,7 +555,11 @@ paths:
 
 ### Modulo Job (Gestione Job)
 - [ ] **README.md**: Sistema job
+<<<<<<< HEAD
 - [ ] **API.md**: API job
+=======
+- [ ] **api-2.md**: API job
+>>>>>>> laraxot/dev
 - [ ] **Queue.md**: Sistema code
 - [ ] **Scheduling.md**: Job scheduling
 - [ ] **Monitoring.md**: Monitoraggio job
@@ -501,7 +567,11 @@ paths:
 
 ### Modulo AI (Intelligenza Artificiale)
 - [ ] **README.md**: Sistema AI
+<<<<<<< HEAD
 - [ ] **API.md**: API AI
+=======
+- [ ] **api-2.md**: API AI
+>>>>>>> laraxot/dev
 - [ ] **Models.md**: Modelli ML
 - [ ] **Training.md**: Training modelli
 - [ ] **Inference.md**: Inferenza

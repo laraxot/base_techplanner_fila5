@@ -161,9 +161,15 @@ Before committing documentation changes, verify:
 
 ## Related Documents
 
+<<<<<<< HEAD
 - [Documentation Standards](../../../docs/documentation_standards.md)
 - [Module Development Guidelines](./module-development.md)
 - [Naming Conventions](../../../bmad/architecture/naming-conventions.md)
+=======
+- [Documentation Standards](../../../docs/documentation-standards-2.md)
+- [Module Development Guidelines](./module-development.md)
+- [Naming Conventions](./naming-conventions.md)
+>>>>>>> laraxot/dev
 
 ## Examples
 
@@ -181,7 +187,11 @@ Modules/
 │       ├── README.md              # Generic CMS module docs
 │       ├── pages-content-blocks.md  # No "Notify" references
 │       ├── pages-content-blocks.md  # No "<nome progetto>" references
+<<<<<<< HEAD
 │       └── content-management.md  # Project-agnostic
+=======
+│       └── content-management-2.md  # Project-agnostic
+>>>>>>> laraxot/dev
 └── User/
     └── docs/
         └── README.md              # Generic user management docs

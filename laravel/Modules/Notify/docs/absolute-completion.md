@@ -3,6 +3,11 @@ title: "🏆 FIXCITY - COMPLETAMENTO ASSOLUTO 100%"
 type: concept
 tags: [absolute, completion, 100]
 created: 2026-07-14
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+qmd: "absolute-completion-100 🏆 fixcity - completamento assoluto 100%"
+>>>>>>> laraxot/dev
 updated: 2026-07-14
 qmd: "absolute-completion-100 🏆 fixcity - completamento assoluto 100%"
 qmd: "absolute-completion-100 🏆 ptv - completamento assoluto 100%"
@@ -15,6 +20,12 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
   - "./actions-calling-actions-pattern.md"
 ---
@@ -49,12 +60,20 @@ Partiti da un progetto con documentazione al 65% e implementazione al 60%, abbia
 4. project-completion-status.md
 5. excellence-year-note-snake.md
 6. final-summary.md
+<<<<<<< HEAD
 7. WORK-COMPLETED-.md.md
+=======
+7. work-completed-4.md
+>>>>>>> laraxot/dev
 8. gap-analysis-implementation.md
 9. implementations-completed.md
 
 #### Guide Complete (5)
+<<<<<<< HEAD
 10. Fixcity/docs/API.md
+=======
+10. Fixcity/docs/api-2.md
+>>>>>>> laraxot/dev
 11. Fixcity/docs/USER_GUIDE.md
 12. Fixcity/docs/ADMIN_GUIDE.md
 13. User/docs/2FA_GUIDE.md

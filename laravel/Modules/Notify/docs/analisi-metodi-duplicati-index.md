@@ -3,7 +3,11 @@ title: "analisi metodi duplicati index"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "analisi metodi duplicati index"
 issues: []
 discussions: []
@@ -18,7 +22,11 @@ status: draft
 ## 🎯 Documenti Principali (START HERE!)
 
 ### 1. 🏆 MASTER EDITION - Il Documento Definitivo
+<<<<<<< HEAD
 📄 **File:** [analisi-metodi-duplicati-MASTER.md](./analisi-metodi-duplicati-master.md)
+=======
+📄 **File:** [analisi-metodi-duplicati-master-2.md](./analisi-metodi-duplicati-master.md)
+>>>>>>> laraxot/dev
 
 **Contenuto:**
 - ✅ Dati REALI dal codebase (non stime!)
@@ -56,14 +64,21 @@ status: draft
 📄 **File:** [../Modules/Xot/docs/analisi-metodi-duplicati.md](analisi-metodi-duplicati.md)  
 📊 **Dati:** 9 proprietà duplicate, 80 LOC, 87% riduzione possibile  
 🎯 **Priorità:** ALTA - Implementare XotBaseModel qui  
+<<<<<<< HEAD
 📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Xot/docs/metodi_duplicati_analisi.md) (dettagli Filament methods)
+=======
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../Modules/Xot/docs/metodi-duplicati-analisi-2.md) (dettagli Filament methods)
+>>>>>>> laraxot/dev
 
 ---
 
 ### Moduli Business Logic
 
 #### User (Autenticazione & Autorizzazione)
+<<<<<<< HEAD
 📄 **File:** [../Modules/User/docs/analisi-metodi-duplicati.md](../Modules/User/docs/analisi-metodi-duplicati.md)  
+=======
+>>>>>>> laraxot/dev
 📄 **File:** [../Modules/User/docs/analisi-metodi-duplicati.md](analisi-metodi-duplicati.md)  
 📄 **File:** [../Modules/User/docs/analisi-metodi-duplicati.md](../../User/docs/analisi-metodi-duplicati.md)  
 📊 **Dati:** 9 proprietà duplicate, 74 LOC, 87% riduzione  
@@ -75,17 +90,29 @@ status: draft
 📊 **Dati:** 9 proprietà duplicate, 72 LOC, 79% riduzione  
 🎯 **Priorità:** ALTA - Business core  
 ⚠️ **Note:** Usa SoftDeletes (trait specifico da mantenere)  
+<<<<<<< HEAD
 📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Fixcity/docs/metodi_duplicati_analisi.md)
+=======
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../Modules/Fixcity/docs/metodi-duplicati-analisi-2.md)
+>>>>>>> laraxot/dev
 
 #### Cms (Content Management)
 📄 **File:** [../Modules/Cms/docs/analisi-metodi-duplicati.md](analisi-metodi-duplicati.md)  
 📊 **Dati:** 8 proprietà duplicate, 70 LOC, 86% riduzione  
 🎯 **Priorità:** MEDIA - Gestisce temi  
+<<<<<<< HEAD
 📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Cms/docs/metodi_duplicati_analisi.md)
 📄 **File:** [../Modules/Cms/docs/analisi-metodi-duplicati.md](../../Cms/docs/analisi-metodi-duplicati.md)  
 📊 **Dati:** 8 proprietà duplicate, 70 LOC, 86% riduzione  
 🎯 **Priorità:** MEDIA - Gestisce temi  
 📝 **Alternative:** [metodi_duplicati_analisi.md](../../Cms/docs/metodi-duplicati-analisi.md)
+=======
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../Modules/Cms/docs/metodi-duplicati-analisi-4.md)
+📄 **File:** [../Modules/Cms/docs/analisi-metodi-duplicati.md](../../Cms/docs/analisi-metodi-duplicati.md)  
+📊 **Dati:** 8 proprietà duplicate, 70 LOC, 86% riduzione  
+🎯 **Priorità:** MEDIA - Gestisce temi  
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../../Cms/docs/metodi-duplicati-analisi.md)
+>>>>>>> laraxot/dev
 
 ---
 
@@ -96,30 +123,49 @@ status: draft
 📊 **Dati:** 8 proprietà duplicate, 70 LOC, 85% riduzione  
 🎯 **Priorità:** BASSA - Semplice  
 ✅ **Candidato:** Primo per migration test  
+<<<<<<< HEAD
 📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Activity/docs/metodi_duplicati_analisi.md)
 📝 **Alternative:** [metodi_duplicati_analisi.md](../../Activity/docs/metodi_duplicati_analisi.md)
+=======
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../Modules/Activity/docs/metodi-duplicati-analisi-2.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../../Activity/docs/metodi-duplicati-analisi-2.md)
+>>>>>>> laraxot/dev
 
 #### Comment (Commenti)
 📄 **File:** (da creare)  
 📊 **Dati:** 7 proprietà duplicate, 65 LOC, 80% riduzione  
 🎯 **Priorità:** BASSA - Più semplice  
 ✅ **Candidato:** PRIMO per migration (meno rischi)  
+<<<<<<< HEAD
 📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Comment/docs/metodi_duplicati_analisi.md)
 📝 **Alternative:** [metodi_duplicati_analisi.md](../../Comment/docs/metodi_duplicati_analisi.md)
+=======
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../Modules/Comment/docs/metodi-duplicati-analisi-2.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../../Comment/docs/metodi-duplicati-analisi-2.md)
+>>>>>>> laraxot/dev
 
 #### Blog (Blog Engine)
 📄 **File:** (da creare)  
 📊 **Dati:** 8 proprietà duplicate, 76 LOC, 85% riduzione  
 🎯 **Priorità:** MEDIA  
 ⚠️ **Note:** Usa InteractsWithMedia trait  
+<<<<<<< HEAD
 📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/Blog/docs/metodi_duplicati_analisi.md)
+=======
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../Modules/Blog/docs/metodi-duplicati-analisi-2.md)
+>>>>>>> laraxot/dev
 
 #### AI (Artificial Intelligence)
 📄 **File:** (da creare)  
 📊 **Dati:** TBD  
 🎯 **Priorità:** BASSA  
+<<<<<<< HEAD
 📝 **Alternative:** [metodi_duplicati_analisi.md](../Modules/AI/docs/metodi_duplicati_analisi.md)
 📝 **Alternative:** [metodi_duplicati_analisi.md](../../AI/docs/metodi_duplicati_analisi.md)
+=======
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../Modules/AI/docs/metodi-duplicati-analisi-3.md)
+📝 **Alternative:** [metodi-duplicati-analisi-2.md](../../AI/docs/metodi-duplicati-analisi-3.md)
+>>>>>>> laraxot/dev
 
 ---
 
@@ -143,7 +189,10 @@ status: draft
 ## 🎨 Documenti per Tema
 
 ### Theme Sixteen (AGID Compliant)
+<<<<<<< HEAD
 📄 **File:** [../Themes/Sixteen/docs/analisi-metodi-duplicati.md](../Themes/Sixteen/docs/analisi-metodi-duplicati.md)  
+=======
+>>>>>>> laraxot/dev
 📄 **File:** [../Themes/Sixteen/docs/analisi-metodi-duplicati.md](analisi-metodi-duplicati.md)  
 📄 **File:** [../Themes/Sixteen/docs/analisi-metodi-duplicati.md](../../../Themes/Sixteen/docs/analisi-metodi-duplicati.md)  
 ⭐ **Valutazione:** ⭐⭐⭐⭐⭐ ECCELLENTE  
@@ -151,7 +200,10 @@ status: draft
 📝 **Focus:** Testing e documentazione, NO refactoring necessario
 
 ### Theme TwentyOne (Semplice)
+<<<<<<< HEAD
 📄 **File:** [../Themes/TwentyOne/docs/analisi-metodi-duplicati.md](../Themes/TwentyOne/docs/analisi-metodi-duplicati.md)  
+=======
+>>>>>>> laraxot/dev
 📄 **File:** [../Themes/TwentyOne/docs/analisi-metodi-duplicati.md](analisi-metodi-duplicati.md)  
 📄 **File:** [../Themes/TwentyOne/docs/analisi-metodi-duplicati.md](../../../Themes/TwentyOne/docs/analisi-metodi-duplicati.md)  
 ⭐ **Valutazione:** ⭐⭐⭐ BUONO  
@@ -165,8 +217,13 @@ status: draft
 ### Per Developer che Inizia il Refactoring
 1. 📖 [MASTER EDITION](./analisi-metodi-duplicati-master.md) - Leggere TUTTO (2-3 ore)
 2. 📖 [Xot Module](analisi-metodi-duplicati.md) - Capire modulo base
+<<<<<<< HEAD
 3. 📖 [Comment Module - METODI_DUPLICATI_ANALISI](../Modules/Comment/docs/metodi_duplicati_analisi.md) - Primo test migration
 3. 📖 [Comment Module - METODI_DUPLICATI_ANALISI](../../Comment/docs/metodi_duplicati_analisi.md) - Primo test migration
+=======
+3. 📖 [Comment Module - METODI_DUPLICATI_ANALISI](../Modules/Comment/docs/metodi-duplicati-analisi-2.md) - Primo test migration
+3. 📖 [Comment Module - METODI_DUPLICATI_ANALISI](../../Comment/docs/metodi-duplicati-analisi-2.md) - Primo test migration
+>>>>>>> laraxot/dev
 4. 🚀 Iniziare implementazione seguendo MASTER guide
 
 ### Per Project Manager / Stakeholder
@@ -176,10 +233,21 @@ status: draft
 4. 🎯 Decisione GO/NO-GO
 
 ### Per Tech Lead / Architect
+<<<<<<< HEAD
 1. 📖 [MASTER EDITION - Implementazioni Concrete](./analisi-metodi-duplicati-master.md#implementazione-concreta-pronta-all-uso) (1 ora)
 2. 📖 [MASTER EDITION - Script Utili](./analisi-metodi-duplicati-master.md#script-utili) (30 min)
 3. 📖 [Xot Module - Dettagli](analisi-metodi-duplicati.md) (30 min)
 4. 📖 [METODI_DUPLICATI_ANALISI - Filament Details](../Modules/Xot/docs/metodi_duplicati_analisi.md) (1 ora)
+=======
+1. 📖 [MASTER EDITION - Implementazioni Concrete](./analisi-metodi-duplicati-MASTER.md#implementazione-concreta-pronta-all-uso) (1 ora)
+2. 📖 [MASTER EDITION - Script Utili](./analisi-metodi-duplicati-MASTER.md#script-utili) (30 min)
+3. 📖 [Xot Module - Dettagli](analisi-metodi-duplicati.md) (30 min)
+4. 📖 [METODI_DUPLICATI_ANALISI - Filament Details](../Modules/Xot/docs/metodi_duplicati_analisi.md) (1 ora)
+1. 📖 [MASTER EDITION - Implementazioni Concrete](./analisi-metodi-duplicati-master.md#implementazione-concreta-pronta-all-uso) (1 ora)
+2. 📖 [MASTER EDITION - Script Utili](./analisi-metodi-duplicati-master.md#script-utili) (30 min)
+3. 📖 [Xot Module - Dettagli](analisi-metodi-duplicati.md) (30 min)
+4. 📖 [METODI_DUPLICATI_ANALISI - Filament Details](../Modules/Xot/docs/metodi-duplicati-analisi-2.md) (1 ora)
+>>>>>>> laraxot/dev
 5. 🎯 Architecture review e planning
 
 ### Per QA / Tester
@@ -217,12 +285,20 @@ status: draft
 **Target:** Tutti  
 **Dettaglio:** 📊📊📊 Medio
 
+<<<<<<< HEAD
 ### 2. `analisi-metodi-duplicati-MASTER.md`
+=======
+### 2. `analisi-metodi-duplicati-master-2.md`
+>>>>>>> laraxot/dev
 **Scopo:** Documento completo e definitivo  
 **Target:** Tutti (START HERE!)  
 **Dettaglio:** 📊📊📊📊📊 Altissimo
 
+<<<<<<< HEAD
 ### 3. `metodi_duplicati_analisi.md`
+=======
+### 3. `metodi-duplicati-analisi-2.md`
+>>>>>>> laraxot/dev
 **Scopo:** Focus su Filament methods (getTableColumns, getTableActions, ecc.)  
 **Target:** Filament developers  
 **Dettaglio:** 📊📊📊📊 Alto (specifico Filament)
@@ -236,7 +312,11 @@ status: draft
 
 ### "Voglio ridurre codice duplicato in Filament Resources"
 ➡️ [MASTER - Parte 2: Filament Methods](./analisi-metodi-duplicati-master.md#parte-2-filament-methods---analisi-profonda)  
+<<<<<<< HEAD
 ➡️ [Xot METODI_DUPLICATI_ANALISI](../Modules/Xot/docs/metodi_duplicati_analisi.md)
+=======
+➡️ [Xot METODI_DUPLICATI_ANALISI](../Modules/Xot/docs/metodi-duplicati-analisi-2.md)
+>>>>>>> laraxot/dev
 
 ### "Voglio codice pronto da usare"
 ➡️ [MASTER - Parte 3: Implementazioni Concrete](./analisi-metodi-duplicati-master.md#parte-3-implementazione-concreta-pronta-all-uso)

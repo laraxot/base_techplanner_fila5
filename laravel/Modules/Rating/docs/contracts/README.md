@@ -18,49 +18,7 @@ Provare una promessa: `cd laravel && vendor/bin/pest Modules/Rating/tests --grou
 
 ## Formato
 
-Per le Action: frontmatter `type: contract` e `action: "Modules\\Rating\\Actions\\..."`, sezioni `## Input`, `## Output`, `## Invarianti` (tabella `ID | Regola | Group Pest`), `## Effetti collaterali`, `## Errori`, `## Non fa`, poi `## Limiti noti`.
-ID `RATING-<AREA>-INV-<N>`, stabili: non si rinominano e non si rinumerano (i gruppi dei test li citano).
-
-## Contratti
-
-- [get-sum-by-model-rating-id-action](get-sum-by-model-rating-id-action.md) — somma dei voti, solo `user_id` non nullo (`RATING-VOTES-SUM-INV-1..4`).
-- [get-count-by-model-rating-id-action](get-count-by-model-rating-id-action.md) — conteggio dei voti (`RATING-VOTES-COUNT-INV-1..3`); conta i valori non nulli.
-- [get-rating-opts-by-model-action](get-rating-opts-by-model-action.md) — opzioni del model, solo `user_id` nullo (`RATING-OPTS-INV-1..3`).
-- [has-ratings-trait](has-ratings-trait.md) — scrittura dei voti sulla pivot: `syncRatingsFormData`, `clearEvaluation` (`RATING-WRITE-INV-1..8`).
-
-## Stato di copertura
-
-Aggiornato il 2026-11-26. 4 contratti, 18 invarianti, **16 dimostrate** da un test con group, 2 promesse dal codice ma non dimostrate.
-
-| Contratto | Invarianti | Dimostrate |
-|---|---|---|
-| GetSumByModelRatingIdAction | 4 | 4 |
-| GetCountByModelRatingIdAction | 3 | 3 |
-| GetRatingOptsByModelAction | 3 | 2 (manca INV-3, chiavi intere e titolo non stringa) |
-| HasRatingsTrait (scrittura) | 8 | 7 (manca INV-4, `LogicException`) |
-
-Tutte le prove sono con mock (`Mockery::mock(MorphToMany::class)` nelle Action, `forcedHasMany`/`forcedMorph` negli stub del trait): provano quali chiamate fa il codice, non il risultato su un database.
-«Dimostrata» vuol dire cio': un test sul database delle regole (somma, conteggio, scrittura) non esiste ancora.
-
-## Backlog contract
-
-Action e punti di scrittura senza contratto (lo script di audit non ne conta altre: ogni Action di `app/Actions/` ha il suo):
-
-| Elemento | Perche' |
-|---|---|
-| `RatingMorphPolicy` e `RatingPolicy` | Autorizzano l'accesso a dati personali di valutazione; il formato `policy-contract` e' previsto dallo standard ma non c'e' ancora un file (`tests/Unit/RatingPolicyTest.php`, `RatingPolicyRolesTest.php` esistono). |
-| `HasLikes` (`app/Models/Traits/HasLikes.php`) | Scrive `likes` per utente (righe 28, 42): ha `tests/Unit/HasLikesTraitTest.php`, nessun contratto. |
-| `HasRating::getBettingUsers()`, `getVolumeCredit()`, `getRatingsPercentageByUser()` | Leggono `RatingMorph` per `model_id` senza `model_type`: debito dell'ADR 0002, non un contratto. |
-
-## Backlog test
-
-| ID | Cosa servirebbe |
-|---|---|
-| RATING-OPTS-INV-3 | Un'opzione con titolo `null` e un id passato come stringa: l'Action restituisce `null` e chiave intera (oggi il mock restituisce gia' i tipi giusti). |
-| RATING-WRITE-INV-4 | `syncRatingsFormData` e `clearEvaluation` su un host non salvato: `expect(...)->toThrow(LogicException::class)`. |
-| Tutti | Un test con database vero (sqlite) che crei opzioni e voti e provi somma, conteggio e scrittura; oggi nessuna prova passa da `rating_morph` reale. Vedi anche il limite sul `user_id` mancante in [has-ratings-trait](has-ratings-trait.md). |
-
-## Harness minimo: ownership, evidenza e recupero (2026-11-27)
+Per le Action: frontmatter `type: contract` e `action: "Modules\\Rating\\Actions\\..."`, sezioni `## Input`, `## Output`, `## Invarianti`, `## Effetti collaterali`, `## Errori`, `## Non fa`. Per la policy: `type: policy-contract` e `contract: <FQCN>` (standard, sezione «Contratti non-Action»). Invarianti con ID `RATING-<AREA>-INV-<N>` e test Pest con `->group('<ID>')`. Registro: [INDEX.md](index.md).
 
 I contratti di **module_rating_fila5** restano accanto alle Action, interfacce o superfici di questo package; root e Xot definiscono lo standard, non copiano le promesse. Un contratto comportamentale esplicita **Input, Output, Invarianti, Effetti collaterali, Errori, Non fa**; ogni ID di invariante punta a un group Pest effettivo oppure segnala `non dimostrata`. Se esiste la classe, il docblock deve rimandare al file con `@contract` e `@see`; per temi senza classi PHP non inventare Action/contratti.
 

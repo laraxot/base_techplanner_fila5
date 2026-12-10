@@ -253,7 +253,7 @@ class TeamRoleManagerTest extends TestCase
 ## Link Correlati
 - [Performance Optimization](./performance-optimization.md)
 - [Multi-tenancy](./multi-tenancy.md)
-- Error Handling
+- [Error Handling](./error-handling.md)
 
 ## Note e Considerazioni
 - Validare input utente

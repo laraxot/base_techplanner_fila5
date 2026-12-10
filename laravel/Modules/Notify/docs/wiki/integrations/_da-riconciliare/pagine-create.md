@@ -1,5 +1,6 @@
 ---
 title: "Pagine Create - Notify Sixteen Theme"
+<<<<<<< HEAD
 title: "Pagine Create - <nome progetto> Sixteen Theme"
 type: concept
 tags: [pagine, create]
@@ -18,6 +19,16 @@ related:
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
   - "./action-plan-immediate.md"
+=======
+type: concept
+tags: [pagine, create]
+created: 2026-07-14
+updated: 2026-11-23
+qmd: "pagine-create pagine create - laraxot sixteen theme"
+issues: ["https://github.com/provtv/<nome repository>/issues/124"]
+discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+related:
+>>>>>>> laraxot/dev
 ---
 
 # Pagine Create - Notify Sixteen Theme
@@ -168,7 +179,11 @@ Ogni pagina supporta sezioni CMS dinamiche:
 
 ## Riferimenti
 
+<<<<<<< HEAD
 - [Documentazione Icone UI](Modules/UI/docs/BRANDS_ICONS.md)
+=======
+- [Documentazione Icone UI](Modules/UI/docs/brands-icons-2.md)
+>>>>>>> laraxot/dev
 - [GSD Workflow](.cursor/get-shit-done/)
 - [Ralph Loop](.qwen/skills/ralph-loop/)
 - [Laravel Folio](https://laravel.com/docs/folio)

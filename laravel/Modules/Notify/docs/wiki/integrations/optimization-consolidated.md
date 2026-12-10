@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # optimization — Consolidated Documentation
@@ -43,10 +47,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -99,11 +110,19 @@ reference/ → 12 files
 docs/
 ├── guides/
 │   ├── notification_system.md
+<<<<<<< HEAD
 │   ├── getting_started.md
 │   ├── advanced_topics.md
 │   └── performance-optimization-2.md
 ├── channels/
 │   ├── email-notifications.md
+=======
+│   ├── ../../getting-started.md
+│   ├── advanced_topics.md
+│   └── performance-optimization-2.md
+├── channels/
+│   ├── email-notifications-2.md
+>>>>>>> laraxot/dev
 │   ├── sms_notifications.md
 │   ├── push_notifications.md
 │   └── webhook_notifications.md
@@ -130,7 +149,11 @@ docs/
 └── reference/
     ├── api_reference.md
     ├── configuration.md
+<<<<<<< HEAD
     ├── database_schema.md
+=======
+    ├── database-schema-2.md
+>>>>>>> laraxot/dev
     └;-> command_reference.md
 ```
 
@@ -239,7 +262,11 @@ class NotificationTemplateCache
 
 ## optimization-recommendations-1
 
+<<<<<<< HEAD
 *Consolidated from: `optimization-recommendations-1.md`*
+=======
+*Consolidated from: `optimization-recommendations-1-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 🎯 Stato Attuale e Problemi Critici
@@ -312,7 +339,11 @@ Notify/docs/
 │   ├── whatsapp.md
 │   └── firebase.md
 ├── templates/
+<<<<<<< HEAD
 │   ├── email-templates.md
+=======
+│   ├── email-templates-2.md
+>>>>>>> laraxot/dev
 │   ├── template-system.md
 │   └── spatie-integration.md
 ├── testing/
@@ -463,7 +494,11 @@ php artisan notify:benchmark
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Linee Guida Riusabilità](reusability_guidelines.md)
+=======
+- [Linee Guida Riusabilità](reusability-guidelines-2.md)
+>>>>>>> laraxot/dev
 - [Piano Implementazione](../../../../docs/module_reusability_implementation_plan.md)
 - [Script Controllo](../../../bashscripts/check_module_reusability.sh)
 
@@ -486,10 +521,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -569,7 +611,11 @@ Notify/docs/
 │   ├── whatsapp.md
 │   └── firebase.md
 ├── templates/
+<<<<<<< HEAD
 │   ├── email-templates.md
+=======
+│   ├── email-templates-2.md
+>>>>>>> laraxot/dev
 │   ├── template-system.md
 │   └── spatie-integration.md
 ├── testing/
@@ -803,7 +849,11 @@ Notify/docs/
 │   ├── whatsapp.md
 │   └── firebase.md
 ├── templates/
+<<<<<<< HEAD
 │   ├── email-templates.md
+=======
+│   ├── email-templates-2.md
+>>>>>>> laraxot/dev
 │   ├── template-system.md
 │   └── spatie-integration.md
 ├── testing/
@@ -954,7 +1004,11 @@ php artisan notify:benchmark
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Linee Guida Riusabilità](reusability_guidelines.md)
+=======
+- [Linee Guida Riusabilità](reusability-guidelines-2.md)
+>>>>>>> laraxot/dev
 - [Piano Implementazione](../../../../docs/module_reusability_implementation_plan.md)
 - [Script Controllo](../../../bashscripts/check_module_reusability.sh)
 
@@ -1031,7 +1085,11 @@ Notify/docs/
 │   ├── whatsapp.md
 │   └── firebase.md
 ├── templates/
+<<<<<<< HEAD
 │   ├── email-templates.md
+=======
+│   ├── email-templates-2.md
+>>>>>>> laraxot/dev
 │   ├── template-system.md
 │   └── spatie-integration.md
 ├── testing/
@@ -1182,7 +1240,11 @@ php artisan notify:benchmark
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Linee Guida Riusabilità](reusability_guidelines.md)
+=======
+- [Linee Guida Riusabilità](reusability-guidelines-2.md)
+>>>>>>> laraxot/dev
 - [Piano Implementazione](../../../../docs/module_reusability_implementation_plan.md)
 - [Script Controllo](../../../bashscripts/check_module_reusability.sh)
 
@@ -1317,11 +1379,19 @@ reference/ → 12 files
 docs/
 ├── guides/
 │   ├── notification_system.md
+<<<<<<< HEAD
 │   ├── getting_started.md
 │   ├── advanced_topics.md
 │   └── performance_optimization.md
 ├── channels/
 │   ├── email_notifications.md
+=======
+│   ├── ../../getting-started.md
+│   ├── advanced_topics.md
+│   └── performance_optimization.md
+├── channels/
+│   ├── email-notifications-2.md
+>>>>>>> laraxot/dev
 │   ├── sms_notifications.md
 │   ├── push_notifications.md
 │   └── webhook_notifications.md
@@ -1348,7 +1418,11 @@ docs/
 └── reference/
     ├── api_reference.md
     ├── configuration.md
+<<<<<<< HEAD
     ├── database_schema.md
+=======
+    ├── database-schema-2.md
+>>>>>>> laraxot/dev
     └;-> command_reference.md
 ```
 
@@ -1463,7 +1537,11 @@ Notify/docs/
 │   ├── whatsapp.md
 │   └── firebase.md
 ├── templates/
+<<<<<<< HEAD
 │   ├── email-templates.md
+=======
+│   ├── email-templates-2.md
+>>>>>>> laraxot/dev
 │   ├── template-system.md
 │   └── spatie-integration.md
 ├── testing/
@@ -1616,7 +1694,11 @@ php artisan notify:benchmark
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Linee Guida Riusabilità](reusability_guidelines.md)
+=======
+- [Linee Guida Riusabilità](reusability-guidelines-2.md)
+>>>>>>> laraxot/dev
 - [Piano Implementazione](../../../docs/module_reusability_implementation_plan.md)
 - [Script Controllo](../../../bashscripts/check_module_reusability.sh)
 

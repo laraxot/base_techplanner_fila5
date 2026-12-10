@@ -5,6 +5,13 @@ status: active
 module: Notify
 scope: documentation
 bmad_version: 1.0
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+tags: [docs, notify, bmad]
+qmd: "**indice documentazione modulo notify** notify"
+created: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-10-06
 tags: [docs, notify, bmad]
 qmd: "**indice documentazione modulo notify** notify"
@@ -17,8 +24,13 @@ qmd: "**indice documentazione modulo notify** notify"
 
 ## 🎯 **Lettura Essenziale**
 1. [README.md](./readme.md) - Panoramica completa e Quick Start.
+<<<<<<< HEAD
 2. [roadmap.md](./roadmap.md) - Evoluzione 2026: Multi-channel API e AI Templates.
 3. [philosophy.md](./philosophy.md) - "Essere Connessi": filosofia delle notifiche in tempo reale.
+=======
+2. [roadmap.md](../../roadmap.md) - Evoluzione 2026: Multi-channel API e AI Templates.
+3. [philosophy.md](../../philosophy.md) - "Essere Connessi": filosofia delle notifiche in tempo reale.
+>>>>>>> laraxot/dev
 
 ## 🏗️ **Architettura & Canali**
 - 📧 **[Email System](./email-templates.md)** - Gestione template dinamici e stagionali (Spatie integration).
@@ -40,14 +52,28 @@ qmd: "**indice documentazione modulo notify** notify"
 - 🚫 **[No NotificationTrackingController](./no-notification-tracking-controller.md)** - Il tracking notifiche non deve vivere in un controller HTTP legacy.
 - 🔄 **[Queue Management](../../monitoring.md)** - Monitoraggio delle code e dei fallback.
 - 📧 **[Email System](../../email-templates.md)** - Gestione template dinamici e stagionali (Spatie integration).
+<<<<<<< HEAD
 - 💬 **[SMS & WhatsApp](./whatsapp-integration.md)** - Integrazione con NetFun e altri provider.
 - 🚀 **[Bulk Notifications](./send-notification-bulk-action.md)** - Azioni massive per migliaia di utenti.
 - 🧱 **[Base Templates](../../base-templates.md)** - Struttura HTML responsive per messaggi transazionali.
+=======
+- 💬 **[SMS & WhatsApp](../../whatsapp-integration.md)** - Integrazione con NetFun e altri provider.
+- 🚀 **[Bulk Notifications](../../send-notification-bulk-action.md)** - Azioni massive per migliaia di utenti.
+- 🧱 **[Base Templates](../../base-templates.md)** - Struttura HTML responsive per messaggi transazionali.
+
+>>>>>>> laraxot/dev
 ## ⚙️ **Configurazione Avanzata**
 - 📦 **[Composer Dependencies](../../composer-dependencies.md)** - Firebase, FCM, Telegram: package nel modulo Notify, mai nel root.
 - 📦 **[Riferimento pacchetti](../../../../docs/composer-packages-reference.md)** | [Inventario 312 pacchetti](../../../../docs/architecture/composer-packages-full-inventory.md) - AWS, Telegram, Postmark, Spatie mail templates
 - 🛠️ **[Channel Provider](../../provider-actions-architecture.md)** - Come estendere il modulo con nuovi driver.
+<<<<<<< HEAD
 - 🏷️ **[Acronym Naming](./acronym-naming-conventions.md)** - Standard per la denominazione dei driver e canali.
+=======
+- 🏷️ **[Acronym Naming](../../acronym-naming-conventions.md)** - Standard per la denominazione dei driver e canali.
+- 🔄 **[Queue Management](../../monitoring.md)** - Monitoraggio delle code e dei fallback.
+
+## 🧪 **Qualità e Sviluppo**
+>>>>>>> laraxot/dev
 - ✅ **[PHPStan Analysis](../../phpstan-fixes.md)** - Report di conformità Level 10.
 - 🚨 **[PHPStan Cluster 2026-03-10](../../phpstan-cluster.md)** - Modelli canonici mancanti per log/canali e impatto su factory/controller.
 - 🧭 **[No Orphan Http Controllers](../../no-orphan-http-controllers.md)** - I controller web senza route o boundary chiaro non devono restare nel modulo.
@@ -69,7 +95,11 @@ qmd: "**indice documentazione modulo notify** notify"
 - [User](../../user/docs/readme.md) - Definizione dei destinatari e preferenze.
 - 🧭 **[No Orphan Http Controllers](../../no-orphan-http-controllers.md)** - I controller web senza route o boundary chiaro non devono restare nel modulo.
 - 🚫 **[No NotificationTrackingController](../../no-notification-tracking-controller.md)** - Il tracking notifiche non deve vivere in un controller HTTP legacy.
+<<<<<<< HEAD
 - 🔬 **[Testing Guidelines](./testing.md)** - Mocking dei canali e verifica invio.
+=======
+- 🔬 **[Testing Guidelines](../../testing.md)** - Mocking dei canali e verifica invio.
+>>>>>>> laraxot/dev
 - 📘 **[Docs-First Workflow](../../docs-first-workflow.md)** - Sequenza obbligatoria docs -> codice -> tracking GitHub.
 - 🧪 **PSR-4 Test Helpers** - Nei file Pest usare helper anonimi o support file dedicati; evitare classi top-level extra che rompono `composer dump-autoload`.
 
@@ -90,5 +120,10 @@ qmd: "**indice documentazione modulo notify** notify"
 
 ## Dependency Intelligence
 
+<<<<<<< HEAD
 - [Dependency intelligence](dependency-intelligence.md)
+=======
+- [Dependency intelligence](../../dependency-intelligence.md)
+- [Dependency intelligence](../../dependency-intelligence.md)
+>>>>>>> laraxot/dev
 - [Dependency intelligence](../../dependency-intelligence.md)

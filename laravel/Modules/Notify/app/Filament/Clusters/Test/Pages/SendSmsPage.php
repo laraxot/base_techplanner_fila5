@@ -37,8 +37,11 @@ class SendSmsPage extends XotBasePage
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-device-phone-mobile';
 
+<<<<<<< HEAD
     protected string $view = 'notify::filament.pages.send-sms';
 
+=======
+>>>>>>> laraxot/dev
     protected static ?string $cluster = Test::class;
 
     /**
@@ -56,6 +59,10 @@ class SendSmsPage extends XotBasePage
         $this->fillForms();
     }
 
+<<<<<<< HEAD
+=======
+    /** @return array<int|string, string|Schema> */
+>>>>>>> laraxot/dev
     protected function getForms(): array
     {
         return [

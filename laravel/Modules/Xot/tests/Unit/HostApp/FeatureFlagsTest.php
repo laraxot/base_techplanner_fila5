@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Support\FeatureFlags;
+use Illuminate\Support\Arr;
 use Modules\Xot\Tests\XotBaseTestCase;
 use PHPUnit\Framework\Assert;
 
@@ -236,7 +237,8 @@ describe('FeatureFlags::all', function (): void {
             $this->markTestSkipped('Host app senza App\Support\FeatureFlags.');
         }
 
-        $all = FeatureFlags::all();
+        // Arr::wrap: portabile tra host tipizzati e non; un ritorno non-array fallisce comunque l'assertSame.
+        $all = Arr::wrap(FeatureFlags::all());
 
         Assert::assertSame(featureRegistryFixture(), $all);
     });

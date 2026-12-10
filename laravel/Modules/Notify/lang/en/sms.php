@@ -16,7 +16,11 @@ return [
         ],
         'label' => 'Send SMS',
         'icon' => 'heroicon-o-device-phone-mobile',
+<<<<<<< HEAD
         'sort' => '10',
+=======
+        'sort' => 10,
+>>>>>>> laraxot/dev
     ],
     'fields' => [
         'to' => [
@@ -48,6 +52,10 @@ return [
         'plivo' => 'Plivo',
         'gammu' => 'Gammu',
         'netfun' => 'Netfun',
+<<<<<<< HEAD
+=======
+        'agiletelecom' => 'Agile Telecom',
+>>>>>>> laraxot/dev
     ],
     'actions' => [
         'send' => 'Send SMS',
@@ -57,8 +65,13 @@ return [
         'success' => 'SMS sent successfully',
         'error' => 'An error occurred while sending the SMS',
     ],
+<<<<<<< HEAD
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+=======
+    'label' => 'SMS',
+    'plural_label' => 'SMS',
+>>>>>>> laraxot/dev
     'form' => [
         'to' => [
             'label' => 'Recipient',

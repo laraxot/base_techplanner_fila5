@@ -86,6 +86,10 @@
 
     // DCP-289: recapiti e social dell'ente, gia' validati; ogni campo vuoto non produce la sua riga
     $ente = app(\Modules\Tenant\Actions\Ente\GetEnteDataAction::class)->execute();
+    // Come l'header: sull'istanza di un ente nome e stemma (a colori) dell'ente al posto del marchio del CMS.
+    $brandLogoInvert = $ente->logo === '';
+    $brandLogo = $ente->logo !== '' ? $ente->logo : $brandLogo;
+    $brandName = $ente->name !== '' ? $ente->name : $brandName;
     // etichette da footer.json (contact.labels), gia' nella lingua della pagina: pub_theme::footer.* esiste solo in italiano
     $contactLabels = is_array($contact['labels'] ?? null) ? $contact['labels'] : [];
     $contactRows = [];
@@ -122,7 +126,7 @@
                         {{-- The visible brand heading already provides the accessible name. --}}
                         <a href="{{ $localize('/') }}">
                             {{-- stesso marchio dell'header (schema brand.logo) --}}
-                            @include('pub_theme::components.sections.partials.brand-mark', ['src' => $brandLogo, 'size' => 82, 'invert' => true])
+                            @include('pub_theme::components.sections.partials.brand-mark', ['src' => $brandLogo, 'size' => 82, 'invert' => $brandLogoInvert])
                             <div class="it-brand-text">
                                 <h2 class="no_toc">{{ $brandName }}</h2>
                                 @if (filled($brand['description'] ?? null))

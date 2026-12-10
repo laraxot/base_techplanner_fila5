@@ -42,7 +42,11 @@ Consolidated from **20** individual files.
 
 ## send-email-fix-1
 
+<<<<<<< HEAD
 *Consolidated from: `send-email-fix.md`*
+=======
+*Consolidated from: `send-email-fix-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Guida alla Correzione di SendEmail.php"
 type: concept
@@ -57,7 +61,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -304,7 +312,11 @@ class SmtpData extends Data
 
 ## send-email-fix
 
+<<<<<<< HEAD
 *Consolidated from: `send-email-fix.md`*
+=======
+*Consolidated from: `send-email-fix-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 🔍 Analisi del Problema
@@ -544,8 +556,13 @@ class SmtpData extends Data
 
 ## send-email-translation-fix-1
 
+<<<<<<< HEAD
 *Consolidated from: `send-email-translation-fix.md`*
 *Consolidated from: `send-email-translation-fix.md`*
+=======
+*Consolidated from: `send-email-translation-fix-2.md`*
+*Consolidated from: `send-email-translation-fix-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Problemi Identificati
@@ -673,6 +690,7 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Documentazione Root](../../docs/translation_standards_links.md)
 - [Regole Helper Text](../../docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)
@@ -831,6 +849,20 @@ Ogni campo ora ha la struttura espansa completa:
 - [Documentazione Root](../project_docs/translation_standards_links.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
 - [Documentazione Root](../project_docs/translation_standards_links.md)
+=======
+- [Documentazione Root](../../docs/translation-standards-links-2.md)
+- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
+- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
+- [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
+- [Documentazione Root](../../docs/translation-standards-links-2.md)
+- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
+- [Documentazione Root](../../docs/translation_standards_links.md)
+>>>>>>> laraxot/dev
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 
@@ -860,7 +892,11 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## send-email-translation-fix-2
 
+<<<<<<< HEAD
 *Consolidated from: `send-email-translation-fix.md`*
+=======
+*Consolidated from: `send-email-translation-fix-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Fix Traduzioni File send_email.php - Modulo Notify"
 type: concept
@@ -875,7 +911,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1013,11 +1053,19 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Documentazione Root](../../docs/translation_standards_links.md)
 - [Regole Helper Text](../../docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)
 - [Documentazione Root](../project_docs/translation_standards_links.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
+=======
+- [Documentazione Root](../../docs/translation-standards-links-2.md)
+- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
+- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+>>>>>>> laraxot/dev
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 
@@ -1047,7 +1095,11 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## send-email-translation-fix
 
+<<<<<<< HEAD
 *Consolidated from: `send-email-translation-fix.md`*
+=======
+*Consolidated from: `send-email-translation-fix-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Problemi Identificati
@@ -1175,6 +1227,7 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Documentazione Root](../../docs/translation_standards_links.md)
 - [Regole Helper Text](../../docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
@@ -1183,6 +1236,16 @@ Ogni campo ora ha la struttura espansa completa:
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)
 - [Documentazione Root](../project_docs/translation_standards_links.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
+=======
+- [Documentazione Root](../../docs/translation-standards-links-2.md)
+- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
+- [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
+- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+>>>>>>> laraxot/dev
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 
@@ -1212,7 +1275,11 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## send-email-translation-improvement-1
 
+<<<<<<< HEAD
 *Consolidated from: `send-email-translation-improvement.md`*
+=======
+*Consolidated from: `send-email-translation-improvement-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 🔍 Analisi del Problema
@@ -1493,6 +1560,7 @@ php -l Modules/Notify/lang/it/send_email.php
 ### Documentazione Correlata
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../translation-standards.md)
+<<<<<<< HEAD
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
@@ -1622,11 +1690,35 @@ php -l Modules/Notify/lang/it/send_email.php
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
+=======
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
+- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
+- [Regole Traduzioni Laraxot](../../translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
+- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
+- [Regole Traduzioni Laraxot](../../translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+>>>>>>> laraxot/dev
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../translation-standards.md)
+<<<<<<< HEAD
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
@@ -1644,6 +1736,13 @@ php -l Modules/Notify/lang/it/send_email.php
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
+=======
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+>>>>>>> laraxot/dev
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
@@ -1959,7 +2058,11 @@ php -l Modules/Notify/lang/it/send_email.php
 
 ## send-email-translation-improvement-2
 
+<<<<<<< HEAD
 *Consolidated from: `send-email-translation-improvement.md`*
+=======
+*Consolidated from: `send-email-translation-improvement-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Miglioramento File Traduzione send_email.php"
 type: concept
@@ -1974,7 +2077,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -2265,6 +2372,7 @@ php -l Modules/Notify/lang/it/send_email.php
 ## 🔗 Collegamenti
 
 ### Documentazione Correlata
+<<<<<<< HEAD
 - [Best Practice Filament](../../../docs/FILAMENT-BEST-PRACTICES.md)
 - [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
 - [Best Practice Filament](../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
@@ -2276,13 +2384,31 @@ php -l Modules/Notify/lang/it/send_email.php
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
+=======
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Struttura Modulo Notify](./README.md)
+- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
+- [Regole Traduzioni Laraxot](../../translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+>>>>>>> laraxot/dev
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
 - `laravel/Modules/Notify/lang/it/send_email.php` - File principale migliorato
 - `laravel/Modules/Notify/docs/send-email-translation-improvement.md` - Questa documentazione
+<<<<<<< HEAD
 - `laravel/Modules/Notify/project_docs/send-email-translation-improvement.md` - Questa documentazione
 - `laravel/Modules/Notify/docs/send-email-translation-improvement.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send-email-translation-improvement.md` - Questa documentazione
+=======
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement.md` - Questa documentazione- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
+>>>>>>> laraxot/dev
 
 ## 📝 Note di Implementazione
 
@@ -2308,7 +2434,11 @@ php -l Modules/Notify/lang/it/send_email.php
 
 ## send-email-translation-improvement
 
+<<<<<<< HEAD
 *Consolidated from: `send-email-translation-improvement.md`*
+=======
+*Consolidated from: `send-email-translation-improvement-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 🔍 Analisi del Problema
@@ -2589,15 +2719,26 @@ php -l Modules/Notify/lang/it/send_email.php
 ### Documentazione Correlata
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../translation-standards.md)
+<<<<<<< HEAD
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
+=======
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+>>>>>>> laraxot/dev
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
 - `laravel/Modules/Notify/lang/it/send_email.php` - File principale migliorato
+<<<<<<< HEAD
 - `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
 - `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione
+=======
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
+>>>>>>> laraxot/dev
 
 ## 📝 Note di Implementazione
 
@@ -2872,17 +3013,30 @@ php -l Modules/Notify/lang/it/send_email.php
 ### Documentazione Correlata
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../translation-standards.md)
+<<<<<<< HEAD
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+=======
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+>>>>>>> laraxot/dev
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
 - `laravel/Modules/Notify/lang/it/send_email.php` - File principale migliorato
+<<<<<<< HEAD
 - `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
 - `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione
 - `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
+=======
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send-email-translation-improvement-2.md` - Questa documentazione
+>>>>>>> laraxot/dev
 
 ## 📝 Note di Implementazione
 
@@ -3037,9 +3191,15 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Documentazione Root](../../docs/translation_standards_links.md)
 - [Regole Helper Text](../../docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
+=======
+- [Documentazione Root](../../docs/translation-standards-links-2.md)
+- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+>>>>>>> laraxot/dev
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)
@@ -3636,11 +3796,18 @@ Vedi: [Actions Calling Actions Pattern](./actions-calling-actions-pattern.md)
 - [RecordNotification Class](../../app/Notifications/RecordNotification.php)
 - [App Client Management](../App/docs/README.md#client-management)
 - [TechPlanner Client Management](../TechPlanner/docs/README.md#client-management)
+<<<<<<< HEAD
 - [Geo Module Reusable Components Philosophy](../geo/docs/reusable-components-philosophy.md)
+=======
+>>>>>>> laraxot/dev
 - [Geo Module Reusable Components Philosophy](../../ai-agents/guidelines/reusable-components-philosophy.md)
 Vedi: [Actions Calling Actions Pattern](../../actions-calling-actions-pattern.md)
 
 ## Backlink e Collegamenti
+<<<<<<< HEAD
+=======
+
+>>>>>>> laraxot/dev
 - [Actions Calling Actions Pattern](../../actions-calling-actions-pattern.md) - Pattern per Actions che chiamano altre Actions
 - [Notification System Architecture](../../notification-implementation.md)
 - [MailTemplate Model](./models.md#mailtemplate)
@@ -3768,7 +3935,11 @@ The `sendWhatsApp()` method was slightly different but still shared the core not
 
 ## send_email_fix
 
+<<<<<<< HEAD
 *Consolidated from: `send_email_fix.md`*
+=======
+*Consolidated from: `send-email-fix-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 🔍 Analisi del Problema
@@ -4005,7 +4176,11 @@ class SmtpData extends Data
 
 ## send_email_translation_fix
 
+<<<<<<< HEAD
 *Consolidated from: `send_email_translation_fix.md`*
+=======
+*Consolidated from: `send-email-translation-fix-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Problemi Identificati
@@ -4133,11 +4308,19 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Documentazione Root](../docs/translation_standards_links.md)
 - [Regole Helper Text](../docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../docs/filament_translation_best_practices.md)
 - [Documentazione Root](../project_docs/translation_standards_links.md)
 - [Best Practices Filament](../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
+=======
+- [Documentazione Root](../docs/translation-standards-links-2.md)
+- [Regole Helper Text](../docs/translation-helper-text-standards.md)
+- [Best Practices Filament](../docs/filament_translation_best_practices.md)
+- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Best Practices Filament](../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+>>>>>>> laraxot/dev
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 
@@ -4168,7 +4351,11 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## send_email_translation_improvement
 
+<<<<<<< HEAD
 *Consolidated from: `send_email_translation_improvement.md`*
+=======
+*Consolidated from: `send-email-translation-improvement-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 🔍 Analisi del Problema
@@ -4453,17 +4640,30 @@ php -l Modules/Notify/lang/it/send_email.php
 
 ### Documentazione Correlata
 - [Regole Traduzioni Laraxot](../../../docs/translation-standards.md)
+<<<<<<< HEAD
 - [Best Practice Filament](../../../docs/FILAMENT-BEST-PRACTICES.md)
 - [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
 - [Best Practice Filament](../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
 - [Best Practice Filament](../../../project_docs/FILAMENT-BEST-PRACTICES.md)
+=======
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+>>>>>>> laraxot/dev
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
 - `laravel/Modules/Notify/lang/it/send_email.php` - File principale migliorato
+<<<<<<< HEAD
 - `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione
 - `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
 - `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
+=======
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/project_docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send-email-translation-improvement-2.md` - Questa documentazione
+>>>>>>> laraxot/dev
 
 ## 📝 Note di Implementazione
 
@@ -4492,7 +4692,11 @@ php -l Modules/Notify/lang/it/send_email.php
 
 ## sendemail-troubleshooting-1
 
+<<<<<<< HEAD
 *Consolidated from: `sendemail-troubleshooting.md`*
+=======
+*Consolidated from: `sendemail-troubleshooting-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Troubleshooting SendEmail"
 type: concept
@@ -4507,7 +4711,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -4717,7 +4925,11 @@ php artisan email:test
 
 ## sendemail-troubleshooting
 
+<<<<<<< HEAD
 *Consolidated from: `sendemail-troubleshooting.md`*
+=======
+*Consolidated from: `sendemail-troubleshooting-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Problema
@@ -4917,7 +5129,11 @@ php artisan email:test
 
 ## sendemail_troubleshooting
 
+<<<<<<< HEAD
 *Consolidated from: `sendemail_troubleshooting.md`*
+=======
+*Consolidated from: `sendemail-troubleshooting-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Problema

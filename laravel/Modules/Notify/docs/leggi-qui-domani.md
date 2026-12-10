@@ -3,7 +3,11 @@ title: "leggi qui domani"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "leggi qui domani"
 issues: []
 discussions: []
@@ -139,7 +143,11 @@ cd /var/www/_bases/base_fixcity_fila5/laravel
 ## 📂 DOCUMENTI IMPORTANTI DA LEGGERE
 
 ### Prima di Iniziare (5 minuti)
+<<<<<<< HEAD
 1. **[Session Summary](./phpstan/session-summary.md)** - Recap ieri
+=======
+1. **[Session Summary](wiki/session-summary-2.md)** - Recap ieri
+>>>>>>> laraxot/dev
 
 ### Durante il Lavoro (reference)
 2. **[Xot Roadmap](../Modules/Xot/docs/roadmap-and-issues.md)** - Errori dettagliati Xot

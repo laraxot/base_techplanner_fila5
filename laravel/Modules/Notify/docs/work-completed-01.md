@@ -3,7 +3,11 @@ title: "work completed 2025 10 01"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "work completed 2025 10 01"
 issues: []
 discussions: []
@@ -42,7 +46,11 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 
 ### 2. 📝 Aggiornamento Roadmap Principali
 
+<<<<<<< HEAD
 #### ROADMAP_STATUS_SUMMARY.md
+=======
+#### roadmap-status-summary-2.md
+>>>>>>> laraxot/dev
 - ✅ Aggiornata data a 2025-10-01
 - ✅ Aggiornato status generale: Fase 1 completata, Fase 2 in corso
 - ✅ Aggiunte metriche: Test Coverage 65%, Production Status: STAGING READY
@@ -50,7 +58,11 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 - ✅ Aggiornata sezione progressi chiave
 - ✅ Aggiornato footer con Current Sprint: Q4 2025 - Feature Expansion
 
+<<<<<<< HEAD
 **File**: `/ROADMAP_STATUS_SUMMARY.md`
+=======
+**File**: `/roadmap-status-summary-2.md`
+>>>>>>> laraxot/dev
 
 ---
 
@@ -69,7 +81,11 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 
 ---
 
+<<<<<<< HEAD
 #### DOCUMENTATION_INDEX.md
+=======
+#### documentation-index.md
+>>>>>>> laraxot/dev
 **Contenuto**:
 - ✅ Indice completo di tutta la documentazione progetto
 - ✅ Sezioni per ogni modulo con link a docs
@@ -81,11 +97,19 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 - ✅ Metriche di successo
 - ✅ Link utili e contatti
 
+<<<<<<< HEAD
 **File**: `/DOCUMENTATION_INDEX.md`
 
 ---
 
 #### QUICK_START.md
+=======
+**File**: `/documentation-index.md`
+
+---
+
+#### quick-start-2.md
+>>>>>>> laraxot/dev
 **Contenuto**:
 - ✅ Guida rapida per sviluppatori
 - ✅ Prerequisiti e setup iniziale
@@ -101,7 +125,11 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 - ✅ Troubleshooting
 - ✅ Link utili
 
+<<<<<<< HEAD
 **File**: `/QUICK_START.md`
+=======
+**File**: `/quick-start-2.md`
+>>>>>>> laraxot/dev
 
 ---
 
@@ -126,7 +154,11 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 
 ### 5. 👥 Aggiornamento Roadmap Modulo User
 
+<<<<<<< HEAD
 **File**: `/laravel/Modules/User/docs/roadmap.md`
+=======
+**File**: `/laravel/Modules/User/docs/ROADMAP.md`
+>>>>>>> laraxot/dev
 
 **Modifiche**:
 - ✅ Ristrutturato "Prossimi Passi" in Q4 2025 e Q1 2026
@@ -172,8 +204,13 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 
 ### Documenti Creati
 - ✅ DOCUMENTATION_STATUS.md (65% coverage documentazione)
+<<<<<<< HEAD
 - ✅ DOCUMENTATION_INDEX.md (indice completo)
 - ✅ QUICK_START.md (guida sviluppatori)
+=======
+- ✅ documentation-index.md (indice completo)
+- ✅ quick-start-2.md (guida sviluppatori)
+>>>>>>> laraxot/dev
 - ✅ WORK_COMPLETED_2025-10-01.md (questo documento)
 
 ### Coverage Documentazione
@@ -233,6 +270,7 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 
 ### Roadmap
 - **[ROADMAP_STATUS_SUMMARY.md](./roadmap_status_summary.md)** - Status generale
+<<<<<<< HEAD
 - **[MASTER_ROADMAP.md](./laravel/MASTER_ROADMAP.md)** - Roadmap strategica 18 mesi
 - **[roadmap-master.md](./project_docs/roadmaps/roadmap-master.md)** - Consolidamento moduli
 
@@ -245,6 +283,18 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 - **[Fixcity ROADMAP_2025.md](./laravel/Modules/Fixcity/docs/ROADMAP_2025.md)**
 - **[User roadmap.md](./laravel/Modules/User/docs/roadmap.md)**
 - **[Sixteen ROADMAP_2025.md](./laravel/Themes/Sixteen/docs/ROADMAP_2025.md)**
+=======
+- **[MASTER_ROADMAP.md](./laravel/master_roadmap.md)** - Roadmap strategica 18 mesi
+- **[roadmap-master.md](./project_docs/roadmaps/roadmap-master.md)** - Consolidamento moduli
+
+### Documentazione
+- **[documentation-index.md](./documentation-index-2.md)** - Indice completo
+- **[DOCUMENTATION_STATUS.md](./project_docs/documentation-status-3.md)** - Stato documentazione
+- **[quick-start-2.md](./quick-start-2.md)** - Guida rapida sviluppatori
+
+### Moduli Principali
+- **[Fixcity ROADMAP_2025.md](./laravel/Modules/Fixcity/docs/roadmap_2025.md)**
+>>>>>>> laraxot/dev
 
 ---
 
@@ -256,15 +306,26 @@ portandole allo stato attuale (Q4 2025) e allineandole con i progressi effettivi
 - [x] Identificate aree da aggiornare
 
 ### Aggiornamenti
+<<<<<<< HEAD
 - [x] ROADMAP_STATUS_SUMMARY.md aggiornato
 - [x] Fixcity ROADMAP_2025.md aggiornato
 - [x] User roadmap.md aggiornato
+=======
+- [x] roadmap-status-summary-2.md aggiornato
+- [x] Fixcity ROADMAP_2025.md aggiornato
+- [x] User ROADMAP.md aggiornato
+>>>>>>> laraxot/dev
 - [x] Sixteen ROADMAP_2025.md aggiornato
 
 ### Nuovi Documenti
 - [x] DOCUMENTATION_STATUS.md creato
+<<<<<<< HEAD
 - [x] DOCUMENTATION_INDEX.md creato
 - [x] QUICK_START.md creato
+=======
+- [x] documentation-index.md creato
+- [x] quick-start-2.md creato
+>>>>>>> laraxot/dev
 - [x] WORK_COMPLETED_2025-10-01.md creato
 
 ### Qualità

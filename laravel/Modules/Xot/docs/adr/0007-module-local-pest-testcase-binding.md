@@ -51,3 +51,8 @@ cartella.
 - `Modules/Xot/tests/Unit/ModulePestBootstrapDoesNotBindTestCaseTest.php` (riga 22: «keeps the TestCase binding out of every module and theme Pest.php») impedisce il ritorno al binding
   globale;
 - un test applicativo senza `uses(...)` viene corretto prima del merge.
+
+## Verifica
+
+`cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/ModulePestBootstrapDoesNotBindTestCaseTest.php` fallisce se un
+`Pest.php` di modulo o tema torna a legare un TestCase (`Modules/Xot/tests/Unit/ModulePestBootstrapDoesNotBindTestCaseTest.php`).

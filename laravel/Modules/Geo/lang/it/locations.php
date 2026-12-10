@@ -5,10 +5,13 @@ declare(strict_types=1);
 return [
     'fields' => [
         'name' => [
-            'label' => 'name',
+            'label' => 'Nome',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creata il',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
     ],
     'actions' => [

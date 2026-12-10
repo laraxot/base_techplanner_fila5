@@ -3,7 +3,11 @@ title: "translation file naming rules"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "translation file naming rules"
 issues: []
 discussions: []
@@ -45,6 +49,12 @@ Se si identifica un file con naming non conforme:
 3. Rimuovere il file con naming errato
 
 ## Riferimenti
+<<<<<<< HEAD
 - [Regole Generali per le Traduzioni](../../Lang/docs/translation_keys_rules.md)
 - [Best Practices per le Traduzioni](../../Lang/docs/translation_keys_best_practices.md)
 - [Convenzioni di Traduzione nel Modulo Notify](./translation_conventions.md)
+=======
+- [Regole Generali per le Traduzioni](../../Lang/docs/translation-keys-rules-2.md)
+- [Best Practices per le Traduzioni](../../Lang/docs/translation-keys-best-practices-2.md)
+- [Convenzioni di Traduzione nel Modulo Notify](./translation-conventions-2.md)
+>>>>>>> laraxot/dev

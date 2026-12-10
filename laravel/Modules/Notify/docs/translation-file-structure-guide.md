@@ -3,7 +3,11 @@ title: "translation file structure guide"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "translation file structure guide"
 issues: []
 discussions: []
@@ -159,5 +163,10 @@ return [
 ```
 
 ## Riferimenti
+<<<<<<< HEAD
 - [Regole di Naming per i File di Traduzione](./translation_file_naming_rules.md)
 - [Regole Generali per le Traduzioni](../../Lang/docs/translation_keys_rules.md)
+=======
+- [Regole di Naming per i File di Traduzione](./translation-file-naming-rules-2.md)
+- [Regole Generali per le Traduzioni](../../Lang/docs/translation-keys-rules-2.md)
+>>>>>>> laraxot/dev

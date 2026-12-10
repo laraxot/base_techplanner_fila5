@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # Verification Report - Compliance and XotBase Refactoring
@@ -26,7 +30,11 @@ This report verifies the compliance of Bulk Actions with strict Filament extensi
 -   **Inheritance**: Now extends `Modules\Xot\Filament\Tables\Actions\XotBaseBulkAction` (was `Filament\Actions\BulkAction`).
 -   **Method Conflict**: Renamed internal notification methods to `dispatchSuccessNotification` / `dispatchErrorNotification` to avoid conflict with public `Action::sendSuccessNotification`.
 -   **Strict Typing**: Verified array return types and absence of `mixed`.
+<<<<<<< HEAD
 -   **Documentation**: Created `FILAMENT_EXTENSION_RULES.md` in `Modules/Geo/docs` and `Modules/Notify/docs`.
+=======
+-   **Documentation**: Created `filament-extension-rules-2.md` in `Modules/Geo/docs` and `Modules/Notify/docs`.
+>>>>>>> laraxot/dev
 
 ### ✅ SendRecordsNotificationBulkAction (Modules/Notify)
 -   **Inheritance**: Already compliant (`XotBaseBulkAction`).

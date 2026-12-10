@@ -7,5 +7,8 @@ return [
         'id' => [
             'label' => 'id',
         ],
+        'x' => [
+            'label' => 'x',
+        ],
     ],
 ];

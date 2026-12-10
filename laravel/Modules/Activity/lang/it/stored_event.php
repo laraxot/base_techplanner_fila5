@@ -260,6 +260,9 @@ return [
         'reorder' => [
             'label' => 'reorder',
         ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
     ],
     'messages' => [
         'no_events' => 'Nessun evento trovato',
@@ -344,19 +347,19 @@ return [
     'pagination' => [
         'per_page' => 50,
         'options' => [
-            0 => 25,
-            1 => 50,
-            2 => 100,
-            3 => 200,
+            25,
+            50,
+            100,
+            200,
         ],
         'simple' => false,
     ],
     'cache' => [
         'ttl' => 600,
         'tags' => [
-            0 => 'stored_events',
-            1 => 'event_sourcing',
-            2 => 'monitoring',
+            'stored_events',
+            'event_sourcing',
+            'monitoring',
         ],
     ],
     'event_sourcing' => [

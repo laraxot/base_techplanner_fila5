@@ -46,3 +46,13 @@ Scelta: **regola permanente**, perché i dati sono sacri e l'isolamento multi-te
 - In revisione: un comando `migrate:fresh|reset|rollback`, `--force` o `RefreshDatabase` in codice o script si respinge con un rimando a questo ADR.
 - `Modules/Xot/tests/Unit/Harness/GuardTest.php` (righe 35-53) prova che il guard dell'harness (`.harness/bin/guard`) blocca `dropColumn` in una migrazione (regola `migration.destructive`) e `RefreshDatabase` in un test (regola `db.fresh`); il guard protegge gli agenti, non la CI né chi lancia i comandi a mano;
 - nessun test di architettura vieta `RefreshDatabase` o i comandi distruttivi di migrazione nel codice versionato: resta la revisione (proposta: regola Pest arch nel modulo Xot).
+
+## Verifica
+
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Harness/GuardTest.php`: il guard PreToolUse
+  (`.harness/bin/guard`) blocca `migrate:fresh`, `migrate:refresh`, `db:wipe`, la scrittura del trait di reset del
+  database nei test e i comandi git che riavvolgono la storia (`reset --hard`, `checkout`, `restore`, push forzato);
+  ogni regola ha un caso che scatta e uno vicino che passa (`Modules/Xot/tests/Unit/Harness/GuardTest.php`).
+- `Modules/Xot/tests/Support/TestDatabaseGuard.php` ferma i test prima del primo caso se una connessione non punta a un
+  database `_test` locale; `Modules/Xot/tests/CreatesApplication.php` lancia un'eccezione se `.env.testing` manca.
+- Solo revisione: `migrate:reset`, `migrate:rollback` e `migrate --force` non sono coperti dal guard.

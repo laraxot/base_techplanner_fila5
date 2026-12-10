@@ -38,3 +38,4 @@ Gli ID sono stabili: un test Pest li usa come `group` (`vendor/bin/pest --group=
 ## Non fa
 
 - <confine esplicito del contratto>
+

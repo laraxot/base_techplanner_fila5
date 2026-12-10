@@ -3,6 +3,10 @@ title: "agent teams"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-09-26
 qmd: "agent teams"
 issues: []
@@ -11,7 +15,11 @@ discussions: []
 
 # Agent teams (Experimental - Opus 4.6)
 
+<<<<<<< HEAD
 > Source: [CLAUDE.md](../../CLAUDE.md)
+=======
+> Source: [CLAUDE.md](../../../Geo/docs/root-md-files/claude.md)
+>>>>>>> laraxot/dev
 > Back: [index](index.md)
 
 Agent Teams coordinate multiple Claude Code instances working together. One session acts as the **team lead** (coordinates, assigns tasks, synthesizes results) while **teammates** work independently in their own context windows.

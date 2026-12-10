@@ -20,7 +20,7 @@ uses(TestCase::class);
  */
 
 test('created, updated and deleted logs never carry passwords or tokens', function (string $action, string $fixture): void {
-    /** @var \Illuminate\Database\Eloquent\Model $model */
+    /** @var Model $model */
     $model = new $fixture;
     $model->forceFill([
         'id' => 'redact-'.$action,

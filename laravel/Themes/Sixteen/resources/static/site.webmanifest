@@ -1,16 +1,25 @@
 {
+    "id": "/",
     "name": "FixCity",
     "short_name": "FixCity",
     "description": "Segnala un problema del tuo Comune e segui la soluzione.",
-    "start_url": "/it",
+    "start_url": "/it?source=pwa",
     "scope": "/",
-    "display": "browser",
+    "display": "standalone",
+    "orientation": "any",
     "lang": "it",
+    "dir": "ltr",
+    "categories": ["government", "utilities"],
     "background_color": "#ffffff",
     "theme_color": "#007a52",
     "icons": [
         { "src": "/themes/Sixteen/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
         { "src": "/themes/Sixteen/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
         { "src": "/themes/Sixteen/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "shortcuts": [
+        { "name": "Segnala un problema", "short_name": "Segnala", "url": "/it/tickets/create?source=pwa", "icons": [{ "src": "/themes/Sixteen/icon-192.png", "sizes": "192x192" }] },
+        { "name": "Mappa delle segnalazioni", "short_name": "Mappa", "url": "/it/tickets?source=pwa", "icons": [{ "src": "/themes/Sixteen/icon-192.png", "sizes": "192x192" }] },
+        { "name": "Segui una segnalazione", "short_name": "Segui", "url": "/it/tickets/track?source=pwa", "icons": [{ "src": "/themes/Sixteen/icon-192.png", "sizes": "192x192" }] }
     ]
 }

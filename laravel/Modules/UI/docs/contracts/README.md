@@ -2,23 +2,24 @@
 title: "Contratti — UI"
 type: index
 module: UI
+owner: UI
 tags: [contracts, actions, ui, blocchi, icone]
 created: 2026-11-24
-updated: 2026-11-26
-owner: UI
-qmd: "UI contract comportamentali blocchi icone giorni calendario dati utente invarianti pest group copertura backlog"
+updated: 2026-12-08
+qmd: "UI contract comportamentali blocchi icone giorni calendario dati utente invarianti pest group copertura backlog layer condiviso presentazione"
 ---
 
-# Contratti del modulo UI
+# Contratti — UI
 
-Un contratto descrive cosa **promette** un'Action (input, output, invarianti con ID stabile, effetti collaterali, errori, cosa non fa) e distingue il **promesso** dal **dimostrato**:
-la colonna `Group Pest` contiene l'ID solo se esiste un test con `->group('<ID>')` (`cd laravel && vendor/bin/pest --group=<ID>`), altrimenti «— (non dimostrato)».
-Regola e formato: [action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md), ADR [0012](../../../Xot/docs/adr/0012-behavioral-contract-governance.md).
-Un file per Action, nome in kebab-case della classe, sei sezioni nell'ordine `Input`, `Output`, `Invarianti`, `Effetti collaterali`, `Errori`, `Non fa`;
-il docblock della classe contiene `@see` e `@contract docs/contracts/<file>.md`. Scheletro: [_template](_template.md). Perché le scelte di UI sono quelle: [ADR del modulo](../adr/README.md).
+Un contratto descrive cosa **promette** un'Action (input, output, invarianti con ID stabile, effetti collaterali, errori, cosa non fa) e distingue il **promesso** dal **dimostrato**: la colonna `Group Pest` contiene l'ID solo se esiste un test con `->group('<ID>')` (`cd laravel && vendor/bin/pest --group=<ID>`), altrimenti «— (non dimostrato)». È obbligatorio quando l'operazione muove denaro, dati personali, permessi o produce effetti irreversibili.
 
-UI è il layer di presentazione condiviso: nessuna delle sue Action scrive su database o chiama servizi esterni (al più una riga di log), quindi nessun contratto riguarda denaro o permessi.
-Il rischio che i contratti descrivono è un altro: dati personali esposti all'interfaccia (`GetUserDataAction`), blocchi che spariscono senza errore (`GetLocalizedBlockDataAction`, `GetAllIconsAction`) e comportamenti che il nome non fa indovinare (`GetDaysMappingAction` senza domenica, `ApplyCalendarToPanelAction` che non fa nulla).
+UI è il layer di presentazione condiviso: le sue 6 Action (`app/Actions/`) leggono o compongono dati di vista (blocchi, icone, mappatura giorni, dati utente per l'interfaccia, calendario del pannello); nessuna scrive su database, chiama servizi esterni (al più una riga di log), cambia permessi o ha effetti irreversibili. Il rischio che i contratti descrivono è un altro: dati personali esposti all'interfaccia (`GetUserDataAction`), blocchi che spariscono senza errore (`GetLocalizedBlockDataAction`, `GetAllIconsAction`) e comportamenti che il nome non fa indovinare (`GetDaysMappingAction` senza domenica, `ApplyCalendarToPanelAction` che non fa nulla). Le decisioni di confine (UI non autorizza dati di dominio, blocchi localizzati dal CMS) stanno negli [ADR](../adr/README.md).
+
+## Formato
+
+Un file per Action, nome in kebab-case della classe, sei sezioni nell'ordine (`## Input`, `## Output`, `## Invarianti`, `## Effetti collaterali`, `## Errori`, `## Non fa`), frontmatter `type: contract` e `action: "Modules\\UI\\Actions\\..."`, un ID `UI-<AREA>-INV-<N>` per ogni invariante; il docblock della classe contiene `@see` e `@contract docs/contracts/<file>.md`. Un'Action UI che iniziasse a scrivere dati o a decidere accessi richiede di rivedere il suo contratto.
+
+Regola e formato: [action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md); standard: [contract-authoring-standard](../../../Xot/docs/contracts/contract-authoring-standard.md); governance: [ADR 0012](../../../Xot/docs/adr/0012-behavioral-contract-governance.md).
 
 ## Stato di copertura (misurato il 2026-11-26)
 
@@ -79,13 +80,19 @@ Casi particolari tra le invarianti con group:
 
 ## Altri file della cartella
 
-- [INDEX](INDEX.md): elenco dei file di contratto. [index](index.md): registro con i comandi per i group.
+- [INDEX](INDEX.md): elenco dei file di contratto, registro operativo e backlog. [index](index.md): registro con i comandi per i group.
 - [_template](_template.md): scheletro di un nuovo contratto.
+- [template](template.md): modello con segnaposto (`status: proposed`, `action: <FQCN>`), non è il contratto di un'Action.
 
-## Harness minimo: ownership, evidenza e recupero (2026-11-27)
+<!-- harness:owner-map:v1 -->
 
-I contratti di **module_ui_fila5** restano accanto alle Action, interfacce o superfici di questo package; root e Xot definiscono lo standard, non copiano le promesse. Un contratto comportamentale esplicita **Input, Output, Invarianti, Effetti collaterali, Errori, Non fa**; ogni ID di invariante punta a un group Pest effettivo oppure segnala `non dimostrata`. Se esiste la classe, il docblock deve rimandare al file con `@contract` e `@see`; per temi senza classi PHP non inventare Action/contratti.
+## Harness: ownership, evidenza e recupero (2026-11-27)
 
-- [Standard Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/contracts/contract-authoring-standard.md) · [ownership root](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/adr/0001-harness-minimo-e-ownership.md) · [runbook ECC/Second Brain](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/harness/README.md).
-- **BMAD**: prima di cambiare una promessa, fissa nella story owner scope, esclusioni, evidenza e approvazioni richieste.
-- **ECC**: i marker di merge rendono invalido l'indice; citare una suite non significa averla eseguita. Distingui `pass`, `fail`, `non eseguito` e registra il debito in [rollout #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).
+Owner: **Modules/UI** (repository Git `module_ui_fila5`, potenzialmente indipendente). I contratti restano accanto alle Action, interfacce o superfici di questo package: root e Xot definiscono lo standard, non copiano le promesse. Il formato dei contratti è quello descritto sopra. Ogni ID di invariante è stabile e punta a un `->group('<ID>')` Pest effettivo, oppure è segnato `non dimostrata`; senza classe PHP non si inventano Action o contratti. Ogni promessa nuova richiede riscontro nel codice owner e prova Pest o browser.
+
+Riferimenti: [decisione harness del progetto](https://github.com/festionali/base_restaurant_fila5/blob/dev/docs/adr/harness-adoption.md) · [esecuzione dell'harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/.harness/README.md) · [Xot ADR 0018, harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0018-agent-harness.md) · [Xot ADR 0012, governance dei contratti](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0012-behavioral-contract-governance.md) · [standard di authoring Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/contracts/contract-authoring-standard.md) · [issue #95](https://github.com/festionali/base_restaurant_fila5/issues/95) · [ADR del package](../adr/README.md).
+
+- **BMAD**: la Story dell'owner è il Task Contract; prima di cambiare una decisione o una promessa fissa `scope`, `must_not_change`, `evidence`, `approval_required` nei task rischiosi.
+- **Verifica**: `php .harness/bin/verify` dalla root controlla solo la struttura; la prova funzionale (Pest dell'owner, browser E2E) è separata. Senza group Pest o con suite non eseguita lo stato è **NON DIMOSTRATO**, mai PASS presunto.
+- **ECC**: un indice con marker di merge è invalido; citare una suite non significa averla eseguita (`pass`, `fail`, `non eseguito`).
+- **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie dei contratti.

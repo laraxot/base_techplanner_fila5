@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # 🐄 SUPER MUCCA - Missione Completata
@@ -40,7 +44,11 @@ updated: 2026-08-24
 - **3,023 file** documentazione totali
 - **56 README.md** identificati
 
+<<<<<<< HEAD
 **Report Generato**: `docs/SUPER_MUCCA_DOCS_ANALYSIS.md`
+=======
+**Report Generato**: `../../../super-mucca-docs-analysis-2.md`
+>>>>>>> laraxot/dev
 
 ---
 
@@ -72,7 +80,11 @@ updated: 2026-08-24
 
 ### ✅ 4. Indice Generale Documentazione
 
+<<<<<<< HEAD
 **File Creato**: `docs/DOCUMENTATION_INDEX.md`
+=======
+**File Creato**: `docs/documentation-index.md`
+>>>>>>> laraxot/dev
 
 **Contenuti**:
 - Quick access links tutti moduli
@@ -85,7 +97,11 @@ updated: 2026-08-24
 
 ### ✅ 5. Analisi LoginWidget Filament 4
 
+<<<<<<< HEAD
 **File Creato**: `laravel/Modules/User/docs/WIDGET_RENDERING_ANALYSIS.md`
+=======
+**File Creato**: `laravel/Modules/User/docs/widget-rendering-analysis-3.md`
+>>>>>>> laraxot/dev
 
 **Contenuti Analizzati**:
 
@@ -209,6 +225,7 @@ class LoginWidget extends XotBaseWidget
 
 ### Nuovi File
 
+<<<<<<< HEAD
 1. `docs/SUPER_MUCCA_DOCS_ANALYSIS.md` - Report analisi completa
 2. `docs/DOCUMENTATION_INDEX.md` - Indice generale
 3. `docs/SUPER_MUCCA_FINAL_SUMMARY.md` - Questo file
@@ -216,6 +233,15 @@ class LoginWidget extends XotBaseWidget
 5. `laravel/Modules/Seo/docs/README.md` - Doc SEO module
 6. `laravel/Themes/One/docs/README.md` - Doc Theme One
 7. `laravel/Modules/User/docs/WIDGET_RENDERING_ANALYSIS.md` - Analisi LoginWidget
+=======
+1. `../../../super-mucca-docs-analysis-2.md` - Report analisi completa
+2. `docs/documentation-index.md` - Indice generale
+3. `../../../super-mucca-final-summary-2.md` - Questo file
+4. `laravel/Modules/Comment/docs/README.md` - Doc Comment module
+5. `laravel/Modules/Seo/docs/README.md` - Doc SEO module
+6. `laravel/Themes/One/docs/README.md` - Doc Theme One
+7. `laravel/Modules/User/docs/widget-rendering-analysis-3.md` - Analisi LoginWidget
+>>>>>>> laraxot/dev
 
 ### File Corretti
 

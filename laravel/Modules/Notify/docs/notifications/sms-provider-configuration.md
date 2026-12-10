@@ -3,7 +3,11 @@ title: "sms provider configuration"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "sms provider configuration"
 issues: []
 discussions: []
@@ -481,6 +485,12 @@ Log::info('SMS sent', [
 
 ## Collegamenti alla Documentazione Correlata
 
+<<<<<<< HEAD
 - [MULTI_CHANNEL_NOTIFICATIONS.md](./multi_channel_notifications.md)
 - [NOTIFICATIONS_IMPLEMENTATION_GUIDE.md](./notifications_implementation_guide.md)
 - [TELEGRAM_NOTIFICATIONS_GUIDE.md](./telegram_notifications_guide.md)
+=======
+- [multi-channel-notifications-2.md](./multi-channel-notifications-2.md)
+- [notifications-implementation-guide-2.md](./notifications-implementation-guide-2.md)
+- [telegram-notifications-guide-2.md](./telegram-notifications-guide-2.md)
+>>>>>>> laraxot/dev

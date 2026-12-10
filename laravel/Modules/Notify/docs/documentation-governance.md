@@ -3,6 +3,10 @@ title: "Documentation Governance Framework"
 type: concept
 tags: [documentation, governance]
 created: 2026-07-14
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-07-14
 qmd: "documentation-governance documentation governance framework"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
@@ -15,6 +19,14 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -141,7 +153,11 @@ Gennaio 2025
 This guide covers user authentication implementation.
 
 ## Related
+<<<<<<< HEAD
 - [Session Management](session-management.md)
+=======
+- [Session Management](session-management-3.md)
+>>>>>>> laraxot/dev
 - [Password Reset](password-reset.md)
 
 ---

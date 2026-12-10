@@ -272,3 +272,6 @@ tests/coverage-*.xml
 tests/coverage-*.*
 # Indice vettoriale locale (non versionare)
 ruvector.db
+# Dipendenze: mai nel repo di un modulo/tema, a qualsiasi profondita' (ADR Xot 0044)
+node_modules/
+vendor/

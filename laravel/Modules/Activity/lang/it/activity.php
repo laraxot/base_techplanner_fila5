@@ -114,6 +114,9 @@ return [
         'reorder' => [
             'label' => 'reorder',
         ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
     ],
     'messages' => [
         'no_activities' => 'Nessuna attività trovata',

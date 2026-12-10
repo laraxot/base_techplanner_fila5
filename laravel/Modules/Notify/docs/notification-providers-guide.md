@@ -3,7 +3,11 @@ title: "notification providers guide"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "notification providers guide"
 issues: []
 discussions: []
@@ -143,6 +147,12 @@ Quando si implementa un nuovo provider (es. WhatsApp, Push, ecc.):
 5. **Documentazione**: Mantenere aggiornata la documentazione con nuovi provider
 
 Per implementazioni specifiche, vedere i documenti:
+<<<<<<< HEAD
 - [PROVIDER_ACTIONS_ARCHITECTURE.md](./provider_actions_architecture.md)
 - [SMS_ACTIONS_PATTERN.md](./sms_actions_pattern.md)
 - [WHATSAPP_PROVIDER_ARCHITECTURE.md](./whatsapp_provider_architecture.md)
+=======
+- [provider-actions-architecture-2.md](./provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](./sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](./whatsapp-provider-architecture-2.md)
+>>>>>>> laraxot/dev

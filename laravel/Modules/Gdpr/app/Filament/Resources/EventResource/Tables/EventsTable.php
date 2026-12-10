@@ -40,8 +40,21 @@ class EventsTable extends XotBaseResourceTable
             'action' => TextColumn::make('action')
                 ->label(__('gdpr::events.fields.action.label'))
                 ->searchable(),
-            'created_at' => TextColumn::make('created_at')->dateTime(),
-            'updated_at' => TextColumn::make('updated_at')->dateTime(),
+            // `sortable()` e `toggleable()` arrivano da `Pages/ListEvents`, dove erano codice morto
+            // (#297).
+            //
+            // Quella pagina aveva anche una colonna `ip`, e NON e' stata portata qui: la
+            // minimizzazione dei dati documentata sopra e' una scelta, non una dimenticanza, e
+            // l'indirizzo IP resta nel record e fuori dalla lista. Un travaso meccanico l'avrebbe
+            // riesposto senza che nessuno lo decidesse.
+            'created_at' => TextColumn::make('created_at')
+                ->dateTime()
+                ->sortable()
+                ->toggleable(isToggledHiddenByDefault: true),
+            'updated_at' => TextColumn::make('updated_at')
+                ->dateTime()
+                ->sortable()
+                ->toggleable(isToggledHiddenByDefault: true),
         ];
     }
 }

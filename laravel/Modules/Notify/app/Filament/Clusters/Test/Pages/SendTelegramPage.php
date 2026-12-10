@@ -37,8 +37,11 @@ class SendTelegramPage extends XotBasePage
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
 
+<<<<<<< HEAD
     protected string $view = 'notify::filament.pages.send-telegram';
 
+=======
+>>>>>>> laraxot/dev
     protected static ?string $cluster = Test::class;
 
     public function mount(): void
@@ -125,6 +128,10 @@ class SendTelegramPage extends XotBasePage
         }
     }
 
+<<<<<<< HEAD
+=======
+    /** @return array<int|string, string|Schema> */
+>>>>>>> laraxot/dev
     protected function getForms(): array
     {
         return [

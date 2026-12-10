@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # email — Consolidated Documentation
@@ -77,10 +81,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -524,9 +535,15 @@ class MailTrackingService
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Analytics](https://github.com/spatie/laravel-analytics)
@@ -536,7 +553,11 @@ class MailTrackingService
 
 ## email-analytics
 
+<<<<<<< HEAD
 *Consolidated from: `email-analytics.md`*
+=======
+*Consolidated from: `email-analytics-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -977,9 +998,15 @@ class MailTrackingService
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Analytics](https://github.com/spatie/laravel-analytics)
@@ -1619,9 +1646,15 @@ class MailBackupDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Storage](https://laravel.com/docs/storage)
@@ -2003,10 +2036,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -2639,9 +2679,15 @@ class MailBackupDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Storage](https://laravel.com/project_docs/storage)
@@ -2651,7 +2697,11 @@ class MailBackupDebugger
 
 ## email-backup
 
+<<<<<<< HEAD
 *Consolidated from: `email-backup.md`*
+=======
+*Consolidated from: `email-backup-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -3281,9 +3331,15 @@ class MailBackupDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Storage](https://laravel.com/docs/storage)
@@ -3307,10 +3363,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -3375,10 +3438,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -3853,9 +3923,15 @@ class MailCacheDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Cache](https://laravel.com/project_docs/cache)
@@ -3865,7 +3941,11 @@ class MailCacheDebugger
 
 ## email-cache
 
+<<<<<<< HEAD
 *Consolidated from: `email-cache.md`*
+=======
+*Consolidated from: `email-cache-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -4337,9 +4417,15 @@ class MailCacheDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Cache](https://laravel.com/project_docs/cache)
@@ -4367,10 +4453,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -4593,10 +4686,17 @@ Questo documento definisce le best practices per la creazione di template HTML p
 ## Collegamenti Correlati
 
 - [Documentazione MailPace](https://github.com/mailpace/templates)
+<<<<<<< HEAD
 - [Struttura Template](./mail-templates-structure.md)
 - [Template Base](./base-templates.md)
 - [Struttura Template](./mail-templates-structure-1.md)
 - [Template Base](./base-templates.md)
+=======
+- [Struttura Template](../../mail-templates-structure-2.md)
+- [Template Base](../../base-templates-2.md)
+- [Struttura Template](./mail-templates-structure-1.md)
+- [Template Base](../../base-templates-2.md)
+>>>>>>> laraxot/dev
 
 ## Supporto
 
@@ -4608,7 +4708,11 @@ Per supporto tecnico:
 
 ## email-html-best-practices
 
+<<<<<<< HEAD
 *Consolidated from: `email-html-best-practices.md`*
+=======
+*Consolidated from: `email-html-best-practices-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
@@ -4828,8 +4932,13 @@ Questo documento definisce le best practices per la creazione di template HTML p
 ## Collegamenti Correlati
 
 - [Documentazione MailPace](https://github.com/mailpace/templates)
+<<<<<<< HEAD
 - [Struttura Template](./MAIL_TEMPLATES_STRUCTURE.md)
 - [Template Base](./BASE_TEMPLATES.md)
+=======
+- [Struttura Template](../../mail-templates-structure-2.md)
+- [Template Base](../../base-templates-2.md)
+>>>>>>> laraxot/dev
 
 ## Supporto
 
@@ -4863,10 +4972,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -5375,9 +5491,15 @@ class MailLogDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Logging](https://laravel.com/project_docs/logging)
@@ -5387,7 +5509,11 @@ class MailLogDebugger
 
 ## email-logs
 
+<<<<<<< HEAD
 *Consolidated from: `email-logs.md`*
+=======
+*Consolidated from: `email-logs-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -5893,9 +6019,15 @@ class MailLogDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Logging](https://laravel.com/project_docs/logging)
@@ -5923,10 +6055,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -6742,9 +6881,15 @@ class MailMonitoringDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Cache](https://laravel.com/project_docs/cache)
@@ -6755,7 +6900,11 @@ class MailMonitoringDebugger
 
 ## email-monitoring
 
+<<<<<<< HEAD
 *Consolidated from: `email-monitoring.md`*
+=======
+*Consolidated from: `email-monitoring-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -7568,9 +7717,15 @@ class MailMonitoringDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Cache](https://laravel.com/project_docs/cache)
@@ -7600,10 +7755,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -7967,9 +8129,15 @@ class NotificationDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Notifications](https://laravel.com/project_docs/notifications)
@@ -7979,7 +8147,11 @@ class NotificationDebugger
 
 ## email-notifications
 
+<<<<<<< HEAD
 *Consolidated from: `email-notifications.md`*
+=======
+*Consolidated from: `email-notifications-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -8340,9 +8512,15 @@ class NotificationDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Notifications](https://laravel.com/project_docs/notifications)
@@ -8370,10 +8548,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -8642,9 +8827,15 @@ class MailAnalytics
    - [ ] Integrazioni
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Database Mail System](database-mail-system.md)
 - [Mail Queue](database-mail-queue.md)
 - [Testing](database-mail-system-tests.md)
+=======
+- [Database Mail System](database-mail-system-2.md)
+- [Mail Queue](database-mail-queue-2.md)
+- [Testing](database-mail-system-tests-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Filament Documentation](https://filamentphp.com/docs)
@@ -8654,7 +8845,11 @@ class MailAnalytics
 
 ## email-plugins-analysis
 
+<<<<<<< HEAD
 *Consolidated from: `email-plugins-analysis.md`*
+=======
+*Consolidated from: `email-plugins-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -8920,9 +9115,15 @@ class MailAnalytics
    - [ ] Integrazioni
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Database Mail System](database-mail-system.md)
 - [Mail Queue](database-mail-queue.md)
 - [Testing](database-mail-system-tests.md)
+=======
+- [Database Mail System](database-mail-system-2.md)
+- [Mail Queue](database-mail-queue-2.md)
+- [Testing](database-mail-system-tests-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Filament Documentation](https://filamentphp.com/docs)
@@ -9199,9 +9400,15 @@ class MailAnalytics
    - [ ] Integrazioni
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Database Mail System](database-mail-system.md)
 - [Mail Queue](database-mail-queue.md)
 - [Testing](database-mail-system-tests.md)
+=======
+- [Database Mail System](database-mail-system-2.md)
+- [Mail Queue](database-mail-queue-2.md)
+- [Testing](database-mail-system-tests-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Filament Documentation](https://filamentphp.com/docs)
@@ -9226,10 +9433,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -9630,9 +9844,15 @@ class MailQueueManager
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Queue](https://laravel.com/project_docs/queues)
@@ -9642,7 +9862,11 @@ class MailQueueManager
 
 ## email-queue
 
+<<<<<<< HEAD
 *Consolidated from: `email-queue.md`*
+=======
+*Consolidated from: `email-queue-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -10040,9 +10264,15 @@ class MailQueueManager
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Queue](https://laravel.com/project_docs/queues)
@@ -10448,9 +10678,15 @@ class MailQueueManager
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Queue](https://laravel.com/project_docs/queues)
@@ -10475,10 +10711,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -10679,7 +10922,11 @@ Un esempio completo di implementazione è disponibile in `TestSmtpPage.php`. Si 
 
 ## email-sending-troubleshooting
 
+<<<<<<< HEAD
 *Consolidated from: `email-sending-troubleshooting.md`*
+=======
+*Consolidated from: `email-sending-troubleshooting-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Problema: `SendEmail.php` vs `TestSmtpPage.php`
@@ -10890,10 +11137,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -11273,9 +11527,15 @@ class TranslationValidator
    - Monitora uso
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Localization](https://laravel.com/project_docs/localization)
@@ -11285,7 +11545,11 @@ class TranslationValidator
 
 ## email-translations
 
+<<<<<<< HEAD
 *Consolidated from: `email-translations.md`*
+=======
+*Consolidated from: `email-translations-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -11662,9 +11926,15 @@ class TranslationValidator
    - Monitora uso
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Localization](https://laravel.com/project_docs/localization)
@@ -11689,10 +11959,17 @@ related:
   - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
+<<<<<<< HEAD
   - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+=======
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -12123,9 +12400,15 @@ class TemplateValidator
    - Ottimizza storage
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
 - [Mail Queue](database-mail-queue.md)
+=======
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+- [Mail Queue](database-mail-queue-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [TinyMCE Documentation](https://www.tiny.cloud/docs)
@@ -12135,7 +12418,11 @@ class TemplateValidator
 
 ## email-wysiwyg-editor
 
+<<<<<<< HEAD
 *Consolidated from: `email-wysiwyg-editor.md`*
+=======
+*Consolidated from: `email-wysiwyg-editor-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -12563,9 +12850,15 @@ class TemplateValidator
    - Ottimizza storage
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
 - [Mail Queue](database-mail-queue.md)
+=======
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+- [Mail Queue](database-mail-queue-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [TinyMCE Documentation](https://www.tiny.cloud/docs)
@@ -12575,7 +12868,11 @@ class TemplateValidator
 
 ## email_analytics
 
+<<<<<<< HEAD
 *Consolidated from: `email_analytics.md`*
+=======
+*Consolidated from: `email-analytics-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -13016,9 +13313,15 @@ class MailTrackingService
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Analytics](https://github.com/spatie/laravel-analytics)
@@ -13028,7 +13331,11 @@ class MailTrackingService
 
 ## email_backup
 
+<<<<<<< HEAD
 *Consolidated from: `email_backup.md`*
+=======
+*Consolidated from: `email-backup-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -13658,9 +13965,15 @@ class MailBackupDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Storage](https://laravel.com/project_docs/storage)
@@ -13694,7 +14007,11 @@ class MailBackupDebugger
 
 ## email_cache
 
+<<<<<<< HEAD
 *Consolidated from: `email_cache.md`*
+=======
+*Consolidated from: `email-cache-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -14166,9 +14483,15 @@ class MailCacheDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Cache](https://laravel.com/project_docs/cache)
@@ -14178,7 +14501,11 @@ class MailCacheDebugger
 
 ## email_html_best_practices
 
+<<<<<<< HEAD
 *Consolidated from: `email_html_best_practices.md`*
+=======
+*Consolidated from: `email-html-best-practices-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
@@ -14398,8 +14725,13 @@ Questo documento definisce le best practices per la creazione di template HTML p
 ## Collegamenti Correlati
 
 - [Documentazione MailPace](https://github.com/mailpace/templates)
+<<<<<<< HEAD
 - [Struttura Template](./MAIL_TEMPLATES_STRUCTURE.md)
 - [Template Base](./BASE_TEMPLATES.md)
+=======
+- [Struttura Template](../../mail-templates-structure-2.md)
+- [Template Base](../../base-templates-2.md)
+>>>>>>> laraxot/dev
 
 ## Supporto
 
@@ -14412,7 +14744,11 @@ Per supporto tecnico:
 
 ## email_logs
 
+<<<<<<< HEAD
 *Consolidated from: `email_logs.md`*
+=======
+*Consolidated from: `email-logs-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -14918,9 +15254,15 @@ class MailLogDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Logging](https://laravel.com/project_docs/logging)
@@ -14930,7 +15272,11 @@ class MailLogDebugger
 
 ## email_monitoring
 
+<<<<<<< HEAD
 *Consolidated from: `email_monitoring.md`*
+=======
+*Consolidated from: `email-monitoring-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -15743,9 +16089,15 @@ class MailMonitoringDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Cache](https://laravel.com/project_docs/cache)
@@ -15756,7 +16108,11 @@ class MailMonitoringDebugger
 
 ## email_notifications
 
+<<<<<<< HEAD
 *Consolidated from: `email_notifications.md`*
+=======
+*Consolidated from: `email-notifications-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -16117,9 +16473,15 @@ class NotificationDebugger
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Notifications](https://laravel.com/project_docs/notifications)
@@ -16129,7 +16491,11 @@ class NotificationDebugger
 
 ## email_plugins_analysis
 
+<<<<<<< HEAD
 *Consolidated from: `email_plugins_analysis.md`*
+=======
+*Consolidated from: `email-plugins-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -16395,9 +16761,15 @@ class MailAnalytics
    - [ ] Integrazioni
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Database Mail System](database-mail-system.md)
 - [Mail Queue](database-mail-queue.md)
 - [Testing](database-mail-system-tests.md)
+=======
+- [Database Mail System](database-mail-system-2.md)
+- [Mail Queue](database-mail-queue-2.md)
+- [Testing](database-mail-system-tests-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Filament Documentation](https://filamentphp.com/docs)
@@ -16407,7 +16779,11 @@ class MailAnalytics
 
 ## email_queue
 
+<<<<<<< HEAD
 *Consolidated from: `email_queue.md`*
+=======
+*Consolidated from: `email-queue-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -16805,9 +17181,15 @@ class MailQueueManager
 ```
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Queue](https://laravel.com/project_docs/queues)
@@ -16817,7 +17199,11 @@ class MailQueueManager
 
 ## email_sending_troubleshooting
 
+<<<<<<< HEAD
 *Consolidated from: `email_sending_troubleshooting.md`*
+=======
+*Consolidated from: `email-sending-troubleshooting-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Problema: `SendEmail.php` vs `TestSmtpPage.php`
@@ -17015,7 +17401,11 @@ Un esempio completo di implementazione è disponibile in `TestSmtpPage.php`. Si 
 
 ## email_translations
 
+<<<<<<< HEAD
 *Consolidated from: `email_translations.md`*
+=======
+*Consolidated from: `email-translations-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -17392,9 +17782,15 @@ class TranslationValidator
    - Monitora uso
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Editor WYSIWYG](email-wysiwyg-editor.md)
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
+=======
+- [Editor WYSIWYG](email-wysiwyg-editor-2.md)
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [Laravel Localization](https://laravel.com/project_docs/localization)
@@ -17404,7 +17800,11 @@ class TranslationValidator
 
 ## email_wysiwyg_editor
 
+<<<<<<< HEAD
 *Consolidated from: `email_wysiwyg_editor.md`*
+=======
+*Consolidated from: `email-wysiwyg-editor-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -17832,9 +18232,15 @@ class TemplateValidator
    - Ottimizza storage
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Database Mail System](database-mail-system.md)
 - [Email Plugins Analysis](email-plugins-analysis.md)
 - [Mail Queue](database-mail-queue.md)
+=======
+- [Database Mail System](database-mail-system-2.md)
+- [Email Plugins Analysis](email-plugins-analysis-2.md)
+- [Mail Queue](database-mail-queue-2.md)
+>>>>>>> laraxot/dev
 
 ## Vedi Anche
 - [TinyMCE Documentation](https://www.tiny.cloud/docs)

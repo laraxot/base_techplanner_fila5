@@ -3,7 +3,11 @@ title: "04 Filament Philosophy"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "04 Filament Philosophy"
 issues: []
 discussions: []
@@ -11,6 +15,15 @@ discussions: []
 
 # 🎨 Filament Forms & Tables Philosophy
 
+<<<<<<< HEAD
+=======
+**Part of**: [00-INDEX.md](00-index.md) — AI Agents Coordination  
+**Related**: [03-architecture-zen-2.md](03-architecture-zen.md) — Architecture
+
+---
+
+title: "04 filament philosophy"
+>>>>>>> laraxot/dev
 **Part of**: [00-index.md](00-index.md) — AI Agents Coordination  
 **Related**: [03-architecture-zen.md](03-architecture-zen.md) — Architecture
 
@@ -21,7 +34,11 @@ type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< HEAD
 qmd: "04 FILAMENT PHILOSOPHY"
+=======
+qmd: "04 filament philosophy"
+>>>>>>> laraxot/dev
 issues: []
 discussions: []
 ## 🔴 Fundamental Rule

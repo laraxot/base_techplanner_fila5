@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # Reusable Form Components
@@ -175,7 +179,11 @@ These components are used in `SendRecordsNotificationBulkAction` to replace the 
 ## Related Documentation
 - [Send Notification Bulk Action](./send-notification-bulk-action.md)
 - [Enums Documentation](../enums/)
+<<<<<<< HEAD
 - [Filament Extension Rules](../FILAMENT_EXTENSION_RULES.md)
+=======
+- [Filament Extension Rules](filament-extension-rules-2.md)
+>>>>>>> laraxot/dev
 
 ## Last Updated
 December 19, 2025

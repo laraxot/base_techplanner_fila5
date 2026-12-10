@@ -23,7 +23,7 @@ return [
     ],
     'fields' => [
         'name' => [
-            'label' => 'Nome Indirizzo',
+            'label' => 'Nome indirizzo',
             'placeholder' => 'es. Sede Principale, Filiale Nord, Casa',
             'help' => 'Nome identificativo per questo indirizzo (visibile solo con più indirizzi]',
             'tooltip' => '',
@@ -31,29 +31,29 @@ return [
             'description' => '',
         ],
         'is_primary' => [
-            'label' => 'Indirizzo Principale',
+            'label' => 'Indirizzo principale',
             'help' => 'Designa questo come indirizzo principale (solo uno può essere principale]',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'route' => [
-            'label' => 'route',
+            'label' => 'Via',
         ],
         'locality' => [
-            'label' => 'locality',
+            'label' => 'Comune',
         ],
         'administrative_area_level_3' => [
-            'label' => 'administrative_area_level_3',
+            'label' => 'Frazione / area',
         ],
         'administrative_area_level_2' => [
-            'label' => 'administrative_area_level_2',
+            'label' => 'Provincia',
         ],
         'postal_code' => [
-            'label' => 'postal_code',
+            'label' => 'CAP',
         ],
         'type' => [
-            'label' => 'type',
+            'label' => 'Tipo',
         ],
     ],
     'messages' => [

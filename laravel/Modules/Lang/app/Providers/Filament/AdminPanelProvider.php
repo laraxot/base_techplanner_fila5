@@ -20,8 +20,20 @@ class AdminPanelProvider extends XotBasePanelProvider
     #[\Override]
     public function panel(Panel $panel): Panel
     {
-        return parent::panel($panel)->plugins([
-            SpatieTranslatablePlugin::make()->defaultLocales(['en', 'it']),
+        $panel = parent::panel($panel);
+        // FilamentAsset::register(
+        //     [
+        //         Css::make('filament-navigation-styles', __DIR__.'/../../resources/dist/plugin.css'),
+        //         Js::make('filament-navigation-scripts', __DIR__.'/../../resources/dist/plugin.js'),
+        //     ],
+        //     'filament-navigation'
+        // );
+
+        $spatieLaravelTranslatablePlugin = SpatieTranslatablePlugin::make()->defaultLocales(['en', 'it']);
+        $panel->plugins([
+            $spatieLaravelTranslatablePlugin,
         ]);
+
+        return $panel;
     }
 }

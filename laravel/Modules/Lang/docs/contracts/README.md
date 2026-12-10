@@ -1,26 +1,23 @@
 ---
 title: "Contratti del modulo Lang"
 type: index
-tags: [contracts, actions, lang, translations]
-created: 2026-11-18
-updated: 2026-11-26
+tags: [contracts, actions, interfaces, lang, translations]
 module: Lang
+created: 2026-11-18
+updated: 2026-12-08
 qmd: "contratti lang metodo harness contratto comportamento action input output invarianti effetti collaterali stato copertura backlog"
 ---
 
 # Contratti del modulo Lang
 
-## Metodo Harness
+Cosa promette la superficie pubblica di questo pacchetto: le Action che scrivono dati, chiamano servizi esterni o hanno effetti collaterali — in particolare quelle che **scrivono file di lingua** o decidono il testo di ogni componente Filament, le uniche del modulo che possono rompere la produzione (un file di lingua con errore di sintassi = 500 su ogni pagina che lo carica) o sporcare l'albero dei sorgenti — e le interfacce (`app/Contracts`). La superficie include anche il language switcher, che è un contratto di presentazione e non di Action.
 
 Un contratto descrive una singola operazione pubblica con effetti collaterali, chiamate esterne o invarianti di dominio. Documenta il comportamento osservabile, inclusi errori e non-goals, senza trasformare ogni metodo interno in un contratto. Documenta il comportamento di oggi, anche dove è discutibile: i difetti stanno in «Limiti noti», non nascosti.
 
-Ogni invariante ha un ID stabile nel formato `LANG-<AREA>-INV-N` (es. `LANG-SAVETRANS-INV-4`); il test Pest corrispondente usa lo stesso ID come group (`vendor/bin/pest --group=LANG-SAVETRANS-INV-4`). Dove nessun test lo prova, la colonna «Group Pest» dice «— (non dimostrato)». La classe implementatrice contiene `@see docs/contracts/<file>.md` e `@contract docs/contracts/<file>.md`; contratto, codice e test cambiano nello stesso commit.
-
-Cosa promette la superficie pubblica di questo pacchetto: le Action che scrivono dati, chiamano servizi esterni o hanno
-effetti collaterali, e le interfacce (`app/Contracts`). Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`.
-
 Leggili prima di chiamare o modificare una di queste Action. Le invarianti con group si verificano con
 `cd laravel && vendor/bin/pest Modules/Lang/tests --group=<ID>`; `—` è debito dichiarato.
+
+## Formato del contratto
 
 Un file per Action, nome in kebab-case della classe (`save-trans-action.md`), frontmatter `type: contract`, `action: <FQCN>`, `module`, `status`, `updated`, e queste sei sezioni nell'ordine:
 
@@ -34,9 +31,20 @@ Un file per Action, nome in kebab-case della classe (`save-trans-action.md`), fr
 ```
 
 Più, dove serve, `## Limiti noti`. La tabella delle invarianti ha le colonne `| ID | Regola | Group Pest |`.
-Nome delle Action: `Get*`, mai `Resolve*` ([Xot ADR 0016](../../../Xot/docs/adr/0016-action-names-get-not-resolve.md)).
+
+Ogni invariante ha un ID stabile nel formato `LANG-<AREA>-INV-N` (es. `LANG-SAVETRANS-INV-4`); il test Pest corrispondente usa lo stesso ID come group (`vendor/bin/pest --group=LANG-SAVETRANS-INV-4`). Dove nessun test lo prova, la colonna «Group Pest» dice «— (non dimostrato)». La classe implementatrice contiene `@see docs/contracts/<file>.md` e `@contract docs/contracts/<file>.md` (il marker verificato dai test; la riga legacy `Contratto di comportamento: docs/contracts/<file>.md` può restare); contratto, codice e test cambiano nello stesso commit.
+
+Regola: [action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md). Nome delle Action: `Get*`, mai `Resolve*` ([Xot ADR 0016](../../../Xot/docs/adr/0016-action-names-get-not-resolve.md)).
 
 ## Indice
+
+Le tre Action a maggior rischio:
+
+- [AutoLabelAction](auto-label-action.md) — etichette e testi di ogni componente Filament dal file di lingua del modulo chiamante; salva solo le etichette mancanti.
+- [SaveTransAction](save-trans-action.md) — scrive una chiave nel file di lingua: `execute()` solo dove l'interruttore lo permette, `persist()` sempre (pannello).
+- [CleanPlaceholderTranslationsAction](clean-placeholder-translations-action.md) — toglie dai file «solo dati» i segnaposto uguali al nome del campo; cancella i file `.php` senza nome.
+
+Tutte le Action:
 
 | Contratto | Classe | Invarianti (con group / totali) | Chiamanti in produzione |
 |---|---|---|---|
@@ -58,17 +66,19 @@ Nome delle Action: `Get*`, mai `Resolve*` ([Xot ADR 0016](../../../Xot/docs/adr/
 | [trans-collection-action](trans-collection-action.md) | `Actions\TransCollectionAction` | 2 / 2 | export Xot (`QueryExport`, `LazyCollectionExport`) |
 | [write-translation-file-action](write-translation-file-action.md) | `Actions\WriteTranslationFileAction` | 3 / 4 | nessuno |
 
-Contratti di presentazione (non Action), tre livelli sulla stessa superficie:
+Origine dei numeri: conteggio delle righe `| LANG-…-INV-N |` di ogni file; «con group» = la colonna Group Pest non dice «non dimostrato». Il conteggio si rifà da `laravel/Modules/Lang` con `grep -c "^| LANG-" docs/contracts/*.md` (invarianti) e `grep -rho "group('LANG-[A-Z]*-INV-[0-9]*" tests | sort -u | wc -l` (group distinti nei test).
 
-| Contratto | Classe | Invarianti (con group / totali) |
-|---|---|---|
-| [language-switcher](language-switcher.md) | `View\Components\LanguageSwitcher` (dati alla vista) | 1 / 2 |
-| [language-switcher-component](language-switcher-component.md) | `View\Components\LanguageSwitcher` (markup della vista) | 2 / 4 |
-| [language-switcher-view-data](language-switcher-view-data.md) | `Filament\Widgets\LanguageSwitcherWidget` | 5 / 7 |
+## Language switcher
+
+Contratti di presentazione (non Action): tre documenti sullo stesso componente (`LanguageSwitcher` e `LanguageSwitcherWidget`), tre livelli sulla stessa superficie.
+
+| Contratto | Classe | Cosa copre | Invarianti (con group / totali) |
+|---|---|---|---|
+| [language-switcher](language-switcher.md) | `View\Components\LanguageSwitcher` (dati alla vista) | In inglese: ogni lingua è un'ancora normale, link dall'URL localizzato del widget, lingua corrente con `aria-current="page"`. | 1 / 2 |
+| [language-switcher-component](language-switcher-component.md) | `View\Components\LanguageSwitcher` (markup della vista) | View Blade stateless con URL preparati dal widget. | 2 / 4 |
+| [language-switcher-view-data](language-switcher-view-data.md) | `Filament\Widgets\LanguageSwitcherWidget` | Cosa restituisce `getAvailableLocales()` (codice, nomi, bandiera, URL già localizzato); la vista non dipende da Livewire. | 5 / 7 |
 
 I vecchi ID `LANG-SWITCHER-001..003` di `language-switcher.md` non esistono più: sono `LANG-SWITCHER-INV-N`, `LANG-SWITCHVIEW-INV-N` e `LANG-SWITCHWIDGET-INV-N`.
-
-Origine dei numeri: conteggio delle righe `| LANG-…-INV-N |` di ogni file; «con group» = la colonna Group Pest non dice «non dimostrato». Il conteggio si rifà da `laravel/Modules/Lang` con `grep -c "^| LANG-" docs/contracts/*.md` (invarianti) e `grep -rho "group('LANG-[A-Z]*-INV-[0-9]*" tests | sort -u | wc -l` (group distinti nei test).
 
 ## Stato di copertura
 
@@ -126,10 +136,15 @@ Test deboli da rafforzare (hanno group ma asseriscono poco): `GetAllTranslationA
 - [INDEX.md](INDEX.md) / [index.md](index.md) — inventario machine-readable (due file identici, che differiscono solo per le maiuscole: su filesystem insensibili alle maiuscole collidono; l'unificazione è una decisione aperta).
 - [_template.md](_template.md) — template `type: contract` con `action: <FQCN>` e le sei sezioni.
 
-## Harness minimo: ownership, evidenza e recupero (2026-11-27)
+<!-- harness:owner-map:v1 -->
 
-I contratti di **module_lang_fila5** restano accanto alle Action, interfacce o superfici di questo package; root e Xot definiscono lo standard, non copiano le promesse. Un contratto comportamentale esplicita **Input, Output, Invarianti, Effetti collaterali, Errori, Non fa**; ogni ID di invariante punta a un group Pest effettivo oppure segnala `non dimostrata`. Se esiste la classe, il docblock deve rimandare al file con `@contract` e `@see`; per temi senza classi PHP non inventare Action/contratti.
+## Harness: ownership, evidenza e recupero (2026-11-27)
 
-- [Standard Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/contracts/contract-authoring-standard.md) · [ownership root](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/adr/0001-harness-minimo-e-ownership.md) · [runbook ECC/Second Brain](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/harness/README.md).
-- **BMAD**: prima di cambiare una promessa, fissa nella story owner scope, esclusioni, evidenza e approvazioni richieste.
-- **ECC**: i marker di merge rendono invalido l'indice; citare una suite non significa averla eseguita. Distingui `pass`, `fail`, `non eseguito` e registra il debito in [rollout #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).
+Owner: **Modules/Lang** (repository Git `module_lang_fila5`, potenzialmente indipendente). I contratti restano accanto alle Action, interfacce o superfici di questo package: root e Xot definiscono lo standard, non copiano le promesse. Il formato dei contratti è quello descritto sopra. Ogni ID di invariante è stabile e punta a un `->group('<ID>')` Pest effettivo, oppure è segnato `non dimostrata`; senza classe PHP non si inventano Action o contratti. Ogni promessa nuova richiede riscontro nel codice owner e prova Pest o browser.
+
+Riferimenti: [decisione harness del progetto](https://github.com/festionali/base_restaurant_fila5/blob/dev/docs/adr/harness-adoption.md) · [esecuzione dell'harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/.harness/README.md) · [Xot ADR 0018, harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0018-agent-harness.md) · [Xot ADR 0012, governance dei contratti](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0012-behavioral-contract-governance.md) · [standard di authoring Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/contracts/contract-authoring-standard.md) · [issue #95](https://github.com/festionali/base_restaurant_fila5/issues/95) · [ADR del package](../adr/README.md).
+
+- **BMAD**: la Story dell'owner è il Task Contract; prima di cambiare una decisione o una promessa fissa `scope`, `must_not_change`, `evidence`, `approval_required` nei task rischiosi.
+- **Verifica**: `php .harness/bin/verify` dalla root controlla solo la struttura; la prova funzionale (Pest dell'owner, browser E2E) è separata. Senza group Pest o con suite non eseguita lo stato è **NON DIMOSTRATO**, mai PASS presunto.
+- **ECC**: un indice con marker di merge è invalido; citare una suite non significa averla eseguita (`pass`, `fail`, `non eseguito`).
+- **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie dei contratti.

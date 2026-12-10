@@ -3,7 +3,11 @@ title: "migration changes"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "migration changes"
 issues: []
 discussions: []
@@ -100,7 +104,14 @@ discussions: []
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Regole Migrazioni](./migration-rules.md)
 - [Documentazione Template](./email_templates.md)
 - [Best Practices Database](../../../../docs/best-practices/database.md)
 - [Proposta Slug Template](./email-template-slug-proposal.md) 
+=======
+- [Regole Migrazioni](./migration-rules-2.md)
+- [Documentazione Template](./email-templates-2.md)
+- [Best Practices Database](../../../../docs/best-practices/database.md)
+- [Proposta Slug Template](./email-template-slug-proposal-2.md) 
+>>>>>>> laraxot/dev

@@ -51,3 +51,10 @@ come supporto, ma non si introducono suite PHPUnit autonome.
 - la suite viene lanciata con `vendor/bin/pest` nel contesto `laravel/`;
 - riferimenti: [Pest TestCase binding](0034-pest-testcase-binding-per-file.md) e
   [architecture tests](0020-architecture-tests-pest-arch.md).
+
+## Verifica
+
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/ModulePestBootstrapDoesNotBindTestCaseTest.php` fallisce se il
+  `Pest.php` di un modulo o tema torna a legare un TestCase globale.
+- Per il resto la verifica è la revisione: un file di test nuovo scritto come classe PHPUnit autonoma si respinge con
+  un rimando a questo ADR.

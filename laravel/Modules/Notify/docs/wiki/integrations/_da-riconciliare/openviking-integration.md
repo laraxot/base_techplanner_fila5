@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # OpenViking Integration Guide
@@ -123,7 +127,11 @@ openviking add --type=project \
 # 4. Store phase decisions
 openviking add --type=phase \
   --title="Phase 1: Foundation" \
+<<<<<<< HEAD
   --file=".planning/phases/001/plan.md"
+=======
+  --file="../../../../../Geo/docs/laravel-13-upgrade/plan-2.md"
+>>>>>>> laraxot/dev
 
 # 5. Execute and verify
 /gsd-execute-phase 1
@@ -210,7 +218,11 @@ openviking add --type=adr --file="_bmad/bmm/3-solutioning/architecture.md"
 /gsd-plan-phase 1
 
 # Store in OpenViking
+<<<<<<< HEAD
 openviking add --type=phase-plan --file=".planning/phases/001/plan.md"
+=======
+openviking add --type=phase-plan --file="../../../../../Geo/docs/laravel-13-upgrade/plan-2.md"
+>>>>>>> laraxot/dev
 
 # PHASE 3: Implementation (Ralph Loop for autonomous work)
 # Convert BMAD PRD to Ralph format

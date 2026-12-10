@@ -13,12 +13,15 @@ use Filament\Pages\Page;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Schema;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Modules\Xot\Actions\View\GetViewByClassAction;
 use Modules\Xot\Filament\Traits\TransTrait;
+
+use function Safe\class_parents;
 
 /**
  * Classe base astratta per tutte le pagine Filament *standalone* (non legate a risorse specifiche).
@@ -99,6 +102,24 @@ abstract class XotBasePage extends Page implements HasForms
     public static function getPluralModelLabel(): string
     {
         return static::trans('plural_label');
+    }
+
+    /**
+     * Titolo della pagina dal file lang del modulo (`<modulo>::<pagina>.title`), se tradotto.
+     *
+     * Senza, Filament usa il nome della classe («Haccp Checklist», «Lat Lng») e la pagina resta in
+     * inglese anche con l'utente italiano (#114). `static::$title` ha sempre la precedenza.
+     */
+    public function getTitle(): string|Htmlable
+    {
+        $key = static::getKeyTrans('title');
+        $title = trans($key);
+
+        if (static::$title !== null || ! is_string($title) || $title === $key || in_array($title, ['', 'title'], true)) {
+            return parent::getTitle();
+        }
+
+        return $title;
     }
 
     /**
@@ -192,28 +213,63 @@ abstract class XotBasePage extends Page implements HasForms
     }
 
     /**
-     * Ottiene la vista associata alla pagina.
+     * Ottiene la vista associata alla pagina, ricavata dal nome della classe:
+     * chi estende XotBasePage NON dichiara `protected string $view =` (ADR Xot 0050).
+     *
+     * Ordine: vista esplicita esistente (legacy) -> nome completo del namespace
+     * (GetViewByClassAction) -> convenzione risalendo la gerarchia
+     * (`HasConventionalView::conventionalView()`: la prima classe fuori da Xot con
+     * view `{modulo}::filament.pages.{classe-kebab}` esistente vince, cosi' una base
+     * astratta di modulo serve tutte le figlie) -> GENERIC_VIEW.
      *
      * @return string Il percorso della vista
+     *
+     * @see HasConventionalView::conventionalView() stesso algoritmo
+     * @see \Modules\Xot\docs\adr\0050-view-per-convenzione-mai-dichiarata.md
      */
     public function getView(): string
     {
-        if ($this->view === '' || ! view()->exists($this->view)) {
-            try {
-                $view = app(GetViewByClassAction::class)->execute(static::class);
-            } catch (\Throwable) {
-                $view = '';
-            }
-            if ($view !== '' && view()->exists($view)) {
-                return (string) $view;
-            }
-
-            // Nessuna vista dedicata (o una vista dichiarata che non esiste): la pagina mostra widget e form con la
-            // vista generica invece di un errore 500.
-            return self::GENERIC_VIEW;
+        if ($this->view !== '' && view()->exists($this->view)) {
+            return $this->view;
         }
 
-        return $this->view;
+        // Nome ricavato dal namespace della classe, poi da quello dei genitori `Modules\*` (anche non Xot: `BaseSettingPage`
+        // serve le sue figlie, una base astratta di modulo le sue pagine). Le XotBase* sono il ripiego, non si ereditano.
+        try {
+            return app(GetViewByClassAction::class)->executeInHierarchy(static::class);
+        } catch (\Throwable) {
+            // nessuna vista per namespace: si prova la convenzione piatta, poi la generica
+        }
+
+        foreach ([static::class, ...class_parents($this)] as $class) {
+            if (! is_string($class)
+                || ! str_starts_with($class, 'Modules\\')
+                || str_starts_with($class, 'Modules\\Xot\\')) {
+                continue;
+            }
+            $candidate = self::conventionalViewName($class);
+            if (view()->exists($candidate)) {
+                return $candidate;
+            }
+        }
+
+        // Nessuna vista dedicata (o una vista dichiarata che non esiste): la pagina mostra widget e form con la
+        // vista generica invece di un errore 500.
+        return self::GENERIC_VIEW;
+    }
+
+    /**
+     * Nome convenzionale della vista per una classe: `Modules\Trade\Filament\Clusters\Portfolios\Pages\Alpaca`
+     * -> `trade::filament.pages.alpaca`. Stesso algoritmo di `HasConventionalView::conventionalView()`
+     * (non lo si chiama da qui: metodo statico di un trait usato da altre classi = deprecation PHP 8.4+).
+     *
+     * @see HasConventionalView
+     */
+    private static function conventionalViewName(string $class): string
+    {
+        return Str::of($class)->after('Modules\\')->before('\\Filament\\')->lower()
+            ->append('::filament.pages.', Str::of($class)->afterLast('\\')->kebab()->toString())
+            ->toString();
     }
 
     /**

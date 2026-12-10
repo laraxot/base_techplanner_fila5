@@ -351,6 +351,9 @@ return [
             'helper_text' => 'created_until',
             'description' => 'created_until',
         ],
+        'x' => [
+            'label' => 'x',
+        ],
     ],
     'actions' => [
         'change_password' => 'Cambia password',
@@ -493,6 +496,9 @@ return [
         ],
         'deselectAll' => [
             'label' => 'deselectAll',
+        ],
+        'selectAll' => [
+            'label' => 'selectAll',
         ],
     ],
     'messages' => [

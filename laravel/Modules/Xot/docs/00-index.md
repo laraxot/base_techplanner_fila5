@@ -7,10 +7,19 @@ tags: [xot, foundation, module, documentation]
 qmd: "Xot foundation module documentation index"
 ---
 
-# Xot — indice
+# Xot — indice canonico
 
-L'indice canonico della documentazione Xot è **[README.md](README.md)**.
-Questo file resta solo perché altri moduli e temi lo linkano (es. `Themes/Zero/docs/`).
+- [README](README.md) — identità e aree della documentazione;
+- [contracts/xotbase-classes.md](contracts/xotbase-classes.md) — **cosa garantiscono le classi `XotBase*` a chi le
+  estende**: il contratto che rende prevedibile ogni modifica a questo modulo;
+- [architecture/](architecture/) — architettura fondazionale;
+- [bmad/](bmad/) — decisioni e storie;
+- [wiki/](wiki/) — regole operative;
+- [standards/](standards/) — standard condivisi;
+- [contratto docs](../../../../bmad-output/docs-architecture/module-theme-docs-contract.md).
 
-- [README — indice canonico](README.md)
-- [DCP-45 isolamento del DB nei test con pest-scratch-db.sh](stories/dcp-45-isolamento-db-test-pest-scratch.story.md)
+Le directory storiche restano consultabili ma non diventano automaticamente
+fonte canonica.
+
+## Story isolamento test (2026-10-13)
+- [DCP-45 isolamento del DB nei test con pest-scratch-db.sh](stories/2026-10-13-dcp-45-isolamento-db-test-pest-scratch.story.md)

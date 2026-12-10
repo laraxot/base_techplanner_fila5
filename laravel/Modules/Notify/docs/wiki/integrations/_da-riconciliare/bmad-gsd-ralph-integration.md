@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # BMAD + GSD + Ralph Loop Integration Guide
@@ -112,7 +116,11 @@ openviking add --type=requirement \
 /gsd-plan-phase 1
 
 # This creates:
+<<<<<<< HEAD
 # - .planning/phases/001/plan.md
+=======
+# - ../../../../../Geo/docs/laravel-13-upgrade/plan-2.md
+>>>>>>> laraxot/dev
 # - Detailed task breakdown
 # - Verification criteria
 ```
@@ -127,7 +135,11 @@ openviking add --type=phase \
 # Store Plan
 openviking add --type=phase \
   --title="Phase 1 Plan" \
+<<<<<<< HEAD
   --file=".planning/phases/001/plan.md"
+=======
+  --file="../../../../../Geo/docs/laravel-13-upgrade/plan-2.md"
+>>>>>>> laraxot/dev
 ```
 
 ### Phase 3: Implementation (Ralph Loop)
@@ -137,7 +149,11 @@ openviking add --type=phase \
 cp _bmad/bmm/2-plan/prd.json .ralph/prd.json
 
 # Step 2: Add GSD plan context
+<<<<<<< HEAD
 cat .planning/phases/001/plan.md >> .ralph/context.md
+=======
+cat ../../../../../Geo/docs/laravel-13-upgrade/plan-2.md >> .ralph/context.md
+>>>>>>> laraxot/dev
 
 # Step 3: Run Ralph Loop
 ./.ralph/ralph-loop.sh 20 true
@@ -250,7 +266,11 @@ openviking add --type=adr --title="LMSR Algorithm" \
 
 # Store in OpenViking
 openviking add --type=phase --title="Phase 1 Plan" \
+<<<<<<< HEAD
   --file=".planning/phases/001/plan.md"
+=======
+  --file="../../../../../Geo/docs/laravel-13-upgrade/plan-2.md"
+>>>>>>> laraxot/dev
 
 # ============================================
 # PHASE 3: Ralph Loop (Implementation)
@@ -258,7 +278,11 @@ openviking add --type=phase --title="Phase 1 Plan" \
 
 # Prepare Ralph PRD
 cp _bmad/bmm/2-plan/prd.json .ralph/prd.json
+<<<<<<< HEAD
 cat .planning/phases/001/plan.md >> .ralph/context.md
+=======
+cat ../../../../../Geo/docs/laravel-13-upgrade/plan-2.md >> .ralph/context.md
+>>>>>>> laraxot/dev
 
 # Run Ralph Loop (20 iterations, auto-approve)
 ./.ralph/ralph-loop.sh 20 true
@@ -353,7 +377,11 @@ git push origin dev
 openviking add --type=requirement --file="_bmad/bmm/2-plan/prd.json"
 
 # After GSD planning
+<<<<<<< HEAD
 openviking add --type=phase --file=".planning/phases/001/plan.md"
+=======
+openviking add --type=phase --file="../../../../../Geo/docs/laravel-13-upgrade/plan-2.md"
+>>>>>>> laraxot/dev
 
 # After Ralph
 openviking add --type=ralph-outcome --file=".ralph/iteration-log.md"
@@ -460,7 +488,11 @@ openviking add --type=test --title="Test" --content="Test content"
 ls -la .planning/phases/001/
 
 # Review verification criteria
+<<<<<<< HEAD
 cat .planning/phases/001/plan.md
+=======
+cat ../../../../../Geo/docs/laravel-13-upgrade/plan-2.md
+>>>>>>> laraxot/dev
 
 # Run manual verification
 php artisan test

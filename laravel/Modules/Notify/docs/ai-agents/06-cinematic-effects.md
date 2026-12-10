@@ -3,7 +3,11 @@ title: "06 Cinematic Effects"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "06 Cinematic Effects"
 issues: []
 discussions: []
@@ -11,6 +15,15 @@ discussions: []
 
 # 🎨 Cinematic Effects & Particles
 
+<<<<<<< HEAD
+=======
+**Part of**: [00-INDEX.md](00-index.md) — AI Agents Coordination  
+**Related**: [06-cinematic-effects-2.md](06-cinematic-effects.md) — Full guide
+
+---
+
+title: "06 cinematic effects"
+>>>>>>> laraxot/dev
 **Part of**: [00-index.md](00-index.md) — AI Agents Coordination  
 **Related**: [06-cinematic-effects.md](06-cinematic-effects.md) — Full guide
 
@@ -21,7 +34,11 @@ type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< HEAD
 qmd: "06 CINEMATIC EFFECTS"
+=======
+qmd: "06 cinematic effects"
+>>>>>>> laraxot/dev
 issues: []
 discussions: []
 ## 📋 Quick Reference

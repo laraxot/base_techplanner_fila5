@@ -56,6 +56,21 @@ cambiarla al primo accesso), interruttore **Attivo**.
 Dettaglio completo: [manuale-utente.md](./manuale-utente.md) sezione
 «Utenti» e `app/Filament/Resources/UserResource/`.
 
+### Autenticazione a due fattori (2FA)
+
+La tabella utenti mostra la colonna **2FA** (icona: app di autenticazione
+configurata o no) e il filtro **2FA abilitata/disabilitata**
+(`BaseUsersTable`, stato calcolato da `GetTwoFactorStatusAction`: abilitata
+quando il segreto è presente). Per un utente con 2FA abilitata l'icona
+**Reset 2FA** (scudo, nella riga) azzera segreto e codici di recupero con
+conferma (`ResetTwoFactorAction`, permessi `update` sull'utente): al
+prossimo accesso l'utente deve configurarla di nuovo. Usare solo dopo aver
+verificato l'identità dell'utente (procedura in
+`Modules/Quaeris/docs/gara/gestione-account.md`); in alternativa da console:
+`user:reset-mfa --email=...`. Se il dominio è in modalità `required`
+(es. trade, story 0176), chi non ha la 2FA viene mandato allo set-up
+obbligatorio al login e non può saltarlo.
+
 ## 4. Ruoli e permessi
 
 - **Ruoli** — `/user/admin/roles`: lista (Name, Display name, Guard name,
@@ -130,3 +145,18 @@ e «Provider SSO»), e in cima alle liste compare un doppio pulsante «Nuovo»
 - Stessi screenshot e fonti di `manuale-utente.md` (`screenshots.json`,
   `app/Filament/Resources/`, `app/Filament/Pages/MyProfilePage.php`).
 - Contratti in `docs/contracts/` per log, dispositivi e query storiche.
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/User/app/Filament/Pages/MyProfilePage.php
+@see laravel/Modules/User/app/Datas/PasswordData.php
+@see laravel/Modules/User/app/Filament/Resources/UserResource/Schemas/UserForm.php
+@see laravel/Modules/User/app/Filament/Resources/UserResource/Tables/BaseUsersTable.php
+@see laravel/Modules/User/app/Filament/Resources/AuthenticationLogResource
+@see laravel/Modules/User/app/Filament/Resources/DeviceResource
+@see laravel/Modules/User/app/Filament/Resources/PasswordResetResource
+@see laravel/Modules/User/lang/it/password.php
+@see laravel/Modules/User/lang/it/setting.php
+@see laravel/Modules/User/docs/manuals/screenshots.json
+@see laravel/Modules/User/docs/manuals/manuale-utente.md
+@see laravel/Modules/User/docs/manuals/manuale-super-admin.md

@@ -3,6 +3,10 @@ title: "project context"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-09-26
 qmd: "project context"
 issues: []
@@ -42,7 +46,11 @@ status: draft
 **Precedente:** [INDEX](index.md) | **Successivo:** [Module Architecture](module-architecture.md)
 
 **Di ritorno:**
+<<<<<<< HEAD
 - [CLAUDE.md](../../CLAUDE.md)
+=======
+- [CLAUDE.md](../../../Geo/docs/root-md-files/claude.md)
+>>>>>>> laraxot/dev
 - [AGENTS.md](../../AGENTS.md)
 - [CLAUDE.md](../claude.md)
 - [AGENTS.md](../agents.md)

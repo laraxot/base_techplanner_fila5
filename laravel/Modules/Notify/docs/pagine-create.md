@@ -3,9 +3,14 @@ title: "Pagine Create - FixCity Sixteen Theme"
 type: concept
 tags: [pagine, create]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
 qmd: "pagine-create pagine create - fixcity sixteen theme"
 qmd: "pagine-create pagine create - ptv sixteen theme"
+=======
+updated: 2026-11-23
+qmd: "pagine-create pagine create - fixcity sixteen theme"
+>>>>>>> laraxot/dev
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
@@ -16,6 +21,12 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -166,7 +177,11 @@ Ogni pagina supporta sezioni CMS dinamiche:
 
 ## Riferimenti
 
+<<<<<<< HEAD
 - [Documentazione Icone UI](Modules/UI/docs/BRANDS_ICONS.md)
+=======
+- [Documentazione Icone UI](Modules/UI/docs/brands-icons-2.md)
+>>>>>>> laraxot/dev
 - [GSD Workflow](.cursor/get-shit-done/)
 - [Ralph Loop](.qwen/skills/ralph-loop/)
 - [Laravel Folio](https://laravel.com/docs/folio)

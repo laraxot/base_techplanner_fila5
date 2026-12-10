@@ -10,15 +10,16 @@ use InvalidArgumentException;
 use Modules\Job\Actions\Console\AssertAllowedArtisanCommandAction;
 use Modules\Job\Filament\Widgets\ClockWidget;
 use Modules\Xot\Filament\Pages\XotBasePage;
+use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
 class JobStatus extends XotBasePage
 {
+    // Etichetta, gruppo, icona e ordine nel menu dal file di lingua della pagina.
+    use NavigationLabelTrait;
     use SuperAdminOnlyTrait;
 
     public string $out = '';
-
-    protected string $view = 'job::filament.pages.job-status';
 
     public function getHeaderWidgets(): array
     {

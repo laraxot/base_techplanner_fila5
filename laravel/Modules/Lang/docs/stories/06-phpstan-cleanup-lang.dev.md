@@ -35,6 +35,8 @@ related:
   `database/seeders/TranslationSeeder.php` (costanti tipizzate `const array`, come in `HEAD`)
 - Docs: `docs/README.md`, `docs/wiki/INDEX.md`, questa coppia di story.
 
+- Docs: `docs/README.md`, `docs/wiki/index.md`, questa coppia di story.
+
 ## Implementation Steps
 
 - [x] Letto scopo e chiamanti degli script (nessun chiamante nel codice: script CLI standalone, path base placeholder)

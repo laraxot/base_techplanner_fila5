@@ -49,8 +49,6 @@ abstract class BaseSettingPage extends XotBasePage
     // URL uguale in ogni pannello: /{modulo}/admin/setting (default Filament: setting-page).
     protected static ?string $slug = 'setting';
 
-    protected string $view = 'xot::filament.pages.base-setting';
-
     /**
      * Nome del file di configurazione, senza `.php`: `Progressioni` => `progressioni`.
      */

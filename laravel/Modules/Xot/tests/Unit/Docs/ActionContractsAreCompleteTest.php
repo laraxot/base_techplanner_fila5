@@ -128,7 +128,6 @@ function packageTestsDeclareGroup(string $packageDir, string $group): bool
 
     return false;
 }
-
 it('gives a behavioral contract to every shared-module Action that handles personal data or external services', function (): void {
     $problems = [];
     foreach (actionContractRequired() as $relative) {

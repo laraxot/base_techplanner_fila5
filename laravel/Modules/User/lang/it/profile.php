@@ -141,6 +141,12 @@ return [
         'updated_at' => [
             'label' => 'Modificato il',
         ],
+        'code' => [
+            'label' => 'code',
+        ],
+        'recoveryCode' => [
+            'label' => 'recoveryCode',
+        ],
     ],
     'actions' => [
         'edit' => [
@@ -163,9 +169,11 @@ return [
         ],
         'showPassword' => [
             'icon' => 'showPassword',
+            'label' => 'showPassword',
         ],
         'hidePassword' => [
             'icon' => 'hidePassword',
+            'label' => 'hidePassword',
         ],
         'attach' => [
             'icon' => 'attach',
@@ -178,9 +186,11 @@ return [
         ],
         'save' => [
             'icon' => 'save',
+            'label' => 'save',
         ],
         'back' => [
             'icon' => 'back',
+            'label' => 'back',
         ],
         'createAnother' => [
             'icon' => 'createAnother',
@@ -208,9 +218,44 @@ return [
         ],
         'submit' => [
             'icon' => 'submit',
+            'label' => 'submit',
         ],
         'cancel' => [
             'icon' => 'cancel',
+            'label' => 'cancel',
+        ],
+        'setUpAppAuthentication' => [
+            'label' => 'setUpAppAuthentication',
+        ],
+        'regenerateAppAuthenticationRecoveryCodes' => [
+            'label' => 'regenerateAppAuthenticationRecoveryCodes',
+        ],
+        'showNewRecoveryCodes' => [
+            'label' => 'showNewRecoveryCodes',
+        ],
+        'disableAppAuthentication' => [
+            'label' => 'disableAppAuthentication',
+        ],
+        'profile' => [
+            'label' => 'profile',
+        ],
+        'logout' => [
+            'label' => 'logout',
+        ],
+        'download' => [
+            'label' => 'download',
+        ],
+        'next' => [
+            'label' => 'next',
+        ],
+        'previous' => [
+            'label' => 'previous',
+        ],
+        'copy' => [
+            'label' => 'copy',
+        ],
+        'useRecoveryCode' => [
+            'label' => 'useRecoveryCode',
         ],
     ],
     'messages' => [
@@ -232,4 +277,12 @@ return [
     ],
     'my_profile' => 'Il mio profilo',
     'subheading' => 'I tuoi dati personali e la password',
+    'steps' => [
+        'app' => [
+            'label' => 'app',
+        ],
+        'recovery' => [
+            'label' => 'recovery',
+        ],
+    ],
 ];

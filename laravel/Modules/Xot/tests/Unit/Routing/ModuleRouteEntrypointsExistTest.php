@@ -39,7 +39,6 @@ it('has routes/web.php and routes/api.php in every module that uses XotBaseRoute
 
         $checked++;
         $moduleDir = (new ReflectionClass($class))->getDefaultProperties()['module_dir'] ?? null;
-
         if (! is_string($moduleDir)) {
             $missing[] = 'module_dir is not a string: '.$class;
 

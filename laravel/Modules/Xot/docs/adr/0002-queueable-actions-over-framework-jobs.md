@@ -52,3 +52,11 @@ contenitore della stessa logica di dominio.
 - nessun test verifica che una Action usi davvero `QueueableAction`: resta una voce di review (proposta: regola Pest arch nel modulo Xot);
 - una nuova logica in `app/Services` o un Job che duplica un'Action si respinge in review;
 - riferimento operativo: [0001 Actions over Services](0001-actions-over-services.md).
+
+## Verifica
+
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Arch/ArchitectureTest.php`: copre solo la regola sui `Services`
+  (vedi [actions-over-services](0001-actions-over-services.md)); nessun test automatico vieta un Job che duplica
+  un'Action, quindi per i Job la verifica è la revisione.
+- Per la revisione, l'elenco dei Job esistenti da confrontare con le Action:
+  `rg -l 'implements ShouldQueue' laravel/Modules --glob '*/app/**'`.

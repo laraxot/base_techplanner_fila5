@@ -9,15 +9,15 @@ return [
         ],
         'content_blocks' => [
             'tooltip' => '',
-            'label' => 'content_blocks',
+            'label' => 'Blocchi di contenuto',
         ],
         'sidebar_blocks' => [
             'tooltip' => '',
-            'label' => 'sidebar_blocks',
+            'label' => 'Blocchi della barra laterale',
         ],
         'footer_blocks' => [
             'tooltip' => '',
-            'label' => 'footer_blocks',
+            'label' => 'Blocchi del piè di pagina',
         ],
         'content' => [
             'tooltip' => '',

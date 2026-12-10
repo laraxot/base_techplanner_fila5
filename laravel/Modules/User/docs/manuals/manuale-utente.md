@@ -65,6 +65,18 @@ Pagina: `/user/admin/my-profile-page`, voce **Profilo**.
   Sotto il campo nuova password compare la regola: almeno 12 caratteri, una
   maiuscola, una minuscola, un numero, un simbolo, e non compromessa in data
   breach.
+- Sezione **Autenticazione a due fattori (2FA)** (quando il pannello ha
+  l'MFA attiva): mostra *App di autenticazione* come Abilitata o
+  Disabilitata. Per attivarla: pulsante di attivazione, scansione del QR
+  con l'app di autenticazione del telefono, poi inserimento del codice a
+  6 cifre mostrato dall'app per confermare. Vengono mostrati i **codici di
+  recupero**: conservarli in un posto sicuro, servono se il telefono viene
+  perso (a login, "use a recovery code"). Dalla stessa sezione si possono
+  disattivare la 2FA e rigenerare i codici di recupero. Nei domini in
+  modalità obbligatoria (`required`, es. trade) la configurazione viene
+  chiesta al primo accesso e non è saltabile; se perdi telefono e codici,
+  un amministratore resetta la 2FA dalla tabella utenti (manuale admin,
+  sezione 2FA).
 
 Le etichette *Profile Information*, *Update Password* e la regola della
 password sono testo fisso in inglese (`app/Filament/Pages/MyProfilePage.php`,
@@ -180,3 +192,17 @@ Interruttori e pulsante **Salva**:
 - `app/Filament/Resources/UserResource/Tables/BaseUsersTable.php`.
 - `lang/it/password.php`, `lang/it/setting.php`.
 - Route: `php artisan route:list --path=user/admin`.
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/User/app/Filament/Pages/MyProfilePage.php
+@see laravel/Modules/User/app/Datas/PasswordData.php
+@see laravel/Modules/User/app/Filament/Resources/UserResource/Schemas/UserForm.php
+@see laravel/Modules/User/app/Filament/Resources/UserResource/Tables/BaseUsersTable.php
+@see laravel/Modules/User/app/Models/BaseUser.php
+@see laravel/Modules/User/lang/it/password.php
+@see laravel/Modules/User/lang/it/setting.php
+@see laravel/Modules/User/docs/manuals/screenshots.json
+@see laravel/Modules/User/docs/manuals/manuale-admin.md
+@see laravel/Modules/User/docs/manuals/manuale-super-admin.md
+@see laravel/Modules/User/docs/manuals/manuale-utente-frontoffice.md

@@ -66,7 +66,11 @@ Consolidated from **63** individual files.
 - [Azioni SMS](#sms_actions)
 - [Best Practices per l'Invio SMS](#sms_best_practices)
 - [Dove posizionare la logica di risoluzione dell'action SMS?](#sms_channel_action_resolution)
+<<<<<<< HEAD
 - [<<<<<<< HEAD](#sms_config_structure)
+=======
+- [Sms Config Structure](#sms_config_structure)
+>>>>>>> laraxot/dev
 - [Traduzioni SmsDriverEnum - Modulo Notify](#sms_driver_enum_translations)
 - [Analisi: Spostamento Logica Selezione Driver in SmsData](#sms_driver_selection_analysis)
 - [Analisi Specifica: Validazione e Selezione Driver in SmsData](#sms_driver_selection_specific_analysis)
@@ -74,7 +78,11 @@ Consolidated from **63** individual files.
 - [Parametri a Livello di Root vs Specifici per Provider nella Configurazione SMS](#sms_global_vs_specific_params)
 - [Implementazione SMS in Laravel](#sms_implementation)
 - [Integrazione Netfun SMS Channel in Laravel](#sms_netfun_channel)
+<<<<<<< HEAD
 - [<<<<<<< HEAD](#sms_provider_configuration)
+=======
+- [Sms Provider Configuration](#sms_provider_configuration)
+>>>>>>> laraxot/dev
 - [Best Practices per la Configurazione dei Provider SMS](#sms_provider_configuration_best_practices)
 - [Troubleshooting SMS](#sms_troubleshooting)
 - [Traduzioni SmsDriverEnum - Modulo Notify](#smsriver-enum-translations)
@@ -85,7 +93,11 @@ Consolidated from **63** individual files.
 
 ## sms-action-factory-analysis-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-action-factory-analysis.md`*
+=======
+*Consolidated from: `sms-action-factory-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Analisi: Sostituzione Match con Formula nel SmsActionFactory"
 type: concept
@@ -100,7 +112,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -226,7 +242,11 @@ Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entr
 
 ## sms-action-factory-analysis
 
+<<<<<<< HEAD
 *Consolidated from: `sms-action-factory-analysis.md`*
+=======
+*Consolidated from: `sms-action-factory-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto Attuale
@@ -342,7 +362,11 @@ Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entr
 
 ## sms-action-factory-resolution-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-action-factory-resolution.md`*
+=======
+*Consolidated from: `sms-action-factory-resolution-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Risoluzione dinamica vs match esplicito in SmsActionFactory"
 type: concept
@@ -357,7 +381,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -454,7 +482,11 @@ La risoluzione dinamica tramite formula è **più scalabile e manutenibile** ris
 
 ## sms-action-factory-resolution
 
+<<<<<<< HEAD
 *Consolidated from: `sms-action-factory-resolution.md`*
+=======
+*Consolidated from: `sms-action-factory-resolution-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto
@@ -657,7 +689,11 @@ Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entr
 
 ## sms-actions-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-actions.md`*
+=======
+*Consolidated from: `sms-actions-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Interfaccia
@@ -736,7 +772,11 @@ $result = $action->execute($smsData);
 
 ## sms-actions-2
 
+<<<<<<< HEAD
 *Consolidated from: `sms-actions.md`*
+=======
+*Consolidated from: `sms-actions-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Azioni SMS"
 type: concept
@@ -751,7 +791,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -839,7 +883,11 @@ $result = $action->execute($smsData);
 
 ## sms-actions
 
+<<<<<<< HEAD
 *Consolidated from: `sms-actions.md`*
+=======
+*Consolidated from: `sms-actions-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Interfaccia
@@ -919,7 +967,11 @@ $result = $action->execute($smsData);
 
 ## sms-best-practices-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-best-practices.md`*
+=======
+*Consolidated from: `sms-best-practices-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Best Practices per l'Invio SMS"
 type: concept
@@ -934,7 +986,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1200,7 +1256,11 @@ try {
 
 ## sms-best-practices
 
+<<<<<<< HEAD
 *Consolidated from: `sms-best-practices.md`*
+=======
+*Consolidated from: `sms-best-practices-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 1. Gestione dei Template
@@ -1456,7 +1516,11 @@ try {
 
 ## sms-channel-action-resolution-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-channel-action-resolution.md`*
+=======
+*Consolidated from: `sms-channel-action-resolution-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Dove posizionare la logica di risoluzione dell'action SMS?"
 type: concept
@@ -1471,7 +1535,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1569,7 +1637,11 @@ $action = match ($driver) {
 
 ## sms-channel-action-resolution
 
+<<<<<<< HEAD
 *Consolidated from: `sms-channel-action-resolution.md`*
+=======
+*Consolidated from: `sms-channel-action-resolution-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto
@@ -1657,7 +1729,11 @@ $action = match ($driver) {
 
 ## sms-config-structure-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-config-structure.md`*
+=======
+*Consolidated from: `sms-config-structure-2.md`*
+>>>>>>> laraxot/dev
 *Consolidated from: `sms-config-structure-struttura-configurazione.md`*
 
 
@@ -1810,8 +1886,13 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Configurazione Netfun](./NETFUN_CONFIG_REQUIREMENTS.md)
 - [Configurazione Netfun](../../netfun_config_requirements.md)
+=======
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+>>>>>>> laraxot/dev
 - [Provider SMS Supportati](./notifications/SMS_PROVIDER_CONFIGURATION.md)
 
 ---
@@ -1822,7 +1903,11 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## sms-config-structure-2
 
+<<<<<<< HEAD
 *Consolidated from: `sms-config-structure.md`*
+=======
+*Consolidated from: `sms-config-structure-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Struttura della Configurazione SMS"
 type: concept
@@ -1837,7 +1922,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1999,12 +2088,20 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Configurazione Netfun](./netfun-config-requirements.md)
+=======
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+>>>>>>> laraxot/dev
 - [Provider SMS Supportati](./notifications/sms-provider-configuration.md)
 
 ---
 
+<<<<<<< HEAD
 - [Configurazione Netfun](./netfun-config-requirements.md)
+=======
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+>>>>>>> laraxot/dev
 - [Configurazione Netfun](../../netfun-config-requirements.md)
 - [Provider SMS Supportati](./notifications/SMS_PROVIDER_CONFIGURATION.md)
 
@@ -2015,7 +2112,11 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## sms-config-structure
 
+<<<<<<< HEAD
 *Consolidated from: `sms-config-structure.md`*
+=======
+*Consolidated from: `sms-config-structure-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
@@ -2169,9 +2270,15 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Configurazione Netfun](./netfun_config_requirements.md)
 - [Configurazione Netfun](../../netfun_config_requirements.md)
 - [Provider SMS Supportati](./notifications/sms_provider_configuration.md)
+=======
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Provider SMS Supportati](./notifications/sms-provider-configuration-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
@@ -2224,8 +2331,13 @@ $timeout = (int) config('sms.timeout', 30);
 1. **Coerenza**: Tutte le configurazioni relative agli SMS devono provenire dal file `config/sms.php`
 2. **Modularità**: Ogni modulo gestisce le proprie configurazioni
 3. **Manutenibilità**: Facilita la manutenzione avendo un'unica fonte di verità per le configurazioni
+<<<<<<< HEAD
 4. **Standardizzazione**: Segue la struttura standardizzata documentata in [SMS_CONFIG_STRUCTURE.md](./sms_config_structure.md)
 4. **Standardizzazione**: Segue la struttura standardizzata documentata in [SMS_CONFIG_STRUCTURE.md](../../sms_config_structure.md)
+=======
+4. **Standardizzazione**: Segue la struttura standardizzata documentata in [sms-config-structure-2.md](../../sms-config-structure-2.md)
+4. **Standardizzazione**: Segue la struttura standardizzata documentata in [sms-config-structure-2.md](../../sms-config-structure-2.md)
+>>>>>>> laraxot/dev
 
 ## Checklist di Verifica
 
@@ -2239,18 +2351,30 @@ Per ogni azione SMS, verificare che:
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Struttura della Configurazione SMS](./sms_config_structure.md)
 - [Requisiti di Configurazione Netfun](./netfun_config_requirements.md)
 - [Pattern Factory per SMS](./sms-action-factory-analysis.md)
 - [Struttura della Configurazione SMS](../../sms_config_structure.md)
 - [Requisiti di Configurazione Netfun](../../netfun_config_requirements.md)
+=======
+- [Struttura della Configurazione SMS](../../sms-config-structure-2.md)
+- [Requisiti di Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Pattern Factory per SMS](../../sms-action-factory-analysis-2.md)
+- [Struttura della Configurazione SMS](../../sms-config-structure-2.md)
+- [Requisiti di Configurazione Netfun](../../netfun-config-requirements-2.md)
+>>>>>>> laraxot/dev
 - [Pattern Factory per SMS](../../sms-action-factory-analysis.md)
 
 ---
 
 ## sms-driver-enum-translations-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-driver-enum-translations.md`*
+=======
+*Consolidated from: `sms-driver-enum-translations-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -3159,7 +3283,11 @@ php -l laravel/Modules/Notify/lang/de/sms_driver_enum.php
 
 ## sms-driver-enum-translations-2
 
+<<<<<<< HEAD
 *Consolidated from: `sms-driver-enum-translations.md`*
+=======
+*Consolidated from: `sms-driver-enum-translations-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Traduzioni SmsDriverEnum - Modulo Notify"
 type: concept
@@ -3174,7 +3302,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -3383,7 +3515,11 @@ php -l laravel/Modules/Notify/lang/de/sms_driver_enum.php
 
 ## sms-driver-enum-translations
 
+<<<<<<< HEAD
 *Consolidated from: `sms-driver-enum-translations.md`*
+=======
+*Consolidated from: `sms-driver-enum-translations-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -3584,7 +3720,11 @@ php -l laravel/Modules/Notify/lang/de/sms_driver_enum.php
 
 ## sms-driver-selection-analysis-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-driver-selection-analysis.md`*
+=======
+*Consolidated from: `sms-driver-selection-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Analisi: Spostamento Logica Selezione Driver in SmsData"
 type: concept
@@ -3599,7 +3739,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -3738,7 +3882,11 @@ Questa soluzione:
 
 ## sms-driver-selection-analysis
 
+<<<<<<< HEAD
 *Consolidated from: `sms-driver-selection-analysis.md`*
+=======
+*Consolidated from: `sms-driver-selection-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto Attuale
@@ -3867,7 +4015,11 @@ Questa soluzione:
 
 ## sms-driver-selection-specific-analysis-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-driver-selection-specific-analysis.md`*
+=======
+*Consolidated from: `sms-driver-selection-specific-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Analisi Specifica: Validazione e Selezione Driver in SmsData"
 type: concept
@@ -3882,7 +4034,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -4000,7 +4156,11 @@ Questa soluzione:
 
 ## sms-driver-selection-specific-analysis
 
+<<<<<<< HEAD
 *Consolidated from: `sms-driver-selection-specific-analysis.md`*
+=======
+*Consolidated from: `sms-driver-selection-specific-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto Specifico
@@ -4108,7 +4268,11 @@ Questa soluzione:
 
 ## sms-factor-data-implementation-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-factor-data-implementation.md`*
+=======
+*Consolidated from: `sms-factor-data-implementation-2.md`*
+>>>>>>> laraxot/dev
 
 title: "SmsFactorData Implementation Summary"
 type: concept
@@ -4123,7 +4287,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -4209,7 +4377,11 @@ public function __construct()
 
 **Files Created/Updated**:
 - `/Modules/Notify/project_docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
+<<<<<<< HEAD
 - `/Modules/Notify/project_docs/sms-implementation.md`: Updated to include data class information
+=======
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
+>>>>>>> laraxot/dev
 
 **Documentation Includes**:
 - Complete class structure and properties
@@ -4312,7 +4484,11 @@ $this->assertEquals('Bearer test_token', $headers['Authorization']);
 - `/Modules/Notify/app/Datas/SMS/AgiletelecomData.php`: Similar implementation for Agiletelecom
 - `/Modules/Notify/app/Actions/SMS/SendSmsFactorSMSAction.php`: Refactored action class
 - `/Modules/Notify/config/sms.php`: SMS configuration file
+<<<<<<< HEAD
 - `/Modules/Notify/project_docs/sms-implementation.md`: General SMS implementation documentation
+=======
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
+>>>>>>> laraxot/dev
 
 ## Conclusion
 
@@ -4322,7 +4498,11 @@ The implementation of `SmsFactorData` and the refactoring of `SendSmsFactorSMSAc
 
 ## sms-factor-data-implementation
 
+<<<<<<< HEAD
 *Consolidated from: `sms-factor-data-implementation.md`*
+=======
+*Consolidated from: `sms-factor-data-implementation-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Overview
@@ -4398,9 +4578,15 @@ public function __construct()
 
 **Files Created/Updated**:
 - `/Modules/Notify/project_docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
+<<<<<<< HEAD
 - `/Modules/Notify/project_docs/sms_implementation.md`: Updated to include data class information
 - `/Modules/Notify/docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
 - `/Modules/Notify/docs/sms_implementation.md`: Updated to include data class information
+=======
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
+- `/Modules/Notify/docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
+>>>>>>> laraxot/dev
 
 **Documentation Includes**:
 - Complete class structure and properties
@@ -4503,8 +4689,13 @@ $this->assertEquals('Bearer test_token', $headers['Authorization']);
 - `/Modules/Notify/app/Datas/SMS/AgiletelecomData.php`: Similar implementation for Agiletelecom
 - `/Modules/Notify/app/Actions/SMS/SendSmsFactorSMSAction.php`: Refactored action class
 - `/Modules/Notify/config/sms.php`: SMS configuration file
+<<<<<<< HEAD
 - `/Modules/Notify/project_docs/sms_implementation.md`: General SMS implementation documentation
 - `/Modules/Notify/docs/sms_implementation.md`: General SMS implementation documentation
+=======
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
+>>>>>>> laraxot/dev
 
 ## Conclusion
 
@@ -4590,9 +4781,15 @@ public function __construct()
 
 **Files Created/Updated**:
 - `/Modules/Notify/project_docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
+<<<<<<< HEAD
 - `/Modules/Notify/project_docs/sms_implementation.md`: Updated to include data class information
 - `/Modules/Notify/docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
 - `/Modules/Notify/docs/sms_implementation.md`: Updated to include data class information
+=======
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
+- `/Modules/Notify/docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
+>>>>>>> laraxot/dev
 
 **Documentation Includes**:
 - Complete class structure and properties
@@ -4695,8 +4892,13 @@ $this->assertEquals('Bearer test_token', $headers['Authorization']);
 - `/Modules/Notify/app/Datas/SMS/AgiletelecomData.php`: Similar implementation for Agiletelecom
 - `/Modules/Notify/app/Actions/SMS/SendSmsFactorSMSAction.php`: Refactored action class
 - `/Modules/Notify/config/sms.php`: SMS configuration file
+<<<<<<< HEAD
 - `/Modules/Notify/project_docs/sms_implementation.md`: General SMS implementation documentation
 - `/Modules/Notify/docs/sms_implementation.md`: General SMS implementation documentation
+=======
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
+>>>>>>> laraxot/dev
 
 ## Conclusion
 
@@ -4706,7 +4908,11 @@ The implementation of `SmsFactorData` and the refactoring of `SendSmsFactorSMSAc
 
 ## sms-global-vs-specific-params-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-global-vs-specific-params.md`*
+=======
+*Consolidated from: `sms-global-vs-specific-params-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Parametri a Livello di Root vs Specifici per Provider nella Configurazione SMS"
 type: concept
@@ -4721,7 +4927,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -4905,11 +5115,19 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## Riferimenti
 
+<<<<<<< HEAD
 - [Struttura Standardizzata della Configurazione SMS](./standardized-sms-config-structure.md)
 - [Configurazione Netfun](./netfun-config-requirements.md)
 - [Configurazione Netfun](../../netfun-config-requirements.md)
 - [Struttura Standardizzata della Configurazione SMS](./standardized-sms-config-structure.md)
 - [Configurazione Netfun](./netfun-config-requirements.md)
+=======
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+>>>>>>> laraxot/dev
 - [Laravel Configuration Best Practices](https://laravel.com/docs/configuration)
 
 ---
@@ -4919,7 +5137,11 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## sms-global-vs-specific-params
 
+<<<<<<< HEAD
 *Consolidated from: `sms-global-vs-specific-params.md`*
+=======
+*Consolidated from: `sms-global-vs-specific-params-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
@@ -5093,10 +5315,17 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## Riferimenti
 
+<<<<<<< HEAD
 - [Struttura Standardizzata della Configurazione SMS](./standardized_sms_config_structure.md)
 - [Configurazione Netfun](./netfun_config_requirements.md)
 - [Struttura Standardizzata della Configurazione SMS](../../standardized_sms_config_structure.md)
 - [Configurazione Netfun](../../netfun_config_requirements.md)
+=======
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+>>>>>>> laraxot/dev
 - [Laravel Configuration Best Practices](https://laravel.com/docs/configuration)
 
 ---
@@ -5107,7 +5336,11 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## sms-implementation-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-implementation.md`*
+=======
+*Consolidated from: `sms-implementation-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Implementazione SMS in Laravel"
 type: concept
@@ -5122,7 +5355,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -5508,7 +5745,11 @@ SMSFACTOR_SENDER=YourApp
 
 ## sms-implementation
 
+<<<<<<< HEAD
 *Consolidated from: `sms-implementation.md`*
+=======
+*Consolidated from: `sms-implementation-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -5891,15 +6132,24 @@ SMSFACTOR_SENDER=YourApp
 
 ## sms-netfun-channel-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-netfun-channel.md`*
+=======
+*Consolidated from: `sms-netfun-channel-2.md`*
+>>>>>>> laraxot/dev
 *Consolidated from: `sms-netfun-channel-integrazione-laravel.md`*
 
 
 ## Introduzione
 Questa guida spiega come integrare il provider Netfun come canale custom per l'invio di SMS in Laravel, seguendo le best practice del framework e sfruttando il pacchetto [`spatie/laravel-queueable-action`](https://github.com/spatie/laravel-queueable-action) per la gestione asincrona.
 
+<<<<<<< HEAD
 > **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](./NETFUN_CONFIG_REQUIREMENTS.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
 > **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun_config_requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+=======
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+>>>>>>> laraxot/dev
 
 ---
 
@@ -5993,8 +6243,13 @@ $response = Http::post($endpoint, $payload);
 
 ### 1.2. Configurazione
 
+<<<<<<< HEAD
 **IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](./NETFUN_AUTHENTICATION_METHODS.md).
 **IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun_authentication_methods.md).
+=======
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
+>>>>>>> laraxot/dev
 
 Configurazione con API key in `config/sms.php` (documentata ma non implementata nel modulo):
 
@@ -6429,7 +6684,11 @@ class NetfunSMSTest extends TestCase
 
 ## sms-netfun-channel-2
 
+<<<<<<< HEAD
 *Consolidated from: `sms-netfun-channel.md`*
+=======
+*Consolidated from: `sms-netfun-channel-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Integrazione Netfun SMS Channel in Laravel"
 type: concept
@@ -6444,7 +6703,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -6460,9 +6723,15 @@ related:
 ## Introduzione
 Questa guida spiega come integrare il provider Netfun come canale custom per l'invio di SMS in Laravel, seguendo le best practice del framework e sfruttando il pacchetto [`spatie/laravel-queueable-action`](https://github.com/spatie/laravel-queueable-action) per la gestione asincrona.
 
+<<<<<<< HEAD
 > **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](./netfun-config-requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
 > **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
 > **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](./netfun-config-requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+=======
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+>>>>>>> laraxot/dev
 
 ---
 
@@ -6556,9 +6825,15 @@ $response = Http::post($endpoint, $payload);
 
 ### 1.2. Configurazione
 
+<<<<<<< HEAD
 **IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](./netfun-authentication-methods.md).
 **IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods.md).
 **IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](./netfun-authentication-methods.md).
+=======
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
+>>>>>>> laraxot/dev
 
 Configurazione con API key in `config/sms.php` (documentata ma non implementata nel modulo):
 
@@ -6994,14 +7269,23 @@ class NetfunSMSTest extends TestCase
 
 ## sms-netfun-channel
 
+<<<<<<< HEAD
 *Consolidated from: `sms-netfun-channel.md`*
+=======
+*Consolidated from: `sms-netfun-channel-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
 Questa guida spiega come integrare il provider Netfun come canale custom per l'invio di SMS in Laravel, seguendo le best practice del framework e sfruttando il pacchetto [`spatie/laravel-queueable-action`](https://github.com/spatie/laravel-queueable-action) per la gestione asincrona.
 
+<<<<<<< HEAD
 > **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](./netfun_config_requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
 > **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun_config_requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+=======
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+>>>>>>> laraxot/dev
 
 ---
 
@@ -7095,8 +7379,13 @@ $response = Http::post($endpoint, $payload);
 
 ### 1.2. Configurazione
 
+<<<<<<< HEAD
 **IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](./netfun_authentication_methods.md).
 **IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun_authentication_methods.md).
+=======
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
+>>>>>>> laraxot/dev
 
 Configurazione con API key in `config/sms.php` (documentata ma non implementata nel modulo):
 
@@ -7562,7 +7851,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -7693,7 +7986,11 @@ TWILIO_AUTH_TOKEN=your_auth_token_here
 
 ## sms-provider-configuration-best-practices-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-provider-configuration-best-practices.md`*
+=======
+*Consolidated from: `sms-provider-configuration-best-practices-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Struttura Corretta della Configurazione
@@ -7807,6 +8104,7 @@ $token = config('services.netfun.token');
 
 ## Documentazione Correlata
 
+<<<<<<< HEAD
 - [SMS Provider Architecture](./SMS_PROVIDER_ARCHITECTURE.md)
 - [SMS Implementation](./SMS_IMPLEMENTATION.md)
 - [SMS Best Practices](./SMS_BEST_PRACTICES.md)
@@ -7815,12 +8113,26 @@ $token = config('services.netfun.token');
 - [SMS Implementation](../../sms_implementation.md)
 - [SMS Best Practices](../../sms_best_practices.md)
 - [Netfun Authentication Methods](../../netfun_authentication_methods.md)
+=======
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
 ## sms-provider-configuration-best-practices-2
 
+<<<<<<< HEAD
 *Consolidated from: `sms-provider-configuration-best-practices.md`*
+=======
+*Consolidated from: `sms-provider-configuration-best-practices-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Best Practices per la Configurazione dei Provider SMS"
 type: concept
@@ -7835,7 +8147,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -7975,7 +8291,11 @@ $token = config('services.netfun.token');
 
 ## sms-provider-configuration-best-practices
 
+<<<<<<< HEAD
 *Consolidated from: `sms-provider-configuration-best-practices.md`*
+=======
+*Consolidated from: `sms-provider-configuration-best-practices-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Struttura Corretta della Configurazione
@@ -8090,6 +8410,7 @@ $token = config('services.netfun.token');
 
 ## Documentazione Correlata
 
+<<<<<<< HEAD
 - [SMS Provider Architecture](./SMS_PROVIDER_ARCHITECTURE.md)
 - [SMS Implementation](./SMS_IMPLEMENTATION.md)
 - [SMS Best Practices](./SMS_BEST_PRACTICES.md)
@@ -8098,6 +8419,16 @@ $token = config('services.netfun.token');
 - [SMS Implementation](../../sms_implementation.md)
 - [SMS Best Practices](../../sms_best_practices.md)
 - [Netfun Authentication Methods](../../netfun_authentication_methods.md)
+=======
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
@@ -8334,7 +8665,11 @@ TWILIO_AUTH_TOKEN=your_auth_token_here
 
 ## sms-troubleshooting-1
 
+<<<<<<< HEAD
 *Consolidated from: `sms-troubleshooting.md`*
+=======
+*Consolidated from: `sms-troubleshooting-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Errori Comuni e Soluzioni
@@ -8554,7 +8889,11 @@ Log::debug('SMS Debug', [
 
 ## sms-troubleshooting-2
 
+<<<<<<< HEAD
 *Consolidated from: `sms-troubleshooting.md`*
+=======
+*Consolidated from: `sms-troubleshooting-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Troubleshooting SMS"
 type: concept
@@ -8569,7 +8908,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -8784,7 +9127,11 @@ Log::debug('SMS Debug', [
 
 ## sms-troubleshooting
 
+<<<<<<< HEAD
 *Consolidated from: `sms-troubleshooting.md`*
+=======
+*Consolidated from: `sms-troubleshooting-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Errori Comuni e Soluzioni
@@ -8995,7 +9342,11 @@ Log::debug('SMS Debug', [
 
 ## sms_action_factory_analysis
 
+<<<<<<< HEAD
 *Consolidated from: `sms_action_factory_analysis.md`*
+=======
+*Consolidated from: `sms-action-factory-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto Attuale
@@ -9111,7 +9462,11 @@ Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entr
 
 ## sms_action_factory_resolution
 
+<<<<<<< HEAD
 *Consolidated from: `sms_action_factory_resolution.md`*
+=======
+*Consolidated from: `sms-action-factory-resolution-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto
@@ -9198,7 +9553,11 @@ La risoluzione dinamica tramite formula è **più scalabile e manutenibile** ris
 
 ## sms_actions
 
+<<<<<<< HEAD
 *Consolidated from: `sms_actions.md`*
+=======
+*Consolidated from: `sms-actions-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Interfaccia
@@ -9278,7 +9637,11 @@ $result = $action->execute($smsData);
 
 ## sms_best_practices
 
+<<<<<<< HEAD
 *Consolidated from: `sms_best_practices.md`*
+=======
+*Consolidated from: `sms-best-practices-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 1. Gestione dei Template
@@ -9534,7 +9897,11 @@ try {
 
 ## sms_channel_action_resolution
 
+<<<<<<< HEAD
 *Consolidated from: `sms_channel_action_resolution.md`*
+=======
+*Consolidated from: `sms-channel-action-resolution-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto
@@ -9622,7 +9989,11 @@ $action = match ($driver) {
 
 ## sms_config_structure
 
+<<<<<<< HEAD
 *Consolidated from: `sms_config_structure.md`*
+=======
+*Consolidated from: `sms-config-structure-2.md`*
+>>>>>>> laraxot/dev
 
 # Struttura della Configurazione SMS
 ## Introduzione
@@ -9784,8 +10155,13 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## Collegamenti
 
+<<<<<<< HEAD
 - [Configurazione Netfun](./NETFUN_CONFIG_REQUIREMENTS.md)
 - [Configurazione Netfun](../../netfun_config_requirements.md)
+=======
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+>>>>>>> laraxot/dev
 - [Provider SMS Supportati](./notifications/SMS_PROVIDER_CONFIGURATION.md)
 
 ---
@@ -9796,7 +10172,11 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## sms_driver_enum_translations
 
+<<<<<<< HEAD
 *Consolidated from: `sms_driver_enum_translations.md`*
+=======
+*Consolidated from: `sms-driver-enum-translations-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -9995,7 +10375,11 @@ php -l laravel/Modules/Notify/lang/de/sms_driver_enum.php
 
 ## sms_driver_selection_analysis
 
+<<<<<<< HEAD
 *Consolidated from: `sms_driver_selection_analysis.md`*
+=======
+*Consolidated from: `sms-driver-selection-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto Attuale
@@ -10124,7 +10508,11 @@ Questa soluzione:
 
 ## sms_driver_selection_specific_analysis
 
+<<<<<<< HEAD
 *Consolidated from: `sms_driver_selection_specific_analysis.md`*
+=======
+*Consolidated from: `sms-driver-selection-specific-analysis-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Contesto Specifico
@@ -10232,7 +10620,11 @@ Questa soluzione:
 
 ## sms_factor_data_implementation
 
+<<<<<<< HEAD
 *Consolidated from: `sms_factor_data_implementation.md`*
+=======
+*Consolidated from: `sms-factor-data-implementation-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Overview
@@ -10308,7 +10700,11 @@ public function __construct()
 
 **Files Created/Updated**:
 - `/Modules/Notify/project_docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
+<<<<<<< HEAD
 - `/Modules/Notify/project_docs/sms_implementation.md`: Updated to include data class information
+=======
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
+>>>>>>> laraxot/dev
 
 **Documentation Includes**:
 - Complete class structure and properties
@@ -10411,7 +10807,11 @@ $this->assertEquals('Bearer test_token', $headers['Authorization']);
 - `/Modules/Notify/app/Datas/SMS/AgiletelecomData.php`: Similar implementation for Agiletelecom
 - `/Modules/Notify/app/Actions/SMS/SendSmsFactorSMSAction.php`: Refactored action class
 - `/Modules/Notify/config/sms.php`: SMS configuration file
+<<<<<<< HEAD
 - `/Modules/Notify/project_docs/sms_implementation.md`: General SMS implementation documentation
+=======
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
+>>>>>>> laraxot/dev
 
 ## Conclusion
 
@@ -10421,7 +10821,11 @@ The implementation of `SmsFactorData` and the refactoring of `SendSmsFactorSMSAc
 
 ## sms_global_vs_specific_params
 
+<<<<<<< HEAD
 *Consolidated from: `sms_global_vs_specific_params.md`*
+=======
+*Consolidated from: `sms-global-vs-specific-params-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
@@ -10595,10 +10999,17 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## Riferimenti
 
+<<<<<<< HEAD
 - [Struttura Standardizzata della Configurazione SMS](./STANDARDIZED_SMS_CONFIG_STRUCTURE.md)
 - [Configurazione Netfun](./NETFUN_CONFIG_REQUIREMENTS.md)
 - [Struttura Standardizzata della Configurazione SMS](../../standardized_sms_config_structure.md)
 - [Configurazione Netfun](../../netfun_config_requirements.md)
+=======
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+>>>>>>> laraxot/dev
 - [Laravel Configuration Best Practices](https://laravel.com/docs/configuration)
 
 ---
@@ -10609,7 +11020,11 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## sms_implementation
 
+<<<<<<< HEAD
 *Consolidated from: `sms_implementation.md`*
+=======
+*Consolidated from: `sms-implementation-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Panoramica
@@ -10985,14 +11400,23 @@ SMSFACTOR_SENDER=YourApp
 
 ## sms_netfun_channel
 
+<<<<<<< HEAD
 *Consolidated from: `sms_netfun_channel.md`*
+=======
+*Consolidated from: `sms-netfun-channel-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
 Questa guida spiega come integrare il provider Netfun come canale custom per l'invio di SMS in Laravel, seguendo le best practice del framework e sfruttando il pacchetto [`spatie/laravel-queueable-action`](https://github.com/spatie/laravel-queueable-action) per la gestione asincrona.
 
+<<<<<<< HEAD
 > **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](./NETFUN_CONFIG_REQUIREMENTS.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
 > **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun_config_requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+=======
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+>>>>>>> laraxot/dev
 
 ---
 
@@ -11086,8 +11510,13 @@ $response = Http::post($endpoint, $payload);
 
 ### 1.2. Configurazione
 
+<<<<<<< HEAD
 **IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](./NETFUN_AUTHENTICATION_METHODS.md).
 **IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun_authentication_methods.md).
+=======
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
+>>>>>>> laraxot/dev
 
 Configurazione con API key in `config/sms.php` (documentata ma non implementata nel modulo):
 
@@ -11652,7 +12081,11 @@ TWILIO_AUTH_TOKEN=your_auth_token_here
 
 ## sms_provider_configuration_best_practices
 
+<<<<<<< HEAD
 *Consolidated from: `sms_provider_configuration_best_practices.md`*
+=======
+*Consolidated from: `sms-provider-configuration-best-practices-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Struttura Corretta della Configurazione
@@ -11774,6 +12207,7 @@ $token = config('services.netfun.token');
 
 ## Documentazione Correlata
 
+<<<<<<< HEAD
 - [SMS Provider Architecture](./SMS_PROVIDER_ARCHITECTURE.md)
 - [SMS Implementation](./SMS_IMPLEMENTATION.md)
 - [SMS Best Practices](./SMS_BEST_PRACTICES.md)
@@ -11782,12 +12216,26 @@ $token = config('services.netfun.token');
 - [SMS Implementation](../../sms_implementation.md)
 - [SMS Best Practices](../../sms_best_practices.md)
 - [Netfun Authentication Methods](../../netfun_authentication_methods.md)
+=======
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
 ## sms_troubleshooting
 
+<<<<<<< HEAD
 *Consolidated from: `sms_troubleshooting.md`*
+=======
+*Consolidated from: `sms-troubleshooting-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Errori Comuni e Soluzioni

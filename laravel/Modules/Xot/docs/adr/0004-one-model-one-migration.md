@@ -55,3 +55,10 @@ cartella canonica è `database/migrations/` minuscola e la migrazione usa
 - riferimenti: migration filename rule (riferimento non presente in questo checkout),
   [one migration per model](../../../../../docs/ai-agents/rules/one-migration-per-model.md)
   e [XotBaseMigration](../../app/Database/Migrations/XotBaseMigration.php).
+
+## Verifica
+
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/XotMigrationUuidModelClassCoverageTest.php` copre la
+  risoluzione del modello da parte di `XotBaseMigration` (`Modules/Xot/app/Database/Migrations/XotBaseMigration.php`).
+- Non esiste un test che verifichi nome e unicità delle migrazioni di creazione per modello: la verifica è la
+  revisione con `rg --files laravel/Modules -g '*create_<tabella>_table.php'`.

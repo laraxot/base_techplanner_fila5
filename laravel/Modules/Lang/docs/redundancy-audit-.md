@@ -22,6 +22,8 @@ Findings:
 - Migration directory case-only duplicate: `database/Migrations` vs `database/migrations`.
 - Docs index variants include `INDEX.md`/`index.md` and `00-INDEX.md`/`00-index.md`.
 
+- Docs index variants include `index.md`/`index.md` and `00-index.md`/`00-index.md`.
+
 Risk:
 - Lang is foundational; stale translation rules can propagate wrong patterns across modules.
 - Migration case-only duplicate is high-risk for autoload/filesystem portability.

@@ -206,7 +206,11 @@ php artisan test --filter=AutoAssignTicketJobTest
 
 ### Documentation
 ✅ **README.md** - Per ogni modulo  
+<<<<<<< HEAD
 ✅ **API.md** - Se ha API  
+=======
+✅ **api-2.md** - Se ha API  
+>>>>>>> laraxot/dev
 ✅ **GUIDE.md** - Se necessario  
 ✅ **Examples** - Codice funzionante  
 ✅ **Comments** - Inline quando serve  

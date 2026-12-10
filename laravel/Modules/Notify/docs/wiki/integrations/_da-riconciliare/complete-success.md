@@ -1,5 +1,6 @@
 ---
 title: "🏆 NOTIFY - COMPLETE SUCCESS"
+<<<<<<< HEAD
 title: "🏆 <nome progetto> - COMPLETE SUCCESS"
 type: concept
 tags: [complete, success]
@@ -7,6 +8,13 @@ created: 2026-07-14
 updated: 2026-07-14
 qmd: "complete-success 🏆 laraxot - complete success"
 qmd: "complete-success 🏆 <nome progetto> - complete success"
+=======
+type: concept
+tags: [complete, success]
+created: 2026-07-14
+updated: 2026-11-23
+qmd: "complete-success 🏆 laraxot - complete success"
+>>>>>>> laraxot/dev
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
 related:
@@ -17,6 +25,10 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -79,7 +91,11 @@ Trasformato <nome progetto> da progetto con documentazione parziale a piattaform
 ### Reports (4)
 39. perfection-plan.md ✅
 40. perfection-achieved.md ✅
+<<<<<<< HEAD
 41. final-master-report.md ✅
+=======
+41. final-master-report-2.md ✅
+>>>>>>> laraxot/dev
 42. complete-success.md ✅
 
 ---

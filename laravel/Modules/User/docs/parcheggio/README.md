@@ -10,7 +10,7 @@ updated_at: '2026-11-18'
 # File parcheggiati
 
 File `.wip` spostati qui da `app/` e da `database/migrations/` il 2026-11-12
-([module_<nome progetto>_fila5#61](https://github.com/laraxot/module_<nome progetto>_fila5/issues/61)).
+([module_quaeris_fila5#61](https://github.com/laraxot/module_quaeris_fila5/issues/61)).
 
 | File | Stato | Nota |
 |---|---|---|
@@ -76,3 +76,11 @@ sfuggita.
 sopra: sono stati spostati, non giudicati. Prima di copiarne uno nel codice
 vivo, confrontalo con quello che c'e' adesso.
 
+
+## Aggiunta del 2026-12-01
+
+Altri file spostati qui da `app/` ([base_quaeris_fila5#286](https://github.com/laraxot/base_quaeris_fila5/issues/286)),
+quando il job `guard` ha girato per la prima volta e ne ha contati 49 in sette moduli.
+Quelli che erano coppie maiuscolo/minuscolo identiche sono stati ridotti a uno; i gemelli
+divergenti portano il suffisso `.variante-minuscola` e **sono mutilati** — vanno letti per
+intero prima di fidarsene.

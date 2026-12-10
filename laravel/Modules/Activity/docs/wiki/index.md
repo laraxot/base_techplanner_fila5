@@ -33,6 +33,7 @@ related:
 ## Completamento
 
 - [overviews/completion-status.md](./overviews/completion-status.md) — stato modulo post gate chef
+- [PROJECT-ROADMAP.md](./project-roadmap.md) — milestone Activity
 - [roadmap](../roadmap/README.md) — milestone Activity
 - [platform-completion-roadmap (Xot)](../../Xot/docs/wiki/overviews/platform-completion-roadmap.md)
 

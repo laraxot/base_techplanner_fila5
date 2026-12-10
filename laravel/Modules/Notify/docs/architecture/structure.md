@@ -4,6 +4,10 @@ type: concept
 tags: [notify, docs, architecture, structure]
 module: Notify
 created: 2026-07-20
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-07-20
 qmd: "notify documentazione architecture structure modulo notify frontmatter qmd search"
 issues:
@@ -15,7 +19,11 @@ related:
   - README.md
   - ../conventions/README.md
   - ../rules/README.md
+<<<<<<< HEAD
   - ../naming-conventions.md
+=======
+  - ../best-practices/naming-conventions.md
+>>>>>>> laraxot/dev
 ---
 # Modulo Notify
 
@@ -56,8 +64,13 @@ Il file `routes/web.php` del modulo Notify **deve essere vuoto**:
 > - Mantiene il modulo riutilizzabile e conforme alle best practice
 
 **Collegamenti:**
+<<<<<<< HEAD
 - [database-mail.md](database-mail.md#regola-sulle-rotte)
 - [grapesjs-filament.md](grapesjs-filament.md#regola-sulle-rotte)
+=======
+- [database-mail-2.md](database-mail-2.md#regola-sulle-rotte)
+- [grapesjs-filament-2.md](grapesjs-filament-2.md#regola-sulle-rotte)
+>>>>>>> laraxot/dev
 
 ## Struttura delle directory
 
@@ -446,8 +459,13 @@ tests/Unit
 ---
 
 ## Collegamenti correlati
+<<<<<<< HEAD
 - [Regola sulle rotte vuote in database-mail.md](database-mail.md#regola-sulle-rotte)
 - [Regola sulle rotte vuote in grapesjs-filament.md](grapesjs-filament.md#regola-sulle-rotte)
+=======
+- [Regola sulle rotte vuote in database-mail-2.md](database-mail-2.md#regola-sulle-rotte)
+- [Regola sulle rotte vuote in grapesjs-filament-2.md](grapesjs-filament-2.md#regola-sulle-rotte)
+>>>>>>> laraxot/dev
 ### Versione HEAD
 
 
@@ -456,6 +474,24 @@ tests/Unit
 
 ## Collegamenti tra versioni di structure.md
 * [structure.md](bashscripts/docs/structure.md)
+<<<<<<< HEAD
+=======
+* [structure.md](../../../gdpr/docs/structure.md)
+* [structure.md](../../../notify/docs/structure.md)
+* [structure.md](../../../xot/docs/structure.md)
+* [structure.md](../../../xot/docs/base/structure.md)
+* [structure.md](../../../xot/docs/config/structure.md)
+* [structure.md](../../../user/docs/structure.md)
+* [structure.md](../../../ui/docs/structure.md)
+* [structure.md](../../../lang/docs/structure.md)
+* [structure.md](../../../job/docs/structure.md)
+* [structure.md](../../../media/docs/structure.md)
+* [structure.md](../../../tenant/docs/structure.md)
+* [structure.md](../../../activity/docs/structure.md)
+* [structure.md](../../../cms/docs/structure.md)
+* [structure.md](../../../cms/docs/themes/structure.md)
+* [structure.md](../../../cms/docs/components/structure.md)
+>>>>>>> laraxot/dev
 * [structure.md](../../../Gdpr/docs/structure.md)
 * [structure.md](../structure.md)
 * [structure.md](../../../xot/docs/structure.md)

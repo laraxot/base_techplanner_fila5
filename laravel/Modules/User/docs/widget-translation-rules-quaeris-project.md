@@ -1,10 +1,10 @@
 ---
-title: "Widget Translation Rules - <nome progetto> Project"
+title: "Widget Translation Rules - Quaeris Project"
 type: rule
 tags: [widget, translation, rules]
 created: 2026-07-14
 updated: 2026-07-14
-qmd: "widget-translation-rules-2 widget translation rules - <nome progetto> project"
+qmd: "widget-translation-rules-2 widget translation rules - quaeris project"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
@@ -16,10 +16,9 @@ related:
   - "./actions-path-convention.md"
   - "./actions-path-convention-convenzione-percorsi.md"
   - "./actions-path-convention.md"
-status: draft
 ---
 
-# Widget Translation Rules - <nome progetto> Project
+# Widget Translation Rules - Quaeris Project
 
 ## Core Principles
 
@@ -217,4 +216,4 @@ This document serves as a reference for:
 - Code quality requirements
 - Documentation standards
 
-All widget development should follow these rules to maintain consistency and quality across the <nome progetto> project.
+All widget development should follow these rules to maintain consistency and quality across the Quaeris project.

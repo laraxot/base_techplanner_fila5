@@ -7,6 +7,7 @@ A contract describes an existing public operation or boundary. It names the owne
 ## Contracts
 
 - [fetch-osm-tile-action](fetch-osm-tile-action.md)
+- [record-geolocation-report-action](record-geolocation-report-action.md)
 - [get-address-data-from-full-address-action](get-address-data-from-full-address-action.md)
 - [get-address-from-google-maps-action](get-address-from-google-maps-action.md)
 - [get-address-from-nominatim-action](get-address-from-nominatim-action.md)

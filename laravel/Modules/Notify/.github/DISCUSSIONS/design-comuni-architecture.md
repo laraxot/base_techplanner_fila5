@@ -383,11 +383,20 @@ npm run build
 - [MASTER_IMPLEMENTATION_PLAN.md](../../laravel/Themes/Sixteen/docs/design-comuni/MASTER_IMPLEMENTATION_PLAN.md)
 - [ARCHITECTURAL_DECISIONS.md](../../laravel/Themes/Sixteen/docs/design-comuni/ARCHITECTURAL_DECISIONS.md)
 - [HTML_PARITY_VERIFICATION_REPORT.md](../../laravel/Themes/Sixteen/docs/design-comuni/HTML_PARITY_VERIFICATION_REPORT.md)
+<<<<<<< HEAD
 - [QWEN.md](../../QWEN.md)
 - [qwen.md](../../qwen.md)
+=======
+- [qwen-2.md](../../qwen-2.md)
+- [qwen-2.md](../../docs/wiki/integrations/_da-riconciliare/qwen-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
 **Created**: 2026-04-01  
 **Status**: ✅ Active  
+<<<<<<< HEAD
 **Methodology**: DRY + KISS + Forward-Only
+=======
+**Methodology**: DRY + KISS + Forward-Only
+>>>>>>> laraxot/dev

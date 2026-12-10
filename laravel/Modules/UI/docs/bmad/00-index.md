@@ -9,7 +9,7 @@ qmd: "indice BMAD UI audit purpose piano stories"
 
 # Indice BMAD — UI
 
-- [Purpose](../wiki/purpose.md)
+- [Purpose](../wiki/topics/purpose.md)
 - [Audit](./audit.md)
 - [Audit dettagliato](./audits/ui-audit.md)
 - [Piano di miglioramento](./piano-miglioramento.md)

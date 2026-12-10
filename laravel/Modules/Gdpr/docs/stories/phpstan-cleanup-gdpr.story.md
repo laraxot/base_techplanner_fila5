@@ -42,3 +42,22 @@ registrazione mappando `privacy_accepted -> privacy_policy`, `terms_accepted -> 
 - Discussion: TODO
 
 Dev story: [phpstan-cleanup-gdpr.dev.md](./phpstan-cleanup-gdpr.dev.md)
+
+## Segnalazione `typeCoverage.paramTypeCoverage` nel test della config Data (1)
+
+`tests/Unit/Datas/GdprConfigDataTest.php`, test «the cookie inventory states the consent duration saved in the tenant file»:
+`collect($inventory->cookies)->first(static fn ($cookie): bool => $cookie->name === $consentName)`.
+
+- Scopo: trovare nell'inventario il cookie del consenso (nome da `cookie-consent.cookie_key`) per controllare che la sua durata
+  riporti i 365 giorni salvati nel file del tenant.
+- Tipo reale: `GetCookieInventoryAction::execute()` ritorna `CookieInventoryData` e `$cookies` e' `list<CookieData>`, un array PHP
+  semplice. `collect()` di un array di oggetti li lascia oggetti (diverso dal caso `DataCollection`, che e' `Arrayable` e verrebbe
+  appiattita in array). La closure riceve quindi `Modules\Gdpr\Datas\CookieData`, che ha `name`, `category`, `purpose`, `duration`.
+- Fix: `static fn (CookieData $cookie): bool => ...` piu' `use Modules\Gdpr\Datas\CookieData;`. Nessun altro cambio.
+
+Verifica:
+
+- `php -l`, Pint: ok. `phpstan analyse` sul file, neon privato: exit 0, `[OK] No errors`.
+- Pest `--test-directory=Modules/Gdpr/tests` sul file: 4 passati, 6 asserzioni, exit 0 (dopo l'edit; il test non fallisce per il tipo,
+  quindi la closure riceve davvero `CookieData`).
+- `typeCoverage.paramTypeCoverage` si vede solo nel run `Modules` intero: lo esegue il coordinatore.

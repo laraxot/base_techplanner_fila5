@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # NotebookLM Skill - Installation & Integration Summary
@@ -236,7 +240,11 @@ Every NotebookLM answer ends with: **"Is that ALL you need to know?"**
 Create these NotebookLM notebooks:
 
 ### 1. Laraxot Framework Docs
+<<<<<<< HEAD
 - **Upload**: Laraxot documentation, AGENTS.md, .windsurfrules
+=======
+- **Upload**: Laraxot documentation, agents-2.md, .windsurfrules
+>>>>>>> laraxot/dev
 - **Topics**: laravel, architecture, modules, filament, xot
 - **Use**: Technical research, implementation verification
 
@@ -261,7 +269,11 @@ Create these NotebookLM notebooks:
 
 ### Created
 1. ✅ `docs/project/notebooklm-integration.md` - Complete integration guide
+<<<<<<< HEAD
 2. ✅ `docs/NOTEBOOKLM_INSTALLATION_SUMMARY.md` - This summary
+=======
+2. ✅ `../../../notebooklm-installation-summary-2.md` - This summary
+>>>>>>> laraxot/dev
 
 ### Updated
 1. ✅ `.windsurfrules` - Added AI Tools Integration section

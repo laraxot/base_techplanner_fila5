@@ -8,7 +8,11 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Mail;
 use Modules\Notify\Actions\Mail\Mailjet\CreateMailjetTransportAction;
 use Modules\Notify\Providers\Concerns\MergesNotifyConfigFromEnv;
+<<<<<<< HEAD
 use Modules\Tenant\Actions\Config\ResolveTenantConfigValueAction;
+=======
+use Modules\Tenant\Actions\Config\GetTenantConfigValueAction;
+>>>>>>> laraxot/dev
 use Modules\Xot\Providers\XotBaseServiceProvider;
 use Symfony\Component\Mailer\Bridge\Mailjet\Transport\MailjetTransportFactory;
 use Symfony\Component\Mailer\Transport\TransportInterface;
@@ -35,7 +39,11 @@ class NotifyServiceProvider extends XotBaseServiceProvider
         parent::boot();
         $this->registerMailjetTransport();
         // if (! app()->environment('production')) {
+<<<<<<< HEAD
         $mail = app(ResolveTenantConfigValueAction::class)->execute('mail');
+=======
+        $mail = app(GetTenantConfigValueAction::class)->execute('mail');
+>>>>>>> laraxot/dev
         Assert::isArray($mail);
         $fallback_to = Arr::get($mail, 'fallback_to', null);
         if (is_string($fallback_to)) {

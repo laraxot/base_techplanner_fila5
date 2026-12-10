@@ -1,3 +1,13 @@
+<<<<<<< HEAD
+=======
+---
+title: "index notify module documentation"
+created: 2026-11-23
+updated: 2026-11-23
+qmd: "notify"
+---
+
+>>>>>>> laraxot/dev
 # Notify Module Documentation
 
 ## Overview
@@ -47,10 +57,17 @@ This document serves as the central index for the Notify module, providing guida
 
 ## Links to Related Documentation
 - [Architecture Overview](./architecture.md)
+<<<<<<< HEAD
 - [Notification Channels Implementation](./notification_channels_implementation.md)
 - [Email Templates](./email_templates.md)
 - [SMS Implementation](./sms_implementation.md)
 - [Troubleshooting](../../troubleshooting.md)
+=======
+- [Notification Channels Implementation](./notification-channels-implementation-2.md)
+- [Email Templates](./email-templates-2.md)
+- [SMS Implementation](./sms-implementation-2.md)
+- [Troubleshooting](./troubleshooting.md)
+>>>>>>> laraxot/dev
 # Indice della Documentazione - Modulo Notify
 
 ## Panoramica
@@ -69,7 +86,11 @@ Questo documento serve come indice centrale per il modulo Notify, fornendo una g
 ## Collegamenti Correlati
 - [Documentazione Generale <nome progetto>](../../../../../docs/README.md)
 - [Collegamenti Documentazione](../../../../../docs/collegamenti-documentazione.md)
+<<<<<<< HEAD
 - [Standard di Documentazione](../../../../../docs/DOCUMENTATION_STANDARDS.md)
+=======
+- [Standard di Documentazione](../../../../../docs/documentation_standards.md)
+>>>>>>> laraxot/dev
 - [Modulo Xot](../../Xot/docs/README.md)
 - [Modulo Lang](../../Lang/docs/README.md)
 - [Modulo UI](../../UI/docs/README.md)
@@ -79,6 +100,7 @@ Questo documento serve come indice centrale per il modulo Notify, fornendo una g
 - [README](./README.md) - Panoramica generale del modulo
 - [Architettura](./architecture.md) - Architettura generale del modulo
 - [Struttura](./structure.md) - Struttura delle directory e dei componenti
+<<<<<<< HEAD
 - [Modelli](../../models.md) - Documentazione dei modelli Eloquent
 - [Eventi](../../events.md) - Eventi e listeners
 
@@ -94,10 +116,28 @@ Questo documento serve come indice centrale per il modulo Notify, fornendo una g
 - [SMS](./sms_implementation.md) - Implementazione del canale SMS
 - [WhatsApp](./whatsapp_channel.md) - Implementazione del canale WhatsApp
 - [Telegram](./telegram_channel.md) - Implementazione del canale Telegram
+=======
+- [Modelli](./models.md) - Documentazione dei modelli Eloquent
+- [Eventi](./events.md) - Eventi e listeners
+
+### Sistema Email
+- [Sistema Email Database](./database-mail-system.md) - Sistema di gestione delle email basato su database
+- [Code Email](./database-mail-queue-2.md) - Sistema di code per l'invio di email
+- [Template Email](./email-templates-2.md) - Struttura e utilizzo dei template email
+- [Best Practices Email](./email-best-practices-2.md) - Linee guida per le email
+- [Template Responsivi](./responsive-email-templates-2.md) - Implementazione di template email responsivi
+
+### Canali di Notifica
+- [Implementazione Canali](./notification-channels-implementation-2.md) - Implementazione dei canali di notifica
+- [SMS](./sms-implementation-2.md) - Implementazione del canale SMS
+- [WhatsApp](./whatsapp-channel-2.md) - Implementazione del canale WhatsApp
+- [Telegram](./telegram-channel-2.md) - Implementazione del canale Telegram
+>>>>>>> laraxot/dev
 
 ### Filament UI
 - [Risorse Filament](./filament-resources.md) - Componenti Filament Resources
 - [Pagine Filament](./filament-pages.md) - Componenti Filament Pages
+<<<<<<< HEAD
 - [Convenzioni Filament](./filament_extension_pattern.md) - Pattern di estensione per Filament
 
 ### Configurazione
@@ -114,12 +154,34 @@ Questo documento serve come indice centrale per il modulo Notify, fornendo una g
 - [Convenzioni di Naming](./naming_conventions.md) - Standard per i nomi di file e classi
 - [Traduzioni](./translations.md) - Sistema di traduzioni
 - [Standard Traduzioni](./translation_standards.md) - Standard per le chiavi di traduzione
+=======
+- [Convenzioni Filament](./filament-extension-pattern-2.md) - Pattern di estensione per Filament
+
+### Configurazione
+- [Struttura Config](./config-structure-2.md) - Struttura dei file di configurazione
+- [Configurazione SMS](./sms-config-structure-2.md) - Struttura della configurazione SMS
+- [Principi di Configurazione](./configurations-usage-principles-2.md) - Principi per l'utilizzo delle configurazioni
+
+### Pattern e Architettura
+- [Pattern Factory](./factory-pattern-analysis-2.md) - Analisi del pattern Factory
+- [Risoluzione Dinamica delle Classi](./dynamic-class-resolution-2.md) - Pattern di risoluzione dinamica delle classi
+- [Queueable Actions](./queueable-action.md) - Utilizzo di Spatie Queueable Actions
+
+### Standard e Traduzioni
+- [Convenzioni di Naming](./naming-conventions-2.md) - Standard per i nomi di file e classi
+- [Traduzioni](./translations.md) - Sistema di traduzioni
+- [Standard Traduzioni](./translation-standards-2.md) - Standard per le chiavi di traduzione
+>>>>>>> laraxot/dev
 
 ### Testing e Qualità
 - [PHPStan Level 10](./phpstan-level10-analysis.md) - Analisi e correzioni per PHPStan Level 10
 - [Quality Improvements](./quality-improvements-2025-01-06.md) - Riepilogo miglioramenti qualità codice
 - [Migration Fixes Summary](./migration-fixes-summary.md) - Correzioni migrazioni e server
+<<<<<<< HEAD
 - [Troubleshooting](../../troubleshooting.md) - Risoluzione problemi comuni (ParseError, PHPStan, etc.)
+=======
+- [Troubleshooting](./troubleshooting.md) - Risoluzione problemi comuni (ParseError, PHPStan, etc.)
+>>>>>>> laraxot/dev
 - [Testing](./testing.md) - Strategie e approcci per il testing
 
 ## Linee Guida per l'Implementazione
@@ -157,7 +219,11 @@ Implementare una gestione robusta degli errori per gestire i fallimenti nella co
 
 ### Mail Templates
 - [Index](./mail-templates/index.md) - Indice della documentazione sui template email
+<<<<<<< HEAD
 - [Implementazione Slug](./mail-templates/MAIL_TEMPLATE_SLUG_IMPLEMENTATION.md) - Implementazione del campo slug
+=======
+- [Implementazione Slug](./mail-templates/mail_template_slug_implementation.md) - Implementazione del campo slug
+>>>>>>> laraxot/dev
 
 ### Notifications
 - [Index](./notifications/index.md) - Indice della documentazione sulle notifiche
@@ -179,11 +245,19 @@ Questa documentazione viene aggiornata regolarmente. Prima di apportare modifich
 ## Risoluzione Conflitti e Standard
 - **Gennaio 2025**: Risoluzione sistematica di tutti i conflitti Git nei file di documentazione:
   - `index.md` - Unificato contenuto italiano e inglese mantenendo struttura completa
+<<<<<<< HEAD
   - `database_mail_queue.md` - Rimossi marcatori conflitto, aggiornati path di sistema
   - `database_mail_system.md` - Puliti conflitti nelle sezioni bash e riferimenti
   - `database_mail.md` - Risolti conflitti nei template e riferimenti esterni
 - Il file `lang/it/notify_theme.php` è stato risolto manualmente mantenendo PSR-12, strict_types, array short syntax e solo chiavi effettive, come richiesto dagli standard PHPStan livello 10
 - Il file `NOTIFICATION_CHANNELS_IMPLEMENTATION.md` è stato risolto manualmente mantenendo la versione più aggiornata e coerente con le best practice architetturali del modulo Notify
+=======
+  - `database-mail-queue-2.md` - Rimossi marcatori conflitto, aggiornati path di sistema
+  - `database-mail-system-2.md` - Puliti conflitti nelle sezioni bash e riferimenti
+  - `database-mail-2.md` - Risolti conflitti nei template e riferimenti esterni
+- Il file `lang/it/notify_theme.php` è stato risolto manualmente mantenendo PSR-12, strict_types, array short syntax e solo chiavi effettive, come richiesto dagli standard PHPStan livello 10
+- Il file `notification-channels-implementation-2.md` è stato risolto manualmente mantenendo la versione più aggiornata e coerente con le best practice architetturali del modulo Notify
+>>>>>>> laraxot/dev
 - **Filosofia di risoluzione**: Approccio olistico con analisi manuale approfondita, mantenimento integrità architetturale, documentazione bidirezionale aggiornata
 - Vedi anche: [../../../../../docs/README.md](../../../../../docs/README.md)
 - Per dettagli sulle scelte architetturali e funzionali, consultare la doc globale e la sezione "Standard e Traduzioni".

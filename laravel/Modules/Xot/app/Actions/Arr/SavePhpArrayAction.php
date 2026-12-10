@@ -29,6 +29,8 @@ class SavePhpArrayAction
      */
     public function execute(array $data, string $filename): bool
     {
+        SaveArrayAction::assertNotWritingVersionedConfigDuringTests($filename);
+
         $exported = $this->exportArray($data, 0);
         $content = "<?php\n\ndeclare(strict_types=1);\n\nreturn ".$exported.";\n";
 

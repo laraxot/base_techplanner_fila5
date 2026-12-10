@@ -25,9 +25,6 @@ class EnvWidget extends XotBaseSchemaWidget
     /** @var list<string> */
     public array $only = [];
 
-    /** @var view-string */
-    protected string $view = 'xot::filament.widgets.env';
-
     /**
      * Raggruppamento visivo dei campi per Section, stile Laravel — un
      * campo non elencato qui compare comunque (fuori da qualunque Section,

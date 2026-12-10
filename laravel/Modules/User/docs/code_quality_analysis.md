@@ -305,8 +305,6 @@ public function getTableColumns(): array
 ## 📚 Related Documentation
 
 - [authentication_performance_optimization.md](./performance/authentication_performance_optimization.md)
-
-- [AUTHENTICATION_PERFORMANCE_OPTIMIZATION.md](./performance/authentication-performance-optimization.md)
 - [optimization-analysis.md](./optimization-analysis.md)
 - [phpstan-compliance.md](./phpstan-compliance.md)
 

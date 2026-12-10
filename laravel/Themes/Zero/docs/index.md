@@ -31,7 +31,7 @@ storico e' in [`_archive/index-legacy.md`](./_archive/index-legacy.md).
 
 - [README](./README.md) — scopo, mappa e regole
 - [Inventory](./inventory.md) — conteggi verificati
-- [Changelog](./changelog.md) — cronologia modifiche
+- [Changelog](./CHANGELOG.md) — cronologia modifiche
 - [Architettura](./architecture/README.md)
 - [Scopo](./bmad/scopo.md) / [purpose](./bmad/purpose.md)
 
@@ -60,7 +60,7 @@ storico e' in [`_archive/index-legacy.md`](./_archive/index-legacy.md).
 
 - [Stories](./stories/README.md)
 - [Concepts](./concepts/README.md)
-- [Skills](./skills/readme.md)
+- [Skills](./skills/README.md)
 - [Archivio](./_archive/README.md)
 - [Epics](./bmad/epics/)
 

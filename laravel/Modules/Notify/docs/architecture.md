@@ -17,7 +17,11 @@ For strict coding standards, Filament extension rules, and PHPStan guidelines, p
 
 -   [Super Cow Methodology](../../xot/docs/super_cow_methodology.md)
 -   [PHP Quality Guide](../../xot/docs/php_quality_guide.md)
+<<<<<<< HEAD
 -   [Filament Extension Rules](../../xot/docs/filament_extension_rules.md)
+=======
+-   [Filament Extension Rules](../../xot/docs/filament-extension-rules-2.md)
+>>>>>>> laraxot/dev
 
 **Key Principles:**
 1.  **DRY & KISS**: Don't repeat yourself, keep it simple.
@@ -66,6 +70,7 @@ This document outlines the architectural design of the Notify module, focusing o
 
 ## Links to Related Documentation
 - [Notify Module Index](./index.md)
+<<<<<<< HEAD
 - [Notification Channels Implementation](./NOTIFICATION_CHANNELS_IMPLEMENTATION.md)
 - [Email Templates](./EMAIL_TEMPLATES.md)
 - [SMS Implementation](./SMS_IMPLEMENTATION.md)
@@ -73,6 +78,11 @@ This document outlines the architectural design of the Notify module, focusing o
 - [Notification Channels Implementation](./notification_channels_implementation.md)
 - [Email Templates](./email_templates.md)
 - [SMS Implementation](./sms_implementation.md)
+=======
+- [Notification Channels Implementation](./notification-channels-implementation-2.md)
+- [Email Templates](./email-templates-2.md)
+- [SMS Implementation](./sms-implementation-2.md)
+>>>>>>> laraxot/dev
 - [Troubleshooting](./troubleshooting.md)
 - [Troubleshooting](./troubleshooting.md)
 
@@ -86,9 +96,12 @@ updated: 2026-09-26
 qmd: "architecture"
 issues: []
 discussions: []
+<<<<<<< HEAD
 <!-- Merged from ARCHITECTURE.md, which collided with this file on case-insensitive filesystems. -->
 <!-- Merged from architecture.md, which collided with this file on case-insensitive filesystems. -->
 <!-- Merged from ARCHITECTURE.md, which collided with this file on case-insensitive filesystems. -->
+=======
+>>>>>>> laraxot/dev
 <!-- Merged from architecture.md, which collided with this file on case-insensitive filesystems. -->
 
 ---

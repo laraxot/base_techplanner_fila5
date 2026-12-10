@@ -18,6 +18,7 @@ use Spatie\QueueableAction\QueueableAction;
  *
  * @see Modules/Lang/docs/translation-files.md
  * @see docs/contracts/save-trans-action.md
+ *
  * @contract docs/contracts/save-trans-action.md
  */
 class SaveTransAction

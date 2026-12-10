@@ -13,6 +13,7 @@ use Illuminate\Support\LazyCollection;
 use Modules\Xot\Actions\Export\ExportXlsByLazyCollection;
 use Modules\Xot\Actions\Export\ExportXlsByQuery;
 use Modules\Xot\Actions\Export\ExportXlsStreamByLazyCollection;
+use Modules\Xot\Actions\Export\GetEffectiveTableFiltersAction;
 use Modules\Xot\Actions\GetTransKeyAction;
 use Modules\Xot\Filament\Actions\XotBaseAction;
 use Webmozart\Assert\Assert;
@@ -87,7 +88,9 @@ class ExportXlsLazyAction extends XotBaseAction
             return [];
         }
 
-        $rawFields = $resource::getXlsFields($livewire->tableFilters);
+        $rawFields = $resource::getXlsFields(
+            app(GetEffectiveTableFiltersAction::class)->execute($livewire, $livewire->getFilteredSortedTableQuery()),
+        );
         Assert::isArray($rawFields);
 
         $pathFields = [];

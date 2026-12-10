@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\User\Models;
 
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthentication;
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthenticationRecovery;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasName;
 use Filament\Models\Contracts\HasTenants;
@@ -22,6 +26,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Passport\Contracts\OAuthenticatable;
 use Laravel\Passport\HasApiTokens;
+use Modules\User\Actions\Activity\LogUserActivationChangeAction;
+use Modules\User\Actions\Auth\RevokeUserAccessAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\HasTeamsContract;
 use Modules\User\Contracts\UserNotificationsContract;
@@ -30,6 +36,7 @@ use Modules\User\Models\Traits\BaseUserRelations;
 use Modules\User\Models\Traits\HasAuthenticationLogTrait;
 use Modules\User\Models\Traits\HasDevices;
 use Modules\User\Models\Traits\HasModules;
+use Modules\User\Models\Traits\HasPasswordExpiry;
 use Modules\User\Models\Traits\HasSocialite;
 use Modules\User\Models\Traits\HasSpatiePermission;
 use Modules\User\Models\Traits\HasTeams;
@@ -86,6 +93,7 @@ use Spatie\Permission\Models\Permission;
  * @property bool|null $is_otp
  * @property string|null $type
  * @property \DateTime|null $password_expires_at
+ * @property \DateTime|null $otp_expires_at
  * @property \DateTime|null $email_verified_at
  * @property string|null $remember_token
  * @property \DateTime|null $created_at
@@ -129,7 +137,7 @@ use Spatie\Permission\Models\Permission;
  *
  * @mixin \Eloquent
  */
-abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuthentications, HasMedia, HasName, HasTeamsContract, HasTenants, MustVerifyEmail, OAuthenticatable, UserContract, UserNotificationsContract
+abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery, HasAuthentications, HasMedia, HasName, HasTeamsContract, HasTenants, MustVerifyEmail, OAuthenticatable, UserContract, UserNotificationsContract
 {
     use BaseUserMutators, BaseUserRelations, HasAuthenticationLogTrait, HasSpatiePermission, HasTeams, Notifiable {
         HasSpatiePermission::teams insteadof HasTeams;
@@ -144,9 +152,12 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
     use HasChildren;
     use HasDevices;
     use HasModules;
+    use HasPasswordExpiry;
     use HasSocialite;
     use HasUuids;
     use HasXotFactory;
+    use InteractsWithAppAuthentication;
+    use InteractsWithAppAuthenticationRecovery;
     use InteractsWithMedia;
     use Traits\HasTenants;
     use XotTraits\RelationX;
@@ -174,6 +185,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         'current_team_id',
         'is_active',
         'is_otp', // is One Time Password
+        'otp_expires_at',
         'password_expires_at',
         'email_verified_at',
         'type',
@@ -285,6 +297,28 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         $this->assignRole($role);
     }
 
+    /**
+     * Ogni cambio di `is_active` finisce nell'audit; la disattivazione revoca anche token e cookie "ricordami".
+     * Le sessioni web aperte cadono da sole: il provider utenti non trova piu' l'utente inattivo
+     * (`BuildActiveUserProviderAction`). Non scatta sugli update di massa via query builder: non emettono eventi.
+     * Rif: module_quaeris_fila5#110.
+     */
+    protected static function booted(): void
+    {
+        static::updated(static function (self $user): void {
+            if (! $user->wasChanged('is_active')) {
+                return;
+            }
+
+            $isActive = (bool) $user->getAttribute('is_active');
+            app(LogUserActivationChangeAction::class)->execute($user, $isActive);
+
+            if (! $isActive) {
+                app(RevokeUserAccessAction::class)->execute($user);
+            }
+        });
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
         // P0: niente bypass cieco su panel `access`.
@@ -293,8 +327,39 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
             return false;
         }
 
-        // Admin e super admin entrano solo nel pannello di amministrazione del ristorante (`restaurant::admin`): il pannello principale `admin`
-        // li rimanderebbe alla home del sito. Comanda, cassa, cucina, banco e HACCP restano dei rispettivi ruoli.
+        // Un utente disattivato non entra in nessun pannello. Filament rilegge
+        // canAccessPanel() a ogni richiesta (middleware Authenticate), quindi anche le
+        // sessioni gia' aperte smettono di valere. `null` vale attivo: e' il default della
+        // colonna (module_quaeris_fila5#110, REQ-01 della gara Viveracqua).
+        //
+        // Si nega solo quando il valore DICE inattivo, non quando non dice niente. I tre
+        // confronti e non `=== false` perche' la colonna non e' sempre castata a booleano e i
+        // driver non concordano su cosa restituiscono per un falso: senza `0` e `'0'` un utente
+        // sospeso rientrava a seconda della connessione.
+        //
+        // `$isActive !== true` sembra la stessa cosa piu' corta e non lo e'. Misurato sul
+        // modello reale: con `null` e con l'attributo **assente** quella forma nega, mentre le
+        // altre due negano solo per `false`/`0`/`'0'`. L'assenza capita a ogni modello idratato
+        // da una query con `select` parziale, che non e' un utente sospeso; e `null` vale attivo
+        // per decisione documentata qui sopra. E' stata provata il 2026-12-03 e rimessa cosi'.
+        $isActive = $this->getAttribute('is_active');
+        if ($isActive === false || $isActive === 0 || $isActive === '0') {
+            return false;
+        }
+
+        // Scadenza credenziali: NON e' un rifiuto. Una password scaduta (o un OTP da
+        // sostituire) obbliga al cambio: `PasswordExpiryMiddleware`, registrato su tutti i
+        // pannelli da XotBasePanelProvider, porta l'utente alla pagina `PasswordExpired`.
+        // Rifiutare qui chiudeva la porta senza nessuna pagina dove arrivare
+        // (module_quaeris_fila5#119, REQ-01 della gara Viveracqua).
+
+        // Admin e super admin entrano solo nel pannello di amministrazione del ristorante
+        // (`restaurant::admin`): il pannello principale `admin` li rimanderebbe alla home del
+        // sito. Comanda, cassa, cucina, banco e HACCP restano dei rispettivi ruoli.
+        //
+        // Sta DOPO le due guardie qui sopra, e non prima come nel ramo da cui arriva: e' una
+        // scorciatoia di instradamento, non un permesso, quindi un account sospeso o con le
+        // credenziali scadute non deve poterla usare per rientrare.
         if ($panel->getId() === 'restaurant::admin' && $this->hasAnyRole(['super-admin', 'admin'])) {
             return true;
         }
@@ -320,7 +385,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
             return $this->hasRole(Str::contains($role, '::') ? [$role, $operatorRole] : $role);
         }
 
-        if ($this->hasAnyRole(['super-admin', 'admin', 'restaurant::admin'])) {
+        if ($this->hasAnyRole(['super-admin', 'admin'])) {
             return true;
         }
 
@@ -411,6 +476,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
             // ALTER TABLE model_has_role CHANGE COLUMN `id` `id` CHAR(37) NOT NULL DEFAULT uuid();
 
             'is_otp' => 'boolean',
+            'otp_expires_at' => 'datetime',
             'password_expires_at' => 'datetime',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',

@@ -1,3 +1,13 @@
+---
+title: "INDEX — Lang"
+type: index
+status: active
+module: Lang
+created: 2026-11-23
+updated: 2026-11-26
+decision-makers: []
+---
+
 # Lang behavioral contract index
 
 This is the machine-readable inventory of behavioral contracts owned by the **Lang** module.

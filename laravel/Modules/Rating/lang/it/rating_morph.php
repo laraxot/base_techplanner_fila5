@@ -48,43 +48,43 @@ return [
             'message' => 'Seleziona tutti gli elementi disponibili',
         ],
         'id' => [
-            'label' => 'ID',
+            'label' => 'id',
         ],
         'rating_id' => [
-            'label' => 'ID criterio',
+            'label' => 'rating_id',
         ],
         'model_type' => [
-            'label' => 'Tipo elemento valutato',
+            'label' => 'model_type',
         ],
         'model_id' => [
-            'label' => 'ID elemento valutato',
+            'label' => 'model_id',
         ],
         'user_id' => [
-            'label' => 'ID utente',
+            'label' => 'user_id',
         ],
         'value' => [
-            'label' => 'Voto',
+            'label' => 'value',
         ],
         'note' => [
-            'label' => 'Nota',
+            'label' => 'note',
         ],
         'is_winner' => [
-            'label' => 'Vincente',
+            'label' => 'is_winner',
         ],
         'reward' => [
-            'label' => 'Premio',
+            'label' => 'reward',
         ],
         'created_at' => [
-            'label' => 'Creato il',
+            'label' => 'created_at',
         ],
         'rating' => [
-            'label' => 'Criterio',
+            'label' => 'rating',
         ],
         'ratingable_type' => [
-            'label' => 'Tipo elemento valutato',
+            'label' => 'ratingable_type',
         ],
         'ratingable_id' => [
-            'label' => 'ID elemento valutato',
+            'label' => 'ratingable_id',
         ],
     ],
     'actions' => [
@@ -141,7 +141,7 @@ return [
             'tooltip' => 'edit',
         ],
         'create' => [
-            'label' => 'Nuovo voto',
+            'label' => 'Crea',
             'description' => 'Aggiungi un nuovo elemento',
             'messages' => [
                 'success' => 'Elemento creato con successo',
@@ -153,7 +153,6 @@ return [
         'logout' => [
             'tooltip' => 'logout',
             'icon' => 'logout',
-            'label' => 'logout',
         ],
         'view' => [
             'label' => 'view',
@@ -195,15 +194,5 @@ return [
             'icon' => 'resetColumnManager',
             'tooltip' => 'resetColumnManager',
         ],
-        'profile' => [
-            'label' => 'profile',
-        ],
-        'cancel' => [
-            'label' => 'cancel',
-        ],
-        'createAnother' => [
-            'label' => 'createAnother',
-        ],
     ],
-    'label' => 'rating morph',
 ];

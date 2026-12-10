@@ -46,6 +46,9 @@ export default defineConfig({
             input: [
                 resolve(__dirname, 'resources/css/app.css'),
                 resolve(__dirname, 'resources/js/components/coordinate-picker-lit.js'),
+                // Mappa della dashboard del modulo (`<geo-map-widget>`, GeoMapWidget): senza questa voce il
+                // componente non veniva mai compilato e la dashboard mostrava un riquadro vuoto (#114).
+                resolve(__dirname, 'resources/js/widgets/geo-map-widget.js'),
             ],
             ...refreshPaths,
             refresh: true,

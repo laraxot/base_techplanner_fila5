@@ -1,14 +1,24 @@
 ---
+<<<<<<< HEAD
 title: "roadmap "
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
 qmd: "roadmap "
+=======
+title: "roadmap"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-11-23
+qmd: "roadmap"
+>>>>>>> laraxot/dev
 issues: []
 discussions: []
 ---
 
+<<<<<<< HEAD
 # Notify Module Roadmap 2026
 
 ## 📡 Sacred Philosophy: "One Message, Many Paths"
@@ -659,6 +669,8 @@ Notify Module
 
 ## Contenuto unito da `roadmap.md`
 
+=======
+>>>>>>> laraxot/dev
 # 🗺️ FixCity Design System - Product Roadmap
 
 > **Central hub consolidating 355+ scattered planning files into unified vision**  
@@ -978,7 +990,11 @@ Each of the 18 modules has its own documentation:
 - **[Xot Module](../laravel/Modules/Xot/docs/)** - Framework base & utilities
 - **[User Module](../laravel/Modules/User/docs/product-roadmap.md)** - Auth, profiles, roles
 - **[UI Module](../laravel/Modules/UI/docs/)** - Components, themes
+<<<<<<< HEAD
 - **[Geo Module](../laravel/Modules/Geo/docs/PROJECT.md)** - Geolocation, maps
+=======
+- **[Geo Module](../laravel/Modules/Geo/docs/project-2.md)** - Geolocation, maps
+>>>>>>> laraxot/dev
 - **[Lang Module](../laravel/Modules/Lang/docs/)** - Internationalization
 - **[Media Module](../laravel/Modules/Media/docs/)** - File management
 - **[Notify Module](../laravel/Modules/Notify/docs/)** - Notifications
@@ -1016,7 +1032,11 @@ docs/
     └── roadmaps/
         ├── ANALYSIS.md - Consolidation analysis
         ├── MANIFEST.md - Archive inventory
+<<<<<<< HEAD
         ├── MIGRATION_GUIDE.md - Old path references
+=======
+        ├── migration-guide-2.md - Old path references
+>>>>>>> laraxot/dev
         └── v*/ - Historical versions
 ```
 
@@ -1043,7 +1063,11 @@ laravel/Themes/Sixteen/docs/
 
 ## 📦 Archived Roadmap Files
 
+<<<<<<< HEAD
 All old roadmap files have been archived to preserve history. See **[MIGRATION_GUIDE.md](./archive/roadmaps/MIGRATION_GUIDE.md)** for complete mapping.
+=======
+All old roadmap files have been archived to preserve history. See **[migration-guide-2.md](../../Geo/docs/migration-guide-2.md)** for complete mapping.
+>>>>>>> laraxot/dev
 
 **Key Archived Locations**:
 - `/docs/archive/roadmaps/legacy-master-roadmaps/` - Old MASTER_ROADMAP variants
@@ -1061,8 +1085,13 @@ All old roadmap files have been archived to preserve history. See **[MIGRATION_G
 | **Product Manager** | [Phase Overview](#current-phase-phase-11) |
 | **Developer** | [Module Roadmaps](#-module-specific-roadmaps) |
 | **DevOps** | [Infrastructure Guide](../docs/deployment/) |
+<<<<<<< HEAD
 | **Contributor** | [Contributing Guide](../CONTRIBUTING.md) |
 | **Archivist** | [Migration Guide](./archive/roadmaps/MIGRATION_GUIDE.md) |
+=======
+| **Contributor** | [Contributing Guide](../contributing-2.md) |
+| **Archivist** | [Migration Guide](../../Geo/docs/migration-guide-2.md) |
+>>>>>>> laraxot/dev
 
 ---
 
@@ -1092,7 +1121,11 @@ Sep 2024          Q4 2025          Q1 2026          Q2 2026          2027+
    - 🟡 Create TIMELINE.md
 
 2. **Phase 11 Wave 3**: Cross-linking setup
+<<<<<<< HEAD
    - [ ] Create MIGRATION_GUIDE.md for old paths
+=======
+   - [ ] Create migration-guide-2.md for old paths
+>>>>>>> laraxot/dev
    - [ ] Create archive MANIFEST.md
    - [ ] Verify all internal links
 
@@ -1122,7 +1155,11 @@ Sep 2024          Q4 2025          Q1 2026          Q2 2026          2027+
 ## 📞 Getting Help
 
 - **Questions about phases?** → Check [roadmap.md](./roadmap.md)
+<<<<<<< HEAD
 - **Can't find a document?** → See [MIGRATION_GUIDE.md](./archive/roadmaps/MIGRATION_GUIDE.md)
+=======
+- **Can't find a document?** → See [migration-guide-2.md](../../Geo/docs/migration-guide-2.md)
+>>>>>>> laraxot/dev
 - **Module specific?** → See [Module-Specific Roadmaps](#-module-specific-roadmaps)
 - **Need history?** → Check [Archive Manifest](./archive/roadmaps/MANIFEST.md)
 

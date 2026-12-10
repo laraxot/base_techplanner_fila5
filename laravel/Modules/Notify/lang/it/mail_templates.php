@@ -27,6 +27,7 @@ return [
     ],
     'fields' => [
         'name' => [
+<<<<<<< HEAD
             'label' => 'name',
         ],
         'mailable' => [
@@ -46,6 +47,33 @@ return [
         ],
         'updated_at' => [
             'label' => 'updated_at',
+=======
+            'label' => 'Nome',
+        ],
+        'mailable' => [
+            'label' => 'Classe email',
+        ],
+        'slug' => [
+            'label' => 'Slug',
+        ],
+        'counter' => [
+            'label' => 'Invii',
+        ],
+        'version' => [
+            'label' => 'Versione',
+        ],
+        'created_at' => [
+            'label' => 'Creato il',
+        ],
+        'updated_at' => [
+            'label' => 'Modificato il',
+        ],
+        'id' => [
+            'label' => 'ID',
+        ],
+        'subject' => [
+            'label' => 'Oggetto',
+>>>>>>> laraxot/dev
         ],
     ],
 ];

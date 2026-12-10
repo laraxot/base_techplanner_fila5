@@ -104,4 +104,5 @@ return [
     ],
     'label' => 'Location',
     'plural_label' => 'Location (Plurale)',
+    'title' => 'Tutte le località',
 ];

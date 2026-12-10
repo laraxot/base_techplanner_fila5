@@ -1,11 +1,13 @@
 ---
-title: "Contratto: RestoreActivityAction"
+title: "Contratto — RestoreActivityAction"
 type: contract
 module: Activity
 owner: Activity
 status: accepted
+created: 2026-11-24
 updated: 2026-11-26
-action: "Modules\\Activity\\Actions\\RestoreActivityAction"
+action: "Modules\Activity\Actions\RestoreActivityAction"
+tags: [contract, action, activity-log, restore]
 qmd: "contract RestoreActivityAction activity ripristino record valori precedenti update fillable pagina log"
 related:
   - ../../app/Actions/RestoreActivityAction.php
@@ -15,7 +17,9 @@ related:
 
 # RestoreActivityAction
 
-Riporta un record ai valori che aveva prima di una modifica, presi dalle `properties.old` di un'attivita'. Chiamata dalla pagina `ListLogActivities` (azione di ripristino sulla cronologia di un record).
+Riporta un record ai valori che aveva prima di una modifica, presi dalle `properties.old` di un'attivita'. Chiamata dalla pagina `ListLogActivities` (`app/Filament/Pages/ListLogActivities.php`, azione «ripristina» sulla cronologia di un record; sorgente `app/Actions/RestoreActivityAction.php`).
+
+Test: `cd laravel && vendor/bin/pest Modules/Activity/tests/Unit/Actions/RestoreActivityActionExecuteTest.php`.
 
 ## Input
 
@@ -36,7 +40,7 @@ Riporta un record ai valori che aveva prima di una modifica, presi dalle `proper
 
 ## Effetti collaterali
 
-- `UPDATE` del record di dominio: scattano eventi Eloquent, observer e, se il modello usa `LogsActivity`, una nuova attivita'. Nessuna transazione.
+- `UPDATE` del record di dominio: scattano eventi Eloquent, observer e, se il modello usa `LogsActivity`, una nuova attivita'. Nessuna transazione esplicita.
 
 ## Errori
 
@@ -46,7 +50,8 @@ Riporta un record ai valori che aveva prima di una modifica, presi dalle `proper
 ## Non fa
 
 - Non controlla i permessi: li controlla la pagina (`canRestoreActivity()`).
-- Non filtra i campi: segreti presenti nelle `properties` verrebbero riscritti.
+- Non filtra i campi: campi sensibili presenti nelle `properties` (password, token) verrebbero riscritti; l'`update` rispetta solo `$fillable`/`$guarded` del modello. La pulizia è del chiamante.
+- Non apre transazioni.
 - Non ripristina record cancellati con SoftDeletes: aggiorna solo record esistenti.
 
 ## Riconciliazione documentale (2026-11-27)

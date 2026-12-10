@@ -3,17 +3,18 @@ title: "Le story BMAD usano MADR (stesso spirito del template ADR dell'harness)"
 type: decision
 status: accepted
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-09
 module: Xot
 decision-makers: [Xot]
 qmd: "ADR 0039 BMAD stories MADR template 0000-template.story migrate on touch"
-note: "La clausola sul nome file (solo kebab, senza NNNN) è superata da 0040; le regole sul corpo MADR restano."
+note: "Regola 2 (intestazioni italiane per gli ADR) superata da 0049: gli ADR nuovi usano MADR 4.0.0 inglese. La clausola sul nome file (solo kebab, senza prefisso numerico) è superata da 0040; le regole sul corpo MADR restano."
 superseded_by_filename: ./0040-bmad-stories-numbered-filenames.md
 related:
   - ../bmad/stories/0000-template.story.md
   - ../bmad/stories/bmad-stories-madr-format.story.md
   - ./0000-template.md
   - ./0040-bmad-stories-numbered-filenames.md
+  - ./0049-adopt-madr-4.md
   - ../../../../../bashscripts/ai/wiki/memories/bmad-stories-madr-format.md
 ---
 
@@ -37,7 +38,7 @@ Le story BMAD dei vari moduli usavano forme ad hoc (Fact-gate / Fix / Verifica, 
 
 - Lasciare a ogni autore la propria forma libera.
 - Inventare uno schema solo-BMAD scollegato da MADR.
-- Imporre il prefisso `NNNN-` su ogni story come per gli ADR — **decisione sul corpo rinviata; il nome file è deciso in [0040](0040-bmad-stories-numbered-filenames.md)**.
+- Imporre un prefisso numerico su ogni story — **decisione sul corpo rinviata; il nome file è deciso in [0040](0040-bmad-stories-numbered-filenames.md)**.
 - **Adottare l'ordine di sezioni MADR inglese per le story, con le estensioni BMAD dopo Confirmation, e come fonte unica il template Xot `0000-template.story.md`** (scelta).
 
 ## Decisione
@@ -47,9 +48,9 @@ Scelta: **adottare l'ordine di sezioni MADR inglese per tutte le story BMAD nuov
 Regole:
 
 1. Ogni story **nuova** o **modificata** sotto `Modules/*/docs/bmad/stories/` o `Modules/*/docs/stories/` (e gli equivalenti dei temi) segue [0000-template.story.md](../bmad/stories/0000-template.story.md).
-2. Sezioni obbligatorie del corpo (intestazioni inglesi, per stabilità del grep): Context and Problem Statement, Decision Drivers, Considered Options, Decision Outcome, Consequences, Confirmation; poi le estensioni BMAD Acceptance Criteria ed Esito. Le intestazioni inglesi valgono per le **story**; gli **ADR** usano le intestazioni italiane (Contesto, Driver della decisione, Alternative scartate, Decisione, Conseguenze, Conferma).
+2. Sezioni obbligatorie del corpo (intestazioni inglesi, per stabilità del grep): Context and Problem Statement, Decision Drivers, Considered Options, Decision Outcome, Consequences, Confirmation; poi le estensioni BMAD Acceptance Criteria ed Esito. Le intestazioni inglesi valgono per le **story**; ~~gli **ADR** usano le intestazioni italiane~~ — **superata da [0049](./0049-adopt-madr-4.md)**: anche gli ADR nuovi usano le intestazioni MADR 4.0.0 inglesi; gli italiani legacy si migrano al tocco.
 3. **Legacy:** si migra al template quando il file viene toccato; nessuna riscrittura obbligatoria della flotta.
-4. **Nome file (superata):** la regola kebab-only / senza `NNNN` che stava qui è **superata da [0040](0040-bmad-stories-numbered-filenames.md)** — il basename è `NNNN-slug.story.md` (eccezione `0000-template.story.md`).
+4. **Nome file (superata):** la regola kebab-only / senza prefisso numerico che stava qui è **superata da [0040](0040-bmad-stories-numbered-filenames.md)** — le nuove story usano `NNN-slug.story.md`; le legacy a quattro cifre e `0000-template.story.md` restano compatibili.
 5. Le regole sul nome degli ADR (`NNNN-slug.md`) non cambiano: vedi [0000-template.md](./0000-template.md) e la memoria `adr-numbered-madr-template`.
 
 ## Conseguenze

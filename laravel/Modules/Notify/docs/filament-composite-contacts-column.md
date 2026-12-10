@@ -3,6 +3,10 @@ title: "filament composite contacts column"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-09-26
 qmd: "filament composite contacts column"
 issues: []
@@ -216,8 +220,13 @@ Questo pattern può essere applicato a:
 ## Documentazione Correlata
 
 ### Modulo Notify
+<<<<<<< HEAD
 - [Filament Resources](filament_resources.md)
 - [Translation Standards](archive/historical/translation-standards.md)
+=======
+- [Filament Resources](filament-resources-2.md)
+- [Translation Standards](translation-standards-2.md)
+>>>>>>> laraxot/dev
 - [Best Practices](best_practices.md)
 
 ### Root Documentation

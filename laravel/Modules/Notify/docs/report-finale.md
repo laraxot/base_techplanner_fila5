@@ -3,9 +3,14 @@ title: "📊 Report Finale - FixCity Sixteen Theme"
 type: concept
 tags: [report, finale]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
 qmd: "report-finale 📊 report finale - fixcity sixteen theme"
 qmd: "report-finale 📊 report finale - ptv sixteen theme"
+=======
+updated: 2026-11-23
+qmd: "report-finale 📊 report finale - fixcity sixteen theme"
+>>>>>>> laraxot/dev
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
@@ -16,6 +21,12 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -175,7 +186,11 @@ Themes/Sixteen/resources/views/pages/
 ## 📚 Documentazione Creata
 
 1. **`docs/pagine-create.md`** - Elenco completo pagine
+<<<<<<< HEAD
 2. **`Modules/UI/docs/BRANDS_ICONS.md`** - Guida icone UI brands
+=======
+2. **`Modules/UI/docs/brands-icons-2.md`** - Guida icone UI brands
+>>>>>>> laraxot/dev
 3. **`docs/report-finale.md`** - Questo documento
 
 ---

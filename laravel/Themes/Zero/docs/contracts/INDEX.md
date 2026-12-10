@@ -4,7 +4,7 @@ type: index
 theme: Zero
 status: active
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-08
 qmd: "theme zero contracts index machine readable"
 ---
 
@@ -14,6 +14,9 @@ Inventario machine-readable dei contratti di comportamento del tema **Zero**.
 Il tema non ha Action (`app/` contiene solo `.gitkeep`) e le sue superfici sono viste
 Blade anonime senza classe PHP: non ci sono file `type: contract`. La tabella di
 lavoro e' in [index.md](index.md).
+
+Il tema copre il layout guest/pubblico: le regole di business stanno nei
+[contratti del modulo Restaurant](../../../../Modules/Restaurant/docs/contracts/README.md).
 
 ## Contratti
 

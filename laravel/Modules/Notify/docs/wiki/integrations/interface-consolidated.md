@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 status: draft
 ---
 
@@ -23,7 +27,11 @@ Consolidated from **13** individual files.
 - [Chiarimento sulla Struttura delle Interfacce](#interface-structure-clarification-1)
 - [---](#interface-structure-clarification-2)
 - [Chiarimento sulla Struttura delle Interfacce](#interface-structure-clarification)
+<<<<<<< HEAD
 - [<<<<<<< HEAD](#interface_naming_convention)
+=======
+- [interface naming convention](#interface_naming_convention)
+>>>>>>> laraxot/dev
 - [Chiarimento sulla Struttura delle Interfacce ](#interface_structure_clarification)
 - [Guida all'Implementazione delle Interfacce nel Modulo Notify](#interfaces-implementation-guide-1)
 - [---](#interfaces-implementation-guide-2)
@@ -35,22 +43,36 @@ Consolidated from **13** individual files.
 
 ## interface-naming-convention-1
 
+<<<<<<< HEAD
 *Consolidated from: `interface-naming-convention.md`*
 *Consolidated from: `interface-naming-convention-deprecated.md`*
 
 
+=======
+*Consolidated from: `interface-naming-convention-2.md`*
+*Consolidated from: `interface-naming-convention-deprecated.md`*
+
+>>>>>>> laraxot/dev
 This file is deprecated.
 
 Use:
 
+<<<<<<< HEAD
 - [interface-naming-convention](./interface-naming-convention.md)
+=======
+- [interface-naming-convention](../../interface-naming-convention-2.md)
+>>>>>>> laraxot/dev
 - [interface-naming-convention](../../interface-naming-convention.md)
 
 ---
 
 ## interface-naming-convention-2
 
+<<<<<<< HEAD
 *Consolidated from: `interface-naming-convention.md`*
+=======
+*Consolidated from: `interface-naming-convention-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Convenzione di Naming per le Interfacce"
 type: concept
@@ -65,14 +87,21 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion-completamento-assoluto.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions.md"
+=======
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -149,8 +178,12 @@ grep -r "interface.*Contract" --include="*.php" /var/www/html/_bases/<nome repos
 
 ## interface-naming-convention
 
+<<<<<<< HEAD
 *Consolidated from: `interface-naming-convention.md`*
 
+=======
+*Consolidated from: `interface-naming-convention-2.md`*
+>>>>>>> laraxot/dev
 
 ## Regola Fondamentale
 
@@ -210,8 +243,11 @@ grep -r "interface.*Contract" --include="*.php" Modules
 - [Modulo Xot Contracts](laravel/Modules/Xot/app/Contracts/)
 - [<nome progetto> Code Quality Guidelines](../../ai-agents/code-quality.md)
 - [Modulo Xot Contracts](Modules/Xot/app/Contracts/)
+<<<<<<< HEAD
 - [<nome progetto> Code Quality Guidelines](docs/code-quality.md)
 - [Modulo Xot Contracts](Modules/Xot/app/Contracts/)
+=======
+>>>>>>> laraxot/dev
 # Convenzione di Naming per le Interfacce
 
 ## Regola Fondamentale
@@ -281,21 +317,32 @@ grep -r "interface.*Contract" --include="*.php" Modules
 - [<nome progetto> Code Quality Guidelines](../../ai-agents/code-quality.md)
 - [Modulo Xot Contracts](Modules/Xot/app/Contracts/)
 - [<nome progetto> Code Quality Guidelines](../../ai-agents/code-quality.md)
+<<<<<<< HEAD
 - [<nome progetto> Code Quality Guidelines](../../ai-agents/code-quality.md)
+=======
+>>>>>>> laraxot/dev
 - [Modulo Xot Contracts](Modules/Xot/app/Contracts/)
 - [<nome progetto> Code Quality Guidelines](../../ai-agents/code-quality.md)- [Laravel Contracts Documentation](https://laravel.com/project_docs/contracts)
 - [<nome progetto> Code Quality Guidelines](../../ai-agents/code-quality.md)
 - [Laravel Contracts Documentation](https://laravel.com/project_docs/contracts)
 - [<nome progetto> Code Quality Guidelines](../../ai-agents/code-quality.md)
 - [Modulo Xot Contracts](Modules/Xot/app/Contracts/)
+<<<<<<< HEAD
 - [<nome progetto> Code Quality Guidelines](project_docs/code-quality.md)
+=======
+- [<nome progetto> Code Quality Guidelines](../../ai-agents/code-quality.md)
+>>>>>>> laraxot/dev
 
 ---
 
 ## interface-structure-clarification-1
 
+<<<<<<< HEAD
 *Consolidated from: `interface-structure-clarification.md`*
 
+=======
+*Consolidated from: `interface-structure-clarification-2.md`*
+>>>>>>> laraxot/dev
 
 ## Struttura Corretta per le Interfacce SMS
 
@@ -328,10 +375,17 @@ final class SendNetfunSMSAction implements SmsActionContract
 
 Si noti che esiste una discrepanza nella documentazione del progetto:
 
+<<<<<<< HEAD
 1. **PATH_AND_INTERFACE_RULES.md** indica che le interfacce dovrebbero essere nella directory principale `Contracts` e non in sottodirectory.
 2. **SMS_ACTIONS.md** indica che le interfacce SMS sono definite in `app/Contracts/SMS/`.
 
 **La struttura corretta e funzionante è quella indicata in SMS_ACTIONS.md**, con le interfacce SMS posizionate nella sottodirectory `Contracts/SMS/`.
+=======
+1. **path-and-interface-rules-2.md** indica che le interfacce dovrebbero essere nella directory principale `Contracts` e non in sottodirectory.
+2. **sms-actions-2.md** indica che le interfacce SMS sono definite in `app/Contracts/SMS/`.
+
+**La struttura corretta e funzionante è quella indicata in sms-actions-2.md**, con le interfacce SMS posizionate nella sottodirectory `Contracts/SMS/`.
+>>>>>>> laraxot/dev
 
 ## Convenzioni di Naming
 
@@ -356,7 +410,11 @@ if (!($instance instanceof SmsActionContract)) {
 
 ## interface-structure-clarification-2
 
+<<<<<<< HEAD
 *Consolidated from: `interface-structure-clarification.md`*
+=======
+*Consolidated from: `interface-structure-clarification-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Chiarimento sulla Struttura delle Interfacce"
 type: concept
@@ -371,14 +429,21 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion-completamento-assoluto.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions.md"
+=======
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -415,10 +480,17 @@ final class SendNetfunSMSAction implements SmsActionContract
 
 Si noti che esiste una discrepanza nella documentazione del progetto:
 
+<<<<<<< HEAD
 1. **PATH_AND_INTERFACE_RULES.md** indica che le interfacce dovrebbero essere nella directory principale `Contracts` e non in sottodirectory.
 2. **SMS_ACTIONS.md** indica che le interfacce SMS sono definite in `app/Contracts/SMS/`.
 
 **La struttura corretta e funzionante è quella indicata in SMS_ACTIONS.md**, con le interfacce SMS posizionate nella sottodirectory `Contracts/SMS/`.
+=======
+1. **path-and-interface-rules-2.md** indica che le interfacce dovrebbero essere nella directory principale `Contracts` e non in sottodirectory.
+2. **sms-actions-2.md** indica che le interfacce SMS sono definite in `app/Contracts/SMS/`.
+
+**La struttura corretta e funzionante è quella indicata in sms-actions-2.md**, con le interfacce SMS posizionate nella sottodirectory `Contracts/SMS/`.
+>>>>>>> laraxot/dev
 
 ## Convenzioni di Naming
 
@@ -442,8 +514,12 @@ if (!($instance instanceof SmsActionContract)) {
 
 ## interface-structure-clarification
 
+<<<<<<< HEAD
 *Consolidated from: `interface-structure-clarification.md`*
 
+=======
+*Consolidated from: `interface-structure-clarification-2.md`*
+>>>>>>> laraxot/dev
 
 ## Struttura Corretta per le Interfacce SMS
 
@@ -476,10 +552,17 @@ final class SendNetfunSMSAction implements SmsActionContract
 
 Si noti che esiste una discrepanza nella documentazione del progetto:
 
+<<<<<<< HEAD
 1. **PATH_AND_INTERFACE_RULES.md** indica che le interfacce dovrebbero essere nella directory principale `Contracts` e non in sottodirectory.
 2. **SMS_ACTIONS.md** indica che le interfacce SMS sono definite in `app/Contracts/SMS/`.
 
 **La struttura corretta e funzionante è quella indicata in SMS_ACTIONS.md**, con le interfacce SMS posizionate nella sottodirectory `Contracts/SMS/`.
+=======
+1. **path-and-interface-rules-2.md** indica che le interfacce dovrebbero essere nella directory principale `Contracts` e non in sottodirectory.
+2. **sms-actions-2.md** indica che le interfacce SMS sono definite in `app/Contracts/SMS/`.
+
+**La struttura corretta e funzionante è quella indicata in sms-actions-2.md**, con le interfacce SMS posizionate nella sottodirectory `Contracts/SMS/`.
+>>>>>>> laraxot/dev
 
 ## Convenzioni di Naming
 
@@ -532,10 +615,17 @@ final class SendNetfunSMSAction implements SmsActionContract
 
 Si noti che esiste una discrepanza nella documentazione del progetto:
 
+<<<<<<< HEAD
 1. **PATH_AND_INTERFACE_RULES.md** indica che le interfacce dovrebbero essere nella directory principale `Contracts` e non in sottodirectory.
 2. **SMS_ACTIONS.md** indica che le interfacce SMS sono definite in `app/Contracts/SMS/`.
 
 **La struttura corretta e funzionante è quella indicata in SMS_ACTIONS.md**, con le interfacce SMS posizionate nella sottodirectory `Contracts/SMS/`.
+=======
+1. **path-and-interface-rules-2.md** indica che le interfacce dovrebbero essere nella directory principale `Contracts` e non in sottodirectory.
+2. **sms-actions-2.md** indica che le interfacce SMS sono definite in `app/Contracts/SMS/`.
+
+**La struttura corretta e funzionante è quella indicata in sms-actions-2.md**, con le interfacce SMS posizionate nella sottodirectory `Contracts/SMS/`.
+>>>>>>> laraxot/dev
 
 ## Convenzioni di Naming
 
@@ -560,7 +650,11 @@ if (!($instance instanceof SmsActionContract)) {
 
 ## interface_naming_convention
 
+<<<<<<< HEAD
 *Consolidated from: `interface_naming_convention.md`*
+=======
+*Consolidated from: `interface-naming-convention-2.md`*
+>>>>>>> laraxot/dev
 
 # Convenzione di Naming per le Interfacce
 ## Regola Fondamentale
@@ -637,7 +731,11 @@ grep -r "interface.*Contract" --include="*.php" /var/www/html/_bases/base_techpl
 - [Modulo Xot Contracts](/var/www/html/_bases/base_ptvx_fila5/laravel/Modules/Xot/app/Contracts/)
 - [<nome progetto> Code Quality Guidelines](../../ai-agents/code-quality.md)
 - [Laravel Contracts Documentation](https://laravel.com/project_docs/contracts)
+<<<<<<< HEAD
 - [<nome progetto> Code Quality Guidelines]([project-root]/laravel/project_docs/code-quality.md)
+=======
+- [<nome progetto> Code Quality Guidelines](../../ai-agents/code-quality.md)
+>>>>>>> laraxot/dev
 - [Modulo Xot Contracts]([project-root]/laravel/Modules/Xot/app/Contracts/)
 - [<nome progetto> Code Quality Guidelines](/var/www/_bases/<nome repository>/laravel/docs/code-quality.md)- [Laravel Contracts Documentation](https://laravel.com/project_docs/contracts)
 - [<nome progetto> Code Quality Guidelines](/var/www/_bases/<nome repository>/laravel/project_docs/code-quality.md)
@@ -654,8 +752,12 @@ grep -r "interface.*Contract" --include="*.php" /var/www/html/_bases/base_techpl
 
 ## interface_structure_clarification
 
+<<<<<<< HEAD
 *Consolidated from: `interface_structure_clarification.md`*
 
+=======
+*Consolidated from: `interface-structure-clarification-2.md`*
+>>>>>>> laraxot/dev
 
 ## Struttura Corretta per le Interfacce SMS
 
@@ -689,10 +791,17 @@ final class SendNetfunSMSAction implements SmsActionContract
 
 Si noti che esiste una discrepanza nella documentazione del progetto:
 
+<<<<<<< HEAD
 1. **PATH_AND_INTERFACE_RULES.md** indica che le interfacce dovrebbero essere nella directory principale `Contracts` e non in sottodirectory.
 2. **SMS_ACTIONS.md** indica che le interfacce SMS sono definite in `app/Contracts/SMS/`.
 
 **La struttura corretta e funzionante è quella indicata in SMS_ACTIONS.md**, con le interfacce SMS posizionate nella sottodirectory `Contracts/SMS/`.
+=======
+1. **path-and-interface-rules-2.md** indica che le interfacce dovrebbero essere nella directory principale `Contracts` e non in sottodirectory.
+2. **sms-actions-2.md** indica che le interfacce SMS sono definite in `app/Contracts/SMS/`.
+
+**La struttura corretta e funzionante è quella indicata in sms-actions-2.md**, con le interfacce SMS posizionate nella sottodirectory `Contracts/SMS/`.
+>>>>>>> laraxot/dev
 
 ## Convenzioni di Naming
 
@@ -717,8 +826,12 @@ if (!($instance instanceof SmsActionContract)) {
 
 ## interfaces-implementation-guide-1
 
+<<<<<<< HEAD
 *Consolidated from: `interfaces-implementation-guide.md`*
 
+=======
+*Consolidated from: `interfaces-implementation-guide-2.md`*
+>>>>>>> laraxot/dev
 
 ## Struttura delle Interfacce
 
@@ -813,18 +926,31 @@ Se si verifica l'errore `Interface "Modules\Notify\Contracts\SMS\SmsActionContra
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Naming per le Interfacce](./INTERFACE_NAMING_CONVENTION.md)
 - [Chiarimento sulla Struttura delle Interfacce](./INTERFACE_STRUCTURE_CLARIFICATION.md)
 - [Architettura dei Contratti](./CONTRACTS_ARCHITECTURE.md)
 - [Convenzioni di Naming per le Interfacce](../../interface_naming_convention.md)
 - [Chiarimento sulla Struttura delle Interfacce](../../interface_structure_clarification.md)
 - [Architettura dei Contratti](../../contracts_architecture.md)
+=======
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
 ## interfaces-implementation-guide-2
 
+<<<<<<< HEAD
 *Consolidated from: `interfaces-implementation-guide.md`*
+=======
+*Consolidated from: `interfaces-implementation-guide-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Guida all'Implementazione delle Interfacce nel Modulo Notify"
 type: guide
@@ -839,14 +965,21 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion-completamento-assoluto.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions.md"
+=======
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -948,6 +1081,7 @@ Se si verifica l'errore `Interface "Modules\Notify\Contracts\SMS\SmsActionContra
 - [Convenzioni di Naming per le Interfacce](./interface-naming-convention.md)
 - [Chiarimento sulla Struttura delle Interfacce](./interface-structure-clarification.md)
 - [Architettura dei Contratti](./contracts-architecture.md)
+<<<<<<< HEAD
 - [Convenzioni di Naming per le Interfacce](./interface-naming-convention.md)
 - [Chiarimento sulla Struttura delle Interfacce](./interface-structure-clarification.md)
 - [Architettura dei Contratti](./contracts-architecture.md)
@@ -956,13 +1090,21 @@ Se si verifica l'errore `Interface "Modules\Notify\Contracts\SMS\SmsActionContra
 - [Architettura dei Contratti](../../contracts-architecture.md)
 - [Convenzioni di Naming per le Interfacce](../../interface-naming-convention.md)
 - [Chiarimento sulla Struttura delle Interfacce](./interface-structure-clarification.md)
+=======
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+>>>>>>> laraxot/dev
 - [Architettura dei Contratti](../../contracts-architecture.md)
 ---
 
 ## interfaces-implementation-guide
 
+<<<<<<< HEAD
 *Consolidated from: `interfaces-implementation-guide.md`*
 
+=======
+*Consolidated from: `interfaces-implementation-guide-2.md`*
+>>>>>>> laraxot/dev
 
 ## Struttura delle Interfacce
 
@@ -1057,12 +1199,21 @@ Se si verifica l'errore `Interface "Modules\Notify\Contracts\SMS\SmsActionContra
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Naming per le Interfacce](./INTERFACE_NAMING_CONVENTION.md)
 - [Chiarimento sulla Struttura delle Interfacce](./INTERFACE_STRUCTURE_CLARIFICATION.md)
 - [Architettura dei Contratti](./CONTRACTS_ARCHITECTURE.md)
 - [Convenzioni di Naming per le Interfacce](../../interface_naming_convention.md)
 - [Chiarimento sulla Struttura delle Interfacce](../../interface_structure_clarification.md)
 - [Architettura dei Contratti](../../contracts_architecture.md)
+=======
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+>>>>>>> laraxot/dev
 # Guida all'Implementazione delle Interfacce nel Modulo Notify
 
 ## Struttura delle Interfacce
@@ -1158,12 +1309,21 @@ Se si verifica l'errore `Interface "Modules\Notify\Contracts\SMS\SmsActionContra
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Naming per le Interfacce](./INTERFACE_NAMING_CONVENTION.md)
 - [Chiarimento sulla Struttura delle Interfacce](./INTERFACE_STRUCTURE_CLARIFICATION.md)
 - [Architettura dei Contratti](./CONTRACTS_ARCHITECTURE.md)
 - [Convenzioni di Naming per le Interfacce](../../interface_naming_convention.md)
 - [Chiarimento sulla Struttura delle Interfacce](../../interface_structure_clarification.md)
 - [Architettura dei Contratti](../../contracts_architecture.md)
+=======
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
@@ -1171,7 +1331,10 @@ Se si verifica l'errore `Interface "Modules\Notify\Contracts\SMS\SmsActionContra
 
 *Consolidated from: `interfaces-implementation.md`*
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> laraxot/dev
 ## Struttura delle Interfacce
 
 Nel modulo Notify, le interfacce seguono una struttura specifica che è importante rispettare per garantire il corretto funzionamento del sistema.
@@ -1265,12 +1428,21 @@ Se si verifica l'errore `Interface "Modules\Notify\Contracts\SMS\SmsActionContra
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Naming per le Interfacce](./interface_naming_convention.md)
 - [Chiarimento sulla Struttura delle Interfacce](./interface_structure_clarification.md)
 - [Architettura dei Contratti](./contracts_architecture.md)
 - [Convenzioni di Naming per le Interfacce](../../interface_naming_convention.md)
 - [Chiarimento sulla Struttura delle Interfacce](../../interface_structure_clarification.md)
 - [Architettura dei Contratti](../../contracts_architecture.md)
+=======
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+>>>>>>> laraxot/dev
 # Guida all'Implementazione delle Interfacce nel Modulo Notify
 
 ## Struttura delle Interfacce
@@ -1366,19 +1538,32 @@ Se si verifica l'errore `Interface "Modules\Notify\Contracts\SMS\SmsActionContra
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Naming per le Interfacce](./interface_naming_convention.md)
 - [Chiarimento sulla Struttura delle Interfacce](./interface_structure_clarification.md)
 - [Architettura dei Contratti](./contracts_architecture.md)
 - [Convenzioni di Naming per le Interfacce](../../interface_naming_convention.md)
 - [Chiarimento sulla Struttura delle Interfacce](../../interface_structure_clarification.md)
 - [Architettura dei Contratti](../../contracts_architecture.md)
+=======
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
 ## interfaces_implementation_guide
 
+<<<<<<< HEAD
 *Consolidated from: `interfaces_implementation_guide.md`*
 
+=======
+*Consolidated from: `interfaces-implementation-guide-2.md`*
+>>>>>>> laraxot/dev
 
 ## Struttura delle Interfacce
 
@@ -1475,12 +1660,21 @@ Se si verifica l'errore `Interface "Modules\Notify\Contracts\SMS\SmsActionContra
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Naming per le Interfacce](./INTERFACE_NAMING_CONVENTION.md)
 - [Chiarimento sulla Struttura delle Interfacce](./INTERFACE_STRUCTURE_CLARIFICATION.md)
 - [Architettura dei Contratti](./CONTRACTS_ARCHITECTURE.md)
 - [Convenzioni di Naming per le Interfacce](../../interface_naming_convention.md)
 - [Chiarimento sulla Struttura delle Interfacce](../../interface_structure_clarification.md)
 - [Architettura dei Contratti](../../contracts_architecture.md)
+=======
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+- [Convenzioni di Naming per le Interfacce](../../interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](../../interface-structure-clarification-2.md)
+- [Architettura dei Contratti](../../contracts-architecture-2.md)
+>>>>>>> laraxot/dev
 
 ---
 

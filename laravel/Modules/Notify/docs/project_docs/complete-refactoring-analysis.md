@@ -3,7 +3,11 @@ title: "Complete Cyclomatic Complexity Refactoring Analysis"
 type: concept
 tags: [complete, refactoring, analysis]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "complete-refactoring-analysis complete cyclomatic complexity refactoring analysis"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
@@ -12,7 +16,11 @@ related:
   - "./agid-implementation-guide.md"
   - "./architecture.md"
   - "./documentation-status.md"
+<<<<<<< HEAD
   - "./final-implementation-report.md"
+=======
+  - "./final-implementation-report-4.md"
+>>>>>>> laraxot/dev
   - "./final-implementation-report-1.md"
   - "./final-implementation-report.md"
   - "./final-refactoring-report.md"

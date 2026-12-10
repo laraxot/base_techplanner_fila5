@@ -30,8 +30,6 @@ class Breadcrumb extends XotBasePage
      */
     public array $data = [];
 
-    protected string $view = 'cms::filament.clusters.appearance.pages.headernav';
-
     protected static ?string $cluster = Appearance::class;
 
     protected static ?int $navigationSort = 2;
@@ -51,8 +49,8 @@ class Breadcrumb extends XotBasePage
     {
         return $schema
             ->components([
-                TextInput::make('class')->label(trans_string('Class'))->placeholder(trans_string('Enter breadcrumb class')),
-                TextInput::make('style')->label(trans_string('Style'))->placeholder(trans_string('Enter breadcrumb style')),
+                TextInput::make('class'),
+                TextInput::make('style'),
             ])
             ->columns(2)
             ->statePath('data');
@@ -73,12 +71,12 @@ class Breadcrumb extends XotBasePage
             app(SaveTenantConfigAction::class)->execute('appearance', $up);
 
             Notification::make()
-                ->title(trans_string('Saved successfully'))
+                ->title(static::trans('messages.saved'))
                 ->success()
                 ->send();
         } catch (Halt $exception) {
             Notification::make()
-                ->title(trans_string('Error!'))
+                ->title(static::trans('messages.error'))
                 ->danger()
                 ->body($exception->getMessage())
                 ->persistent()
@@ -109,7 +107,7 @@ class Breadcrumb extends XotBasePage
     protected function getUpdateFormActions(): array
     {
         return [
-            Action::make('updateAction')->label(trans_string('Save Changes'))->submit('updateData'),
+            Action::make('updateAction')->submit('updateData'),
         ];
     }
 }

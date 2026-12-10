@@ -3,14 +3,18 @@ title: "Contratti del modulo Activity"
 type: index
 module: Activity
 status: active
+tags: [contracts, actions, interfaces, activity, audit, log-viewer]
 created: 2026-11-18
-updated: 2026-11-26
+updated: 2026-12-08
 qmd: "activity contracts readme formato contratto di comportamento azioni invarianti marker contract docblock"
 ---
 
 # Contratti del modulo Activity
 
-Un contratto descrive il comportamento promesso da una Action con effetti collaterali o invarianti di dominio: cosa riceve, cosa restituisce, cosa garantisce, cosa tocca, quando fallisce e cosa **non** fa. Regola e governance: `Modules/Xot/docs/rules/action-behavioral-contract.md`.
+Un contratto descrive il comportamento promesso da una singola operazione pubblica con effetti collaterali, chiamate esterne o invarianti di dominio: cosa riceve, cosa restituisce, cosa garantisce, cosa tocca, quando fallisce e cosa **non** fa, senza trasformare ogni metodo interno in un contratto. La superficie del pacchetto sono le Action che scrivono dati, chiamano servizi esterni o hanno effetti collaterali, e le interfacce (`app/Contracts`). Regola e governance: `Modules/Xot/docs/rules/action-behavioral-contract.md`.
+
+Leggili prima di chiamare, modificare o imitare una di queste Action. Le invarianti con group si verificano con
+`cd laravel && vendor/bin/pest Modules/Activity/tests --group=<ID>`; `—` è debito dichiarato.
 
 ## Formato
 
@@ -25,16 +29,15 @@ Un file per Action, nome in kebab-case della classe (`log-activity-action.md`), 
 ## Non fa
 ```
 
-Gli invarianti hanno ID stabili `<SCOPE>-INV-<N>` (oggi con due sigle, `ACT-…` e `ACTIVITY-…`: non si rinominano, gli ID sono già citati nei test) e il test Pest che li verifica usa lo stesso ID come `->group('<ID>')`. Il docblock dell'Action rimanda al file con `@contract docs/contracts/<file>.md`; chi cambia il comportamento aggiorna contratto, codice e test nello stesso commit. Il test `Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php` controlla che ogni file `type: contract` abbia le sei sezioni, un'`action:` esistente e il `@contract` nel docblock di quella classe.
+Gli invarianti hanno ID stabili `<SCOPE>-INV-<N>` (oggi con due sigle, `ACT-…` e `ACTIVITY-…`: non si rinominano, gli ID sono già citati nei test) e il test Pest che li verifica usa lo stesso ID come `->group('<ID>')`. Il docblock dell'Action rimanda al file con `@contract docs/contracts/<file>.md` (la riga legacy `Contratto di comportamento: docs/contracts/<file>.md` può restare); chi cambia il comportamento aggiorna contratto, codice e test nello stesso commit. Il test `Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php` controlla che ogni file `type: contract` abbia le sei sezioni, un'`action:` esistente e il `@contract` nel docblock di quella classe.
 
 ## Quali Action hanno un file
 
 Ogni Action del modulo che scrive il registro, legge i file di log o ha invarianti di dominio ha un file proprio:
-l'inventario completo e' in [index.md](./index.md) (indice machine-readable in [INDEX.md](INDEX.md)). Se una Action
+l'inventario completo è in [index.md](index.md) (indice machine-readable in [INDEX.md](INDEX.md)). Se una Action
 acquisisce effetti collaterali rilevanti (dati personali, servizi esterni), si estrae in un file qui e si aggiorna
-il docblock con `@contract docs/contracts/<file>.md`.
-
-Le decisioni dietro i contratti stanno in [../adr/](../adr/README.md).
+il docblock con `@contract docs/contracts/<file>.md`. Template minimo, `type: contract` con `action: <FQCN>` e le
+sei sezioni: [_template.md](_template.md). Le decisioni dietro i contratti stanno negli [ADR](../adr/README.md).
 
 ## Contratti
 
@@ -50,7 +53,8 @@ Le decisioni dietro i contratti stanno in [../adr/](../adr/README.md).
 - [get-activities-by-type-action](get-activities-by-type-action.md) — Restituisce le attività recenti con un dato `event`, con causer e soggetto caricati.
 - [get-activity-statistics-action](get-activity-statistics-action.md) — Statistiche del log attività (totale, per tipo, oggi, settimana, mese) per la dashboard, con cache di 5 minuti per utente.
 - [get-log-directory-action](get-log-directory-action.md) — Restituisce il percorso reale della cartella dei log, `storage/logs` salvo indicazione diversa.
-- [get-log-file-path-action](get-log-file-path-action.md) — Unico punto in cui l'input dell'utente del visualizzatore di log (`LogViewer`) diventa un percorso su disco; lettura (`BuildLogViewerStateAction`) e download (`DownloadLogFileAction`) passano da qui.
+- [get-log-file-path-action](get-log-file-path-action.md) — Trasforma l'input dell'utente del visualizzatore di log in un percorso su disco (verificato il 2026-12-08: i chiamanti di produzione usano `ResolveLogFilePathAction`, non questa).
+- [resolve-log-file-path-action](resolve-log-file-path-action.md) — Punto in cui il file scelto dall'utente diventa un percorso su disco, sempre dentro la cartella dei log (`ACTIVITY-LOGFILE-INV-1`…`5`); la usano `BuildLogViewerStateAction`, `DownloadLogFileAction` e la pagina `LogViewer`.
 - [get-model-activities-action](get-model-activities-action.md) — Restituisce le attività recenti il cui soggetto è un dato modello Eloquent.
 - [get-recent-activities-action](get-recent-activities-action.md) — Restituisce le ultime attività registrate, senza filtri.
 - [get-subject-activity-log-action](get-subject-activity-log-action.md) — Restituisce il log di un soggetto identificato da classe e id, come array, senza bisogno di un'istanza del modello.
@@ -71,7 +75,7 @@ Le decisioni dietro i contratti stanno in [../adr/](../adr/README.md).
 
 ## Stato di copertura
 
-Contratti: 30 (uno per Action in `app/Actions`, tutte con `@contract` nel docblock). Invarianti: 96, dimostrate da un test `->group('<ID>')`: 51 (conteggio del 2026-11-26 con `rg "group\(" tests`). Le altre portano «— (non dimostrato)» nella colonna Group.
+Contratti: 30 (uno per Action in `app/Actions`, tutte con `@contract` nel docblock). Invarianti: 96, dimostrate da un test `->group('<ID>')`: 51 (conteggio del 2026-11-26 con `rg "group\(" tests`). Le altre portano «— (non dimostrato)» nella colonna Group. Il conteggio è precedente alla presenza in cartella di `resolve-log-file-path-action.md` accanto a `get-log-file-path-action.md` (verificato il 2026-12-08).
 
 ## Backlog contract
 
@@ -130,10 +134,15 @@ Invarianti senza test con group (da scrivere o da annotare quando un test esiste
 - `ACT-RECSUBJ-INV-2` (record-subject-activity-action)
 - `ACT-REDACT-INV-2` (redact-model-attributes-action)
 
-## Harness minimo: ownership, evidenza e recupero (2026-11-27)
+<!-- harness:owner-map:v1 -->
 
-I contratti di **module_activity_fila5** restano accanto alle Action, interfacce o superfici di questo package; root e Xot definiscono lo standard, non copiano le promesse. Un contratto comportamentale esplicita **Input, Output, Invarianti, Effetti collaterali, Errori, Non fa**; ogni ID di invariante punta a un group Pest effettivo oppure segnala `non dimostrata`. Se esiste la classe, il docblock deve rimandare al file con `@contract` e `@see`; per temi senza classi PHP non inventare Action/contratti.
+## Harness: ownership, evidenza e recupero (2026-11-27)
 
-- [Standard Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/contracts/contract-authoring-standard.md) · [ownership root](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/adr/0001-harness-minimo-e-ownership.md) · [runbook ECC/Second Brain](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/harness/README.md).
-- **BMAD**: prima di cambiare una promessa, fissa nella story owner scope, esclusioni, evidenza e approvazioni richieste.
-- **ECC**: i marker di merge rendono invalido l'indice; citare una suite non significa averla eseguita. Distingui `pass`, `fail`, `non eseguito` e registra il debito in [rollout #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).
+Owner: **Modules/Activity** (repository Git `module_activity_fila5`, potenzialmente indipendente). I contratti restano accanto alle Action, interfacce o superfici di questo package: root e Xot definiscono lo standard, non copiano le promesse. Il formato dei contratti è quello descritto sopra. Ogni ID di invariante è stabile e punta a un `->group('<ID>')` Pest effettivo, oppure è segnato `non dimostrata`; senza classe PHP non si inventano Action o contratti. Ogni promessa nuova richiede riscontro nel codice owner e prova Pest o browser.
+
+Riferimenti: [decisione harness del progetto](https://github.com/festionali/base_restaurant_fila5/blob/dev/docs/adr/harness-adoption.md) · [esecuzione dell'harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/.harness/README.md) · [Xot ADR 0018, harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0018-agent-harness.md) · [Xot ADR 0012, governance dei contratti](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0012-behavioral-contract-governance.md) · [standard di authoring Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/contracts/contract-authoring-standard.md) · [issue #95](https://github.com/festionali/base_restaurant_fila5/issues/95) · [ADR del package](../adr/README.md).
+
+- **BMAD**: la Story dell'owner è il Task Contract; prima di cambiare una decisione o una promessa fissa `scope`, `must_not_change`, `evidence`, `approval_required` nei task rischiosi.
+- **Verifica**: `php .harness/bin/verify` dalla root controlla solo la struttura; la prova funzionale (Pest dell'owner, browser E2E) è separata. Senza group Pest o con suite non eseguita lo stato è **NON DIMOSTRATO**, mai PASS presunto.
+- **ECC**: un indice con marker di merge è invalido; citare una suite non significa averla eseguita (`pass`, `fail`, `non eseguito`).
+- **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie dei contratti.

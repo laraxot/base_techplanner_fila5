@@ -3,6 +3,10 @@ title: "conflict resolution smsdriverenum"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-09-26
 qmd: "conflict resolution smsdriverenum"
 issues: []
@@ -228,8 +232,16 @@ enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 
 - [Notify Module](../README.md)
 - [SMS Configuration](../sms-configuration.md)
+<<<<<<< HEAD
 - [Translation Standards](../../Lang/docs/translation-standards.md)
 - [Filament Integration](../../xot/docs/filament-translations.md)
+=======
+- [Translation Standards](../../Lang/docs/translation-standards-2.md)
+- [Notify Module](../README.md)
+- [SMS Configuration](../sms-configuration.md)
+- [Translation Standards](../../Lang/docs/translation-standards.md)
+- [Filament Integration](../../Lang/docs/filament-translations-2.md)
+>>>>>>> laraxot/dev
 
 ## Note per Sviluppatori Futuri
 

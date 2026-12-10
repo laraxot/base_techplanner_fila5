@@ -90,5 +90,6 @@ it('ogni ADR in Modules e Themes ha prefisso numerico NNNN-', function (): void 
 function isAdrSupersededStub(string $contents): bool
 {
     return str_contains($contents, 'status: superseded')
+        || str_contains($contents, 'status: "superseded')
         || str_contains($contents, 'STUB →');
 }

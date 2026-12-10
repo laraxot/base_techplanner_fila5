@@ -3,7 +3,11 @@ title: "Boost Skill Installation - Solution Plan"
 type: concept
 tags: [boost, skill, solution, plan]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "boost-skill-solution-plan boost skill installation - solution plan"
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
@@ -15,6 +19,10 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -157,7 +165,11 @@ The following modules have documentation folders that need updates:
 
 ### Documentation Structure
 Each module's docs folder will receive:
+<<<<<<< HEAD
 1. `BOOST_SKILL_FIX_summary.md` - Summary of the fix
+=======
+1. `boost-skill-fix-summary-2.md` - Summary of the fix
+>>>>>>> laraxot/dev
 2. `DEPENDENCIES_MANAGEMENT.md` - Best practices for dependency management
 
 ## Risk Assessment

@@ -1,5 +1,6 @@
 ---
 title: "🏆 NOTIFY - PERFEZIONE RAGGIUNTA"
+<<<<<<< HEAD
 title: "🏆 <nome progetto> - PERFEZIONE RAGGIUNTA"
 type: concept
 tags: [perfection, achieved]
@@ -18,6 +19,16 @@ related:
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
   - "./action-plan-immediate.md"
+=======
+type: concept
+tags: [perfection, achieved]
+created: 2026-07-14
+updated: 2026-11-23
+qmd: "perfection-achieved 🏆 laraxot - perfezione raggiunta"
+issues: ["https://github.com/provtv/<nome repository>/issues/124"]
+discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
+related:
+>>>>>>> laraxot/dev
 ---
 
 # 🏆 NOTIFY - PERFEZIONE RAGGIUNTA
@@ -211,7 +222,11 @@ php artisan test --filter=AutoAssignTicketJobTest
 
 ### Documentation
 ✅ **README.md** - Per ogni modulo  
+<<<<<<< HEAD
 ✅ **API.md** - Se ha API  
+=======
+✅ **api-2.md** - Se ha API  
+>>>>>>> laraxot/dev
 ✅ **GUIDE.md** - Se necessario  
 ✅ **Examples** - Codice funzionante  
 ✅ **Comments** - Inline quando serve  

@@ -16,6 +16,8 @@ use Override;
  * NON monta Folio: `Modules\Cms\Providers\FolioVoltServiceProvider` registra già
  * `resources/views/pages` (e `pages/api` → `/api`) per ogni modulo abilitato.
  * Montare qui le pagine con Folio è ridondante, anti-DRY e rischia l'ordine delle catch-all.
+ *
+ * @phpstan-type ModuleConfig array{name: string, alias: string, description: string, keywords: array<int, string>, priority: int, providers: array<int, class-string>}
  * Il test `ActivityServiceProviderNoFolioMountTest` fallisce se nel sorgente compare un mount Folio.
  *
  * @see docs/bmad/stories/folio-routing-centralization.story.md

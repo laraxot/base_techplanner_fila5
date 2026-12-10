@@ -51,22 +51,23 @@ class ConvertData extends Data implements Wireable
     }
 
     /**
-     * Il formato di uscita descritto da questo DTO: codec, bitrate e preset.
+     * Formato FFmpeg completo: WebM con codec, bitrate (kbps) e `-preset` del DTO.
      *
-     * Le Action lo passano a `MediaExporter::inFormat()`: e' l'unico punto in cui i campi del DTO
-     * diventano parametri FFmpeg. Il `-preset` arriva da `$this->preset` (scelto nel form di
-     * MediaConvert); prima le Action lo ignoravano e ne forzavano uno fisso.
+     * Il preset viaggia nei parametri aggiuntivi del formato, cosi' `inFormat()` basta a
+     * portarlo a ffmpeg (prima era un `addFilter('-preset', 'ultrafast')` fisso).
      *
-     * @see Modules/Media/docs/contracts/convert-video-by-convert-data-action.md
+     * @see ../../docs/bmad/stories/0019-video-convert-phpstan-ignore.story.md
      */
     public function getFFMpegFormat(): DefaultVideo
     {
         $format = new WebM($this->codec_audio, $this->codec_video);
         $format = $format->setKiloBitrate((int) $this->bitrate);
         Assert::isInstanceOf($format, DefaultVideo::class);
-
-        // php-ffmpeg non dichiara il tipo di ritorno di setAdditionalParameters(): si usa `$format`, non il suo ritorno.
-        $format->setAdditionalParameters(['-preset', $this->preset]);
+        $format = $format->setAdditionalParameters([
+            '-preset',
+            $this->preset,
+        ]);
+        Assert::isInstanceOf($format, DefaultVideo::class);
 
         return $format;
     }

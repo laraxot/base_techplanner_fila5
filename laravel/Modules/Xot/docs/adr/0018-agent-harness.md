@@ -74,3 +74,19 @@ Scelta: **C**, perché ogni pezzo risponde a un fallimento osservato (lezioni L-
 - `php .harness/bin/verify-facts` esce con 0.
 - `AGENTS.md` ha le 5 sezioni nell'ordine Topology, Commands, Environment, Pitfalls, Conflicts e `CLAUDE.md` lo importa.
 - Ogni voce di `.harness/memory/lessons.md` nomina un pezzo di harness che esiste.
+
+## Verifica
+
+```bash
+cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Harness \
+  Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php \
+  Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php
+```
+
+- `Modules/Xot/tests/Unit/Harness/GuardTest.php`: ogni regola del guard ha un caso che scatta e uno vicino che passa;
+  gira senza bootstrap Laravel. `Modules/Xot/tests/Unit/Harness/NoConflictMarkersInCodeTest.php` sta nella stessa
+  cartella.
+- Gli altri documenti citano uno script `composer harness:check` come scorciatoia di questo comando; al 2026-11-24 non
+  risulta definito in `laravel/composer.json`, quindi qui si usa il comando esplicito.
+- Stato di `.harness/memory/lessons.md`: assente in questo checkout (`.harness/` contiene solo `bin/guard` e `runs/`),
+  quindi la revisione sulle lezioni non è eseguibile finché il file non viene creato o ripristinato.

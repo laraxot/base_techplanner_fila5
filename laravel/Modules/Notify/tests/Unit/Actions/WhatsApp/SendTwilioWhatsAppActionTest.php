@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace Modules\Notify\Tests\Unit\Actions\WhatsApp;
 
 use Modules\Notify\Actions\WhatsApp\SendTwilioWhatsAppAction;
+<<<<<<< HEAD
 use Modules\Notify\Contracts\WhatsAppProviderActionInterface;
+=======
+use Modules\Notify\Contracts\WhatsAppProviderActionContract;
+>>>>>>> laraxot/dev
 use Modules\Notify\Datas\WhatsAppData;
 use Modules\Notify\Tests\TestCase;
 use Modules\Xot\Tests\XotBasePest;
@@ -20,11 +24,19 @@ describe('SendTwilioWhatsAppAction', function () {
         Assert::assertTrue($reflection->isInstantiable());
     });
 
+<<<<<<< HEAD
     it('implements WhatsAppProviderActionInterface', function () {
         $reflection = new \ReflectionClass(SendTwilioWhatsAppAction::class);
         $interfaces = $reflection->getInterfaceNames();
 
         Assert::assertContains(WhatsAppProviderActionInterface::class, $interfaces);
+=======
+    it('implements WhatsAppProviderActionContract', function () {
+        $reflection = new \ReflectionClass(SendTwilioWhatsAppAction::class);
+        $interfaces = $reflection->getInterfaceNames();
+
+        Assert::assertContains(WhatsAppProviderActionContract::class, $interfaces);
+>>>>>>> laraxot/dev
     });
 
     it('has execute method with correct signature', function () {
@@ -67,7 +79,11 @@ describe('SendTwilioWhatsAppAction', function () {
         $content = TestCase::notifyReflectionSource(new \ReflectionClass(SendTwilioWhatsAppAction::class));
 
         Assert::assertStringContainsString('declare(strict_types=1)', $content);
+<<<<<<< HEAD
         Assert::assertStringContainsString('use Modules\\Notify\\Contracts\\WhatsAppProviderActionInterface;', $content);
+=======
+        Assert::assertStringContainsString('use Modules\\Notify\\Contracts\\WhatsAppProviderActionContract;', $content);
+>>>>>>> laraxot/dev
         Assert::assertStringContainsString('use Modules\\Notify\\Datas\\WhatsAppData;', $content);
         Assert::assertStringContainsString('use Spatie\\QueueableAction\\QueueableAction;', $content);
     });

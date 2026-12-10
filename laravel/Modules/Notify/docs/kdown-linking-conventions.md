@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # Convenzioni per i Collegamenti nei File Markdown
@@ -21,6 +25,7 @@ updated: 2026-08-24
 ### ❌ ERRATO: Percorsi Assoluti
 
 ```markdown
+<<<<<<< HEAD
 [Convenzioni di Naming per le Interfacce](modules/notify/docs/interface_naming_convention.md)
 [Chiarimento sulla Struttura delle Interfacce](modules/notify/docs/interface_structure_clarification.md)
 [Architettura dei Contratti](modules/notify/docs/contracts_architecture.md)
@@ -30,21 +35,43 @@ updated: 2026-08-24
 [Convenzioni di Naming per le Interfacce](modules/notify/docs/interface_naming_convention.md)
 [Chiarimento sulla Struttura delle Interfacce](modules/notify/docs/interface_structure_clarification.md)
 [Architettura dei Contratti](modules/notify/docs/contracts_architecture.md)
+=======
+[Convenzioni di Naming per le Interfacce](modules/notify/docs/interface-naming-convention-2.md)
+[Chiarimento sulla Struttura delle Interfacce](modules/notify/docs/interface-structure-clarification-2.md)
+[Architettura dei Contratti](modules/notify/docs/contracts-architecture-2.md)
+[Convenzioni di Naming per le Interfacce](modules/notify/docs/interface-naming-convention-2.md)
+[Chiarimento sulla Struttura delle Interfacce](modules/notify/docs/interface-structure-clarification-2.md)
+[Architettura dei Contratti](modules/notify/docs/contracts-architecture-2.md)
+[Convenzioni di Naming per le Interfacce](modules/notify/docs/interface-naming-convention-2.md)
+[Chiarimento sulla Struttura delle Interfacce](modules/notify/docs/interface-structure-clarification-2.md)
+[Architettura dei Contratti](modules/notify/docs/contracts-architecture-2.md)
+>>>>>>> laraxot/dev
 ```
 
 ### ✅ CORRETTO: Percorsi Relativi
 
 ```markdown
+<<<<<<< HEAD
 [Convenzioni di Naming per le Interfacce](./interface_naming_convention.md)
 [Chiarimento sulla Struttura delle Interfacce](./interface_structure_clarification.md)
 [Architettura dei Contratti](./contracts_architecture.md)
+=======
+[Convenzioni di Naming per le Interfacce](./interface-naming-convention-2.md)
+[Chiarimento sulla Struttura delle Interfacce](./interface-structure-clarification-2.md)
+[Architettura dei Contratti](./contracts-architecture-2.md)
+>>>>>>> laraxot/dev
 ```
 
 Per collegamenti a documenti in altre directory:
 
 ```markdown
+<<<<<<< HEAD
 [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/translation_keys_rules.md)
 [Best Practices per le Chiavi di Traduzione](../../Lang/docs/translation_keys_best_practices.md)
+=======
+[Regole Generali per le Chiavi di Traduzione](../../Lang/docs/translation-keys-rules-2.md)
+[Best Practices per le Chiavi di Traduzione](../../Lang/docs/translation-keys-best-practices-2.md)
+>>>>>>> laraxot/dev
 [Best Practices per le Chiavi di Traduzione](../../Lang/docs/translation-keys-best-practices.md)
 ```
 
@@ -86,24 +113,41 @@ grep -r "\[.*\](/var" --include="*.md" /percorso/al/progetto
 ### ❌ ERRATO: Percorsi Assoluti
 
 ```markdown
+<<<<<<< HEAD
 [Convenzioni di Naming per le Interfacce](modules/notify/docs/interface_naming_convention.md)
 [Chiarimento sulla Struttura delle Interfacce](modules/notify/docs/interface_structure_clarification.md)
 [Architettura dei Contratti](modules/notify/docs/contracts_architecture.md)
+=======
+[Convenzioni di Naming per le Interfacce](modules/notify/docs/interface-naming-convention-2.md)
+[Chiarimento sulla Struttura delle Interfacce](modules/notify/docs/interface-structure-clarification-2.md)
+[Architettura dei Contratti](modules/notify/docs/contracts-architecture-2.md)
+>>>>>>> laraxot/dev
 ```
 
 ### ✅ CORRETTO: Percorsi Relativi
 
 ```markdown
+<<<<<<< HEAD
 [Convenzioni di Naming per le Interfacce](./interface_naming_convention.md)
 [Chiarimento sulla Struttura delle Interfacce](./interface_structure_clarification.md)
 [Architettura dei Contratti](./contracts_architecture.md)
+=======
+[Convenzioni di Naming per le Interfacce](./interface-naming-convention-2.md)
+[Chiarimento sulla Struttura delle Interfacce](./interface-structure-clarification-2.md)
+[Architettura dei Contratti](./contracts-architecture-2.md)
+>>>>>>> laraxot/dev
 ```
 
 Per collegamenti a documenti in altre directory:
 
 ```markdown
+<<<<<<< HEAD
 [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/translation_keys_rules.md)
 [Best Practices per le Chiavi di Traduzione](../../Lang/docs/translation_keys_best_practices.md)
+=======
+[Regole Generali per le Chiavi di Traduzione](../../Lang/docs/translation-keys-rules-2.md)
+[Best Practices per le Chiavi di Traduzione](../../Lang/docs/translation-keys-best-practices-2.md)
+>>>>>>> laraxot/dev
 [Best Practices per le Chiavi di Traduzione](../../Lang/docs/translation-keys-best-practices.md)
 ```
 

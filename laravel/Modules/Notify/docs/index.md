@@ -15,6 +15,11 @@ related:
   - ../README.md
   - notifications/README.md
   - contracts/index.md
+<<<<<<< HEAD
+=======
+  - adr/index.md
+---
+>>>>>>> laraxot/dev
   - contracts/INDEX.md
   - adr/index.md
 ---

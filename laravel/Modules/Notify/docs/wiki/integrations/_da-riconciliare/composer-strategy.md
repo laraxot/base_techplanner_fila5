@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # 🎯 Laravel-Modules Composer Strategy
@@ -275,7 +279,11 @@ Composer vede:
 - [Composer Documentation](https://getcomposer.org/doc/)
 
 ### Project Documentation
+<<<<<<< HEAD
 - [COMPOSER_STRATEGY.md](composer_strategy.md) - Questo file
+=======
+- [COMPOSER_STRATEGY.md](composer-strategy-3.md) - Questo file
+>>>>>>> laraxot/dev
 - [MODULES_ARCHITECTURE.md](MODULES_ARCHITECTURE.md) - Architettura moduli
 
 ---

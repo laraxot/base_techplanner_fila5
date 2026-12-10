@@ -115,7 +115,12 @@
         $ente->region_name,
     );
     $homeHref = $storedNavHref((string) $d('brand.url', '/')) ?? url('/'.app()->getLocale());
-    $brandTitle = (string) ($d('brand.header_title') ?: $d('brand.name'));
+    // Istanza di un ente (config('ente') compilato, laraxot/module_fixcity_fila5#278): nome e stemma dell'ente al posto
+    // del marchio del CMS; lo stemma resta a colori. Sul sito della piattaforma ente.name e' vuoto e vale il CMS.
+    $brandTitle = $ente->name !== '' ? $ente->name : (string) ($d('brand.header_title') ?: $d('brand.name'));
+    $brandLogo = $ente->logo !== '' ? $ente->logo : (string) $d('brand.logo');
+    $brandLogoInvert = $ente->logo === '';
+    $brandLinkTitle = $ente->name !== '' ? $ente->name : (string) $d('brand.link_title');
     // Stato autenticato: menu utente con avatar (profilo o Gravatar, CMT-022) e badge delle notifiche non lette.
     $realUser = auth()->user();
     $isSignedIn = (bool) (($dcSignedIn ?? false) || $realUser !== null);
@@ -179,8 +184,8 @@
                     <div class="col-12">
                         <div class="it-header-center-content-wrapper">
                             <div class="it-brand-wrapper">
-                                <a href="{{ $homeHref }}"@if (filled($d('brand.link_title'))) title="{{ $d('brand.link_title') }}"@endif>
-                                    @include('pub_theme::components.sections.partials.brand-mark', ['src' => $d('brand.logo'), 'size' => 82, 'invert' => true])
+                                <a href="{{ $homeHref }}"@if (filled($brandLinkTitle)) title="{{ $brandLinkTitle }}"@endif>
+                                    @include('pub_theme::components.sections.partials.brand-mark', ['src' => $brandLogo, 'size' => 82, 'invert' => $brandLogoInvert])
                                     <div class="it-brand-text">
                                         <div class="it-brand-title">{{ $brandTitle }}</div>
                                         @if (filled($d('brand.tagline')))
@@ -223,8 +228,8 @@
                                 </div>
                                 <div class="menu-wrapper">
                                     <a href="{{ $homeHref }}" class="logo-hamburger">
-                                        @include('pub_theme::components.sections.partials.brand-mark', ['src' => $d('brand.logo'), 'size' => 48, 'invert' => true])
-                                        <div class="it-brand-text"><div class="it-brand-title">{{ $d('brand.menu_title') ?: $brandTitle }}</div></div>
+                                        @include('pub_theme::components.sections.partials.brand-mark', ['src' => $brandLogo, 'size' => 48, 'invert' => $brandLogoInvert])
+                                        <div class="it-brand-text"><div class="it-brand-title">{{ $ente->name !== '' ? $ente->name : ($d('brand.menu_title') ?: $brandTitle) }}</div></div>
                                     </a>
                                     <nav aria-label="{{ $d('menu.main_label') }}">
                                         <ul class="navbar-nav" data-element="main-navigation">

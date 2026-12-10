@@ -4,7 +4,7 @@ type: index
 unit: Geo
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 # Architecture Decision Records — Geo
@@ -16,5 +16,6 @@ Indice operativo della cartella owner-local. Il formato e la governance condivis
 - [0003-osm-proxy-tile-nominatim.md](0003-osm-proxy-tile-nominatim.md)
 - [0004-no-service-geo-integrations.md](0004-no-service-geo-integrations.md)
 - [0005-route-cache-includes-proxy.md](0005-route-cache-includes-proxy.md)
+- [0006-mobile-geolocation-strategy.md](0006-mobile-geolocation-strategy.md)
 
 Stub superseded (punta al canonico): [geo-uses-proxy-for-osm.md](geo-uses-proxy-for-osm.md) → `0003-osm-proxy-tile-nominatim.md`.

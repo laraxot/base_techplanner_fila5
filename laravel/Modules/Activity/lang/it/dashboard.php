@@ -81,5 +81,8 @@ return [
         'delete' => [
             'label' => 'Elimina Dashboard',
         ],
+        'logout' => [
+            'label' => 'logout',
+        ],
     ],
 ];

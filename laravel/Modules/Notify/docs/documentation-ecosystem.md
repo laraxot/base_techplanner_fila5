@@ -3,6 +3,11 @@ title: "FixCity Documentation Ecosystem - Visual Map"
 type: concept
 tags: [documentation, ecosystem]
 created: 2026-07-14
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+qmd: "documentation-ecosystem fixcity documentation ecosystem - visual map"
+>>>>>>> laraxot/dev
 updated: 2026-07-14
 qmd: "documentation-ecosystem fixcity documentation ecosystem - visual map"
 qmd: "documentation-ecosystem ptv documentation ecosystem - visual map"
@@ -16,6 +21,14 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -93,7 +106,11 @@ related:
 │    └─ All 19 modules with relationships         │
 │                                                 │
 │  ▶ Theme Master Index                           │
+<<<<<<< HEAD
 │    docs/THEMES_documentation-index.md           │
+=======
+│    themes-documentation-index-2.md           │
+>>>>>>> laraxot/dev
 │    └─ Sixteen + TwentyOne documentation        │
 │                                                 │
 │  ▶ General Master Index                         │
@@ -268,14 +285,22 @@ Xot (Core) ◄──────────────────────
 |-----------|-----------|-----------|-----------|
 | Quick start | [Copilot Inst.](../../.github/copilot-instructions.md) | [Architecture](architecture-diagrams.md) | Your task |
 | Module overview | [Module Index](module-docs-index.md) | `Modules/{Name}/docs/00-index-1.md` | Details |
+<<<<<<< HEAD
 | Theme overview | [Theme Index](THEMES_documentation-index.md) | `Themes/{Name}/docs/00-index-1.md` | Details |
+=======
+| Theme overview | [Theme Index](themes-documentation-index-2.md) | `Themes/{Name}/docs/00-index-1.md` | Details |
+>>>>>>> laraxot/dev
 | Create content | [Cms Docs](../laravel/Modules/Cms/docs/) | [Block Catalog](../laravel/Themes/Sixteen/docs/COMPONENT_CATALOG.md) | Examples |
 | Add component | [Component Guide](../laravel/Themes/Sixteen/docs/guides/adding-components.md) | [Layout Hierarchy](../laravel/Themes/Sixteen/docs/layout-hierarchy.md) | Code |
 | Authentication | [User Docs](../laravel/Modules/User/docs/) | [Auth Guide](../laravel/Modules/User/docs/guides/) | Examples |
 | Handle files | [Media Docs](../laravel/Modules/Media/docs/) | [File Upload](../laravel/Modules/Media/docs/guides/) | Examples |
 | Send notifications | [Notify Docs](../laravel/Modules/Notify/docs/) | [Channels](../laravel/Modules/Notify/docs/guides/) | Examples |
 | Track changes | [Activity Docs](../laravel/Modules/Activity/docs/) | [Audit Trail](../laravel/Modules/Activity/docs/guides/) | Examples |
+<<<<<<< HEAD
 | Code standards | [CLAUDE.md](../laravel/CLAUDE.md) | [Copilot Inst.](../../.github/copilot-instructions.md) | Review |
+=======
+| Code standards | [CLAUDE.md](../../Geo/docs/root-md-files/claude.md) | [Copilot Inst.](../../.github/copilot-instructions.md) | Review |
+>>>>>>> laraxot/dev
 | Architecture | [Architecture](architecture-diagrams.md) | [Design Comuni](../laravel/Themes/Sixteen/docs/design-comuni/) | Deep dive |
 
 ---
@@ -366,7 +391,11 @@ Deploy ✅
 docs/
 ├── architecture-diagrams.md        ← System diagrams
 ├── module-docs-index.md            ← Module hub (THIS FILE)
+<<<<<<< HEAD
 ├── THEMES_documentation-index.md   ← Theme hub
+=======
+├── themes-documentation-index-2.md   ← Theme hub
+>>>>>>> laraxot/dev
 ├── documentation-ecosystem.md      ← You are here
 │
 ├── CODE_QUALITY_STANDARDS.md
@@ -381,7 +410,11 @@ docs/
 ```
 .github/
 ├── copilot-instructions.md         ← Copilot guide
+<<<<<<< HEAD
 ├── CONTRIBUTING.md
+=======
+├── contributing-2.md
+>>>>>>> laraxot/dev
 ├── README.md
 └── skills/                         (GSD skills)
 
@@ -439,9 +472,15 @@ laravel/Themes/
 
 - **System Architecture** → [architecture-diagrams.md](architecture-diagrams.md)
 - **Module Development** → [module-docs-index.md](module-docs-index.md)
+<<<<<<< HEAD
 - **Theme Development** → [THEMES_documentation-index.md](THEMES_documentation-index.md)
 - **Code Quality** → [CODE_QUALITY_STANDARDS.md](CODE_QUALITY_STANDARDS.md)
 - **Framework Rules** → [laravel/CLAUDE.md](../laravel/CLAUDE.md)
+=======
+- **Theme Development** → [themes-documentation-index-2.md](themes-documentation-index-2.md)
+- **Code Quality** → [CODE_QUALITY_STANDARDS.md](CODE_QUALITY_STANDARDS.md)
+- **Framework Rules** → [laravel/Modules/Geo/docs/root-md-files/claude.md](../../Geo/docs/root-md-files/claude.md)
+>>>>>>> laraxot/dev
 - **Copilot Usage** → [.github/copilot-instructions.md](../../.github/copilot-instructions.md)
 - **Design Comuni** → Search for `DESIGN_COMUNI_` files
 
@@ -523,7 +562,11 @@ Total Documentation Files: 7,137+
 
 Master Indexes:
 ├─ module-docs-index.md (Module hub)
+<<<<<<< HEAD
 ├─ THEMES_documentation-index.md (Theme hub)
+=======
+├─ themes-documentation-index-2.md (Theme hub)
+>>>>>>> laraxot/dev
 ├─ architecture-diagrams.md (System overview)
 ├─ docs/00-index-1.md (Root index)
 └─ documentation-ecosystem.md (You are here)
@@ -544,7 +587,11 @@ Connected Via:
 
 1. Start: [Copilot Instructions](../../.github/copilot-instructions.md)
 2. Understand: [Architecture Diagrams](architecture-diagrams.md)
+<<<<<<< HEAD
 3. Explore: [Module Index](module-docs-index.md) or [Theme Index](THEMES_documentation-index.md)
+=======
+3. Explore: [Module Index](module-docs-index.md) or [Theme Index](themes-documentation-index-2.md)
+>>>>>>> laraxot/dev
 4. Deep Dive: Relevant module/theme 00-index-1.md
 5. Implement: Using guides and examples
 6. Validate: Against CLAUDE.md standards

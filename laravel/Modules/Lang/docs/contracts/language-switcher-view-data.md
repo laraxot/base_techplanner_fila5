@@ -1,4 +1,5 @@
 ---
+
 title: "Contratto — LanguageSwitcherWidget (lingue, URL, cambio lingua)"
 type: contract
 action: "Modules\\Lang\\Filament\\Widgets\\LanguageSwitcherWidget"

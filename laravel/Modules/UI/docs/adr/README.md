@@ -3,38 +3,37 @@ title: "ADR — UI"
 type: index
 module: UI
 tags: [adr, decisioni, ui, blocchi, filament]
-created: 2026-11-23
-updated: 2026-11-26
+created: 2026-11-18
+updated: 2026-12-08
 owner: UI
 qmd: "UI ADR architecture decision record MADR NNNN-slug IDColumn blocchi CMS conferma copertura"
 ---
 
 # ADR del modulo UI
 
-Il **perché** delle scelte sul layer di presentazione condiviso: come si scoprono i blocchi del page builder, cosa mostra un blocco rotto, come UI localizza i blocchi senza dipendere da Cms,
-perché ogni tabella Filament ha una colonna `id` con ancora, e fin dove arriva la responsabilità di UI sui dati di dominio.
+UI è un modulo di base usato da Cms, dai temi e dai pannelli: le sue decisioni riguardano soprattutto **i confini** (cosa UI può sapere degli altri moduli, cosa non autorizza) e **i blocchi di contenuto** (come si trovano, come si localizzano, come si disegnano quando sono rotti).
 
-Leggili prima di cambiare `GetAllBlocksAction`, `Render/Block.php`, `IDColumn` o i contratti Map/Geocoding. Cosa promettono le singole Action: [contratti](../contracts/README.md).
+**Quando leggerli**: prima di importare una classe di un altro modulo in UI, di aggiungere o rinominare un blocco del page builder, di cambiare cosa mostra `x-ui::render.block`, `GetAllBlocksAction`, `Render/Block.php`, `IDColumn` o i contratti Map/Geocoding, o di far decidere a un componente UI chi può vedere un dato di dominio. Cosa promettono le singole Action: [contratti](../contracts/README.md).
 
 ## Metodo
 
-Un ADR solo per una scelta difficile da invertire, sorprendente o frutto di un trade-off reale. Non è un diario. Una modifica sostanziale crea un nuovo ADR e segna il vecchio `superseded` (con `superseded_by`).
+Un ADR solo per una scelta difficile da invertire, sorprendente o fondata su un trade-off reale. Non è un diario ne' una spiegazione retroattiva inventata. Una modifica sostanziale crea un nuovo ADR e segna il vecchio `superseded` (con `superseded_by`); le decisioni vanno verificate contro codice e test correnti.
 Il nome del file è `NNNN-argomento-in-kebab-case.md`, senza date (la data sta nella frontmatter): lo impone `Modules/Xot/tests/Unit/Docs/AdrFilenamesAreNumberedTest.php`.
 Eccezioni: `README.md`, `INDEX.md`/`index.md`, `0000-template.md` e i puntatori `status: superseded`.
 Regola canonica: [action-behavioral-contract](../../../Xot/docs/rules/action-behavioral-contract.md); standard condivisi: [Xot ADR](../../../Xot/docs/adr/README.md); template: [0000-template](0000-template.md).
 
 ## Formato
 
-Frontmatter: `title`, `type: decision`, `status` (`proposed`, `accepted`, `deprecated`, `superseded`), `superseded_by` se superato, `created`, `updated`, `module`, `decision-makers`. Sezioni `##` in italiano, in quest'ordine:
+Frontmatter: `title`, `type: decision`, `status` (`proposed`, `accepted`, `deprecated`, `superseded`), `superseded_by` se superato, `created`, `updated`, `module`, `decision-makers`. Sezioni `##` in italiano, in quest'ordine (il test dei pacchetti le richiede tutte per ogni file `type: decision`):
 
 1. `Contesto`: fatti, vincoli e la domanda.
-2. `Driver della decisione`.
+2. `Driver della decisione`: vincoli, rischi e obiettivi che pesano sulla scelta.
 3. `Alternative scartate`: ogni alternativa seria con il motivo.
-4. `Decisione`: cosa si fa e dove sta nel codice.
-5. `Conseguenze`: buone e cattive.
-6. `Conferma`: come si controlla che il codice rispetti la decisione (test con percorso che esiste, comando eseguibile da `laravel/`, o regola di revisione). Se non c'è un controllo automatico lo dice: «Nessuna conferma automatica oggi; proposta: …».
+4. `Decisione`: cosa si fa, in concreto, e dove sta nel codice.
+5. `Conseguenze`: pro, contro, debito che resta, cosa misurare. Chi cambia la decisione scrive un nuovo ADR e segna questo `superseded`.
+6. `Conferma`: controllo ripetibile (test con percorso che esiste, comando eseguibile da `laravel/`, o regola di revisione). Se non c'è un controllo automatico lo dice: «Nessuna conferma automatica oggi; proposta: …». La presenza dell'ADR non prova l'implementazione.
 
-Se il codice di oggi contraddice l'ADR si aggiunge `## Stato attuale` con ciò che il codice fa davvero (file e riga); la storia non si riscrive.
+Se il codice di oggi contraddice l'ADR si aggiunge `## Stato attuale` con ciò che il codice fa davvero (file e riga); la storia non si riscrive. `## Verifica` elenca comandi e test che esistono davvero; i path `Modules/...php` citati devono esistere.
 
 ## Decisioni
 
@@ -47,7 +46,15 @@ Se il codice di oggi contraddice l'ADR si aggiunge `## Stato attuale` con ciò c
 | [0005](0005-ui-blocks-use-cms-localization.md) | accepted | Testi e URL dei blocchi arrivano dai dati del CMS, con ripiego autonomo. | stessi test di 0004; il divieto di testi nel codice è solo revisione |
 | [0006](0006-ui-does-not-authorize-domain-data.md) | proposed | UI è il layer di presentazione e contratti; non possiede né autorizza i dati di dominio (Geo). | nessun test; i contratti e i Null esistono ma nessuno li usa |
 
-Puntatori (`superseded`, senza numero): [id-column-mandatory-on-tables](id-column-mandatory-on-tables.md) → 0002; [optional-cms-delegation-for-block-data](optional-cms-delegation-for-block-data.md) → 0004.
+Puntatore `superseded`, senza numero: [id-column-mandatory-on-tables](id-column-mandatory-on-tables.md) → [0002](0002-idcolumn-mandatory-on-tables.md).
+
+Anche le varianti non numerate restano indicizzate qui (verificato il 2026-12-08: hanno ancora uno `status` proprio, non `superseded`):
+
+- [Delega opzionale a Cms per i dati dei blocchi](0004-optional-cms-delegation-for-block-data.md) — accepted; canonico: 0004.
+- [Scoperta dei blocchi per cartella](0001-block-discovery-by-filament-blocks-folder.md) — accepted; canonico: 0001.
+- [Vista mancante: tipo sì, contenuto no](0003-missing-block-view-shows-type-not-content.md) — accepted; canonico: 0003.
+- [Blocchi UI localizzati dal CMS](0005-ui-blocks-use-cms-localization.md) — accepted; canonico: 0005.
+- [UI è il layer condiviso e non possiede né autorizza il dominio](0006-ui-does-not-authorize-domain-data.md) — proposed; canonico: 0006.
 
 ## Stato di copertura (misurato il 2026-11-26)
 
@@ -68,11 +75,15 @@ Puntatori (`superseded`, senza numero): [id-column-mandatory-on-tables](id-colum
 - Policy trasversale su dati sacri e test isolati: [0013-dati-sacri-migrazioni-e-test](../../../Xot/docs/adr/0013-dati-sacri-migrazioni-e-test.md).
 - Stato di ciascun ADR: [index.md](index.md).
 
-## Harness minimo: ownership, evidenza e recupero (2026-11-27)
+<!-- harness:owner-map:v1 -->
 
-Questo indice appartiene a **module_ui_fila5**: ogni decisione su codice, dominio o tema va nell'ADR del package owner; il root registra soltanto i vincoli di composizione. Un ADR richiede una scelta reale con alternative e conseguenze, più una **Conferma** ripetibile (oppure la dichiarazione esplicita che manca). Non creare ADR fittizi per riempire un indice.
+## Harness: ownership, evidenza e recupero (2026-11-27)
 
-- [Confine LaravelDay/harness Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/adr/0042-laravel-day-harness-adoption-boundary.md); [ownership root](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/adr/0001-harness-minimo-e-ownership.md).
-- **BMAD**: la story owner-local conserva `scope`, `must_not_change`, `evidence`, `approval_required` nei cambi rischiosi.
-- **ECC**: nessun marker di merge; distinguere la prova eseguita dal semplice riferimento a un test; se la conferma non è disponibile segnare `non eseguita`.
-- **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie degli ADR. [Runbook](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/harness/README.md) · [Rollout #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).
+Owner: **Modules/UI** (repository Git `module_ui_fila5`, potenzialmente indipendente). Ogni decisione su codice, dominio o tema di questo package sta in questa cartella; il root registra soltanto i vincoli di composizione. Un ADR richiede una scelta reale, difficile da invertire, con alternative e conseguenze, più una **Conferma** ripetibile (oppure la dichiarazione esplicita che manca). Non creare ADR fittizi per riempire un indice e non sostituire quelli esistenti. Ogni promessa nuova richiede riscontro nel codice owner e prova Pest o browser.
+
+Riferimenti: [decisione harness del progetto](https://github.com/festionali/base_restaurant_fila5/blob/dev/docs/adr/harness-adoption.md) · [esecuzione dell'harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/.harness/README.md) · [Xot ADR 0018, harness](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0018-agent-harness.md) · [Xot ADR 0012, governance dei contratti](https://github.com/festionali/base_restaurant_fila5/blob/dev/laravel/Modules/Xot/docs/adr/0012-behavioral-contract-governance.md) · [confine LaravelDay/harness Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/adr/0042-laravel-day-harness-adoption-boundary.md) · [issue #95](https://github.com/festionali/base_restaurant_fila5/issues/95) · [contratti del package](../contracts/README.md).
+
+- **BMAD**: la Story dell'owner è il Task Contract; prima di cambiare una decisione o una promessa fissa `scope`, `must_not_change`, `evidence`, `approval_required` nei task rischiosi.
+- **Verifica**: `php .harness/bin/verify` dalla root controlla solo la struttura; la prova funzionale (Pest dell'owner, browser E2E) è separata. Senza group Pest o con suite non eseguita lo stato è **NON DIMOSTRATO**, mai PASS presunto.
+- **ECC**: un indice con marker di merge è invalido; citare una suite non significa averla eseguita (`pass`, `fail`, `non eseguito`).
+- **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie degli ADR.

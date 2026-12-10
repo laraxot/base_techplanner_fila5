@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 status: draft
 ---
 
@@ -34,7 +38,11 @@ status: draft
 SuperMemory is the long-term and short-term memory and context infrastructure for AI agents. It provides persistent memory across conversations, semantic search, and knowledge graph capabilities.
 
 **Master MCP Docs**: [Project MCP Servers](../../../docs/MCP_SERVERS.md)
+<<<<<<< HEAD
 **Master MCP Docs**: [Project MCP Servers](../../../mcp_servers.md)
+=======
+**Master MCP Docs**: [Project MCP Servers](../../../mcp-servers-3.md)
+>>>>>>> laraxot/dev
 
 ## Quick Start
 
@@ -79,7 +87,11 @@ supermemory profile --tag <nome progetto> --query "project preferences"
 
 | Command | Description | Example |
 |---------|-------------|---------|
+<<<<<<< HEAD
 | `add` | Ingest content and extract memories | `supermemory add --tag laraxot --file docs/MCP_SERVERS.md` |
+=======
+| `add` | Ingest content and extract memories | `supermemory add --tag laraxot --file ../../../mcp-servers-2.md` |
+>>>>>>> laraxot/dev
 | `search` | Search memories semantically | `supermemory search "ticket workflow" --tag laraxot` |
 | `remember` | Store a specific memory | `supermemory remember "All models extend XotBaseModel" --tag laraxot` |
 | `forget` | Remove a specific memory | `supermemory forget <memory-id>` |
@@ -89,7 +101,11 @@ supermemory profile --tag <nome progetto> --query "project preferences"
 | `docs` | Manage documents | `supermemory docs list` |
 
 ## Notify Use Cases
+<<<<<<< HEAD
 | `add` | Ingest content and extract memories | `supermemory add --tag <nome progetto> --file docs/MCP_SERVERS.md` |
+=======
+| `add` | Ingest content and extract memories | `supermemory add --tag <nome progetto> --file ../../../mcp-servers-2.md` |
+>>>>>>> laraxot/dev
 | `search` | Search memories semantically | `supermemory search "ticket workflow" --tag <nome progetto>` |
 | `remember` | Store a specific memory | `supermemory remember "All models extend XotBaseModel" --tag <nome progetto>` |
 | `forget` | Remove a specific memory | `supermemory forget <memory-id>` |
@@ -117,11 +133,21 @@ supermemory add --tag <nome progetto> --content "<nome progetto> module: Ticket 
 ### 3. Theme Conventions
 Store theme development patterns:
 ```bash
+<<<<<<< HEAD
+=======
+niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+supermemory add --tag laraxot --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', served via symlink public_html/themes/Sixteen (no copy)."
+supermemory add --tag <nome progetto> --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', served via symlink public_html/themes/Sixteen (no copy)."
+>>>>>>> laraxot/dev
 supermemory add --tag laraxot --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', then symlink public_html/themes (npm run copy obsoleto) to public_html/themes/Sixteen/."
 supermemory add --tag <nome progetto> --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', then symlink public_html/themes (npm run copy obsoleto) to public_html/themes/Sixteen/."
 supermemory add --tag laraxot --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', served via symlink public_html/themes/Sixteen (no copy)."
 supermemory add --tag <nome progetto> --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', served via symlink public_html/themes/Sixteen (no copy)."
+<<<<<<< HEAD
 niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+=======
+>>>>>>> laraxot/dev
 ```
 
 ### 4. Development Workflows
@@ -169,8 +195,13 @@ supermemory search "file upload Livewire" --tag <nome progetto>
 ### After Completion
 ```bash
 # Store completed work summary
+<<<<<<< HEAD
 supermemory add --tag laraxot --file path/to/session-summary.md
 supermemory add --tag <nome progetto> --file path/to/session-summary.md
+=======
+supermemory add --tag laraxot --file ../../session-summary-2.md
+supermemory add --tag <nome progetto> --file ../../session-summary-2.md
+>>>>>>> laraxot/dev
 
 # Update project context if needed
 supermemory update <context-memory-id> --content "Updated architecture..."
@@ -260,7 +291,11 @@ supermemory init --api-key YOUR_KEY --container-tag <nome progetto> --scope proj
 ## Related Documentation
 
 - **Master MCP Docs**: [Project MCP Servers](../../../docs/MCP_SERVERS.md)
+<<<<<<< HEAD
 - **Master MCP Docs**: [Project MCP Servers](../../../mcp_servers.md)
+=======
+- **Master MCP Docs**: [Project MCP Servers](../../../mcp-servers-3.md)
+>>>>>>> laraxot/dev
 - **Xot Module MCP**: [Xot MCP Guide](../../Modules/Xot/docs/MCP_SERVERS.md)
 - **Theme MCP**: [Sixteen Theme MCP](../../Themes/Sixteen/docs/mcp-servers.md)
 - **SuperMemory Skill**: [.qwen/skills/supermemory/](.qwen/skills/supermemory/)

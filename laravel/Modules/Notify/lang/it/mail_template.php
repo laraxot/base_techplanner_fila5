@@ -228,6 +228,11 @@ return [
         ],
         'create' => [
             'icon' => 'create',
+<<<<<<< HEAD
+=======
+            'label' => 'Nuovo template',
+            'tooltip' => 'Nuovo template',
+>>>>>>> laraxot/dev
         ],
         'createAnother' => [
             'icon' => 'createAnother',
@@ -284,6 +289,11 @@ return [
     'model' => [
         'label' => 'mail template.model',
     ],
+<<<<<<< HEAD
     'label' => 'Mail Template',
     'plural_label' => 'Mail Template (Plurale)',
+=======
+    'label' => 'Template email',
+    'plural_label' => 'Template email',
+>>>>>>> laraxot/dev
 ];

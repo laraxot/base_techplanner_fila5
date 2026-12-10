@@ -192,7 +192,11 @@ php artisan test --filter=[TestName]
 
 #### 5. Documentazione
 - [ ] README.md aggiornato
+<<<<<<< HEAD
 - [ ] API.md se ha API
+=======
+- [ ] api-2.md se ha API
+>>>>>>> laraxot/dev
 - [ ] GUIDE.md se necessario
 - [ ] Esempi codice
 

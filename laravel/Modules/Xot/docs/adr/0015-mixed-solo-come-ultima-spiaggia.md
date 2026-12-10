@@ -89,9 +89,49 @@ Regole che valgono sempre:
 - In review: `git diff -U0 | grep -E '^\+.*\bmixed\b'`. Ogni riga aggiunta rientra in uno dei due casi ammessi, altrimenti si respinge con un rimando a questo ADR.
 - Onestà: oggi non esiste un test automatico dedicato; la presenza di questo ADR non prova l'implementazione.
 
+## Addendum 2026-12-09: classificazione e convenzione `@see`
+
+Richiesta dell'utente: «const e mixed le usiamo come ultima spiaggia, cerca ovunque dove sono stati utilizzati e cerca di
+sostituirli con qualcosa di piu' adeguato, ricorda di utilizzare anche `/** @see ... */`». Story Trade
+[0052](../../../Trade/docs/bmad/stories/0052-const-e-mixed-ultima-spiaggia.story.md), issue
+[module_trade_fila5#233](https://github.com/laraxot/module_trade_fila5/issues/233). La stessa scala per `const` e' nell'ADR
+[0053](0053-const-solo-come-ultima-spiaggia.md).
+
+**Misura** (`app`, grep della sezione *Conferma*, 2026-12-09): circa 2.900 righe con `mixed` su 14 moduli, di cui
+firme native `: mixed` / `mixed $x`: Xot 128, Trade 61, User 33, AI 25, UI 18, Lang 15, Cms 15, Notify 11, Tenant 8,
+Media 8, Seo 5, Job 3, Activity 3, Gdpr 1. Il resto sono docblock `array<..., mixed>`. Il «circa 300» di sopra contava solo
+le firme native di allora.
+
+**Classificazione sul modulo Trade** (le tre famiglie del Contesto, ora con numeri):
+
+| Famiglia | Che cos'e' | Che cosa si fa |
+| --- | --- | --- |
+| Firma ereditata | override di `CastsAttributes`, `ValidationRule`, `$state` di una colonna Filament, parametro di closure su collection senza generics | resta `mixed`, con `@see` al metodo del vendor o all'interfaccia che lo impone |
+| Confine non validato | payload JSON di un exchange, risposta HTTP, input della console | resta `mixed` nella firma del parser unico (`JsonValue::text/number/integer`), ristretto subito; con `@see` alla documentazione dell'API |
+| Scorciatoia | `number(mixed): float` copiato in sei classi, sei metodi del wizard che prendono `mixed $provider`, `execute(): mixed` al posto di un generico, `execute(mixed $position)` | si sostituisce: parser unico, `@template T`, argomento tipizzato o shape/Data |
+
+**Convenzione `@see`** (vale anche per le `const`, ADR 0053): ogni `mixed` che resta in una firma ha, nel docblock del
+metodo o della proprieta', una riga `@see <riferimento>` che dice dove sta il motivo: la classe e il metodo del vendor,
+l'interfaccia, la pagina dell'API esterna, questo ADR. Esempio:
+
+```php
+/**
+ * @param  mixed  $state  Il valore grezzo della colonna.
+ *
+ * @see \Filament\Tables\Columns\Column::formatStateUsing() il contratto passa lo stato come mixed
+ */
+```
+
+Un `mixed` senza `@see` e senza uno dei casi ammessi si respinge in review. Il `@see` non sostituisce il tipo: se la
+sorgente diventa conoscibile, il `mixed` si toglie nella stessa modifica (regola gia' sopra).
+
+**Piano**: Trade nell'ondata 1 della story 0052 (scorciatoie, poi `@see` sui confini), poi Xot (128 firme native, il
+moltiplicatore), poi gli altri moduli uno alla volta con la propria story e la propria chiusura. Il test `arch()` con soglia
+per modulo arriva alla fine, quando il conteggio e' stato classificato, non prima.
+
 ## Riferimenti
 
-- [mixed-is-last-resort](0028-mixed-is-last-resort.md): la stessa decisione scritta in parallelo senza numero, ora *superseded* da questo ADR. Da quel testo si è recuperato che il `mixed` esistente va tolto quando la sorgente diventa conoscibile e che un payload dinamico confinato in un adapter non richiede una classe Data. Non si è recuperato il narrowing con `assert()` nativo, vietato dalle regole del progetto (ammesso solo `Webmozart\Assert\Assert`).
-- code-quality (riferimento non presente in questo checkout) e phpstan-zero (riferimento non presente in questo checkout): le regole sintetiche che rimandano qui.
+- mixed-is-last-resort (ex ADR 0028, rimosso il 2026-11-30: lo storico e' in git, `git log --diff-filter=D -- docs/adr/0028-mixed-is-last-resort.md`): la stessa decisione scritta in parallelo senza numero, ora *superseded* da questo ADR. Da quel testo si è recuperato che il `mixed` esistente va tolto quando la sorgente diventa conoscibile e che un payload dinamico confinato in un adapter non richiede una classe Data. Non si è recuperato il narrowing con `assert()` nativo, vietato dalle regole del progetto (ammesso solo `Webmozart\Assert\Assert`).
+- [code-quality](../code-quality.md) e [phpstan-zero](../phpstan-zero.md): le regole sintetiche che rimandano qui.
 - [architecture-tests-pest-arch](0020-architecture-tests-pest-arch.md): come si verificano le regole di architettura, con ambito esplicito e debito dichiarato.
 - [0012-behavioral-contract-governance](0012-behavioral-contract-governance.md): i contratti comportamentali che fissano i tipi pubblici.

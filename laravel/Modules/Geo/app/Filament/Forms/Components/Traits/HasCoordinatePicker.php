@@ -60,6 +60,8 @@ trait HasCoordinatePicker
     protected function setUpCoordinatePicker(): void
     {
         $this->default(['latitude' => null, 'longitude' => null]);
+        // Note: Removed $this->dehydrated(false) to allow location data to be saved.
+        // The component now properly persists coordinates to the form state.
 
         $this->afterStateHydrated(static function (self $component, mixed $state): void {
             if (\is_array($state) && isset($state['latitude'], $state['longitude'])) {

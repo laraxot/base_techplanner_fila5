@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # Modifiche al Modello MailTemplate
@@ -129,9 +133,15 @@ public static function generateUniqueSlug(string $subject): string
 - Facile utilizzo
 
 ## Collegamenti Correlati
+<<<<<<< HEAD
 - [Proposta Slug](./spatie-email-slug-proposal.md)
 - [Changelog Migrazioni](./migrations_changelog.md)
 - [Best Practices Email](./email-best-practices.md)
+=======
+- [Proposta Slug](./spatie-email-slug-proposal-2.md)
+- [Changelog Migrazioni](./migrations-changelog-2.md)
+- [Best Practices Email](./email-best-practices-2.md)
+>>>>>>> laraxot/dev
 
 ## Note di Implementazione
 

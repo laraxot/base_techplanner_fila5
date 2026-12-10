@@ -150,4 +150,18 @@ Verifica: `phpstan analyse` mirato su `View/`, `Models/Translation.php`, i 3 chi
 
 Problema NON risolto, trovato leggendo lo scopo: `resources/views/components/flag.blade.php` ignora `$name` e punta sempre a `Theme::asset('lang::svg/it.svg')`; quel file non esiste (le bandiere stanno in `resources/svg/flag/{codice}.svg`). Il componente mostra sempre una bandiera italiana rotta. Serve decidere la mappa locale -> codice paese (`en` -> `gb`/`us`) prima di correggerlo.
 
-Lezione: un `@var string` messo per "calmare" PHPStan su una view e' un sintomo di tipo allargato a monte; togliere l'annotazione e lasciar fluire il letterale fa verificare a PHPStan che la view esista davvero.
+Lezione: un `@var string` messo per "calmare" PHPStan su una view e' un sintomo di tipo allargato a monte; togliere l'annotazione e lasciar fluire il letterale
+
+## Campagna `Modules` 2026-12-01: `typeCoverage.paramTypeCoverage` (issue base_trade_fila5#6)
+
+| File | Scopo | Fix |
+|---|---|---|
+| `Filament/Forms/Components/TranslationEditor.php` | Campo Filament che mostra un albero di traduzioni; all'idratazione porta lo stato a un array (`$state ?? []`) | `mixed $state`: il contratto di `afterStateHydrated` non garantisce il tipo dello stato (array, null o altro) e la closure lo normalizza subito. E' l'unico `mixed` della passata e nasce da un confine Filament non tipizzabile |
+
+Verifica: `php -l` e Pint puliti, PHPStan mirato `[OK] No errors`, `LangFinalGapsTest` 30 test verdi su 31.
+
+Il test rosso, `SaveTransAction early return when persist disabled in unit tests`, non dipende da questo edit: asserisce
+che `lang/it/should_not_write.php` non esista, ma il file era tornato in `HEAD` (commit di sync `778468af`, 2026-12-01
+12:10) insieme a `lang/en/should_not_write.php`, benche' la story `audit-qualita` li desse per rimossi. Rimossi di nuovo con
+`git rm`. Causa a monte: il sync `merge_remote_repo_2.sh` riporta indietro file cancellati quando unisce storie non
+correlate (stesso meccanismo gia' visto sui tetti di docs). Se ricompaiono, il test e' il campanello. fa verificare a PHPStan che la view esista davvero.

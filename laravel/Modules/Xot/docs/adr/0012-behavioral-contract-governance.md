@@ -98,3 +98,16 @@ Misurato il 2026-11-26 leggendo i file; Pest non eseguito.
   nell'indice deve essere eseguibile dalla directory `laravel/`.
 - Una modifica al comportamento senza aggiornamento coordinato di contratto, indice
   e prova è una violazione di questo ADR.
+
+## Verifica
+
+```bash
+cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php \
+  Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php
+```
+
+- `Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php`: formato dei contratti, marker `@contract`, formato
+  degli ID delle invarianti e group dichiarato esistente nei test del pacchetto.
+- `Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php`: README, sezioni ADR e indice dei file.
+- Solo revisione: che ogni ID dell'indice compaia in un test con lo stesso `->group('<ID>')` e che il comando del group
+  sia eseguibile da `laravel/`.

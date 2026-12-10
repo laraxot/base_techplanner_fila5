@@ -46,8 +46,6 @@ abstract class ListLogActivities extends XotBasePage
         WithPagination::resetPage as resetLivewirePage;
     }
 
-    protected string $view = 'activity::filament.pages.list-log-activities';
-
     /** @var Collection<string, string> */
     protected static Collection $fieldLabelMap;
 

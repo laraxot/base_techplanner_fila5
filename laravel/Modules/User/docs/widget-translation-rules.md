@@ -141,7 +141,6 @@ protected static string $view = 'user::widgets.edit-user';
 - [User Module Widget Structure](../modules/user/docs/widgets_structure.md)
 - [EditUserWidget Documentation](../modules/user/docs/widgets/edit-user-widget.md)
 - [Widget Translation Guidelines](../modules/user/docs/widgets/translation-guidelines.md)
-- [Filament Widget Conventions](best-practices/filament-widgets.md)
 ## Memory Integration
 This document serves as a reference for:
 - Widget development standards

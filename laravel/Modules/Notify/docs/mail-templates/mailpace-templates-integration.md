@@ -3,7 +3,11 @@ title: "mailpace templates integration"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "mailpace templates integration"
 issues: []
 discussions: []
@@ -110,6 +114,12 @@ $mailTemplate->send($user->email, [
 
 - [Documentazione Maizzle](https://maizzle.com/docs/)
 - [Repository MailPace Templates](https://github.com/mailpace/templates)
+<<<<<<< HEAD
 - [Guida Spatie Email](../spatie_email_usage_guide.md)
 - [Guida Spatie Email](../spatie-email-usage-guide.md)
 - [Implementazione Slug Field](./slug_field_implementation.md)
+=======
+- [Guida Spatie Email](../spatie-email-usage-guide-2.md)
+- [Guida Spatie Email](../spatie-email-usage-guide.md)
+- [Implementazione Slug Field](./slug-field-implementation-2.md)
+>>>>>>> laraxot/dev

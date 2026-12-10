@@ -676,11 +676,19 @@ Themes/
 ```
 docs/
 ├── dry-kiss-analysis-master.md (questo file)
+<<<<<<< HEAD
 ├── analisi-metodi-duplicati-MASTER.md
 ├── analisi-metodi-duplicati-INDEX.md
 ├── implementazione-refactoring-basemodel.md
 ├── REFACTORING_COMPLETATO.md
 ├── IMPLEMENTAZIONE_COMPLETA_FINALE.md
+=======
+├── analisi-metodi-duplicati-master-2.md
+├── analisi-metodi-duplicati-INDEX.md
+├── implementazione-refactoring-basemodel.md
+├── refactoring-completato-2.md
+├── implementazione-completa-finale-2.md
+>>>>>>> laraxot/dev
 └── README_REFACTORING.md
 ```
 

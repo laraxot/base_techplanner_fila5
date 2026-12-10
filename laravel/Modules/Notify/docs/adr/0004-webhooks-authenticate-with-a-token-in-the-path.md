@@ -6,12 +6,21 @@ module: Notify
 tags: [adr, notify, webhook, mailjet, inbound, sicurezza]
 created: 2026-11-24
 updated: 2026-11-26
+<<<<<<< HEAD
+=======
+module: Notify
+qmd: "webhooks authenticate with token path webhook"
+decision-makers: [team back office]
+>>>>>>> laraxot/dev
 related:
   - ../contracts/handle-mailjet-events-action.md
   - ../contracts/process-inbound-mail-action.md
   - ../email/mailjet.md
+<<<<<<< HEAD
 qmd: "webhooks authenticate with token path webhook"
 decision-makers: [team back office]
+=======
+>>>>>>> laraxot/dev
 ---
 
 # ADR: i webhook in ingresso si autenticano con un token segreto nel percorso
@@ -31,6 +40,7 @@ decision-makers: [team back office]
 - L'installazione deve poter vivere senza segreto configurato senza accettare tutto: fail-closed.
 - Un errore 4xx non deve far sospendere l'URL Mailjet dopo 24 ore di retry.
 
+<<<<<<< HEAD
 ## Alternative scartate
 
 - Verifica della firma di ogni fornitore: un'implementazione per fornitore, e non tutti la offrono nello stesso modo.
@@ -38,6 +48,8 @@ decision-makers: [team back office]
 - Lista di IP del fornitore: cambiano senza preavviso e non distinguono due account dello stesso fornitore.
 - Rispondere 4xx agli eventi sconosciuti: con Mailjet porta alla sospensione dell'URL.
 
+=======
+>>>>>>> laraxot/dev
 ## Decisione
 
 - Il segreto sta nel percorso: `notify.notify.mailjet_webhook_token` (`MAILJET_WEBHOOK_TOKEN`) e `notify.notify.inbound_token`
@@ -46,6 +58,16 @@ decision-makers: [team back office]
 - Superato il token, il webhook Mailjet risponde 200 anche a eventi sconosciuti o malformati (li salta): un errore non deve far sospendere
   l'URL. Il webhook inbound risponde 422 solo a un payload che non sa leggere.
 
+<<<<<<< HEAD
+=======
+## Alternative scartate
+
+- Verifica della firma di ogni fornitore: un'implementazione per fornitore, e non tutti la offrono nello stesso modo.
+- Basic Auth o header personalizzato: non tutti i pannelli permettono di impostarli; il percorso sì.
+- Lista di IP del fornitore: cambiano senza preavviso e non distinguono due account dello stesso fornitore.
+- Rispondere 4xx agli eventi sconosciuti: con Mailjet porta alla sospensione dell'URL.
+
+>>>>>>> laraxot/dev
 ## Conseguenze
 
 - Pro: un solo meccanismo, configurabile per installazione, senza dipendenze.
@@ -56,4 +78,13 @@ decision-makers: [team back office]
 
 - `cd laravel && vendor/bin/pest Modules/Notify/tests --group=NOTIFY-MAILJET-INV-1` e `--group=NOTIFY-INBOUND-INV-1`: falliscono se un token errato, mancante o non configurato passa (`MailjetEventsWebhookTest.php`, `InboundMailWebhookTest.php`).
 - `--group=NOTIFY-MAILJET-INV-4`: fallisce se un evento sconosciuto non riceve 200.
+<<<<<<< HEAD
 - Nessuna conferma automatica per il 422 dell'inbound (NOTIFY-INBOUND-INV-4, non dimostrato) né per l'assenza di un limite di frequenza; review ripetibile: `cd laravel && rg -n 'throttle' Modules/Notify/routes Modules/Notify/app/Providers bootstrap/app.php` non trova nulla (2026-11-26).
+=======
+- Review ripetibile: `cd laravel && rg -n 'throttle' Modules/Notify/routes Modules/Notify/app/Providers bootstrap/app.php` non trova nulla (2026-11-26).
+- Verifica aggiuntiva: `vendor/bin/pest Modules/Notify/tests --group=NOTIFY-MAILJET-INV-1` e `--group=NOTIFY-INBOUND-INV-1` falliscono se un token errato o mancante passa.
+
+## Stato attuale
+
+Il codice segue la decisione dal 2026-11-26; Nessuna conferma automatica per il 422 dell'inbound (NOTIFY-INBOUND-INV-4, non dimostrato) né per l'assenza di un limite di frequenza.
+>>>>>>> laraxot/dev

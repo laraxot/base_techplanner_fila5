@@ -8,7 +8,11 @@ use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Support\Facades\Log;
+<<<<<<< HEAD
 use Modules\Notify\Contracts\TelegramProviderActionInterface;
+=======
+use Modules\Notify\Contracts\TelegramProviderActionContract;
+>>>>>>> laraxot/dev
 use Modules\Notify\Datas\TelegramData;
 use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Spatie\QueueableAction\QueueableAction;
@@ -20,8 +24,15 @@ use function Safe\json_encode;
  * @see docs/contracts/send-official-telegram-action.md
  *
  * @contract docs/contracts/send-official-telegram-action.md
+<<<<<<< HEAD
  */
 final class SendOfficialTelegramAction implements TelegramProviderActionInterface
+=======
+ *
+ * @see Modules/Xot/docs/adr/0046-contracts-suffix-contract-not-interface.md
+ */
+final class SendOfficialTelegramAction implements TelegramProviderActionContract
+>>>>>>> laraxot/dev
 {
     use QueueableAction;
 

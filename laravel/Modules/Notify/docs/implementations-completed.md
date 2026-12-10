@@ -3,9 +3,14 @@ title: "✅ FIXCITY - IMPLEMENTAZIONI COMPLETATE"
 type: concept
 tags: [implementations, completed]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
 qmd: "implementations-completed ✅ fixcity - implementazioni completate"
 qmd: "implementations-completed ✅ ptv - implementazioni completate"
+=======
+updated: 2026-11-23
+qmd: "implementations-completed ✅ fixcity - implementazioni completate"
+>>>>>>> laraxot/dev
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
@@ -16,6 +21,12 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -71,7 +82,11 @@ Analizzato lo scopo del progetto, identificate le features mancanti e implementa
 12. ✅ **final-summary.md**
 
 ### 📖 Guide Complete (3 - da sessione precedente)
+<<<<<<< HEAD
 13. ✅ **Fixcity/docs/API.md**
+=======
+13. ✅ **Fixcity/docs/api-2.md**
+>>>>>>> laraxot/dev
 14. ✅ **Fixcity/docs/USER_GUIDE.md**
 15. ✅ **Fixcity/docs/ADMIN_GUIDE.md**
 
@@ -81,7 +96,11 @@ Analizzato lo scopo del progetto, identificate le features mancanti e implementa
 
 ### 🗺️ Roadmap (3 - da sessione precedente)
 18. ✅ **roadmap-status-summary.md**
+<<<<<<< HEAD
 19. ✅ **Fixcity/ROADMAP_2025.md**
+=======
+19. ✅ **../../User/docs/roadmap-3.md**
+>>>>>>> laraxot/dev
 20. ✅ **User/roadmap.md**
 
 ---
@@ -397,7 +416,11 @@ Modules/Fixcity/
 │       ├── TicketResource.php               ✅ NEW
 │       └── TicketCollection.php             ✅ NEW
 └── docs/
+<<<<<<< HEAD
     ├── API.md                               ✅ EXISTING
+=======
+    ├── api-2.md                               ✅ EXISTING
+>>>>>>> laraxot/dev
     ├── USER_GUIDE.md                        ✅ EXISTING
     └── ADMIN_GUIDE.md                       ✅ EXISTING
 ```

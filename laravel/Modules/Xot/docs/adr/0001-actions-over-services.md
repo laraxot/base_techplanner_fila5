@@ -3,11 +3,14 @@ title: "ADR — La logica applicativa si scrive come Spatie QueueableAction, non
 type: decision
 status: accepted
 created: 2025-09-22
-updated: 2026-11-24
+updated: 2026-12-02
 module: Xot
 tags: [adr, actions, queueable-action, services, harness]
-qmd: "adr actions over services queueable action spatie no services rule legacy AI Geo Job"
+decision-makers: [team back office]
+issues: []
+qmd: "0001 adr actions over services operazioni business queueable action spatie no services rule legacy AI Geo Job get not resolve"
 related:
+  - ./0016-action-names-get-not-resolve.md
   - ../rules/action-behavioral-contract.md
   - ./0020-architecture-tests-pest-arch.md
 ---
@@ -42,6 +45,8 @@ Che forma ha un'operazione applicativa nuova, sapendo che i Services legacy rest
   `@contract` nel docblock ([regola](../rules/action-behavioral-contract.md)).
 - I Services legacy elencati sopra **non sono un modello**: si correggono se rotti, non si estendono con metodi pubblici
   nuovi; la loro migrazione ad Actions è una story del modulo owner.
+
+Naming lettura/derivazione: prefisso **`Get*`**, mai **`Resolve*`** — vedi [0016](./0016-action-names-get-not-resolve.md).
 
 ## Alternative scartate
 

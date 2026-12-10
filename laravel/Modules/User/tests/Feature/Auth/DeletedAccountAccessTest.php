@@ -40,7 +40,7 @@ test('the users provider remains usable while a legacy users table lacks deleted
     $callback = $provider->getQueryCallback();
     Assert::assertNotNull($callback);
 
-    $legacyModel = new User;
+    $legacyModel = new User();
     $legacyModel->setTable('users_legacy_provider_test');
     $query = $legacyModel->newQuery();
     Assert::assertInstanceOf(Builder::class, $query);
@@ -150,3 +150,18 @@ test('revoking access leaves a user without a remember token untouched', functio
 
     Assert::assertNull($user->fresh()?->remember_token);
 })->group('USER-REVOKE-INV-3');
+
+test('deactivating a user with a remember token revokes access once, without recursion', function (): void {
+    // Regressione: dentro l'evento `updated` la rotazione del token faceva save() annidato, che vedeva ancora `is_active`
+    // cambiato e rilanciava la revoca all'infinito (memoria esaurita nei test badge di Restaurant).
+    $user = UserFactory::new()->createOne(['remember_token' => 'remember-'.Str::random(20), 'is_active' => true]);
+    $oldRememberToken = (string) $user->remember_token;
+
+    $user->forceFill(['is_active' => false])->save();
+
+    $fresh = $user->fresh();
+    Assert::assertNotNull($fresh);
+    Assert::assertFalse((bool) $fresh->is_active);
+    Assert::assertNotSame($oldRememberToken, (string) $fresh->remember_token);
+    Assert::assertSame(60, strlen((string) $fresh->remember_token));
+})->group('USER-REVOKE-INV-2');

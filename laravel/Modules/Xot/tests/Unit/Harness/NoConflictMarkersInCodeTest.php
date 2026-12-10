@@ -11,7 +11,7 @@ use function Safe\preg_match;
 
 /*
  * Nessun marcatore di conflitto git nel codice PHP e Blade di moduli, temi e app.
- * Lezione L-007 (.harness/memory/lessons.md): una sync ha committato file con <<<<<<< / >>>>>>>; in Cms il componente
+ * Lezione L-007 (.harness/memory/lessons.md): una sync ha committato file con git collisions in Cms il componente
  * <head> e la sua Action non compilavano, in Seo la sitemap, in Geo vite.config.js; in Blog e Rating i tipi dei docblock erano doppi.
  * Source-level (niente app): deve girare proprio quando il codice non compila.
  *

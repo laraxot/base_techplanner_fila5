@@ -5,7 +5,7 @@ status: active
 module: UI
 screenshot: assets/login.webp
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-01
 qmd: "manuale utente ui pannello admin dashboard impostazioni selettore tema screenshot reali"
 ---
 
@@ -14,7 +14,7 @@ qmd: "manuale utente ui pannello admin dashboard impostazioni selettore tema scr
 UI è la libreria condivisa di componenti di interfaccia dell'applicazione (`module.json`: «Sistema di componenti UI
 riutilizzabili e design system»). Non è un gestionale: il suo pannello Filament, `/ui/admin`, ha solo la **Dashboard**,
 le **Impostazioni** e un cluster **Test** vuoto. Il modulo non ha rotte web né API (`routes/web.php` e `routes/api.php`
-sono vuoti). Scopo e confini: [scope-and-boundaries.md](../scope-and-boundaries.md).
+sono vuoti).
 
 > **Come sono fatte le immagini.** Sono catture reali del pannello, fatte con `bashscripts/tools/docs/manual-screenshots.mjs`
 > su un'istanza di prova isolata (database usa-e-getta senza dati, utente sintetico), non sull'ambiente di sviluppo.
@@ -132,4 +132,22 @@ nessuna pagina del modulo è assegnata al cluster `Test` (`app/Filament/Clusters
 - Pannello: [AdminPanelProvider](../../app/Providers/Filament/AdminPanelProvider.php), [Dashboard](../../app/Filament/Pages/Dashboard.php), [SettingPage](../../app/Filament/Pages/SettingPage.php), [cluster Test](../../app/Filament/Clusters/Test.php)
 - Configurazione: [UIConfigData](../../app/Datas/UIConfigData.php), [DarkModeSwitcherWidget](../../app/Filament/Widgets/DarkModeSwitcherWidget.php)
 - Widget della dashboard: [StatWithIconWidget](../../app/Filament/Widgets/StatWithIconWidget.php), [TestWidget](../../app/Filament/Widgets/TestWidget.php), [vista stat-with-icon](../../resources/views/filament/widgets/stat-with-icon.blade.php)
-- Altri documenti del modulo: [filosofia](../philosophy.md), [componenti form](../form-components.md), [colonne tabella](../table-columns.md), [widget](../widgets.md), [blocchi e CMS](../blocks-and-cms.md)
+- Altri documenti del modulo: [filosofia](../philosophy.md), [componenti form](../form-components-1.md), [sistema di blocchi](../blocks-system-1.md)
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+Percorsi verificati che il manuale descrive; usarli per aprire il codice
+esatto invece di ricercarlo.
+
+@see laravel/Modules/UI/app/Providers/Filament/AdminPanelProvider.php
+@see laravel/Modules/UI/app/Filament/Pages/Dashboard.php
+@see laravel/Modules/UI/app/Filament/Pages/SettingPage.php
+@see laravel/Modules/UI/app/Filament/Clusters/Test.php
+@see laravel/Modules/UI/app/Filament/Widgets/DarkModeSwitcherWidget.php
+@see laravel/Modules/UI/app/Filament/Widgets/StatWithIconWidget.php
+@see laravel/Modules/UI/app/Filament/Widgets/TestWidget.php
+@see laravel/Modules/UI/app/Datas/UIConfigData.php
+@see laravel/Modules/UI/resources/views/filament/widgets/stat-with-icon.blade.php
+@see laravel/Modules/UI/docs/manuals/screenshots.json
+@see laravel/Modules/Xot/app/Filament/Widgets/XotBaseWidget.php
+@see laravel/Modules/Xot/app/Providers/Filament/XotBasePanelProvider.php

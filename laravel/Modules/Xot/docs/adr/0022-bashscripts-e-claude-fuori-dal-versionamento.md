@@ -83,3 +83,15 @@ git ls-files -c -i --exclude-standard | grep -E '^(bashscripts|\.claude)(/|$)'  
 
 - `Modules/Tenant/tests/Unit/TenantConfigTrackedTest.php` applica lo stesso criterio ai file di configurazione per tenant:
   nessun file tracciato è coperto da una regola ignore.
+
+## Verifica
+
+```bash
+git ls-files -s bashscripts | wc -l                 # 0
+git ls-files .claude | wc -l                        # 0
+git check-ignore -v bashscripts .claude             # entrambi coperti
+git ls-files -c -i --exclude-standard | grep -E '^(bashscripts|\.claude)(/|$)'   # vuoto
+```
+
+- `Modules/Tenant/tests/Unit/TenantConfigTrackedTest.php` applica lo stesso criterio ai file di configurazione per tenant:
+  nessun file tracciato è coperto da una regola ignore.

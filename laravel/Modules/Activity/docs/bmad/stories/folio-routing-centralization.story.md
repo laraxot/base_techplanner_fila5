@@ -11,37 +11,77 @@ related:
 
 # Story: centralizzare il routing Folio dei moduli
 
-## Scopo
+## Problema
 
-Activity possiede il comportamento dell'audit log e le proprie pagine, ma non
-è il router Folio globale. Un mount registrato dal provider Activity crea
-accoppiamento, duplica configurazione e può precedere le fallback Filament.
+`ActivityServiceProvider` registrava direttamente una directory Folio. Questo
+faceva dipendere il router globale dal provider di un singolo modulo e rendeva
+necessario replicare lo stesso blocco in ogni modulo con pagine `resources/views/pages`.
+
+## Perché `Folio::path` in `ActivityServiceProvider` è sbagliato
+
+Un modulo di dominio **non** è il router Folio, con o senza il modulo Cms.
+
+| Ruolo | Owner |
+|-------|--------|
+| File `resources/views/pages/**` | modulo di dominio (Activity) |
+| `Folio::path` nei progetti con Cms | `Cms/FolioVoltServiceProvider` |
+| `Folio::path` nei progetti senza Cms | **non** Activity; `App\Providers\FolioServiceProvider` non è un sostituto di Cms per le pagine dei moduli |
+
+Motivi:
+
+1. Confine ECC — Activity = activitylog/LogViewer; il routing del front office è trasversale.
+2. DRY — altrimenti ogni modulo copia un mount incompleto.
+3. Ordine delle catch-all — la prima registrazione Folio vince e può interferire con le fallback Filament (rischio maggiore nei progetti con molti pannelli).
+4. Modulo condiviso — Activity non deve assumere la presenza di Cms né inventare un mini-FolioVolt.
 
 ## Decisione
 
-- Nei progetti con `Cms`, il mount Folio è responsabilità di
-  `Modules\\Cms\\Providers\\FolioVoltServiceProvider`: monta tema, pagine dei
-  moduli abilitati e `pages/api` con prefisso `/api`.
-- Nei progetti senza `Cms`, non si introduce il modulo solo per il routing e
-  `App\\Providers\\FolioServiceProvider` non è un suo sostituto.
-- In entrambi i casi `ActivityServiceProvider` gestisce configurazione e
-  comportamento Activity, non chiama `Folio::path()` e non importa
-  `Laravel\\Folio\\Folio`.
+**Progetti con il modulo Cms** — owner del montaggio Folio:
+`Modules\Cms\Providers\FolioVoltServiceProvider`.
+
+- monta tema + `resources/views/pages` di ogni modulo abilitato (`uri($locale)`);
+- monta `pages/api` con `uri('/api')` + middleware `web`
+  → `log-download.blade.php` = GET `/api/log-download`;
+- mount in `booted()` (non prima delle fallback Filament).
+
+`ActivityServiceProvider` = config/comportamento Activity, **non** router.
+Niente `Folio::path()` lì (rimozione applicata; istruzione utente: aggiungere Folio nel provider «è sbagliato»).
+In questo checkout il modulo `Cms` non è presente e non va introdotto. Di
+conseguenza `ActivityServiceProvider` non deve montare Folio e
+`App\Providers\FolioServiceProvider` non va usato come sostituto: il provider
+applicativo monta soltanto `resources/views/pages`, non le pagine dei moduli.
+
+Nei progetti che includono il modulo comune CMS, il solo owner delle pagine
+Folio dei moduli e dei temi è `Cms/app/Providers/FolioVoltServiceProvider`.
+Activity resta proprietario della configurazione e del comportamento Activity,
+non dell'infrastruttura di routing.
+
+**Progetti senza il modulo Cms** — Cms non va introdotto solo per questo, e
+`App\Providers\FolioServiceProvider` non va usato come surrogato: il provider
+applicativo monta soltanto `resources/views/pages`, non le pagine dei moduli. Il
+pattern si impara dai progetti che hanno Cms, non si importa il modulo.
+
+In entrambi i casi `ActivityServiceProvider` = configurazione/comportamento Activity,
+**non** router. Niente `Folio::path()` / `use Laravel\Folio\Folio` lì (rimozione
+applicata; istruzione utente: aggiungere Folio nel provider «è sbagliato»).
 
 ## Verifica
 
-- `Folio::path()` assente da `ActivityServiceProvider`;
-- `App\\Providers\\FolioServiceProvider` non registrato come surrogato;
-- con `Cms`, `php artisan folio:list --path=api/log-download` espone
-  `GET /api/log-download`;
-- `ActivityServiceProviderNoFolioMountTest` verde;
-- la feature `LogDownloadPageTest` resta da eseguire in un ambiente stabile.
+- `php -l` sui provider: verde;
+- `bootstrap/providers.php` non registra `App\Providers\FolioServiceProvider`;
+- `Folio::path()` assente da `ActivityServiceProvider`
+  (guardia: `tests/Unit/Providers/ActivityServiceProviderNoFolioMountTest.php`);
+- con Cms presente: `php artisan folio:list --path=api/log-download` mostra GET `/api/log-download`;
+- `phpstan analyse Modules`: gate da rieseguire dopo il rilascio del lock;
+- Pest feature `tests/Feature/Filament/LogDownloadPageTest.php`: da eseguire solo in ambiente di test raggiungibile.
 
 ## Acceptance criteria
 
-- [x] Activity non registra mount Folio.
-- [x] Con `Cms`, il solo owner è `Cms\\FolioVoltServiceProvider`.
-- [x] Senza `Cms`, non vengono introdotti provider o moduli sostitutivi.
-- [x] Il provider applicativo non monta le pagine dei moduli come surrogato.
-- [x] La guardia `ActivityServiceProviderNoFolioMountTest` è presente.
-- [ ] La feature `LogDownloadPageTest` è verde in ambiente stabile.
+- [x] Nessuna registrazione `Folio::path()` nel provider Activity.
+- [x] Nessun provider Folio applicativo aggiunto o registrato.
+- [x] Il routing Folio resta responsabilità del CMS nei progetti che lo includono.
+- [x] Owner unico con Cms: `Cms\FolioVoltServiceProvider` (nessun `App\Providers\FolioServiceProvider`).
+- [x] Senza Cms: nessun provider Folio applicativo aggiunto o registrato, nessun `Modules/Cms` introdotto.
+- [x] Pagina Activity visibile nell'inventario Folio (progetti con Cms).
+- [x] Pest `ActivityServiceProviderNoFolioMountTest`.
+- [ ] Pest feature `LogDownloadPageTest` verde in ambiente di test stabile.

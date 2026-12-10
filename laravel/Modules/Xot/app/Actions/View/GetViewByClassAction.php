@@ -9,6 +9,8 @@ use Illuminate\Support\Str;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Spatie\QueueableAction\QueueableAction;
 
+use function Safe\class_parents;
+
 /**
  * Classe per la conversione di nomi di classi in nomi di viste.
  *
@@ -68,6 +70,38 @@ class GetViewByClassAction
             return $view;
         }
         throw new \Exception('View not found: '.$view);
+    }
+
+    /**
+     * Come {@see execute()}, ma una classe senza vista propria usa quella del genitore piu' vicino che ce l'ha:
+     * `BaseSettingPage` serve le sue 13 figlie, `RowWidget` i suoi widget, una base astratta di famiglia le sue pagine.
+     *
+     * Contano solo le classi `Modules\*` che non sono `XotBase*`: la vista di una base XotBase e' il ripiego
+     * (`GENERIC_VIEW`, `xot::filament.widgets.base`), non una vista da ereditare.
+     *
+     * @return view-string
+     *
+     * @throws \Exception se nessuna classe della gerarchia ha una vista
+     *
+     * @see \Modules\Xot\Filament\Pages\XotBasePage::getView()
+     * @see \Modules\Xot\Filament\Widgets\XotBaseWidget
+     * @see \Modules\Xot\Filament\Traits\ResolvesViewByClass
+     */
+    public function executeInHierarchy(string $class, string $suffix = ''): string
+    {
+        $firstError = null;
+        foreach ([$class, ...array_values(class_parents($class))] as $candidate) {
+            if (! str_starts_with($candidate, 'Modules\\') || str_starts_with(class_basename($candidate), 'XotBase')) {
+                continue;
+            }
+            try {
+                return $this->execute($candidate, $suffix);
+            } catch (\Exception $e) {
+                $firstError ??= $e;
+            }
+        }
+
+        throw $firstError ?? new \Exception('View not found: '.$class);
     }
 
     public function checkPrev(string $value, string $prevValue): string

@@ -104,6 +104,12 @@ Se si verifica l'errore `Interface "Modules\Notify\Contracts\SMS\SmsActionContra
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Naming per le Interfacce](./INTERFACE_NAMING_CONVENTION.md)
 - [Chiarimento sulla Struttura delle Interfacce](./INTERFACE_STRUCTURE_CLARIFICATION.md)
 - [Architettura dei Contratti](./CONTRACTS_ARCHITECTURE.md)
+=======
+- [Convenzioni di Naming per le Interfacce](interface-naming-convention-2.md)
+- [Chiarimento sulla Struttura delle Interfacce](interface-structure-clarification-2.md)
+- [Architettura dei Contratti](contracts-architecture-2.md)
+>>>>>>> laraxot/dev

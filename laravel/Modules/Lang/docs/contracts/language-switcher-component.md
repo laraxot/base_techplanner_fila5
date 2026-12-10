@@ -1,4 +1,5 @@
 ---
+
 title: "Contratto — LanguageSwitcher (markup della vista)"
 type: contract
 action: "Modules\\Lang\\View\\Components\\LanguageSwitcher"

@@ -1,4 +1,5 @@
 ---
+
 title: "Editor dei file di traduzione (pannello Lang)"
 type: reference
 module: Lang

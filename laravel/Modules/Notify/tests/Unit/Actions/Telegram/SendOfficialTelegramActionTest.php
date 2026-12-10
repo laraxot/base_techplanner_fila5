@@ -59,7 +59,11 @@ describe('SendOfficialTelegramAction', function () {
         $content = TestCase::notifyReflectionSource(new \ReflectionClass(SendOfficialTelegramAction::class));
 
         Assert::assertStringContainsString('declare(strict_types=1)', $content);
+<<<<<<< HEAD
         Assert::assertStringContainsString('use Modules\\Notify\\Contracts\\TelegramProviderActionInterface;', $content);
+=======
+        Assert::assertStringContainsString('use Modules\\Notify\\Contracts\\TelegramProviderActionContract;', $content);
+>>>>>>> laraxot/dev
         Assert::assertStringContainsString('use Modules\\Notify\\Datas\\TelegramData;', $content);
         Assert::assertStringContainsString('use Spatie\\QueueableAction\\QueueableAction;', $content);
         Assert::assertStringContainsString('use Modules\\Xot\\Actions\\Cast\\SafeIntCastAction;', $content);

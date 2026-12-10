@@ -3,7 +3,11 @@ title: "llm wiki governance"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "llm wiki governance"
 issues: []
 discussions: []
@@ -24,7 +28,11 @@ This page defines how the Karpathy-style LLM wiki maps onto the Notify repositor
 
 - Raw corpus: `docs/` excluding `docs/wiki/**`
 - Compiled wiki: `docs/wiki/`
+<<<<<<< HEAD
 - Schema: `AGENTS.md`, `CLAUDE.md`, `qwen.md`, `gemini.md`, and project docs governance
+=======
+- Schema: `AGENTS.md`, `CLAUDE.md`, `qwen-2.md`, `gemini-2.md`, and project docs governance
+>>>>>>> laraxot/dev
 
 ## Ingest
 

@@ -5,7 +5,11 @@ discussions: []
 title: "Project Structure — Module Notify"
 type: documentation
 created: 2026-05-11
+<<<<<<< HEAD
 updated: 2026-05-11
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 tags: [structure, architecture, module]
 ---
 
@@ -37,7 +41,11 @@ tags: [structure, architecture, module]
 │   └── troubleshooting/          # Bug fixes, error resolutions
 ├── ON-DEMAND-PATTERN.md          # 🌟 QUESTO FILE — Pattern on-demand
 ├── QMD-SETUP.md                  # Configurazione QMD
+<<<<<<< HEAD
 ├── PERFORMANCE-OPTIMIZATION.md    # Metriche e best practice
+=======
+├── performance-optimization-2.md    # Metriche e best practice
+>>>>>>> laraxot/dev
 ├── ARCHITECTURE.md               # (opzionale) Architettura modulo
 ├── on-demand-pattern.md          # 🌟 QUESTO FILE — Pattern on-demand
 ├── qmd-setup.md                  # Configurazione QMD
@@ -55,13 +63,20 @@ tags: [structure, architecture, module]
 | `wiki/rules/` | Regole + trigger map locale |
 | `wiki/concepts/` | Concetti specifici del modulo |
 | `ON-DEMAND-PATTERN.md` | **Leggi prima** — pattern da seguire |
+<<<<<<< HEAD
 | `on-demand-pattern.md` | **Leggi prima** — pattern da seguire |
+=======
+>>>>>>> laraxot/dev
 
 ## Convenzioni
 
 ### Naming
 
+<<<<<<< HEAD
 - **Filenames**: lowercase-kebab-case.md
+=======
+- **filenames**: lowercase-kebab-case.md
+>>>>>>> laraxot/dev
 - **Directories**: lowercase
 - **Titles**: Title Case
 

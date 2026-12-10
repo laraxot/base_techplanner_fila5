@@ -21,11 +21,16 @@ return [
         'Modules\Geo\Models\ComuneJson',
         'Modules\Geo\Models\GeoJsonModel',
         'Modules\Geo\Models\Traits\SushiToJsons',
+        'Modules\Geo\Services\BaseGeoService',
+        'Modules\Geo\Services\GoogleMapsService',
         'Modules\Geo\View\Components\PointMap',
     ],
     // classi in un namespace Services (regola No Services, DCP-270); NoServicesTest le vede come cartelle
-    // Wave PHPStan: non mass-delete Services — restano in debito finche' i chiamanti migrano alle Action.
-    // HEAD (2026-11-20) dichiarava services => [] ma i file esistono ancora: elenco allineato al filesystem.
+    //
+    // Le otto classi hanno gia' un'Action successore (il docblock dell'Action dice quale metodo sostituisce,
+    // base_quaeris_fila5#247) e nessun chiamante di produzione, ma sono ancora sul disco insieme a
+    // tests/Unit/Services: la lista descrive il disco di oggi. Quando le cartelle verranno cancellate la chiave
+    // diventa [] e le due voci Services di 'security' spariscono.
     'services' => [
         'Modules\Geo\Services\BaseGeoService',
         'Modules\Geo\Services\GeoDataService',

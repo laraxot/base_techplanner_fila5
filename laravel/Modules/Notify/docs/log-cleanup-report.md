@@ -3,7 +3,11 @@ title: "log cleanup report"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "log cleanup report"
 issues: []
 discussions: []
@@ -153,7 +157,11 @@ time curl http://localhost:8000/api/endpoint
 
 - [Logging Best Practices](./logging-best-practices.md)
 - [Performance Optimization Guide](./performance-optimization.md)
+<<<<<<< HEAD
 - [CRITICAL: Logging Performance Impact](../.windsurf/rules/logging-performance.md)
+=======
+- [CRITICAL: Logging Performance Impact](../../User/docs/logging-performance-2.md)
+>>>>>>> laraxot/dev
 
 ## Status
 

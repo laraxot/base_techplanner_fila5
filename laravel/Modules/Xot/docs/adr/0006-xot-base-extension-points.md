@@ -52,3 +52,11 @@ motivata nel documento dell'owner.
 - `Modules/Xot/tests/Arch/ArchitectureTest.php` (da `laravel/`: `vendor/bin/pest --testsuite=Arch`) impone, per le otto famiglie Filament elencate in `XOTBASE_FAMILIES` (righe 29-38: Resource, tre Pages, RelationManager, tre Widget), l'estensione tramite la base `XotBase*`; il debito dichiarato sta in `Modules/*/tests/Arch/debt.php`; le altre famiglie (per esempio `Page`, `Action`, migrazioni) non hanno una regola;
 - la code review controlla la classe base prima del comportamento della classe;
 - Xot architecture (riferimento non presente in questo checkout) documenta la gerarchia verificata.
+
+## Verifica
+
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Arch/ArchitectureTest.php` fallisce se una classe fuori da
+  `ARCH_DEBT` (`Modules/Xot/tests/Arch/debt.php`) estende direttamente una delle otto famiglie Filament elencate in
+  `XOTBASE_FAMILIES` invece della base Xot corrispondente.
+- Le basi non Filament (`XotBaseModel`, `XotBaseMigration`, `XotBaseServiceProvider`) non hanno una regola
+  architetturale: la verifica è la revisione della classe base prima del comportamento della classe.

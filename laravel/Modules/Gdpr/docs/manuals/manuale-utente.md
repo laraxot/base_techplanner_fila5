@@ -4,7 +4,7 @@ type: user-manual
 status: active
 screenshot: assets/gdpr-dashboard.webp
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-01
 qmd: "manuale utente gdpr"
 ---
 
@@ -101,3 +101,16 @@ amministrativa avviene nel pannello Filament `gdpr/admin`.
 - [Rotte web](../../routes/web.php)
 - [Resource Consensi](../../app/Filament/Resources/ConsentResource.php)
 - [Resource Finalità](../../app/Filament/Resources/TreatmentResource.php)
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/Gdpr/app/Actions/Account/DeleteAccountAction.php
+@see laravel/Modules/Gdpr/app/Actions/Consent/RevokeGdprConsentsAction.php
+@see laravel/Modules/Gdpr/app/Http/Middleware/InjectCookieBanner.php
+@see laravel/Modules/Gdpr/app/Filament/Resources/ConsentResource.php
+@see laravel/Modules/Gdpr/app/Filament/Resources/TreatmentResource.php
+@see laravel/Modules/Gdpr/routes/web.php
+@see laravel/Modules/Gdpr/docs/adr/0001-account-deletion-deactivates-and-keeps-proof.md
+@see laravel/Modules/Gdpr/docs/adr/0002-consent-proof-is-append-only.md
+@see laravel/Modules/Gdpr/docs/adr/0003-cookie-banner-wired-by-the-module.md
+@see laravel/Modules/Gdpr/docs/manuals/screenshots.json

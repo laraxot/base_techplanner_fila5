@@ -67,8 +67,12 @@ function forbiddenDocsArchiveDirectories(): array
             }
 
             $path = $fileInfo->getPathname();
-            if (! str_contains($path, DIRECTORY_SEPARATOR.'docs'.DIRECTORY_SEPARATOR)
-                && ! str_ends_with($path, DIRECTORY_SEPARATOR.'docs')) {
+            $isUnderDocs = str_contains($path, DIRECTORY_SEPARATOR.'docs'.DIRECTORY_SEPARATOR)
+                || str_ends_with($path, DIRECTORY_SEPARATOR.'docs');
+            // Anche <modulo>/archive e <tema>/archive: il consolidamento docs (#63) li aveva creati fuori da docs/.
+            $isPackageRoot = in_array(dirname($path, 2), [$laravelRoot.'/Modules', $laravelRoot.'/Themes'], true);
+
+            if (! $isUnderDocs && ! $isPackageRoot) {
                 continue;
             }
 
@@ -81,7 +85,7 @@ function forbiddenDocsArchiveDirectories(): array
     return $found;
 }
 
-test('no archive-named directories under docs in modules themes or root', function (): void {
+test('no archive-named directories under docs or at the root of modules and themes', function (): void {
     expect(forbiddenDocsArchiveDirectories())->toBe([]);
 });
 

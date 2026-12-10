@@ -477,6 +477,12 @@ return [
                 ],
             ],
         ],
+        'x' => [
+            'label' => 'x',
+        ],
+        'c' => [
+            'label' => 'c',
+        ],
     ],
     'actions' => [
         'authenticate' => [
@@ -554,6 +560,7 @@ return [
         ],
         'logout' => [
             'icon' => 'logout',
+            'label' => 'logout',
         ],
         'profile' => [
             'icon' => 'profile',
@@ -597,6 +604,9 @@ return [
         ],
         'view' => [
             'icon' => 'view',
+        ],
+        'x' => [
+            'label' => 'x',
         ],
     ],
     'sections' => [

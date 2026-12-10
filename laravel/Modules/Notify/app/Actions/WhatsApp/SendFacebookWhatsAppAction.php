@@ -8,7 +8,11 @@ use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Support\Facades\Log;
+<<<<<<< HEAD
 use Modules\Notify\Contracts\WhatsAppProviderActionInterface;
+=======
+use Modules\Notify\Contracts\WhatsAppProviderActionContract;
+>>>>>>> laraxot/dev
 use Modules\Notify\Datas\WhatsAppData;
 use Spatie\QueueableAction\QueueableAction;
 
@@ -18,8 +22,15 @@ use function Safe\json_decode;
  * @see docs/contracts/send-facebook-whatsapp-action.md
  *
  * @contract docs/contracts/send-facebook-whatsapp-action.md
+<<<<<<< HEAD
  */
 final class SendFacebookWhatsAppAction implements WhatsAppProviderActionInterface
+=======
+ *
+ * @see Modules/Xot/docs/adr/0046-contracts-suffix-contract-not-interface.md
+ */
+final class SendFacebookWhatsAppAction implements WhatsAppProviderActionContract
+>>>>>>> laraxot/dev
 {
     use QueueableAction;
 

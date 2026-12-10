@@ -6,7 +6,7 @@ discussions: []
 title: handoff PHPStan zero moduli
 type: chat
 tags: [handoff, phpstan, bootstrap, quality-gate]
-updated: 2026-06-15
+updated: 2026-11-23
 related:
   - ../wiki/memories/phpstan-modules-inventory.md
   - ../wiki/reflective.md

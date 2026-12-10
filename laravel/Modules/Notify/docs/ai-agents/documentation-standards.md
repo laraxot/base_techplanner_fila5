@@ -3,6 +3,10 @@ title: "documentation standards"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 updated: 2026-09-26
 qmd: "documentation standards"
 issues: []
@@ -11,7 +15,11 @@ discussions: []
 
 # Documentation standards
 
+<<<<<<< HEAD
 > Source: [IFLOW.md](../../bashscripts/ai/IFLOW.md) | [CLAUDE.md](../../CLAUDE.md)
+=======
+> Source: [IFLOW.md](../../bashscripts/ai/IFLOW.md) | [CLAUDE.md](../../../Geo/docs/root-md-files/claude.md)
+>>>>>>> laraxot/dev
 > Back: [index](index.md)
 
 ## File naming conventions (CRITICAL)

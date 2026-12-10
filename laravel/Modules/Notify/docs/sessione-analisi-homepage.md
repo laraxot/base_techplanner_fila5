@@ -3,11 +3,16 @@ title: "✅ Sessione Completata - Homepage Analysis & Documentation"
 type: concept
 tags: [sessione, analisi, homepage]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "sessione-analisi-homepage ✅ sessione completata - homepage analysis & documentation"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
+<<<<<<< HEAD
   - "./00-index.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -21,6 +26,8 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions.md"
   - "./action-plan-immediate.md"
+=======
+>>>>>>> laraxot/dev
 status: draft
 ---
 
@@ -206,12 +213,25 @@ Themes/Sixteen/resources/views/
 ## 📚 Risorse
 
 ### Documentazione
+<<<<<<< HEAD
 - [Analisi Visiva](screenshots/homepage/ANALISI-VISIVA.md)
 - [Screenshot Analysis](docs/screenshots/homepage/SCREENSHOT_analysis.md)
 - [Fix Plan](docs/screenshots/homepage/fix-plan.md)
 - [Fix Plan](screenshots/homepage/FIX-PLAN.md)
 - [Analisi Visiva](screenshots/homepage/ANALISI-VISIVA.md)
 - [Screenshot Analysis](docs/screenshots/homepage/SCREENSHOT_analysis.md)
+=======
+- [Analisi Visiva](screenshots/homepage/analisi-visiva.md)
+- [Screenshot Analysis](docs/screenshots/homepage/screenshot_analysis.md)
+- [Fix Plan](screenshots/homepage/fix-plan.md)
+- [Analisi Visiva](screenshots/homepage/analisi-visiva.md)
+- [Analisi Visiva](screenshots/homepage/analisi-visiva.md)
+- [Screenshot Analysis](docs/screenshots/homepage/screenshot_analysis.md)
+- [Fix Plan](screenshots/homepage/fix-plan.md)
+- [Analisi Visiva](screenshots/homepage/analisi-visiva.md)
+- [Screenshot Analysis](docs/screenshots/homepage/screenshot_analysis.md)
+- [Fix Plan](screenshots/homepage/fix-plan.md)
+>>>>>>> laraxot/dev
 - [OpenViking Context](.openvikings/homepage_alignment_context.md)
 
 ### Link Esterni

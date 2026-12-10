@@ -143,13 +143,10 @@ test-results/
 cms.code-workspace
 ruvector.db
 .windsurfrules
-# screenshot di comparazione visiva (artefatti locali)
+tests/coverage-*.*
+docs/screenshots/
+tests/graphify-out/
 docs/project/visual-comparison/
 docs/visual-comparison/
-tests/coverage-*.*
-docs/screenshots/
-# --- entries uniti da laraxot/dev (sync merge) ---
-tests/coverage-*.*
-docs/screenshots/
-# Regole portate dal remoto laraxot/dev (sync del 24/11), unite alla base senza perdere nulla
-tests/graphify-out/
+node_modules/
+vendor/

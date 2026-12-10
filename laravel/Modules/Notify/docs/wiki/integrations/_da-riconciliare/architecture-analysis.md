@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 status: draft
 ---
 
@@ -1652,7 +1656,11 @@ Tasks:
 - CLAUDE.md (AI assistant instructions)
 - PROJECT_ROADMAP.md (high-level vision)
 - README.md (basic setup)
+<<<<<<< HEAD
 - This document (ARCHITECTURE_ANALYSIS.md)
+=======
+- This document (architecture-analysis-3.md)
+>>>>>>> laraxot/dev
 
 ⚠️ Needs Improvement:
 - API documentation (OpenAPI spec)
@@ -1669,7 +1677,11 @@ Tasks:
    - Database schema diagrams
    - Workflow state machine diagram
 
+<<<<<<< HEAD
 2. API.md
+=======
+2. api-2.md
+>>>>>>> laraxot/dev
    - REST API endpoints
    - Authentication
    - Request/response examples
@@ -1681,7 +1693,11 @@ Tasks:
    - Configuration guide
    - Troubleshooting
 
+<<<<<<< HEAD
 4. CONTRIBUTING.md
+=======
+4. contributing-2.md
+>>>>>>> laraxot/dev
    - Development setup
    - Coding standards
    - Testing requirements
@@ -1828,9 +1844,14 @@ Monitoring:
 
 Frontend:
 [ ] Theme built (npm run build)
+<<<<<<< HEAD
 [ ] Assets deployed (symlink public_html/themes (npm run copy obsoleto))
 [ ] Asset buildati (`npm run build`) e serviti via symlink in `public_html/themes` (`npm run copy` obsoleto)
 niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+=======
+niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+[ ] Asset buildati (`npm run build`) e serviti via symlink in `public_html/themes` (`npm run copy` obsoleto)
+>>>>>>> laraxot/dev
 [ ] Dark mode tested
 [ ] Responsive design tested
 [ ] Accessibility tested

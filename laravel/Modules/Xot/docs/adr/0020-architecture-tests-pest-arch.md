@@ -101,3 +101,9 @@ progetto ha scelto Pest, gia' installato e nella stessa suite, senza dipendenze 
   visibile nell'autoload;
 - i test di documentazione verificano che questa decisione resti collegata al
   modulo owner.
+
+## Verifica
+
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Arch/ArchitectureTest.php`: fallisce se una classe fuori da
+  `ARCH_DEBT` (`Modules/Xot/tests/Arch/debt.php`) viola una regola; l'ambito sta in `Modules/Xot/tests/Arch/scope.php`.
+- In revisione: una voce nuova in `debt.php` senza motivo nella PR si respinge.

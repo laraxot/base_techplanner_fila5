@@ -3,11 +3,16 @@ title: "FIXCITY ARCHITECTURE DEEP DIVE ANALYSIS"
 type: concept
 tags: [architecture, analysis]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "architecture-analysis ptv architecture deep dive analysis"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
+<<<<<<< HEAD
   - "./00-index.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -24,6 +29,8 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions.md"
   - "./action-plan-immediate.md"
+=======
+>>>>>>> laraxot/dev
 status: draft
 ---
 
@@ -1663,7 +1670,11 @@ Tasks:
    - Database schema diagrams
    - Workflow state machine diagram
 
+<<<<<<< HEAD
 2. API.md
+=======
+2. api-2.md
+>>>>>>> laraxot/dev
    - REST API endpoints
    - Authentication
    - Request/response examples
@@ -1675,7 +1686,11 @@ Tasks:
    - Configuration guide
    - Troubleshooting
 
+<<<<<<< HEAD
 4. CONTRIBUTING.md
+=======
+4. contributing-2.md
+>>>>>>> laraxot/dev
    - Development setup
    - Coding standards
    - Testing requirements
@@ -1822,8 +1837,11 @@ Monitoring:
 
 Frontend:
 [ ] Theme built (npm run build)
+<<<<<<< HEAD
 [ ] Assets deployed (symlink public_html/themes (npm run copy obsoleto))
 [ ] Asset buildati (`npm run build`) e serviti via symlink in `public_html/themes` (`npm run copy` obsoleto)
+=======
+>>>>>>> laraxot/dev
 niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
 [ ] Dark mode tested
 [ ] Responsive design tested

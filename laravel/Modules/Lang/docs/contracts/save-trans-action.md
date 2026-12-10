@@ -4,8 +4,16 @@ type: contract
 action: "Modules\\Lang\\Actions\\SaveTransAction"
 module: Lang
 status: accepted
+tags: [contract, action, translations, lang-files]
+created: 2026-11-24
 updated: 2026-11-26
 qmd: "SaveTransAction salva chiave traduzione file lingua save_missing_translations isLocal persist pannello Lang LANG-SAVETRANS"
+related:
+  - ../adr/0007-missing-translations-written-only-in-local.md
+  - ../adr/0007-missing-translations-written-only-in-local.md
+  - ../../app/Actions/SaveTransAction.php
+  - ../../tests/Feature/SaveTransActionDefaultTest.php
+  - ../../tests/Feature/SaveTransActionRespectsSwitchTest.php
 ---
 
 # SaveTransAction

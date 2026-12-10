@@ -117,100 +117,12 @@ class SecurityMiddleware
     }
 
     /**
-     * Aggiungi header di sicurezza.
+     * Header di sicurezza: stanno in `SecurityHeadersMiddleware`, che li applica anche ai
+     * pannelli e alle API dove questo middleware non puo' stare (module_quaeris_fila5#76).
      */
     private function addSecurityHeaders(Response $response, Request $request): void
     {
-        $secure = $request->secure();
-
-        // Content Security Policy
-        $csp = $this->buildCSP($secure);
-        $response->headers->set('Content-Security-Policy', $csp);
-
-        // Strict Transport Security — solo su connessioni HTTPS: su HTTP il browser
-        // lo ignorerebbe, ma in ambienti proxy/browser aggressivi puo' comunque
-        // influenzare l'upgrade forzato delle richieste.
-        if ($secure) {
-            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
-        }
-
-        // X-Frame-Options
-        $response->headers->set('X-Frame-Options', 'DENY');
-
-        // X-Content-Type-Options
-        $response->headers->set('X-Content-Type-Options', 'nosniff');
-
-        // X-XSS-Protection
-        $response->headers->set('X-XSS-Protection', '1; mode=block');
-
-        // Referrer Policy
-        $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
-
-        // Permissions Policy
-        $permissions = $this->buildPermissionsPolicy();
-        $response->headers->set('Permissions-Policy', $permissions);
-
-        // Cross-Origin Policies
-        $response->headers->set('Cross-Origin-Embedder-Policy', 'require-corp');
-        $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
-        $response->headers->set('Cross-Origin-Resource-Policy', 'same-origin');
-    }
-
-    /**
-     * Costruisci Content Security Policy.
-     */
-    private function buildCSP(bool $secure = false): string
-    {
-        $csp = [
-            "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com",
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
-            "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net",
-            "img-src 'self' data: https: blob:",
-            "media-src 'self' blob:",
-            "connect-src 'self' https: wss:",
-            "frame-src 'none'",
-            "object-src 'none'",
-            "base-uri 'self'",
-            "form-action 'self'",
-            "frame-ancestors 'none'",
-        ];
-
-        // Solo quando la risposta e' servita in HTTPS: altrimenti il browser
-        // aggiornerebbe le sotto-risorse a https:// e il server HTTP locale
-        // risponderebbe con connessione chiusa (ERR_CONNECTION_CLOSED).
-        if ($secure) {
-            $csp[] = 'upgrade-insecure-requests';
-            $csp[] = 'block-all-mixed-content';
-        }
-
-        return implode('; ', $csp);
-    }
-
-    /**
-     * Costruisci Permissions Policy.
-     */
-    private function buildPermissionsPolicy(): string
-    {
-        $permissions = [
-            'camera=()',
-            'microphone=()',
-            'geolocation=(self)',
-            'payment=()',
-            'usb=()',
-            'magnetometer=()',
-            'gyroscope=()',
-            'accelerometer=()',
-            'autoplay=()',
-            'display-capture=()',
-            'fullscreen=(self)',
-            'gamepad=()',
-            'midi=()',
-            'screen-wake-lock=()',
-            'xr-spatial-tracking=()',
-        ];
-
-        return implode(', ', $permissions);
+        SecurityHeadersMiddleware::apply($response, $request);
     }
 
     /**

@@ -3,7 +3,11 @@ title: "quick reference"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "quick reference"
 issues: []
 discussions: []
@@ -77,6 +81,7 @@ What happens:
 ## Frontmatter Schema
 
 ```yaml
+<<<<<<< HEAD
 ---
 qmd: "quick reference"
 issues: []
@@ -92,11 +97,17 @@ related:                               # Optional (array of paths)
   - concepts/related.md
   - entities/entity.md
 ---
+=======
+>>>>>>> laraxot/dev
 ```
 
 ## Naming Conventions
 
+<<<<<<< HEAD
 - **Filenames**: lowercase-kebab-case.md
+=======
+- **filenames**: lowercase-kebab-case.md
+>>>>>>> laraxot/dev
   - ✅ `lmsr-mechanics.md`
   - ❌ `LMSR_Mechanics.md`
 - **Directories**: lowercase
@@ -151,7 +162,11 @@ qmd serve ./docs/wiki
 ### Before Committing
 
 - [ ] Frontmatter schema valid
+<<<<<<< HEAD
 - [ ] Filename lowercase-kebab-case.md
+=======
+- [ ] filename lowercase-kebab-case.md
+>>>>>>> laraxot/dev
 - [ ] Page has 1+ outgoing links
 - [ ] index.md updated (if new page)
 - [ ] log.md updated (if ingestion)
@@ -181,7 +196,13 @@ Templates available:
 ## Related Documentation
 
 - [Complete Integration Guide](wiki/README.md)
+<<<<<<< HEAD
 - [Agent Instructions](wiki/AGENTS.md)
 - [Wiki Overview](wiki/overview.md)
 - [Obsidian Setup](.obsidian/readme.md)
+=======
+- [Agent Instructions](wiki/agents.md)
+- [Wiki Overview](wiki/overview.md)
+- [Obsidian Setup](.obsidian/README.md)
+>>>>>>> laraxot/dev
 - [Module Wiki Guide](Modules/Xot/docs/llm-wiki-integration.md)

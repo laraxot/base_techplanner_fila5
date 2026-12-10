@@ -3,17 +3,30 @@ title: "qwen split index"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "qwen split index"
 issues: []
 discussions: []
 ---
 
+<<<<<<< HEAD
 # qwen.md Split Index
 
 > Documentazione qwen.md spezzata in file più piccoli.
 
 ## 📚 File da qwen.md
+=======
+# qwen-2.md Split Index
+
+> Documentazione qwen-2.md spezzata in file più piccoli.
+
+## 📚 File da qwen-2.md
+>>>>>>> laraxot/dev
 
 | File | Contenuto | Righe |
 |------|-----------|-------|
@@ -25,11 +38,20 @@ discussions: []
 
 ## 🔗 Collegamento
 
+<<<<<<< HEAD
 - [qwen.md originale](../../qwen.md)
+=======
+- [QWEN.md originale](../../qwen.md)
+- [QWEN.md originale](../../qwen.md)
+>>>>>>> laraxot/dev
 - [Index principale](./index.md)
 
 ## Note
 
+<<<<<<< HEAD
 - qwen.md è il file più grande (890 righe)
+=======
+- qwen-2.md è il file più grande (890 righe)
+>>>>>>> laraxot/dev
 - È stato diviso per argomento
 - Contiene molte memorie importanti

@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # Filament 5 Upgrade - COMPLETO ✅
@@ -135,8 +139,13 @@ Review Filament 5 upgrade guide:
 
 ### 4. Update Documentation
 
+<<<<<<< HEAD
 - [x] COMPOSER_UPDATE_REPORT.md
 - [x] COMPOSER_MODULES_ARCHITECTURE.md
+=======
+- [x] composer-update-report-2.md
+- [x] composer-modules-architecture-2.md
+>>>>>>> laraxot/dev
 - [x] FILAMENT_5_UPGRADE_COMPLETE.md (this file)
 
 ---

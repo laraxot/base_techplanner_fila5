@@ -11,18 +11,6 @@ qmd: "ECC audit UI verification security testing laravel security-review clean-c
 
 ## Contratto PTVX
 
-ECC non sostituisce AGENTS.md/BMAD. Ogni finding: story BMAD, lock, fix causa,
-PHPStan + Pest, aggiornamento docs/QMD.
-
-## Checklist
-
-- [ ] `clean-code`: DRY/KISS, Actions su Services, niente wrapper inutili
-- [ ] `security-review`: policy, mass assignment, export, log, privacy, tenant
-- [ ] `laravel-verification`: route, config, migration additive, container
-- [ ] `verification-loop`: PHPStan level max + Pest mirato
-- [ ] `tdd-workflow`: regressione sui finding P0
-- [ ] `documentation-sync`: story + indici + qmd
-- [ ] `context-engineering`: QMD/graphify prima; registrare il perché dopo
 ECC non sostituisce `AGENTS.md`/BMAD: ogni finding diventa story in [epics.md](../bmad/epics.md), con lock,
 fix alla causa, PHPStan + Pest, aggiornamento docs/QMD. Le abilità ECC sono scelte on-demand
 (`ecc-ptvx-workflow`); qui è registrato **l'esito**, non la checklist vuota.

@@ -73,12 +73,14 @@ Consolidare la documentazione rimuovendo duplicati e file obsoleti, mantenendo u
 - ✅ `file-naming-rules.md` → Mantenere
 
 ### 6. PHPStan Documentation
-- ❌ `phpstan_fixes.md` → Eliminare (duplicato)
+- ❌ `phpstan_fixes_2025.md` → Eliminare (duplicato)
 - ❌ `phpstan_fixes_gennaio_2025.md` → Eliminare (duplicato)
 - ❌ `phpstan_corrections_summary.md` → Eliminare (duplicato)
 - ❌ `phpstan_radio_badge_fix.md` → Eliminare (duplicato)
 - ✅ `phpstan-compliance.md` → Mantenere (documento principale)
-- ✅ `phpstan-fixes.md` → Mantenere (se contiene info aggiuntive)
+- ✅ `phpstan-fixes-2025.md` → Mantenere (se contiene info aggiuntive)
+
+- ✅ `phpstan-fixes-.md` → Mantenere (se contiene info aggiuntive)
 - ✅ `phpstan-corrections-summary.md` → Mantenere
 - ✅ `phpstan-corrections.md` → Mantenere
 - ✅ `phpstan-fixes.md` → Mantenere
@@ -106,8 +108,8 @@ Consolidare la documentazione rimuovendo duplicati e file obsoleti, mantenendo u
 - ❌ `base_components.md` → Eliminare
 - ✅ `base-components.md` → Mantenere
 
-- ❌ `best_practices.md` → Eliminare
-- ✅ `best-practices.md` → Mantenere
+- ❌ `best-practices-3.md` → Eliminare
+- ✅ `best-practices-3.md` → Mantenere
 
 - ❌ `blocks_system.md` → Eliminare
 - ✅ `blocks-system.md` → Mantenere
@@ -129,9 +131,11 @@ Consolidare la documentazione rimuovendo duplicati e file obsoleti, mantenendo u
 
 1. `dry-kiss-analysis-[DATE].md` → `archive/dry-kiss-analysis.md`
 2. `phpstan-level-10-cleanup-[DATE].md` → `archive/phpstan-level-10-cleanup.md`
-3. `phpstan-fixes.md` → Consolidare in `phpstan-compliance.md`
+3. `phpstan-fixes-correzioni-gennaio.md` → Consolidare in `phpstan-compliance.md`
 
 ## File con Maiuscole (da Rinominare)
+
+1. `METODI_DUPLICATI_ANALISI.md` → `metodi-duplicati-analisi.md` (già esiste `metodi-duplicati-analisi.md`)
 
 1. `metodi_duplicati_analisi.md` → `metodi-duplicati-analisi.md` (già esiste `metodi-duplicati-analisi.md`)
 

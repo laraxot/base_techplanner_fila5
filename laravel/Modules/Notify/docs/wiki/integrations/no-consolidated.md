@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 status: draft
 ---
 
@@ -41,9 +45,15 @@ Consolidated from **35** individual files.
 - [Guida Completa ai Provider di Notifiche ](#notification-providers)
 - [Notification System](#notification-system)
 - [Notification System Behavior](#notification_behavior)
+<<<<<<< HEAD
 - [<<<<<<< HEAD](#notification_channels_implementation)
 - [Errori Comuni nelle Notifiche](#notification_errors)
 - [<<<<<<< HEAD](#notification_providers_guide)
+=======
+- [Notification Channels Implementation](#notification_channels_implementation)
+- [Errori Comuni nelle Notifiche](#notification_errors)
+- [Notification Providers Guide](#notification_providers_guide)
+>>>>>>> laraxot/dev
 - [Sistema di Notifiche](#notifications-system)
 - [https://medium.com/@peterhrobar/push-notifications-with-laravel-61049ab9aec6](#notifications)
 - [Sistemazione e Miglioramenti File Traduzione send_email.php - Modulo Notify](#notify-send-email-translations-improvements)
@@ -669,7 +679,11 @@ This keeps the HTTP surface in Folio (the correct location) while the business l
 ## Related
 
 - CLAUDE.md rule 1: "NEVER use traditional controllers or routes in web.php/api.php for front office"
+<<<<<<< HEAD
 - `laravel/CLAUDE.md` rule 2: Architecture frontend: NO Controller, NO Routes in web.php
+=======
+- `laravel/Modules/Geo/docs/root-md-files/claude.md` rule 2: Architecture frontend: NO Controller, NO Routes in web.php
+>>>>>>> laraxot/dev
 - Folio routing docs: `Themes/Meetup/docs/folio-pages-json-only-rule.md`
 
 ---
@@ -763,7 +777,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1157,7 +1175,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1474,7 +1496,11 @@ L'utilizzo di Queueable Actions e componenti Blade di Filament garantisce:
 
 ## notification-behavior-1
 
+<<<<<<< HEAD
 *Consolidated from: `notification-behavior.md`*
+=======
+*Consolidated from: `notification-behavior-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Notification System Behavior"
 type: concept
@@ -1489,7 +1515,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1588,7 +1618,11 @@ public function via($notifiable)
 
 ## notification-behavior
 
+<<<<<<< HEAD
 *Consolidated from: `notification-behavior.md`*
+=======
+*Consolidated from: `notification-behavior-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Notification Channels Behavior
@@ -1823,7 +1857,11 @@ After implementation, users can:
 
 ## notification-channels-implementation-1
 
+<<<<<<< HEAD
 *Consolidated from: `notification-channels-implementation.md`*
+=======
+*Consolidated from: `notification-channels-implementation-2.md`*
+>>>>>>> laraxot/dev
 
 
 Questo documento descrive l'architettura e l'implementazione dei canali di notifica nel progetto <nome progetto>, con particolare attenzione al pattern Factory utilizzato.
@@ -1975,17 +2013,28 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 ## Collegamenti a Documentazione Correlata
 - [Modulo di Notifica](./index.md)
 - [Panoramica dell'Architettura](./architecture.md)
+<<<<<<< HEAD
 - [Modelli di Email](./EMAIL_TEMPLATES.md)
 - [Implementazione SMS](./SMS_IMPLEMENTATION.md)
 - [Modelli di Email](../../email_templates.md)
 - [Implementazione SMS](../../sms_implementation.md)
+=======
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+>>>>>>> laraxot/dev
 - [Risoluzione dei Problemi](./TROUBLESHOOTING.md)
 
 ---
 
 ## notification-channels-implementation-2
 
+<<<<<<< HEAD
 *Consolidated from: `notification-channels-implementation.md`*
+=======
+*Consolidated from: `notification-channels-implementation-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Implementazione dei Canali di Notifica"
 type: concept
@@ -2000,7 +2049,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -2163,6 +2216,7 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 ## Collegamenti a Documentazione Correlata
 - [Modulo di Notifica](./index.md)
 - [Panoramica dell'Architettura](./architecture.md)
+<<<<<<< HEAD
 - [Modelli di Email](./email-templates.md)
 - [Modelli di Email](../../email-templates.md)
 - [Implementazione SMS](./sms-implementation.md)
@@ -2171,6 +2225,16 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 - [Panoramica dell'Architettura](./architecture.md)
 - [Modelli di Email](./email-templates.md)
 - [Implementazione SMS](./sms-implementation.md)
+=======
+- [Modelli di Email](../../email-templates-2.md)
+- [Modelli di Email](../../email-templates.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+- [Risoluzione dei Problemi](./troubleshooting.md)
+- [Modulo di Notifica](./index.md)
+- [Panoramica dell'Architettura](./architecture.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+>>>>>>> laraxot/dev
 - [Modelli di Email](../../email-templates.md)
 - [Implementazione SMS](../../sms-implementation.md)
 - [Risoluzione dei Problemi](./troubleshooting.md)
@@ -2178,7 +2242,11 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 
 ## notification-channels-implementation
 
+<<<<<<< HEAD
 *Consolidated from: `notification-channels-implementation.md`*
+=======
+*Consolidated from: `notification-channels-implementation-2.md`*
+>>>>>>> laraxot/dev
 
 
 Questo documento descrive l'architettura e l'implementazione dei canali di notifica nel progetto , con particolare attenzione al pattern Factory utilizzato.
@@ -2332,10 +2400,17 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 ## Collegamenti a Documentazione Correlata
 - [Modulo di Notifica](./index.md)
 - [Panoramica dell'Architettura](./architecture.md)
+<<<<<<< HEAD
 - [Modelli di Email](./email_templates.md)
 - [Implementazione SMS](./sms_implementation.md)
 - [Modelli di Email](../../email_templates.md)
 - [Implementazione SMS](../../sms_implementation.md)
+=======
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+>>>>>>> laraxot/dev
 - [Risoluzione dei Problemi](./troubleshooting.md)
 
 
@@ -2343,7 +2418,11 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 
 ## notification-errors-1
 
+<<<<<<< HEAD
 *Consolidated from: `notification-errors.md`*
+=======
+*Consolidated from: `notification-errors-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Errori Comuni nelle Notifiche"
 type: concept
@@ -2358,7 +2437,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -2537,7 +2620,11 @@ class YourNotification extends Notification
 
 ## notification-errors
 
+<<<<<<< HEAD
 *Consolidated from: `notification-errors.md`*
+=======
+*Consolidated from: `notification-errors-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 1. Errore Destinatario Mancante
@@ -2775,7 +2862,11 @@ Vedi: [Actions Calling Actions Pattern](../../actions-calling-actions-pattern.md
 
 ## notification-providers-guide-1
 
+<<<<<<< HEAD
 *Consolidated from: `notification-providers-guide.md`*
+=======
+*Consolidated from: `notification-providers-guide-2.md`*
+>>>>>>> laraxot/dev
 
 
 Questo documento fornisce una panoramica completa dell'architettura standardizzata per tutti i provider di notifiche supportati nel modulo Notify di <nome progetto>.
@@ -2909,18 +3000,31 @@ Quando si implementa un nuovo provider (es. WhatsApp, Push, ecc.):
 5. **Documentazione**: Mantenere aggiornata la documentazione con nuovi provider
 
 Per implementazioni specifiche, vedere i documenti:
+<<<<<<< HEAD
 - [PROVIDER_ACTIONS_ARCHITECTURE.md](./PROVIDER_ACTIONS_ARCHITECTURE.md)
 - [SMS_ACTIONS_PATTERN.md](./SMS_ACTIONS_PATTERN.md)
 - [WHATSAPP_PROVIDER_ARCHITECTURE.md](./WHATSAPP_PROVIDER_ARCHITECTURE.md)
 - [PROVIDER_ACTIONS_ARCHITECTURE.md](../../provider_actions_architecture.md)
 - [SMS_ACTIONS_PATTERN.md](../../sms_actions_pattern.md)
 - [WHATSAPP_PROVIDER_ARCHITECTURE.md](../../whatsapp_provider_architecture.md)
+=======
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
 ## notification-providers-guide-2
 
+<<<<<<< HEAD
 *Consolidated from: `notification-providers-guide.md`*
+=======
+*Consolidated from: `notification-providers-guide-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Guida Completa ai Provider di Notifiche"
 type: guide
@@ -2935,7 +3039,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -3096,7 +3204,11 @@ Per implementazioni specifiche, vedere i documenti:
 
 ## notification-providers-guide
 
+<<<<<<< HEAD
 *Consolidated from: `notification-providers-guide.md`*
+=======
+*Consolidated from: `notification-providers-guide-2.md`*
+>>>>>>> laraxot/dev
 
 
 Questo documento fornisce una panoramica completa dell'architettura standardizzata per tutti i provider di notifiche supportati nel modulo Notify di .
@@ -3231,12 +3343,21 @@ Quando si implementa un nuovo provider (es. WhatsApp, Push, ecc.):
 5. **Documentazione**: Mantenere aggiornata la documentazione con nuovi provider
 
 Per implementazioni specifiche, vedere i documenti:
+<<<<<<< HEAD
 - [PROVIDER_ACTIONS_ARCHITECTURE.md](./PROVIDER_ACTIONS_ARCHITECTURE.md)
 - [SMS_ACTIONS_PATTERN.md](./SMS_ACTIONS_PATTERN.md)
 - [WHATSAPP_PROVIDER_ARCHITECTURE.md](./WHATSAPP_PROVIDER_ARCHITECTURE.md)
 - [PROVIDER_ACTIONS_ARCHITECTURE.md](../../provider_actions_architecture.md)
 - [SMS_ACTIONS_PATTERN.md](../../sms_actions_pattern.md)
 - [WHATSAPP_PROVIDER_ARCHITECTURE.md](../../whatsapp_provider_architecture.md)
+=======
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
@@ -3377,12 +3498,21 @@ Quando si implementa un nuovo provider (es. WhatsApp, Push, ecc.):
 5. **Documentazione**: Mantenere aggiornata la documentazione con nuovi provider
 
 Per implementazioni specifiche, vedere i documenti:
+<<<<<<< HEAD
 - [PROVIDER_ACTIONS_ARCHITECTURE.md](./provider_actions_architecture.md)
 - [SMS_ACTIONS_PATTERN.md](./sms_actions_pattern.md)
 - [WHATSAPP_PROVIDER_ARCHITECTURE.md](./whatsapp_provider_architecture.md)
 - [PROVIDER_ACTIONS_ARCHITECTURE.md](../../provider_actions_architecture.md)
 - [SMS_ACTIONS_PATTERN.md](../../sms_actions_pattern.md)
 - [WHATSAPP_PROVIDER_ARCHITECTURE.md](../../whatsapp_provider_architecture.md)
+=======
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
@@ -3395,7 +3525,11 @@ Per implementazioni specifiche, vedere i documenti:
 
 ## notification_behavior
 
+<<<<<<< HEAD
 *Consolidated from: `notification_behavior.md`*
+=======
+*Consolidated from: `notification-behavior-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Notification Channels Behavior
@@ -3484,7 +3618,11 @@ public function via($notifiable)
 
 ## notification_channels_implementation
 
+<<<<<<< HEAD
 *Consolidated from: `notification_channels_implementation.md`*
+=======
+*Consolidated from: `notification-channels-implementation-2.md`*
+>>>>>>> laraxot/dev
 
 # Implementazione dei Canali di Notifica
 
@@ -3643,10 +3781,17 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 ## Collegamenti a Documentazione Correlata
 - [Modulo di Notifica](./index.md)
 - [Panoramica dell'Architettura](./architecture.md)
+<<<<<<< HEAD
 - [Modelli di Email](./EMAIL_TEMPLATES.md)
 - [Implementazione SMS](./SMS_IMPLEMENTATION.md)
 - [Modelli di Email](../../email_templates.md)
 - [Implementazione SMS](../../sms_implementation.md)
+=======
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+- [Modelli di Email](../../email-templates-2.md)
+- [Implementazione SMS](../../sms-implementation-2.md)
+>>>>>>> laraxot/dev
 - [Risoluzione dei Problemi](./TROUBLESHOOTING.md)
 
 
@@ -3654,7 +3799,11 @@ L'implementazione dei canali di notifica  segue un'architettura coerente e ben s
 
 ## notification_errors
 
+<<<<<<< HEAD
 *Consolidated from: `notification_errors.md`*
+=======
+*Consolidated from: `notification-errors-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## 1. Errore Destinatario Mancante
@@ -3823,7 +3972,11 @@ class YourNotification extends Notification
 
 ## notification_providers_guide
 
+<<<<<<< HEAD
 *Consolidated from: `notification_providers_guide.md`*
+=======
+*Consolidated from: `notification-providers-guide-2.md`*
+>>>>>>> laraxot/dev
 
 # Guida Completa ai Provider di Notifiche
 
@@ -3966,12 +4119,21 @@ Quando si implementa un nuovo provider (es. WhatsApp, Push, ecc.):
 5. **Documentazione**: Mantenere aggiornata la documentazione con nuovi provider
 
 Per implementazioni specifiche, vedere i documenti:
+<<<<<<< HEAD
 - [PROVIDER_ACTIONS_ARCHITECTURE.md](./PROVIDER_ACTIONS_ARCHITECTURE.md)
 - [SMS_ACTIONS_PATTERN.md](./SMS_ACTIONS_PATTERN.md)
 - [WHATSAPP_PROVIDER_ARCHITECTURE.md](./WHATSAPP_PROVIDER_ARCHITECTURE.md)
 - [PROVIDER_ACTIONS_ARCHITECTURE.md](../../provider_actions_architecture.md)
 - [SMS_ACTIONS_PATTERN.md](../../sms_actions_pattern.md)
 - [WHATSAPP_PROVIDER_ARCHITECTURE.md](../../whatsapp_provider_architecture.md)
+=======
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+- [provider-actions-architecture-2.md](../../provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](../../sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](../../whatsapp-provider-architecture-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
@@ -4113,7 +4275,11 @@ return [
 - Errori e retry
 
 ## Collegamenti
+<<<<<<< HEAD
 - [Documentazione API](./api.md)
+=======
+- [Documentazione API](../../../../User/docs/api-2.md)
+>>>>>>> laraxot/dev
 - [Template Email](./templates.md)
 - [Template Email](../../templates.md)
 - [Guida Contribuzione](./CONTRIBUTING.md)
@@ -4395,7 +4561,11 @@ La sistemazione del file `send_email.php` ha risolto problemi critici e implemen
 
 ## notify-translation-guide-1
 
+<<<<<<< HEAD
 *Consolidated from: `notify-translation-guide.md`*
+=======
+*Consolidated from: `notify-translation-guide-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
@@ -4538,7 +4708,11 @@ return [
 
 ## Eccezione alle Convenzioni Generali
 
+<<<<<<< HEAD
 È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+=======
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules-2.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+>>>>>>> laraxot/dev
 
 ### Motivazione dell'Eccezione
 
@@ -4567,6 +4741,7 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Traduzione nel Modulo Notify](./TRANSLATION_CONVENTIONS.md)
 - [Chiarimento sulle Convenzioni di Traduzione](./TRANSLATION_CONVENTIONS_CLARIFICATION.md)
 - [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
@@ -4577,12 +4752,28 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 - [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_rules.md)
 - [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_best_practices.md)
 - [Standard per le Traduzioni ](../../translation_standards.md)
+=======
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../../../Lang/docs/translation-standards-2.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-rules-2.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../translation-standards-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
 ## notify-translation-guide-2
 
+<<<<<<< HEAD
 *Consolidated from: `notify-translation-guide.md`*
+=======
+*Consolidated from: `notify-translation-guide-2.md`*
+>>>>>>> laraxot/dev
 
 title: "Guida alle Traduzioni nel Modulo Notify"
 type: guide
@@ -4597,7 +4788,11 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
+<<<<<<< HEAD
   - "./acronym-naming-conventions.md"
+=======
+  - "../../acronym-naming-conventions-2.md"
+>>>>>>> laraxot/dev
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -4750,7 +4945,11 @@ return [
 
 ## Eccezione alle Convenzioni Generali
 
+<<<<<<< HEAD
 È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di App. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+=======
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di App. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules-2.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+>>>>>>> laraxot/dev
 
 ### Motivazione dell'Eccezione
 
@@ -4779,6 +4978,7 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Traduzione nel Modulo Notify](./translation-conventions.md)
 - [Chiarimento sulle Convenzioni di Traduzione](./translation-conventions-clarification.md)
 - [Regole Generali per le Chiavi di Traduzione](../../lang/docs/translation-keys-rules.md)
@@ -4791,12 +4991,30 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 - [Standard per le Traduzioni ](./translation-standards.md)
 - [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_rules.md)
 - [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_best_practices.md)
+=======
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../lang/docs/translation-keys-rules.md)
+- [Best Practices per le Chiavi di Traduzione](../../lang/docs/translation-keys-best-practices.md)
+- [Standard per le Traduzioni ](./translation-standards.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../../../Lang/docs/translation-standards-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-rules-2.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+>>>>>>> laraxot/dev
 - [Standard per le Traduzioni ](../../translation-standards.md)
 ---
 
 ## notify-translation-guide
 
+<<<<<<< HEAD
 *Consolidated from: `notify-translation-guide.md`*
+=======
+*Consolidated from: `notify-translation-guide-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
@@ -4940,8 +5158,13 @@ return [
 
 ## Eccezione alle Convenzioni Generali
 
+<<<<<<< HEAD
 È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di . Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
 È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+=======
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di . Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules-2.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules-2.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+>>>>>>> laraxot/dev
 
 ### Motivazione dell'Eccezione
 
@@ -4970,6 +5193,7 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Traduzione nel Modulo Notify](./TRANSLATION_CONVENTIONS.md)
 - [Chiarimento sulle Convenzioni di Traduzione](./TRANSLATION_CONVENTIONS_CLARIFICATION.md)
 - [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
@@ -4980,6 +5204,18 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 - [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_rules.md)
 - [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_best_practices.md)
 - [Standard per le Traduzioni ](../../translation_standards.md)
+=======
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../../../Lang/docs/translation-standards-2.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-rules-2.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../translation-standards-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
@@ -5129,8 +5365,13 @@ return [
 
 ## Eccezione alle Convenzioni Generali
 
+<<<<<<< HEAD
 È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di . Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
 È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+=======
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di . Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules-2.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules-2.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+>>>>>>> laraxot/dev
 
 ### Motivazione dell'Eccezione
 
@@ -5159,6 +5400,7 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Traduzione nel Modulo Notify](./translation_conventions.md)
 - [Chiarimento sulle Convenzioni di Traduzione](./translation_conventions_clarification.md)
 - [Regole Generali per le Chiavi di Traduzione](../../lang/docs/translation_keys_rules.md)
@@ -5169,12 +5411,28 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 - [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_rules.md)
 - [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices.md)
 - [Standard per le Traduzioni ](../../translation_standards.md)
+=======
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../lang/docs/translation-keys-rules-2.md)
+- [Best Practices per le Chiavi di Traduzione](../../lang/docs/translation-keys-best-practices.md)
+- [Standard per le Traduzioni ](./translation_standards.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-rules-2.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices.md)
+- [Standard per le Traduzioni ](../../translation-standards-2.md)
+>>>>>>> laraxot/dev
 
 ---
 
 ## notify_translation_guide
 
+<<<<<<< HEAD
 *Consolidated from: `notify_translation_guide.md`*
+=======
+*Consolidated from: `notify-translation-guide-2.md`*
+>>>>>>> laraxot/dev
 
 
 ## Introduzione
@@ -5318,8 +5576,13 @@ return [
 
 ## Eccezione alle Convenzioni Generali
 
+<<<<<<< HEAD
 È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
 È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di SaluteOra. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/TRANSLATION_KEYS_RULES.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+=======
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di <nome progetto>. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules-2.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+È importante notare che questa struttura rappresenta un'eccezione documentata alle convenzioni generali di SaluteOra. Mentre le convenzioni generali (descritte in `Modules/Lang/docs/translation-keys-rules-2.md`) prevedono una struttura gerarchica espansa senza chiavi come `.navigation`, il modulo Notify utilizza intenzionalmente questa struttura specifica.
+>>>>>>> laraxot/dev
 
 ### Motivazione dell'Eccezione
 
@@ -5348,6 +5611,7 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 
 ## Collegamenti Correlati
 
+<<<<<<< HEAD
 - [Convenzioni di Traduzione nel Modulo Notify](./TRANSLATION_CONVENTIONS.md)
 - [Chiarimento sulle Convenzioni di Traduzione](./TRANSLATION_CONVENTIONS_CLARIFICATION.md)
 - [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
@@ -5358,6 +5622,18 @@ Questo comando verificherà che tutte le chiavi di traduzione necessarie siano p
 - [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_rules.md)
 - [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation_keys_best_practices.md)
 - [Standard per le Traduzioni ](../../translation_standards.md)
+=======
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../Lang/docs/TRANSLATION_KEYS_RULES.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../../../Lang/docs/translation-standards-2.md)
+- [Convenzioni di Traduzione nel Modulo Notify](../../translation-conventions-2.md)
+- [Chiarimento sulle Convenzioni di Traduzione](../../translation-conventions-clarification-2.md)
+- [Regole Generali per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-rules-2.md)
+- [Best Practices per le Chiavi di Traduzione](../../../../Lang/docs/translation-keys-best-practices-2.md)
+- [Standard per le Traduzioni ](../../translation-standards-2.md)
+>>>>>>> laraxot/dev
 
 ---
 

@@ -6,7 +6,10 @@ namespace Modules\Activity\Tests\Unit\Models;
 
 use Modules\Activity\Models\Snapshot;
 use Modules\Activity\Tests\TestCase;
+use Modules\Xot\Models\Traits\HasXotFactory;
+use PHPUnit\Framework\Assert;
 use ReflectionClass;
+use Spatie\EventSourcing\Snapshots\EloquentSnapshot as SpatieSnapshot;
 
 uses(TestCase::class);
 
@@ -39,5 +42,13 @@ describe('Snapshot Business Logic', function (): void {
             ->toContain('@property string $aggregate_uuid')
             ->toContain('@property int $aggregate_version')
             ->toContain('$state');
+    });
+
+    test('snapshot extends the spatie eloquent snapshot', function (): void {
+        Assert::assertInstanceOf(SpatieSnapshot::class, new Snapshot);
+    });
+
+    test('snapshot uses the xot factory trait', function (): void {
+        Assert::assertContains(HasXotFactory::class, class_uses_recursive(Snapshot::class));
     });
 });

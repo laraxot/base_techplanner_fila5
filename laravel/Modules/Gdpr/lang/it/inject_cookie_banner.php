@@ -16,6 +16,9 @@ return [
             'icon' => 'authenticate',
             'label' => 'Accedi',
         ],
+        'download' => [
+            'label' => 'download',
+        ],
     ],
     'fields' => [
         'email' => [

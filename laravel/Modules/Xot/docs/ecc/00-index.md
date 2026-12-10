@@ -22,17 +22,14 @@ Su worktree condiviso: prima di PHPStan rispettare saturazione HARD
 
 | Controllo | Stato | Evidenza |
 |---|---|---|
-| Inventario statico | verificato | ../bmad/audits/xot-audit.md |
-| PHPStan | 0 su tree Modules (2026-11-16) | comando in audit |
-| Pest | pending | ambiente testing |
-| Security review | pending | story figlie P0/P1 |
-| Docs pack | aggiornato | questo indice + audit ECC |
 | Inventario statico | verificato (2026-11-16) | [audit](../bmad/audits/xot-audit.md) |
 | PHPStan `Modules/Xot` | ultimo stato storico: 0 errori; gate globale corrente bloccato da parse error in `Modules/User` | `phpstan analyse Modules/Xot` storico; gate globale 2026-11-24 documentato in [xot-ecc-audit.md](./xot-ecc-audit.md) |
 | Pest | skip documentato | DB di test configurato irraggiungibile + `TestDatabaseGuard` |
 | Security review | parziale | P2-X3 `HandleArtisanActRequestAction`; `--force` solo su SQLite di test e symlink opt-in |
 | Docs pack | aggiornato | audit, epics, decision-log, brainstorming, story |
 | Action naming `Resolve*` → `Get*` | verificato (2026-11-25) | ADR [0016](../adr/0016-action-names-get-not-resolve.md); Pest `NoResolveActionNamingTest`; `app/Actions` Modules senza `Resolve*Action.php` |
+| Design for reuse (owner Actions) | verificato (2026-11-25) |
+| getXlsFields contratto misto | verificato (2026-11-25) | ADR [0044](../adr/0044-getxlsfields-mixed-contract.md); story [0178](../bmad/stories/0178-getxlsfields-mixed-contract.story.md) | ADR [0043](../adr/0043-design-for-reuse-owner-actions.md); root [0007](../../../../../docs/adr/0007-design-for-reuse-owner-actions.md); GetEffective compose Merge (ADR [0042](../adr/0042-export-filter-state-merge-parity.md)); story [0177](../bmad/stories/0177-design-for-reuse-standing-order.story.md) |
 | No docs archive folders | verificato (2026-11-25) | ADR [0041](../adr/0041-no-docs-archive-folders.md); root [0006](../../../../../docs/adr/0006-no-docs-archive-folders.md); Pest `NoDocsArchiveFoldersTest`; gitignore fleet |
 
 Dettaglio: [xot-ecc-audit.md](./xot-ecc-audit.md)

@@ -3,7 +3,7 @@ title: "design comuni homepage"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "design comuni homepage"
 issues: []
 discussions: []
@@ -53,7 +53,6 @@ La homepage di test ` /it/tests/homepage ` e' orchestrata da due livelli distint
 
 ## Related docs
 
-- [00-index.md](../archive/docs-legacy/docs/00-index.md) - Indice del modulo Cms
+- [00-index.md](./00-index.md) - Indice del modulo Cms
 - [architecture/homepage-structure.md](./architecture/homepage-structure.md) - Architettura runtime aggiornata
-- [PAGE_COMPONENT_ARCHITECTURE.md](../archive/docs-legacy/docs/PAGE_COMPONENT_ARCHITECTURE.md) - Architettura generale dei componenti pagina
-- [page_component_architecture.md](../archive/docs-legacy/docs/page_component_architecture.md) - Architettura generale dei componenti pagina
+- [page_component_architecture.md](./page_component_architecture.md) - Architettura generale dei componenti pagina

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\File;
 use Modules\Activity\Actions\Log\BuildLogViewerStateAction;
+use Modules\Activity\Datas\LogFileData;
 use Modules\Activity\Enums\LogLevelEnum;
 use Modules\Activity\Tests\TestCase;
 
@@ -35,7 +36,7 @@ afterEach(function (): void {
 it('lists the files and builds the tree even when no file is chosen', function (): void {
     $state = (new BuildLogViewerStateAction)->execute('');
 
-    expect(array_map(fn ($file) => $file->path, $state->files))->toContain('laravel.log')->toContain('reports/252/daily.log');
+    expect(array_map(fn (LogFileData $file) => $file->path, $state->files))->toContain('laravel.log')->toContain('reports/252/daily.log');
     expect($state->tree->count)->toBe(2);
     expect($state->tail)->toBeNull();
     expect($state->entries)->toBe([]);

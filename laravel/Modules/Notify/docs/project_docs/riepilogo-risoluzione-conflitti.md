@@ -5,16 +5,27 @@ title: "riepilogo-risoluzione-conflitti-2025-09-30"
 type: concept
 tags: [deprecated]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "riepilogo-risoluzione-conflitti-2025-09-30 deprecated"
 status: deprecated
 related:
   - "./excellence-achievement.md"
   - "./agid-implementation-guide.md"
+<<<<<<< HEAD
   - "./architecture.md"
   - "./complete-refactoring-analysis.md"
   - "./documentation-status.md"
   - "./final-implementation-report.md"
+=======
+  - "./ARCHITECTURE.md"
+  - "./complete-refactoring-analysis.md"
+  - "./documentation-status.md"
+  - "./final-implementation-report-.md"
+>>>>>>> laraxot/dev
   - "./final-implementation-report-1.md"
   - "./final-implementation-report.md"
 ---

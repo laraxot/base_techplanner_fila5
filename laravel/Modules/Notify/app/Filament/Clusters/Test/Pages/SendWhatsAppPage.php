@@ -35,8 +35,11 @@ class SendWhatsAppPage extends XotBasePage
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
+<<<<<<< HEAD
     protected string $view = 'notify::filament.pages.send-whatsapp';
 
+=======
+>>>>>>> laraxot/dev
     protected static ?string $cluster = Test::class;
 
     /**
@@ -54,6 +57,10 @@ class SendWhatsAppPage extends XotBasePage
         $this->fillForms();
     }
 
+<<<<<<< HEAD
+=======
+    /** @return array<int|string, string|Schema> */
+>>>>>>> laraxot/dev
     protected function getForms(): array
     {
         return [

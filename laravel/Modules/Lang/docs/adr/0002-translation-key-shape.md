@@ -103,6 +103,14 @@ la view resta compatibile con il tema attivo.
   stringa e che esista nei locali richiesti.
 - Regola di revisione: cercare le chiavi con `::` e confrontarle con la forma
   prima del commit.
+- Regola di revisione: ogni chiave nuova ha quattro segmenti dopo `::`, la
+  foglia è una stringa in ogni catalogo e i placeholder coincidono tra le
+  lingue.
+- Regola di revisione: quando una chiave viene corretta, il codice chiamante e
+  i cataloghi delle lingue supportate si aggiornano nello stesso cambiamento,
+  mantenendo i placeholder. (Recuperata dal lato locale del merge del
+  2026-11-30: stava solo nello stub `0005-lang-owns-localization-data.md` e
+  nell'indice, che ora rimandano a questo ADR e a `0005`.)
 - Nessuna conferma automatica della forma oggi. Lo script
   `bashscripts/tools/i18n/check-key-shape.py`, citato dalla versione precedente
   di questo ADR, non esiste (verificato 2026-11-26: la cartella contiene solo

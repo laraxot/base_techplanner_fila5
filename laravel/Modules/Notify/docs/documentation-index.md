@@ -45,7 +45,10 @@ status: draft
 - [README Principale](./README.md) - Panoramica progetto completa
 - [Analisi Super Mucca](./super-mucca-docs-analysis.md) - Report qualità documentazione
 - [Architecture](./architecture-analysis.md) - Analisi architetturale
+<<<<<<< HEAD
 - [Roadmap](./master-roadmap-2025.md) - Piano sviluppo 2025
+=======
+>>>>>>> laraxot/dev
 - [Roadmap](./master-roadmap-historic.md) - Piano sviluppo 2025
 
 ### Guide Rapide
@@ -59,14 +62,21 @@ status: draft
 
 ### Documentazione Architetturale
 - [Design Patterns](./architecture.md) - Pattern architetturali
+<<<<<<< HEAD
 - [Database Schema](./database/schema.md) - Schema database
+=======
+>>>>>>> laraxot/dev
 - [Database Schema](wiki/schema.md) - Schema database
 - [Database Schema](./wiki/schema.md) - Schema database
 - [API Documentation](./api/README.md) - Documentazione API
 - [Security](./security/README.md) - Sicurezza e conformità
 
 ### Best Practices
+<<<<<<< HEAD
 - [Coding Standards](./standards/coding-standards.md) - Standard codifica
+=======
+- [Coding Standards](../../Geo/docs/development/coding-standards-2.md) - Standard codifica
+>>>>>>> laraxot/dev
 - [PHPStan Guidelines](./phpstan/README.md) - Analisi statica
 - [Testing Standards](./testing/README.md) - Standard testing
 - [Translation Guidelines](./translations/README.md) - Gestione traduzioni
@@ -242,7 +252,10 @@ status: draft
 
 ### Coding Guidelines
 - [PHP Standards](./standards/php.md) - Standard PHP (PSR-12)
+<<<<<<< HEAD
 - [Laravel Best Practices](./standards/laravel.md) - Best practices Laravel
+=======
+>>>>>>> laraxot/dev
 - [Laravel Best Practices](html2pdf/laravel.md) - Best practices Laravel
 - [Environment Setup](./ai-agents/setup.md) - Configurazione ambiente
 - [Docker Setup](./development/docker.md) - Configurazione Docker
@@ -256,7 +269,10 @@ status: draft
 
 ### Quality Assurance
 - [PHPStan Configuration](./phpstan/README.md) - Analisi statica
+<<<<<<< HEAD
 - [Testing Strategy](./testing/strategy.md) - Strategia testing
+=======
+>>>>>>> laraxot/dev
 - [Testing Strategy](strategy.md) - Strategia testing
 - [Testing Strategy](./strategy.md) - Strategia testing
 - [CI/CD Pipeline](./ci-cd/README.md) - Continuous integration
@@ -299,7 +315,10 @@ status: draft
 - [Error Tracking](./monitoring/errors.md) - Tracking errori
 
 ### Analytics
+<<<<<<< HEAD
 - [Usage Analytics](./analytics/usage.md) - Analisi utilizzo
+=======
+>>>>>>> laraxot/dev
 - [Usage Analytics](html2pdf/usage.md) - Analisi utilizzo
 - [Usage Analytics](./html2pdf/usage.md) - Analisi utilizzo
 - [Business Metrics](./analytics/business.md) - Metriche business
@@ -309,7 +328,10 @@ status: draft
 ## 🔒 Security
 
 ### Security Documentation
+<<<<<<< HEAD
 - [Security Guidelines](./security/guidelines.md) - Linee guida sicurezza
+=======
+>>>>>>> laraxot/dev
 - [Security Guidelines](ai-agents/agents-guide/01-project-overview/guidelines.md) - Linee guida sicurezza
 - [Security Guidelines](./ai-agents/agents-guide/01-project-overview/guidelines.md) - Linee guida sicurezza
 - [GDPR Compliance](./security/gdpr.md) - Conformità GDPR

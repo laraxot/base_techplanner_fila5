@@ -3,7 +3,11 @@ title: "documentation improvement summary 2026 03 13"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "documentation improvement summary 2026 03 13"
 issues: []
 discussions: []
@@ -35,7 +39,11 @@ Successfully implemented a comprehensive documentation governance framework and 
 ✅ **Documentation governance framework** created  
 ✅ **Master documentation index** established  
 ✅ **Rules and standards** updated (AGENTS.md, .windsurfrules)  
+<<<<<<< HEAD
 ✅ **Rules and standards** updated (AGENTS.md, .windsurfrules)  
+=======
+✅ **Rules and standards** updated (agents.md, .windsurfrules)  
+>>>>>>> laraxot/dev
 ✅ **Documentation management skill** created  
 ✅ **4 global memories** saved  
 ✅ **3 GitHub issues** created for tracking  
@@ -59,19 +67,31 @@ Successfully implemented a comprehensive documentation governance framework and 
 
 ### Core Documentation
 
+<<<<<<< HEAD
 1. **[DOCUMENTATION_GOVERNANCE.md](docs/DOCUMENTATION_GOVERNANCE.md)**
+=======
+1. **[DOCUMENTATION_GOVERNANCE.md](docs/documentation_governance.md)**
+>>>>>>> laraxot/dev
    - Comprehensive governance framework
    - Standards for all documentation
    - Quality metrics and KPIs
    - Maintenance workflows
 
+<<<<<<< HEAD
 2. **[MASTER_DOCUMENTATION_INDEX.md](docs/MASTER_DOCUMENTATION_INDEX.md)**
+=======
+2. **[MASTER_DOCUMENTATION_INDEX.md](docs/master_documentation_index.md)**
+>>>>>>> laraxot/dev
    - Central navigation hub
    - Links to all module docs
    - Links to all theme docs
    - Categorized by topic
 
+<<<<<<< HEAD
 3. **[DOCUMENTATION_ANALYSIS_AND_IMPROVEMENT_PLAN.md](docs/DOCUMENTATION_ANALYSIS_AND_IMPROVEMENT_PLAN.md)**
+=======
+3. **[DOCUMENTATION_ANALYSIS_AND_IMPROVEMENT_PLAN.md](docs/documentation_analysis_and_improvement_plan.md)**
+>>>>>>> laraxot/dev
    - Detailed analysis of current state
    - Identified issues across 3,646 files
    - Implementation plan with timelines
@@ -79,7 +99,11 @@ Successfully implemented a comprehensive documentation governance framework and 
 
 ### Skills
 
+<<<<<<< HEAD
 4. **[laravel/.github/skills/documentation-management/SKILL.md](laravel/.github/skills/documentation-management/SKILL.md)**
+=======
+4. **[laravel/.github/skills/documentation-management/SKILL.md](laravel/.github/skills/documentation-management/skill.md)**
+>>>>>>> laraxot/dev
    - Documentation management skill
    - When to apply
    - Quality checks
@@ -88,9 +112,17 @@ Successfully implemented a comprehensive documentation governance framework and 
 ### Rules Updates
 
 5. **[AGENTS.md](agents.md)** - Updated
+<<<<<<< HEAD
 5. **[AGENTS.md](agents.md)** - Updated
 5. **[AGENTS.md](AGENTS.md)** - Updated
 5. **[agents.md](AGENTS.md)** - Updated
+=======
+5. **[agents.md](agents.md)** - Updated
+5. **[AGENTS.md](agents.md)** - Updated
+5. **[agents.md](agents.md)** - Updated
+5. **[AGENTS.md](agents.md)** - Updated
+5. **[AGENTS.md](agents.md)** - Updated
+>>>>>>> laraxot/dev
    - Added documentation governance section
    - No temporal strings rule
    - File naming conventions
@@ -312,6 +344,7 @@ grep -r "Last Updated" laravel/Modules/*/docs/ --include="*.md" | wc -l
 ## 📚 Resources
 
 ### Documentation
+<<<<<<< HEAD
 - [Governance Framework](docs/DOCUMENTATION_GOVERNANCE.md)
 - [Master Index](docs/MASTER_DOCUMENTATION_INDEX.md)
 - [Improvement Plan](docs/DOCUMENTATION_ANALYSIS_AND_IMPROVEMENT_PLAN.md)
@@ -325,6 +358,23 @@ grep -r "Last Updated" laravel/Modules/*/docs/ --include="*.md" | wc -l
 
 ### Skills
 - [Documentation Management](laravel/.github/skills/documentation-management/SKILL.md)
+=======
+- [Governance Framework](docs/documentation_governance.md)
+- [Master Index](docs/master_documentation_index.md)
+- [Improvement Plan](docs/documentation_analysis_and_improvement_plan.md)
+
+### Rules
+- [AGENTS.md](agents.md) - Full standards
+- [agents.md](agents.md) - Full standards
+- [AGENTS.md](agents.md) - Full standards
+- [agents.md](agents.md) - Full standards
+- [AGENTS.md](agents.md) - Full standards
+- [AGENTS.md](agents.md) - Full standards
+- [.windsurfrules](.windsurfrules) - IDE rules
+
+### Skills
+- [Documentation Management](laravel/.github/skills/documentation-management/skill.md)
+>>>>>>> laraxot/dev
 
 ### GitHub
 - Issue #6: Governance Framework

@@ -11,6 +11,8 @@ namespace Modules\Job\Providers;
 
 use Filament\Actions\Exports\Models\Export;
 use Filament\Actions\Imports\Models\Import;
+use Illuminate\Console\Scheduling\Schedule;
+use Modules\Job\Actions\Scheduler\RecordSchedulerHeartbeatAction;
 use Modules\Xot\Providers\XotBaseServiceProvider;
 use Override;
 
@@ -42,6 +44,13 @@ class JobServiceProvider extends XotBaseServiceProvider
         // });
         Import::polymorphicUserRelationship();
         Export::polymorphicUserRelationship();
+
+        // Battito dello scheduler ogni minuto: la pagina Pianificazione (e chi ci rimanda) sa se schedule:run gira davvero.
+        $this->callAfterResolving(Schedule::class, static function (Schedule $schedule): void {
+            $schedule->call(static fn () => app(RecordSchedulerHeartbeatAction::class)->execute())
+                ->everyMinute()
+                ->name('job:scheduler-heartbeat');
+        });
     }
 
     /**

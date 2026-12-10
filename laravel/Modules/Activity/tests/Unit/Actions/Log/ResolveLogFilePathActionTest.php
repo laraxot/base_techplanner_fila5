@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 use Illuminate\Support\Facades\File;
-use Modules\Activity\Actions\Log\GetLogDirectoryAction;
+use Modules\Activity\Actions\Log\ResolveLogDirectoryAction;
 use Modules\Activity\Actions\Log\ResolveLogFilePathAction;
 use Modules\Activity\Exceptions\InvalidLogFileException;
-use Safe\Exceptions\FilesystemException;
 use Modules\Activity\Tests\TestCase;
+use Safe\Exceptions\FilesystemException;
 
 use function Safe\realpath;
 use function Safe\symlink;
@@ -14,9 +14,10 @@ use function Safe\symlink;
 uses(TestCase::class);
 
 /*
- * Usa Tests\TestCase (root) e non Modules\Activity\Tests\TestCase: queste azioni lavorano solo sul
- * filesystem e la seconda richiede un file sqlite condiviso non presente in ogni ambiente
- * (stesso motivo dei test di Modules/Xot/tests/Feature/Filament/Widgets/EnvWidgetTest.php).
+ * Usa Modules\Activity\Tests\TestCase. Il commento precedente diceva "Tests\TestCase (root)":
+ * era rimasto dal tempo in cui esisteva laravel/tests/, sciolta nel commit 63f7bebfe ("ogni
+ * modulo ha la sua cartella"). Il TestCase del modulo prepara lo sqlite condiviso e apre le
+ * transazioni: queste azioni non toccano il database, ma il setup non le disturba.
  *
  * Ogni test lavora in una cartella temporanea dentro storage/framework/testing, mai in storage/logs.
  * `$this->root` contiene `logs/` (la cartella base) e, accanto, un `secret.log` FUORI dalla base:
@@ -103,7 +104,7 @@ it('fails clearly when the base directory does not exist', function (): void {
 })->group('ACTIVITY-LOGFILE-INV-5');
 
 it('resolves the log directory to its real path and fails when it is missing', function (): void {
-    $action = new GetLogDirectoryAction;
+    $action = new ResolveLogDirectoryAction;
 
     expect($action->execute($this->base))->toBe(realpath($this->base));
     expect(fn () => $action->execute($this->root.'/non-esiste'))->toThrow(InvalidLogFileException::class);

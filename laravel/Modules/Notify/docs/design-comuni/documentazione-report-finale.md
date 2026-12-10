@@ -142,11 +142,19 @@ docs/design-comuni/master-index.md
 │   └─→ screenshots/ (146 files)
 │
 ├─→ laravel/Modules/Cms/docs/
+<<<<<<< HEAD
 │   ├─→ 00-index.md
 │   └─→ design-comuni-faq.md
 │
 ├─→ laravel/Modules/UI/docs/
 │   ├─→ 00-index.md
+=======
+│   ├─→ 00-index-2.md
+│   └─→ design-comuni-faq.md
+│
+├─→ laravel/Modules/UI/docs/
+│   ├─→ 00-index-2.md
+>>>>>>> laraxot/dev
 │   └─→ design-comuni-faq-components.md
 │
 └─→ bashscripts/
@@ -231,7 +239,11 @@ docs/design-comuni/master-index.md
 
 ### Per Sviluppatori
 
+<<<<<<< HEAD
 1. **Iniziare**: [Master Index](../master-index.md)
+=======
+1. **Iniziare**: [Master Index](master-index.md)
+>>>>>>> laraxot/dev
 1. **Iniziare**: [Master Index](master-index.md)
 2. **Architettura**: [Cms FAQ Architecture](../laravel/Modules/Cms/docs/design-comuni-faq.md)
 3. **Componenti**: [UI FAQ Components](../laravel/Modules/UI/docs/design-comuni-faq-components.md)
@@ -240,14 +252,23 @@ docs/design-comuni/master-index.md
 
 ### Per AI Agents
 
+<<<<<<< HEAD
 1. **Mappare**: [Cms Index](../laravel/Modules/Cms/docs/00-index.md)
 2. **Blocchi**: [Cms Content Blocks](../laravel/Modules/Cms/docs/content-blocks-system.md)
+=======
+1. **Mappare**: [Cms Index](../../../Cms/docs/00-index-2.md)
+2. **Blocchi**: [Cms Content Blocks](../../../Cms/docs/content-blocks-system-2.md)
+>>>>>>> laraxot/dev
 3. **UI**: [UI Blocks System](../laravel/Modules/UI/docs/blocks-system.md)
 4. **Test**: [Screenshot Script](../bashscripts/design-comuni/capture-faq-screenshots.js)
 
 ### Per Project Managers
 
+<<<<<<< HEAD
 1. **Stato**: [Master Index](../master-index.md) (sezione Stato Globale)
+=======
+1. **Stato**: [Master Index](master-index.md) (sezione Stato Globale)
+>>>>>>> laraxot/dev
 1. **Stato**: [Master Index](master-index.md) (sezione Stato Globale)
 2. **Dettaglio**: [Report Finale FAQ](../laravel/Themes/Sixteen/docs/design-comuni/DOMANDE_FREQUENTI_report-finale.md)
 3. **Visivo**: [Analisi Visiva](../laravel/Themes/Sixteen/docs/design-comuni/DOMANDE_FREQUENTI_analisi-visiva.md)
@@ -302,7 +323,11 @@ docs/design-comuni/master-index.md
 
 ## 📞 Riferimenti
 
+<<<<<<< HEAD
 - **Master Index**: [docs/design-comuni/master-index.md](../master-index.md)
+=======
+- **Master Index**: [docs/design-comuni/master-index.md](master-index.md)
+>>>>>>> laraxot/dev
 - **Master Index**: [docs/design-comuni/master-index.md](master-index.md)
 - **Tema Sixteen**: [laravel/Themes/Sixteen/docs/design-comuni/](../laravel/Themes/Sixteen/docs/design-comuni/)
 - **Modulo Cms**: [laravel/Modules/Cms/docs/](../laravel/Modules/Cms/docs/)

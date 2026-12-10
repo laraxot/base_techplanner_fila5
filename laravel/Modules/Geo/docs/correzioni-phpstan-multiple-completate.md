@@ -3,7 +3,7 @@ title: "correzioni phpstan multiple completate"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "correzioni phpstan multiple completate"
 issues: []
 discussions: []

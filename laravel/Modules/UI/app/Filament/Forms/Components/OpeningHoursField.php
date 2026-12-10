@@ -16,11 +16,6 @@ use Modules\Xot\Filament\Forms\Components\XotBaseField;
  */
 final class OpeningHoursField extends XotBaseField
 {
-    /**
-     * Vista Blade per il rendering del componente.
-     */
-    protected string $view = 'ui::filament.forms.components.opening-hours-field';
-
     protected function setUp(): void
     {
         parent::setUp();

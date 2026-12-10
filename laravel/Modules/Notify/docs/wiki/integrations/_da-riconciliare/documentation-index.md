@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 status: draft
 ---
 
@@ -31,6 +35,7 @@ status: draft
 
 ### Documentazione Principale
 - [README Principale](./README.md) - Panoramica progetto completa
+<<<<<<< HEAD
 - [Analisi Super Mucca](./super_mucca_docs_analysis.md) - Report qualità documentazione
 - [Architecture](./architecture_analysis.md) - Analisi architetturale
 - [Roadmap](./MASTER_ROADMAP_2025.md) - Piano sviluppo 2025
@@ -38,6 +43,15 @@ status: draft
 ### Guide Rapide
 - [Quick Start](./quick_start.md) - Guida avvio rapido
 - [Contributing](./CONTRIBUTING.md) - Come contribuire
+=======
+- [Analisi Super Mucca](./super-mucca-docs-analysis-3.md) - Report qualità documentazione
+- [Architecture](./architecture-analysis-4.md) - Analisi architetturale
+- [Roadmap](./MASTER_ROADMAP_2025.md) - Piano sviluppo 2025
+
+### Guide Rapide
+- [Quick Start](./quick-start-3.md) - Guida avvio rapido
+- [Contributing](./contributing-2.md) - Come contribuire
+>>>>>>> laraxot/dev
 - [Troubleshooting](./troubleshooting/README.md) - Risoluzione problemi
 
 ---
@@ -46,13 +60,20 @@ status: draft
 
 ### Documentazione Architetturale
 - [Design Patterns](./architecture.md) - Pattern architetturali
+<<<<<<< HEAD
 - [Database Schema](./database/schema.md) - Schema database
+=======
+>>>>>>> laraxot/dev
 - [Database Schema](../../schema.md) - Schema database
 - [API Documentation](./api/README.md) - Documentazione API
 - [Security](./security/README.md) - Sicurezza e conformità
 
 ### Best Practices
+<<<<<<< HEAD
 - [Coding Standards](./standards/coding-standards.md) - Standard codifica
+=======
+- [Coding Standards](../../../../../Geo/docs/development/coding-standards-2.md) - Standard codifica
+>>>>>>> laraxot/dev
 - [PHPStan Guidelines](./phpstan/README.md) - Analisi statica
 - [Testing Standards](./testing/README.md) - Standard testing
 - [Translation Guidelines](./translations/README.md) - Gestione traduzioni
@@ -210,6 +231,7 @@ status: draft
 
 ### Coding Guidelines
 - [PHP Standards](./standards/php.md) - Standard PHP (PSR-12)
+<<<<<<< HEAD
 - [Laravel Best Practices](./standards/laravel.md) - Best practices Laravel
 - [Laravel Best Practices](../../../html2pdf/laravel.md) - Best practices Laravel
 - [Environment Setup](../../../ai-agents/setup.md) - Configurazione ambiente
@@ -218,12 +240,18 @@ status: draft
 
 ### Coding Guidelines
 - [PHP Standards](./standards/php.md) - Standard PHP (PSR-12)
+=======
+- [Laravel Best Practices](../../../html2pdf/laravel.md) - Best practices Laravel
+>>>>>>> laraxot/dev
 - [Filament Guidelines](./standards/filament.md) - Linee guida Filament
 - [Blade Components](./standards/blade.md) - Componenti Blade
 
 ### Quality Assurance
 - [PHPStan Configuration](./phpstan/README.md) - Analisi statica
+<<<<<<< HEAD
 - [Testing Strategy](./testing/strategy.md) - Strategia testing
+=======
+>>>>>>> laraxot/dev
 - [Testing Strategy](../../../strategy.md) - Strategia testing
 - [CI/CD Pipeline](./ci-cd/README.md) - Continuous integration
 
@@ -265,7 +293,10 @@ status: draft
 - [Error Tracking](./monitoring/errors.md) - Tracking errori
 
 ### Analytics
+<<<<<<< HEAD
 - [Usage Analytics](./analytics/usage.md) - Analisi utilizzo
+=======
+>>>>>>> laraxot/dev
 - [Usage Analytics](../../../html2pdf/usage.md) - Analisi utilizzo
 - [Business Metrics](./analytics/business.md) - Metriche business
 
@@ -274,7 +305,10 @@ status: draft
 ## 🔒 Security
 
 ### Security Documentation
+<<<<<<< HEAD
 - [Security Guidelines](./security/guidelines.md) - Linee guida sicurezza
+=======
+>>>>>>> laraxot/dev
 - [Security Guidelines](../../../ai-agents/agents-guide/01-project-overview/guidelines.md) - Linee guida sicurezza
 - [GDPR Compliance](./security/gdpr.md) - Conformità GDPR
 - [Authentication](./security/authentication.md) - Sistema autenticazione
@@ -294,7 +328,11 @@ status: draft
 ## 🤝 Contributing
 
 ### Contribution Guidelines
+<<<<<<< HEAD
 - [How to Contribute](./CONTRIBUTING.md) - Come contribuire
+=======
+- [How to Contribute](./contributing-2.md) - Come contribuire
+>>>>>>> laraxot/dev
 - [Code of Conduct](./CODE_OF_CONDUCT.md) - Codice condotta
 - [Pull Request Template](./.github/pull_request_template.md) - Template PR
 

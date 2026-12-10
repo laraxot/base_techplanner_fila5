@@ -49,3 +49,11 @@ solo quando sono dimostrate dal codice e dai test.
 - `Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php` verifica cartelle, README e ADR sostanziali per ogni modulo e tema;
 - i nuovi documenti usano nomi senza date o timestamp;
 - il lavoro BMAD resta nella story del modulo/tema owner.
+
+## Verifica
+
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php` fallisce se un modulo
+  o tema non ha `docs/adr/` e `docs/contracts/` con README, se un ADR ha una data nel nome (i numeri `NNNN-` sono ammessi, ADR 0040), se manca una sezione, o
+  se un README non elenca un file della propria cartella; verifica anche che ogni pacchetto abbia almeno un ADR
+  sostanziale (`Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php`).
+- Il fatto che una decisione stia nel pacchetto giusto, e non in una cartella globale, lo controlla la revisione.

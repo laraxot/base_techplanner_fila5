@@ -3,7 +3,11 @@ title: "spatie email usage"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "spatie email usage"
 issues: []
 discussions: []
@@ -18,8 +22,13 @@ Questa guida illustra come utilizzare la classe `SpatieEmail` per inviare email 
 ## Collegamenti correlati
 
 - [README del modulo Notify](./README.md)
+<<<<<<< HEAD
 - [Documentazione Email Templates](./email_templates.md)
 - [Email Specifiche per Dottori](./doctor-emails.md)
+=======
+- [Documentazione Email Templates](./email-templates-2.md)
+- [Email Specifiche per Dottori](./doctor-emails-2.md)
+>>>>>>> laraxot/dev
 - [Implementazione Database Mail](./database-mail.md)
 - [Documentazione Centrale](../../../../../docs/collegamenti-documentazione.md)
 - [Modulo Xot](../../../xot/docs/README.md)

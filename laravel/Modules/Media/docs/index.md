@@ -1,44 +1,47 @@
 ---
-title: "Media Module Documentation"
-type: index
-status: active
-updated: 2026-11-16
-module: Media
+title: "index"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-09-26
+qmd: "index"
+issues: []
+discussions: []
 ---
 
 # Media Module Documentation
 
-Modulo Media: upload, storage (locale/S3), conversione video FFmpeg, streaming,
-sottotitoli e integrazione Filament.
+**Last Update**: Feb 2026
+**Status**: Active Development
 
-## Indice
+## Quick Start
 
-- [Scopo](./purpose.md)
-- [Modulo](./module-media.md)
-- [Architettura](./architecture.md) · [regole architetturali](./architecture-rules.md)
-- [Struttura progetto](./project-structure.md)
-- [Modelli dati](./data-models.md) · [dipendenze](./dependencies.md) · [configurazione](./configuration.md)
-- [Best practices](./best-practices.md) · [bad practices](./bad-practices.md)
-- [FFmpeg](./ffmpeg.md) · [gestione file](./file-management.md) · [performance](./performance-optimization.md)
-- [Queueable Actions](./queueable-actions.md) · [traduzioni](./translations.md)
-- [Testing](./testing-guidelines.md) · [troubleshooting](./troubleshooting.md) · [roadmap](./roadmap.md)
+- [README.md](./README.md) - Panoramica modulo
 
-## Contratti e decisioni
+## Core Features
 
-- [Contratti delle Action](./contracts/index.md) · [indice contratti](./contracts/INDEX.md)
-- [ADR](./adr/INDEX.md)
+- **Multi-format Files**: Immagini, video, documenti, audio
+- **Upload**: Drag-and-drop, multi-upload
+- **Media Library**: Gestione file (spatie/laravel-medialibrary)
+- **Image Processing**: Ottimizzazione immagini (intervention/image)
+- **Video Conversion**: Conversione video (FFmpeg)
+- **CDN Integration**: Integrazione CDN
 
-## Story attive
+## Standards
 
-- [Story attive](./stories/) — solo story in corso; le story chiuse sono in `archive/docs-legacy/stories/`
+Vedi anche: [bashscripts/ai/.agents/docs/architecture-rules.md#critical-rules](../../../.agents/docs/critical-rules.md)
 
-## Archivio
+## Collegamenti Correlati
+- [Documentazione Generale <nome progetto>](../../../../../docs/README.md)
+- [Collegamenti Documentazione](../../../../../docs/collegamenti-documentazione.md)
+- [Standard di Documentazione](../../../../../docs/documentation-standards-2.md)
+- [Modulo Xot](../../Xot/docs/README.md)
+- [Modulo Lang](../../Lang/docs/readme.md)
+- [Modulo UI](../../UI/docs/README.md)
 
 ## Categorie Principali
 
 ### Architettura e Struttura
-- [README](README.md) - Panoramica generale del modulo
-- [Architettura](./architecture/readme.md) - Architettura generale del modulo
 - [README](./README.md) - Panoramica generale del modulo
 - [Architettura](./architecture/README.md) - Architettura generale del modulo
 - [Struttura](./structure.md) - Struttura delle directory e dei componenti
@@ -54,30 +57,30 @@ sottotitoli e integrazione Filament.
 - [Gestione Sottotitoli](./subtitle-management.md) - Elaborazione sottotitoli
 
 ### Filament UI
-- [Risorse Filament](./filament-resources.md) - Componenti Filament Resources
-- [Pagine Filament](./filament-pages.md) - Componenti Filament Pages
+- [Risorse Filament](../../Activity/docs/filament-resources-3.md) - Componenti Filament Resources
+- [Pagine Filament](../../Notify/docs/filament-pages-2.md) - Componenti Filament Pages
 - [Azioni Filament](./filament-actions.md) - Azioni personalizzate
-- [Convenzioni Filament](./filament_extension_pattern.md) - Pattern di estensione per Filament
+- [Convenzioni Filament](../../Notify/docs/filament-extension-pattern-2.md) - Pattern di estensione per Filament
 
 ### API e Integrazione
-- [API RESTful](./api.md) - API per la gestione media
+- [API RESTful](../../User/docs/api-2.md) - API per la gestione media
 - [Integrazione CDN](./cdn-integration.md) - Integrazione con Content Delivery Network
 - [Servizi Esterni](./external-services.md) - Integrazione con servizi esterni
 
 ### Configurazione
-- [Struttura Config](./config_structure.md) - Struttura dei file di configurazione
+- [Struttura Config](../../Notify/docs/config-structure-2.md) - Struttura dei file di configurazione
 - [Configurazione Upload](./upload-config.md) - Configurazione sistema upload
-- [Principi di Configurazione](./configurations_usage_principles.md) - Principi per l'utilizzo delle configurazioni
+- [Principi di Configurazione](../../Notify/docs/configurations-usage-principles-2.md) - Principi per l'utilizzo delle configurazioni
 
 ### Pattern e Architettura
-- [Pattern Factory](./factory_pattern_analysis.md) - Analisi del pattern Factory
-- [Risoluzione Dinamica delle Classi](./dynamic_class_resolution.md) - Pattern di risoluzione dinamica delle classi
-- [Queueable Actions](./queueable-action.md) - Utilizzo di Spatie Queueable Actions
+- [Pattern Factory](../../Notify/docs/factory-pattern-analysis-2.md) - Analisi del pattern Factory
+- [Risoluzione Dinamica delle Classi](../../Notify/docs/dynamic-class-resolution-2.md) - Pattern di risoluzione dinamica delle classi
+- [Queueable Actions](../../Notify/docs/queueable-action-2.md) - Utilizzo di Spatie Queueable Actions
 
 ### Standard e Traduzioni
 - [Convenzioni di Naming](./naming_conventions.md) - Standard per i nomi di file e classi
 - [Traduzioni](./translations.md) - Sistema di traduzioni
-- [Standard Traduzioni](./translation_standards.md) - Standard per le chiavi di traduzione
+- [Standard Traduzioni](../../Lang/docs/translation-standards-3.md) - Standard per le chiavi di traduzione
 
 ### Testing e Qualità
 - [PHPStan Level 10](./phpstan_level10_fixes.md) - Correzioni per PHPStan Level 10
@@ -165,43 +168,6 @@ Questa documentazione viene aggiornata regolarmente. Prima di apportare modifich
 - Per dettagli sulle scelte architetturali e funzionali, consultare la doc globale e la sezione "Standard e Traduzioni".
 
 ---
-title: "index"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "index"
-issues: []
-discussions: []
-# Indice della Documentazione - Modulo Media
-
-## Panoramica
-Questo documento serve come indice centrale per il modulo Media, fornendo una guida per la gestione dei contenuti multimediali all'interno di un'applicazione Laravel. Il modulo Media gestisce vari tipi di file multimediali come immagini, video, documenti e audio in modo modulare e riutilizzabile.
-
-## Principi Chiave
-1. **Modularità**: Il modulo Media è progettato per essere riutilizzabile in diversi progetti, mantenendo funzionalità generiche
-2. **Estensibilità**: Consente personalizzazione e aggiunta di nuovi tipi di media senza alterare il codice principale
-3. **Affidabilità**: Garantisce la gestione sicura e efficiente dei file multimediali attraverso gestione robusta degli errori e logging
-
-## Funzionalità Principali
-- **Gestione File Multi-formato**: Supporto per immagini, video, documenti e audio
-- **Upload Avanzato**: Funzionalità di drag-and-drop e upload multiplo
-- **Ottimizzazione Media**: Compressione e ottimizzazione automatica dei file
-- **Conversione Video**: Sistema di conversione video con supporto per diversi formati
-- **Streaming Video**: Funzionalità di streaming video ottimizzata
-- **Gestione Sottotitoli**: Supporto per sottotitoli e loro elaborazione
-- **Integrazione CDN**: Supporto per Content Delivery Network
-- **Watermark Automatico**: Applicazione automatica di watermark sui media
-
-## Collegamenti Correlati
-- [Documentazione Generale <nome progetto>](../../../../../docs/README.md)
-- [Collegamenti Documentazione](../../../../../docs/collegamenti-documentazione.md)
-- [Standard di Documentazione](../../../../../docs/documentation_standards.md)
-- [Modulo Xot](../../Xot/docs/README.md)
-- [Modulo Lang](../../Lang/docs/readme.md)
-- [Modulo UI](../../UI/docs/README.md)
-
-## Categorie Principali
 
 ### Architettura e Struttura
 - [README](README.md) - Panoramica generale del modulo
@@ -272,33 +238,3 @@ Doc verificati e presenti in `docs/` utili per approfondimenti puntuali (non un 
 - [testing.md](./testing.md)
 - [troubleshooting.md](./troubleshooting.md)
 - [wiki/index.md](./wiki/index.md)
-
-## Mappa delle cartelle
-
-Elenco generato dall'audit qualita' (issue #64): ogni cartella di `docs/` con il numero di file `.md`.
-Le cartelle di import grezzo (`raw/`, `root-*-files/`), immagini e log sono escluse.
-
-| Cartella | File .md |
-|---|---|
-| [`actions/`](actions/) | 4 |
-| [`architecture/`](architecture/) | 1 |
-| [`bmad/`](bmad/index.md) | 57 |
-| [`concepts/`](concepts/) | 1 |
-| [`contracts/`](contracts/) | 2 |
-| [`development/`](development/) | 2 |
-| [`ecc/`](ecc/) | 2 |
-| [`epics/`](epics/) | 1 |
-| [`filament/`](filament/) | 3 |
-| [`investigation/`](investigation/) | 1 |
-| [`llm-wiki/`](llm-wiki/index.md) | 6 |
-| [`performance/`](performance/) | 3 |
-| [`prompts/`](prompts/) | 1 |
-| [`relation_managers/`](relation_managers/) | 2 |
-| [`resources/`](resources/) | 1 |
-| [`roadmap/`](roadmap/index.md) | 28 |
-| [`stories/`](stories/) | 28 |
-| [`support/`](support/) | 2 |
-| [`wiki/`](wiki/index.md) | 87 |
-La documentazione storica, generata e di sessione e' archiviata fuori da `docs/`:
-`archive/docs-legacy/` (wiki, bmad, roadmap, integrazione, report e appunti).
-Vedi `archive/docs-legacy/README.md`.

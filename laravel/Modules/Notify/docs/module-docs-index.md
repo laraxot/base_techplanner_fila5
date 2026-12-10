@@ -3,9 +3,14 @@ title: "Master Documentation Index - FixCity Fila5"
 type: concept
 tags: [module, docs, index]
 created: 2026-07-14
+<<<<<<< HEAD
 updated: 2026-07-14
 qmd: "module-docs-index master documentation index - fixcity fila5"
 qmd: "module-docs-index master documentation index - ptv fila5"
+=======
+updated: 2026-11-23
+qmd: "module-docs-index master documentation index - fixcity fila5"
+>>>>>>> laraxot/dev
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
@@ -16,6 +21,12 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -56,7 +67,11 @@ FixCity Fila5 Documentation
 │   │   └── BMAD-WORKFLOW-COMPLETE.md
 │   │
 │   └── Design Comuni Italia Project:
+<<<<<<< HEAD
 │       ├── design_comuni_index.md - Index for all Design Comuni docs
+=======
+│       ├── design-comuni-index-3.md - Index for all Design Comuni docs
+>>>>>>> laraxot/dev
 │       ├── design-comuni-prd.md - Product Requirements Document
 │       ├── design-comuni-architecture.md - Architecture Design
 │       ├── design-comuni-ui-spec.md - UI Specification
@@ -103,7 +118,11 @@ FixCity Fila5 Documentation
 ├── 📁 Planning (.planning/)
 │   ├── project.md - Project overview and history
 │   ├── roadmap.md - 12-week implementation plan (6 phases)
+<<<<<<< HEAD
 │   ├── state.md - Current state tracking
+=======
+│   ├── state-2.md - Current state tracking
+>>>>>>> laraxot/dev
 │   └── research/
 │       └── design-comuni-pages.md - Complete page analysis (674 lines)
 │
@@ -259,7 +278,11 @@ FixCity Fila5 Documentation
 
 | Document | File | Lines | Purpose |
 |----------|------|-------|---------|
+<<<<<<< HEAD
 | **Index** | `_bmad-output/design_comuni_index.md` | 300+ | Central navigation for Design Comuni docs |
+=======
+| **Index** | `_bmad-output/design-comuni-index-3.md` | 300+ | Central navigation for Design Comuni docs |
+>>>>>>> laraxot/dev
 | **PRD** | `_bmad-output/design-comuni-prd.md` | 800+ | Product requirements (38 pages, WCAG 2.1 AA) |
 | **Architecture** | `_bmad-output/design-comuni-architecture.md` | 900+ | System architecture, data flow, security |
 | **UI Spec** | `_bmad-output/design-comuni-ui-spec.md` | 700+ | Component specs, design tokens, accessibility |
@@ -287,7 +310,11 @@ FixCity Fila5 Documentation
 | **Sprint 6** | Week 11-12 | QA & Documentation | 9 |
 
 **Cross-References:**
+<<<<<<< HEAD
 - → [Design Comuni Index](_bmad-output/design_comuni_index.md) - Central navigation
+=======
+- → [Design Comuni Index](_bmad-output/design-comuni-index-3.md) - Central navigation
+>>>>>>> laraxot/dev
 - → [PRD](_bmad-output/design-comuni-prd.md) - Requirements
 - → [Architecture](_bmad-output/design-comuni-architecture.md) - System design
 - → [UI Spec](_bmad-output/design-comuni-ui-spec.md) - Component specs

@@ -3,7 +3,11 @@ title: "translation file correction guide"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "translation file correction guide"
 issues: []
 discussions: []
@@ -170,9 +174,15 @@ return [
 
 ## Riferimenti
 
+<<<<<<< HEAD
 - [Regole di Naming per i File di Traduzione](./translation_file_naming_rules.md)
 - [Guida alla Struttura dei File di Traduzione](./translation_file_structure_guide.md)
 - [Progresso della Standardizzazione](./translation_standards_progress.md)
+=======
+- [Regole di Naming per i File di Traduzione](./translation-file-naming-rules-2.md)
+- [Guida alla Struttura dei File di Traduzione](./translation-file-structure-guide-2.md)
+- [Progresso della Standardizzazione](./translation-standards-progress-2.md)
+>>>>>>> laraxot/dev
 # Guida alla Correzione dei File di Traduzione
 
 ## Procedura Sistematica per la Standardizzazione
@@ -322,6 +332,12 @@ declare(strict_types=1);
 
 ## Riferimenti
 
+<<<<<<< HEAD
 - [Regole di Naming per i File di Traduzione](./translation_file_naming_rules.md)
 - [Guida alla Struttura dei File di Traduzione](./translation_file_structure_guide.md)
 - [Progresso della Standardizzazione](./translation_standards_progress.md)
+=======
+- [Regole di Naming per i File di Traduzione](./translation-file-naming-rules-2.md)
+- [Guida alla Struttura dei File di Traduzione](./translation-file-structure-guide-2.md)
+- [Progresso della Standardizzazione](./translation-standards-progress-2.md)
+>>>>>>> laraxot/dev

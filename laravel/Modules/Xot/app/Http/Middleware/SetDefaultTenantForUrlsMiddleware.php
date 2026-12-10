@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\URL;
 
 use function Safe\parse_url;
 use function Safe\preg_match;
-
 /**
  * Class SetDefaultTenantForUrlsMiddleware.
  */
@@ -41,7 +40,6 @@ class SetDefaultTenantForUrlsMiddleware
 
             return $response;
         }
-
         URL::defaults([
             'tenant' => Filament::getTenant(),
             // 'referrer' => url()->previous(),

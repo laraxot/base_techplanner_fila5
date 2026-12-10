@@ -10,6 +10,7 @@ use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Session;
@@ -39,10 +40,9 @@ test('trust hosts trusts every subdomain of the application url', function (): v
         $this->markTestSkipped('Host app senza App\Http\Middleware\TrustHosts.');
     }
 
-    // Host app tipizza hosts(): array<int, string|null>; su host senza stub PHPStan
-    // il ritorno e' mixed: restringi ad array, poi filtra i non-string.
-    $rawHosts = (new TrustHosts(app()))->hosts();
-    Assert::assertIsArray($rawHosts);
+    // Host app tipizza hosts(): array<int, string|null>; su host senza stub il ritorno e' mixed.
+    // Arr::wrap accetta entrambi senza un controllo che su questo host PHPStan giudica ridondante.
+    $rawHosts = Arr::wrap((new TrustHosts(app()))->hosts());
     $hosts = array_values(array_filter(
         $rawHosts,
         static fn (mixed $host): bool => is_string($host) && $host !== '',
@@ -85,7 +85,7 @@ test('redirect if authenticated lets a guest through untouched', function (): vo
     $request = Request::create('/login');
     $expected = new Response('form di login');
 
-    $response = (new RedirectIfAuthenticated())->handle($request, fn (): Response => $expected);
+    $response = (new RedirectIfAuthenticated)->handle($request, fn (): Response => $expected);
 
     Assert::assertSame($expected, $response);
 });
@@ -104,15 +104,18 @@ test('redirect if authenticated sends an authenticated user home', function (): 
     $guard->shouldReceive('check')->once()->andReturnTrue();
     Auth::shouldReceive('guard')->once()->with('web')->andReturn($guard);
 
-    $response = (new RedirectIfAuthenticated())->handle(
+    $response = (new RedirectIfAuthenticated)->handle(
         Request::create('/login'),
         fn (): Response => new Response('non deve arrivarci'),
         'web',
     );
 
     Assert::assertInstanceOf(RedirectResponse::class, $response);
-    // RouteServiceProvider::HOME e' const string '/home' nell'host app: gia' tipizzata, nessun assertIsString.
-    Assert::assertSame(url(RouteServiceProvider::HOME), $response->getTargetUrl());
+    // La classe esiste solo in alcuni host app: la costante si legge a runtime (sempre mixed per PHPStan, in ogni host)
+    // e si restringe con assertIsString, cosi' l'analisi e' identica con o senza RouteServiceProvider.
+    $home = constant(RouteServiceProvider::class.'::HOME');
+    Assert::assertIsString($home);
+    Assert::assertSame(url($home), $response->getTargetUrl());
 });
 
 test('logout action clears the web guard and the session', function (): void {
@@ -137,7 +140,7 @@ test('logout action clears the web guard and the session', function (): void {
         $calls[] = 'regenerateToken';
     });
 
-    (new Logout())();
+    (new Logout)();
 
     Assert::assertSame(['logout', 'invalidate', 'regenerateToken'], $calls);
 });

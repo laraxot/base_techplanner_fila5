@@ -57,6 +57,16 @@ it('asks to save only the missing label, never the auxiliary texts', function ()
     Assert::assertFalse(autoLabelHelperTextIsSet($field));
 })->group('LANG-AUTOLABEL-INV-2');
 
+it('keeps the Filament label when the translation only repeats the field name', function (): void {
+    app('translator')->addLines([
+        'autolabelcontract.fields.executed_price.label' => 'executed_price',
+    ], 'it', 'lang');
+
+    $field = (new AutoLabelContractCaller)->apply(TextInput::make('executed_price'), 'label');
+
+    Assert::assertSame('Executed price', $field->getLabel());
+})->group('LANG-AUTOLABEL-INV-5');
+
 it('does not show an auxiliary text that only repeats the field name', function (): void {
     app('translator')->addLines([
         'autolabelcontract.fields.route.helper_text' => 'route',

@@ -33,8 +33,17 @@ class ConsentsTable extends XotBaseResourceTable
             'subject_id' => TextColumn::make('subject_id')
                 ->label(__('gdpr::consents.fields.subject_id.label'))
                 ->searchable(),
-            'created_at' => TextColumn::make('created_at')->dateTime(),
-            'updated_at' => TextColumn::make('updated_at')->dateTime(),
+            // `sortable()` e `toggleable()` arrivano da `Pages/ListConsents`, dove erano codice
+            // morto: la pagina estende `XotBaseListRecords`, i cui hook restituiscono `[]` di
+            // proposito (#297). Le etichette restano quelle di qui.
+            'created_at' => TextColumn::make('created_at')
+                ->dateTime()
+                ->sortable()
+                ->toggleable(isToggledHiddenByDefault: true),
+            'updated_at' => TextColumn::make('updated_at')
+                ->dateTime()
+                ->sortable()
+                ->toggleable(isToggledHiddenByDefault: true),
         ];
     }
 }

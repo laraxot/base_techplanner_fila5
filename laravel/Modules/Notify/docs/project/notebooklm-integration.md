@@ -3,7 +3,11 @@ title: "notebooklm integration"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "notebooklm integration"
 issues: []
 discussions: []
@@ -262,7 +266,11 @@ Create these NotebookLM notebooks for Notify:
    - Use: Admin panel development
 
 4. **Project Documentation**
+<<<<<<< HEAD
    - Upload: Notify docs, AGENTS.md, .windsurfrules
+=======
+   - Upload: Notify docs, agents-2.md, .windsurfrules
+>>>>>>> laraxot/dev
    - Topics: laraxot, project, conventions
    - Use: Project-specific queries
 

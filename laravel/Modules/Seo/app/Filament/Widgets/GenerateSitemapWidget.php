@@ -43,7 +43,7 @@ class GenerateSitemapWidget extends XotBaseWidget
                 ->color('primary')
                 ->requiresConfirmation()
                 ->action(static function (): void {
-                    $action = new BuildSitemapAction();
+                    $action = new BuildSitemapAction;
                     $xml = $action->execute();
                     $path = public_path('sitemap.xml');
                     file_put_contents($path, $xml);

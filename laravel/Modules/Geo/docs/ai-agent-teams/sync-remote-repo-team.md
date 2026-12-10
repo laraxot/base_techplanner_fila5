@@ -243,9 +243,9 @@ bashscripts/git/subtrees/
 
 ### Related Documentation
 
-- [Git Subtrees Guide](../../../../bashscripts/git/subtrees/README.md)
+- [Git Subtrees Guide](../../../../../bashscripts/git/subtrees/README.md)
 - GitHub Actions Guide
-- AI Agent Coordination
+- [AI Agent Coordination](../raw/history/ai-agent-coordination.md)
 
 ### External Resources
 

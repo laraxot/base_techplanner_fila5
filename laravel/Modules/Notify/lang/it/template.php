@@ -52,7 +52,35 @@ return [
             'label' => 'Oggetto',
             'tooltip' => 'Oggetto della notifica',
             'placeholder' => 'es: Promemoria appuntamento',
+<<<<<<< HEAD
             'helper_text' => 'Oggetto visualizzato nella notifica (es. oggetto email]',
+=======
+            'helper_text' => 'Oggetto visualizzato nella notifica (es. oggetto email)',
+            'description' => '',
+        ],
+        'body_text' => [
+            'label' => 'Testo',
+            'placeholder' => 'Inserisci il testo della notifica',
+            'help' => 'Il contenuto testuale della notifica',
+            'tooltip' => 'Questo campo è obbligatorio',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'body_html' => [
+            'label' => 'HTML',
+            'placeholder' => 'Inserisci il contenuto HTML della notifica',
+            'help' => 'Il contenuto HTML della notifica',
+            'tooltip' => 'Questo campo è obbligatorio',
+            'helper_text' => '',
+            'description' => '',
+        ],
+        'preview_data' => [
+            'label' => 'Dati di anteprima',
+            'placeholder' => 'Inserisci i dati di anteprima',
+            'help' => 'I dati usati per mostrare l\'anteprima',
+            'tooltip' => 'Formato JSON',
+            'helper_text' => '',
+>>>>>>> laraxot/dev
             'description' => '',
         ],
         'content' => [
@@ -118,9 +146,19 @@ return [
         'template_created' => 'Il template è stato creato con successo',
         'template_updated' => 'Il template è stato aggiornato con successo',
         'template_deleted' => 'Il template è stato eliminato con successo',
+<<<<<<< HEAD
     ],
     'label' => 'Template',
     'plural_label' => 'Template (Plurale)',
+=======
+        'errors' => [
+            'not_found' => 'Template non trovato',
+            'unauthorized' => 'Non autorizzato',
+        ],
+    ],
+    'label' => 'Template',
+    'plural_label' => 'Template',
+>>>>>>> laraxot/dev
     'form' => [
         'name' => [
             'helper' => 'Nome interno del modello, per ritrovarlo',

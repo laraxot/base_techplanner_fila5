@@ -6,12 +6,10 @@ updated: 2026-11-16
 module: Lang
 qmd: "architettura Lang AutoLabelAction configureUsing SaveTransAction TranslationFile Sushi TranslatorAdapter LangBasePolicy flussi autorizzazione verificata sul codice"
 related:
-  - "./italian-text-refined-audit-report.md"
   - ./purpose.md
   - ./audits/lang-audit.md
   - ./decision-log.md
   - ../purpose.md
-
   - ../italian-text-refined-audit-report.md
 ---
 
@@ -36,18 +34,6 @@ Verificata sul codice il 2026-11-16 (72 PHP in `app/`, 0 Services). Sostituisce 
 1. **Etichetta.** Componente Filament creato → `configureUsing` → `AutoLabelAction::execute($component, 'label'|'placeholder'|…)`: costruisce `<modulo>::<risorsa>.fields.<campo>.<tipo>`, `trans()`; se manca, per la sola `label` chiama `SaveTransAction::execute` (scrive solo in `local`); se la traduzione non è stringa imposta `'FIX:'.$key` (`AutoLabelAction.php:139`) per rendere visibile il buco.
 2. **Modifica da pannello.** `EditTranslationFile::mutateFormDataBeforeSave` → `SaveTransAction::persist($key, $content)` → `GetTransPathAction` (`<lang-path>/<locale>/<file>.php`, locale da `app()->getLocale()`) → `SaveArrayAction`. Scrittura voluta anche in produzione.
 3. **Cambio lingua.** `LocaleSwitcherRefresh` → `applyLocale()`: `session('locale')` + `App::setLocale`.
-
-
-## Autorizzazione
-
-`LangBasePolicy::before()` → `true` per `super-admin` e `lang::admin` (bypass voluto, ADR Xot module-admin-role-policy-bypass); `TranslationFilePolicy`, `TranslationPolicy`, `PostPolicy` ereditano e decidono per permesso (es. `translation_file.viewAny` in `TranslationFilePolicy`; deny-by-default). Nessun `return true` fuori da `before()`.
-
-## Confini e dipendenze
-
-- Dipende da Xot. Usato (file con `use Modules\Lang\`, no test) da Xot 7, Notify 5, Performance 3, IndennitaResponsabilita 1, UI 1. **Non da Activity.**
-- Config: `config/config.php` è letta; `config/lang.php` è caricata come `lang.lang.*` e non letta da nessuno ([P2](./audits/lang-audit.md#p2)).
-
-**Quality Gates:** PHPStan L10 / PHPMD / Pest — vedi report qualità nel modulo.
 
 ## Autorizzazione
 

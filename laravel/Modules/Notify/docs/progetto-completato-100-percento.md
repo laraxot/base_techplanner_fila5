@@ -3,7 +3,11 @@ title: "progetto completato 100 percento"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "progetto completato 100 percento"
 issues: []
 discussions: []
@@ -171,11 +175,19 @@ Result: {"totals":{"errors":0,"file_errors":0}}
 ✅ **Root Docs** (9):
 1. PROGETTO-COMPLETATO-100-PERCENTO.md (questo!)
 2. COMPLETAMENTO-PROGETTO.md
+<<<<<<< HEAD
 3. ANALISI-COMPLETA.md
 4. LEGGI-QUI-DOMANI.md
 5. roadmap-master-index.md
 6. project-analysis-and-roadmap.md
 7. phpstan/session-summary.md
+=======
+3. analisi-completa-3.md
+4. LEGGI-QUI-DOMANI.md
+5. roadmap-master-index.md
+6. project-analysis-and-roadmap.md
+7. wiki/session-summary-2.md
+>>>>>>> laraxot/dev
 8. phpstan/final-report-session.md
 9. phpstan/filament-v4-fixes-session.md
 
@@ -343,7 +355,11 @@ Result: {"totals":{"errors":0,"file_errors":0}}
 **[→ Master Roadmap Index](./roadmap-master-index.md)** - Indice completo roadmap moduli
 
 ### 📊 TECHNICAL
+<<<<<<< HEAD
 **[→ Session Summary](./phpstan/session-summary.md)** - Dettagli tecnici sessione
+=======
+**[→ Session Summary](wiki/session-summary-2.md)** - Dettagli tecnici sessione
+>>>>>>> laraxot/dev
 
 ### 🎯 MODULES (Dettagli per ogni modulo)
 

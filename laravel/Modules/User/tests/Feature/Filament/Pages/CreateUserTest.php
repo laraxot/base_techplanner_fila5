@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Forms\Components\Field;
+use Filament\Schemas\Components\Component;
 use Illuminate\Contracts\Support\Htmlable;
 use Modules\User\Enums\UserType;
 use Modules\User\Filament\Resources\UserResource;
@@ -61,29 +65,51 @@ test('create user page can create user with valid data', function (): void {
         'type' => UserType::MasterAdmin,
     ];
 
-    Assert::assertSame('Test User', $userData['name']);
-    Assert::assertSame('test@example.com', $userData['email']);
-    Assert::assertSame('password123', $userData['password']);
-    Assert::assertSame(UserType::MasterAdmin, $userData['type']);
+    // La pagina salva con $model::create($data): il modello deve accettare in mass-assignment ogni campo del payload.
+    Assert::assertSame([], array_diff(array_keys($userData), (new User)->getFillable()));
 });
 
 test('create user page handles form submission structure', function (): void {
-    $formData = [
-        'name' => 'New User',
-        'email' => 'newuser@example.com',
-        'password' => 'newpassword123',
-        'type' => UserType::BoUser,
-    ];
+    // Il payload inviato nasce dai campi dello schema: nome, email e password devono avere un input.
+    $form = app(UserResource::getFormClass());
+    Assert::assertInstanceOf(XotBaseResourceForm::class, $form);
+    /** @var array<Filament\Schemas\Components\Component> $schema */
+    $schema = $form->getFormSchema();
+    $fieldNames = createUserFormFieldNames($schema);
 
-    Assert::assertArrayHasKey('name', $formData);
-    Assert::assertArrayHasKey('email', $formData);
-    Assert::assertArrayHasKey('password', $formData);
-    Assert::assertArrayHasKey('type', $formData);
-    Assert::assertSame('New User', $formData['name']);
-    Assert::assertSame('newuser@example.com', $formData['email']);
-    Assert::assertSame('newpassword123', $formData['password']);
-    Assert::assertSame(UserType::BoUser, $formData['type']);
+    foreach (['name', 'email', 'password'] as $required) {
+        Assert::assertContains($required, $fieldNames);
+    }
 });
+
+/**
+ * Nomi dei campi (Field) dello schema, scendendo nei contenitori (Grid, Section) ma non negli Schema dei Tabs.
+ *
+ * @param  array<array-key, Component|Action|ActionGroup|string|Htmlable>  $components
+ * @return list<string>
+ */
+function createUserFormFieldNames(array $components): array
+{
+    $names = [];
+
+    foreach ($components as $component) {
+        if (! $component instanceof Component) {
+            continue;
+        }
+
+        if ($component instanceof Field) {
+            $names[] = $component->getName();
+        }
+
+        $children = $component->getDefaultChildComponents();
+
+        if (is_array($children)) {
+            $names = [...$names, ...createUserFormFieldNames($children)];
+        }
+    }
+
+    return $names;
+}
 
 test('create user page has basic form functionality', function (): void {
     // Lo schema vive in Schemas\UserForm (UserResource::getFormClass()); uno schema vuoto
@@ -91,7 +117,9 @@ test('create user page has basic form functionality', function (): void {
     Assert::assertSame(UserResource::class, TestCase::requireCreateUserPage()->getResource());
     $form = app(UserResource::getFormClass());
     Assert::assertInstanceOf(XotBaseResourceForm::class, $form);
-    Assert::assertNotEmpty($form->getFormSchema());
+    /** @var array<Filament\Schemas\Components\Component> $schema */
+    $schema = $form->getFormSchema();
+    Assert::assertNotEmpty($schema);
 });
 
 test('create user page follows filament conventions', function (): void {

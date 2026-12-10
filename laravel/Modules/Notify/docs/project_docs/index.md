@@ -1,13 +1,21 @@
 ---
 title: "📚 Documentation Index - FixCity Project"
+<<<<<<< HEAD
 title: "📚 Documentation Index - Notify Project"
+=======
+>>>>>>> laraxot/dev
 type: index
 tags: [notify, docs, project_docs]
 module: Notify
 created: 2026-07-20
+<<<<<<< HEAD
 updated: 2026-07-20
 qmd: "notify documentazione project_docs index 📚 documentation index - fixcity project index readme frontmatter qmd search"
 qmd: "notify documentazione project_docs index 📚 documentation index - laraxot project index readme frontmatter qmd search"
+=======
+updated: 2026-11-23
+qmd: "notify documentazione project_docs index 📚 documentation index - fixcity project index readme frontmatter qmd search"
+>>>>>>> laraxot/dev
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
 discussions:
@@ -35,6 +43,7 @@ related:
 2. [**CONTRIBUTING.md**](../contributing.md) - How to contribute
 3. [**architecture.md**](./architecture.md) - System architecture
 3. [**architecture.md**](./architecture.md) - System architecture
+<<<<<<< HEAD
 4. [**QUALITY_DASHBOARD.md**](./quality_dashboard.md) - Real-time metrics
 
 ### 📊 Reports & Analysis
@@ -48,6 +57,17 @@ related:
 6. [**PROJECT_COMPLETION_CERTIFICATE.md**](./PROJECT_COMPLETION_CERTIFICATE.md) - Official certificate
 8. [**FINAL_REFACTORING_REPORT.md**](./FINAL_REFACTORING_REPORT.md) - Refactoring summary
 9. [**COMPLETE_REFACTORING_ANALYSIS.md**](./COMPLETE_REFACTORING_ANALYSIS.md) - Detailed analysis
+=======
+4. [**QUALITY_DASHBOARD.md**](./quality-dashboard.md) - Real-time metrics
+
+### 📊 Reports & Analysis
+
+5. [**MISSION_ACCOMPLISHED.md**](./mission-accomplished.md) - ⭐ Mission completion
+6. [**PROJECT_COMPLETION_CERTIFICATE.md**](./project-completion-certificate.md) - Official certificate
+7. [**excellence-achievement-caps.md**](excellence-achievement.md) - Achievement report
+8. [**FINAL_REFACTORING_REPORT.md**](./final-refactoring-report.md) - Refactoring summary
+9. [**COMPLETE_REFACTORING_ANALYSIS.md**](./complete-refactoring-analysis.md) - Detailed analysis
+>>>>>>> laraxot/dev
 
 ---
 
@@ -183,12 +203,21 @@ Each module has a `docs/` directory containing:
 ## 🎨 Theme Documentation
 
 ### Sixteen Theme
+<<<<<<< HEAD
 - [Code Quality Analysis](../Themes/Sixteen/docs/CODE_QUALITY_ANALYSIS.md)
 - [README](../Themes/Sixteen/docs/README.md)
 - [Roadmap 2025](../Themes/Sixteen/docs/ROADMAP_2025.md)
 
 ### TwentyOne Theme
 - [Code Quality Analysis](../Themes/TwentyOne/docs/CODE_QUALITY_ANALYSIS.md)
+=======
+- [Code Quality Analysis](../Themes/Sixteen/docs/code_quality_analysis.md)
+- [README](../Themes/Sixteen/docs/README.md)
+- [Roadmap 2025](../Themes/Sixteen/docs/roadmap_2025.md)
+
+### TwentyOne Theme
+- [Code Quality Analysis](../Themes/TwentyOne/docs/code_quality_analysis.md)
+>>>>>>> laraxot/dev
 
 ---
 
@@ -234,13 +263,18 @@ Each module has a `docs/` directory containing:
 
 ### For Developers
 - README.md
+<<<<<<< HEAD
 - CONTRIBUTING.md
 - architecture.md
+=======
+- contributing.md
+>>>>>>> laraxot/dev
 - architecture.md
 - Module documentation
 - Refactoring reports
 
 ### For Management
+<<<<<<< HEAD
 - MISSION_ACCOMPLISHED.md
 - PROJECT_COMPLETION_CERTIFICATE.md
 - excellence-achievement-caps.md
@@ -255,6 +289,20 @@ Each module has a `docs/` directory containing:
 ### For New Contributors
 - README.md
 - CONTRIBUTING.md
+=======
+- mission-accomplished.md
+- project-completion-certificate.md
+- excellence-achievement-caps.md
+- quality-dashboard.md
+### For Quality Team
+- quality-dashboard.md
+- Cyclomatic Complexity Reports
+- final-refactoring-report.md
+- complete-refactoring-analysis.md
+### For New Contributors
+- README.md
+- contributing.md
+>>>>>>> laraxot/dev
 - Module documentation
 - Code examples
 
@@ -285,23 +333,39 @@ Each module has a `docs/` directory containing:
 
 **Architecture & Design:**
 - architecture.md
+<<<<<<< HEAD
 - architecture.md
+=======
+>>>>>>> laraxot/dev
 - Design patterns section
 - Module structure
 
 **Quality & Metrics:**
+<<<<<<< HEAD
 - QUALITY_DASHBOARD.md
+=======
+- quality-dashboard.md
+>>>>>>> laraxot/dev
 - Cyclomatic complexity reports
 - Test coverage reports
 
 **Refactoring:**
+<<<<<<< HEAD
 - FINAL_REFACTORING_REPORT.md
 - COMPLETE_REFACTORING_ANALYSIS.md
+=======
+- final-refactoring-report.md
+- complete-refactoring-analysis.md
+>>>>>>> laraxot/dev
 - Module-specific refactoring docs
 
 **Getting Started:**
 - README.md
+<<<<<<< HEAD
 - CONTRIBUTING.md
+=======
+- contributing.md
+>>>>>>> laraxot/dev
 - Quick start guides
 
 **Testing:**
@@ -392,7 +456,11 @@ All documents include:
 - Outdated content
 
 ### Contributing to Docs
+<<<<<<< HEAD
 - Follow CONTRIBUTING.md
+=======
+- follow contributing.md
+>>>>>>> laraxot/dev
 - Use proper format
 - Include examples
 - Update index
@@ -418,6 +486,7 @@ All documents include:
 ## 📅 Recent Updates
 
 ### 2025-10-01
+<<<<<<< HEAD
 - ✅ Created index.md
 - ✅ Created index.md
 - ✅ Completed MISSION_ACCOMPLISHED.md
@@ -431,6 +500,17 @@ All documents include:
 - ✅ Created QUALITY_DASHBOARD.md
 - ✅ Created excellence-achievement-caps.md
 
+=======
+- ✅ created index.md
+- ✅ completed mission-accomplished.md
+- ✅ finalized project-completion-certificate.md
+- ✅ Updated all module reports
+- ✅ enhanced readme.md
+### 2025-09-30
+- ✅ created architecture.md
+- ✅ created quality-dashboard.md
+- ✅ created excellence-achievement-caps.md
+>>>>>>> laraxot/dev
 ---
 
 ## 🔮 Future Documentation

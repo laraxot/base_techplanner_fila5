@@ -1,9 +1,4 @@
 ---
-title: Brainstorming
-module: Activity
----
-
----
 title: "Activity — brainstorming BMAD"
 type: concept
 tags: [brainstorming, activity, decisioni, debito-tecnico, event-sourcing]

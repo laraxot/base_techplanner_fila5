@@ -4,7 +4,8 @@
       - sections/header/v1.blade.php (barra brand + logo-hamburger)
       - sections/footer/v1.blade.php (logo vicino a FixCity)
     Nessun altro file serve lo stesso scopo (prima header SVG inline vs footer <img>).
-    Schema: prop src = brand.logo da header.json/footer.json (path asset relativo).
+    Schema: prop src = brand.logo da header.json/footer.json (path asset relativo) oppure il logo dell'ente
+    (config('ente.logo'), /storage/... o URL): in quel caso invert=false e lo stemma resta a colori.
     Istruzione utente: «nel footer il logo vicino alla scritta fixcity deve essere lo stesso dell'header».
 --}}
 @props([
@@ -20,7 +21,7 @@
 <svg
     width="{{ $px }}"
     height="{{ $px }}"
-    class="icon fc-brand-mark"
+    class="icon fc-brand-mark{{ $invert ? '' : ' fc-brand-mark--color' }}"
     aria-hidden="true"
     @if ($filter !== null) style="{{ $filter }}" @endif
 >

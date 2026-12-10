@@ -96,3 +96,13 @@ class StatsWidget extends BaseWidget
 ## Conferma
 
 Conferma parziale: `Modules/Xot/tests/Unit/NoLivewireDirectoriesInModulesTest.php` (da `laravel/`: `vendor/bin/pest Modules/Xot/tests/Unit/NoLivewireDirectoriesInModulesTest.php`) fallisce se ricompare una cartella `Modules/*/app/Http/Livewire`. Non prova che i widget siano Filament né che non esistano componenti Livewire altrove: per questo resta una voce di review (una classe `Livewire\Component` nuova in un modulo si respinge con un rimando a questo ADR). Il test c'è ma non è eseguito in questa passata.
+
+## Verifica
+
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/NoLivewireDirectoriesInModulesTest.php`: guardia che asserisce
+  l'assenza di `Modules/*/app/Http/Livewire` (`Modules/Xot/tests/Unit/NoLivewireDirectoriesInModulesTest.php`). Finché
+  il debito legacy sopra non è ritirato, quell'assenza non è vera nel checkout: la guardia e il debito vanno
+  riconciliati dalla story di migrazione, non ignorati.
+- `cd laravel && vendor/bin/pest Modules/User/tests/Unit/Filament/Widgets/Auth/AuthSchemaDelegationContractTest.php`:
+  esempio di Widget Filament con schema delegato al posto di un componente Livewire autonomo
+  (`Modules/User/tests/Unit/Filament/Widgets/Auth/AuthSchemaDelegationContractTest.php`).

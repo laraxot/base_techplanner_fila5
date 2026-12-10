@@ -11,6 +11,7 @@ An ADR records a difficult-to-reverse or surprising choice with a real trade-off
 - [0003-osm-proxy-tile-nominatim](0003-osm-proxy-tile-nominatim.md)
 - [0004-no-service-geo-integrations](0004-no-service-geo-integrations.md)
 - [0005-route-cache-includes-proxy](0005-route-cache-includes-proxy.md)
+- [0006-mobile-geolocation-strategy](0006-mobile-geolocation-strategy.md)
 
 Stub superseded (punta al canonico): [geo-uses-proxy-for-osm](geo-uses-proxy-for-osm.md) → `0003-osm-proxy-tile-nominatim.md`.
 

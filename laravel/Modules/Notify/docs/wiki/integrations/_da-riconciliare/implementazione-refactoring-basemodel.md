@@ -7,7 +7,11 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
+<<<<<<< HEAD
 updated: 2026-08-24
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 ---
 
 # 🐄✨ IMPLEMENTAZIONE REFACTORING BASEMODEL - REPORT
@@ -339,7 +343,11 @@ abstract class BaseModel extends EloquentModel
 ## 📚 DOCUMENTAZIONE AGGIORNATA
 
 ### Documenti Creati
+<<<<<<< HEAD
 1. ✅ `docs/analisi-metodi-duplicati-MASTER.md` - Guida completa
+=======
+1. ✅ `../../../analisi-metodi-duplicati-master-2.md` - Guida completa
+>>>>>>> laraxot/dev
 2. ✅ `docs/analisi-metodi-duplicati-INDEX.md` - Indice navigabile
 3. ✅ `docs/implementazione-refactoring-basemodel.md` - Questo file
 
@@ -523,7 +531,11 @@ Activity, Blog, Cms, <nome progetto>, Geo, Job, Lang, Media, Notify, User
 - 4 moduli erano già ottimizzati (UI, Comment, Gdpr, Rating)
 
 📚 DOCUMENTAZIONE:
+<<<<<<< HEAD
 docs/analisi-metodi-duplicati-MASTER.md
+=======
+../../../analisi-metodi-duplicati-master-2.md
+>>>>>>> laraxot/dev
 docs/implementazione-refactoring-basemodel.md
 
 🚀 PROSSIMI STEP:

@@ -37,8 +37,11 @@ class SendEmailPage extends XotBasePage
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
 
+<<<<<<< HEAD
     protected string $view = 'notify::filament.pages.send-email';
 
+=======
+>>>>>>> laraxot/dev
     protected static ?string $cluster = Test::class;
 
     public function mount(): void
@@ -87,6 +90,10 @@ class SendEmailPage extends XotBasePage
             ->send();
     }
 
+<<<<<<< HEAD
+=======
+    /** @return array<int|string, string|Schema> */
+>>>>>>> laraxot/dev
     protected function getForms(): array
     {
         return [

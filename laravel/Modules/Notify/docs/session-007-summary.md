@@ -3,7 +3,11 @@ title: "session 007 summary"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "session 007 summary"
 issues: []
 discussions: []
@@ -17,6 +21,7 @@ discussions: []
 **Scope**: FixCity Sixteen Theme - Phase 1 HTML Parity (segnalazioni-elenco)  
 **Status**: 🟠 EXECUTION IN PROGRESS
 
+<<<<<<< HEAD
 ---
 
 title: "session 007 summary"
@@ -209,6 +214,8 @@ Additional Characters: ~110,000
 - EXECUTOR-2-SUBTASKS-3-4.md
 - PHASE-1-FINDINGS-TEMPLATE.md
 
+=======
+>>>>>>> laraxot/dev
 ### Total Phase 1 Documentation
 - Strategy & Planning Docs: 5
 - Execution & Coordination Docs: 8
@@ -344,7 +351,11 @@ Must achieve ALL criteria:
 ### Status Update Locations
 1. PHASE-1-EXECUTION-STATUS.md (primary)
 2. PHASE-1-EXECUTION-DASHBOARD.md (detailed)
+<<<<<<< HEAD
 3. README-PHASE-1-EXECUTION.md (for new arrivals)
+=======
+3. readme-phase-1-execution-2.md (for new arrivals)
+>>>>>>> laraxot/dev
 4. SQL todos table (tracking)
 
 ---
@@ -374,7 +385,11 @@ Must achieve ALL criteria:
 ## 🔗 IMPORTANT LINKS
 
 **Quick Navigation**:
+<<<<<<< HEAD
 - README-PHASE-1-EXECUTION.md (START HERE for all)
+=======
+- readme-phase-1-execution-2.md (START HERE for all)
+>>>>>>> laraxot/dev
 - PHASE-1-EXECUTION-DASHBOARD.md (coordination board)
 - PHASE-1-EXECUTION-STATUS.md (progress tracking)
 
@@ -463,4 +478,7 @@ Must achieve ALL criteria:
 *Session 007 Summary - Researcher Agent (BMAD Mode C)*  
 *FixCity Sixteen Theme - Phase 1 HTML Structural Parity*  
 *Monitoring Subtask 1... Awaiting comparison results...*
+<<<<<<< HEAD
 
+=======
+>>>>>>> laraxot/dev

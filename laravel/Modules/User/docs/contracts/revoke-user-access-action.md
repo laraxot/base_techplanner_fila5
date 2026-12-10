@@ -1,12 +1,12 @@
 ---
 title: "Contratto — RevokeUserAccessAction"
 type: contract
-action: "Modules\\User\\Actions\\Auth\\RevokeUserAccessAction"
+action: "Modules\User\Actions\Auth\RevokeUserAccessAction"
 module: User
 status: accepted
-created: 2026-11-26
+created: 2026-11-24
 updated: 2026-11-26
-tags: [contract, action, token, passport, account-cancellato, sec-05]
+tags: [contract, action, passport, account, sicurezza, token, account-cancellato, sec-05]
 ---
 
 # RevokeUserAccessAction
@@ -28,7 +28,7 @@ transazione di cancellazione dell'account. Chiude gli accessi già concessi: tok
 | ID | Regola | Group Pest |
 |---|---|---|
 | USER-REVOKE-INV-1 | Tutti gli access token non revocati dell'utente passano a `revoked = true`, i suoi refresh token pure, e i token di altri utenti restano intatti; il ritorno è il numero di access token revocati (righe 34-51). | `USER-REVOKE-INV-1` |
-| USER-REVOKE-INV-2 | Se l'utente ha un remember token, questo è **ruotato** (nuova stringa casuale di 60 caratteri, `save()`), non azzerato: il vecchio cookie «ricordami» non vale più (righe 55-58). | `USER-REVOKE-INV-2` |
+| USER-REVOKE-INV-2 | Se l'utente ha un remember token, questo è **ruotato** (nuova stringa casuale di 60 caratteri, scritta solo su quella colonna senza `save()`: un save annidato nell'evento `updated` della disattivazione rilanciava la revoca all'infinito), non azzerato: il vecchio cookie «ricordami» non vale più. | `USER-REVOKE-INV-2` |
 | USER-REVOKE-INV-3 | Un utente senza remember token (stringa vuota) non viene salvato né modificato (riga 55). | `USER-REVOKE-INV-3` |
 | USER-REVOKE-INV-4 | I refresh token sono revocati per **tutti** i token dell'utente, anche per quelli già revocati: un refresh token valido rigenererebbe l'accesso (righe 42-45, sottoquery su `oauth_access_tokens`). | — (non dimostrato) |
 

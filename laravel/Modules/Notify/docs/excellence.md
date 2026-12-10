@@ -3,6 +3,11 @@ title: "🏆 FIXCITY - ECCELLENZA 2025"
 type: concept
 tags: [excellence, 2025]
 created: 2026-07-14
+<<<<<<< HEAD
+=======
+updated: 2026-11-23
+qmd: "excellence-2025 🏆 fixcity - eccellenza 2025"
+>>>>>>> laraxot/dev
 updated: 2026-07-14
 qmd: "excellence-2025 🏆 fixcity - eccellenza 2025"
 qmd: "excellence-2025 🏆 ptv - eccellenza 2025"
@@ -16,6 +21,14 @@ related:
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
+<<<<<<< HEAD
+=======
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions.md"
+>>>>>>> laraxot/dev
   - "./action-plan-immediate.md"
 ---
 
@@ -48,7 +61,11 @@ FixCity è la piattaforma enterprise leader per la gestione delle segnalazioni u
 5. ✅ **excellence-year-note-snake.md** - Questo documento
 
 ### 🎫 Modulo Fixcity - ECCELLENZA (90%)
+<<<<<<< HEAD
 - ✅ **API.md** - REST API completa con 15+ endpoints
+=======
+- ✅ **api-2.md** - REST API completa con 15+ endpoints
+>>>>>>> laraxot/dev
 - ✅ **USER_GUIDE.md** - Guida cittadini 15 sezioni
 - ✅ **ADMIN_GUIDE.md** - Guida admin 18 sezioni
 - ✅ **ROADMAP_2025.md** - Timeline dettagliata Q4 2025-Q2 2026
@@ -58,7 +75,11 @@ FixCity è la piattaforma enterprise leader per la gestione delle segnalazioni u
 - ✅ **2FA_GUIDE.md** - Implementazione 2FA completa (NEW)
 - ✅ **SSO_GUIDE.md** - SAML 2.0 + OIDC completo (NEW)
 - ✅ **roadmap.md** - Timeline Q4 2025-Q1 2026
+<<<<<<< HEAD
 - 📋 **API.md** - Authentication API (TODO)
+=======
+- 📋 **api-2.md** - Authentication API (TODO)
+>>>>>>> laraxot/dev
 
 ### 🎨 Tema Sixteen - ECCELLENZA (78%)
 - ✅ **ROADMAP_2025.md** - Timeline aggiornata
@@ -429,7 +450,11 @@ FixCity è orgogliosamente open source:
 - **[Sixteen Docs](./laravel/Themes/Sixteen/docs/)** - Frontend theme
 
 ### API
+<<<<<<< HEAD
 - **[Fixcity API](./laravel/Modules/Fixcity/docs/API.md)** - REST API
+=======
+- **[Fixcity API](./laravel/Modules/Fixcity/docs/api-2.md)** - REST API
+>>>>>>> laraxot/dev
 - **[User 2FA](./laravel/Modules/User/docs/2FA_GUIDE.md)** - 2FA Guide
 - **[User SSO](./laravel/Modules/User/docs/SSO_GUIDE.md)** - SSO Guide
 

@@ -1,11 +1,7 @@
 ---
-title: Architecture
-module: Activity
----
-
----
 title: "Activity — architettura BMAD"
 type: concept
+module: Activity
 tags: [architecture, activity, audit, log, event-sourcing, spatie]
 created: 2026-09-28
 updated: 2026-11-16
@@ -105,19 +101,6 @@ Alto numero ma qualita da verificare: 8 file senza casi, 19 punti di skip, 0 `Li
 
 - [module-boundary.md](./architecture/module-boundary.md) — confini del modulo.
 - [module-map.md](./architecture/module-map.md) — mappa file -> responsabilita, una riga per file.
-- [brainstorming.md](./brainstorming.md) — decisioni prese e problemi aperti.# Architettura del modulo Activity
-
-## Overview
-
-[DA COMPLETARE]
-
-## Componenti principali
-
-### Actions
-Azioni eseguibili (Queueable Actions) per la logica di business.
-
-### Resources
-Risorse Filament per il pannello di amministrazione.
 - [brainstorming.md](./brainstorming.md) — decisioni prese e problemi aperti.
 
 ## Flussi di dati (verificati sul codice, 2026-11-16)
@@ -143,10 +126,8 @@ Policy per permesso (`activity.*`, `snapshot.*`, `stored_event.*`) su `UserBaseP
 
 ## Pattern utilizzati
 
-- Action invece di Service
-- Filament Widget invece di Livewire
-- Array una chiave per riga
-- Schema-driven Forms (XotBaseSchemaWidget)
-- Action Queueable invece di Service (0 Services).
-- Resource con `Schemas/` e `Tables/` separati, base `XotBase*`.
+- Action invece di Service (0 Services, Queueable).
+- Filament Widget invece di Livewire.
+- Schema-driven Forms (XotBaseSchemaWidget).
 - Array una chiave per riga.
+- Resource con `Schemas/` e `Tables/` separati, base `XotBase*`.

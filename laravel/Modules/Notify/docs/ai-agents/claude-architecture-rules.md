@@ -180,5 +180,9 @@ class MeetupServiceProvider extends XotBaseServiceProvider
 
 - [Indice CLAUDE](./claude-split-index.md)
 - [critical-rules.md](./critical-rules.md)
+<<<<<<< HEAD
 - [CLAUDE.md originale](../../CLAUDE.md)
+=======
+- [CLAUDE.md originale](../../../Geo/docs/root-md-files/claude.md)
+>>>>>>> laraxot/dev
 - [Index principale](./index.md)

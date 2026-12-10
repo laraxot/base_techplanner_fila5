@@ -3,7 +3,11 @@ title: "email layouts best practices"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "email layouts best practices"
 issues: []
 discussions: []
@@ -217,8 +221,14 @@ Il supporto per la Dark Mode migliora l'esperienza utente e riduce l'affaticamen
 ## Riferimenti
 
 - [Documentazione Spatie Laravel Database Mail Templates](https://github.com/spatie/laravel-database-mail-templates)
+<<<<<<< HEAD
 - [Email Templates Guide](./email_templates_guide.md)
 - [Spatie Mail Templates Structure](./spatie-mail-templates-structure.md)
 - [Template Content Examples](./template-content-examples.md)
+=======
+- [Email Templates Guide](./email-templates-guide-2.md)
+- [Spatie Mail Templates Structure](./spatie-mail-templates-structure-2.md)
+- [Template Content Examples](./template-content-examples-2.md)
+>>>>>>> laraxot/dev
 - [Spatie Mail Templates Structure](./spatie-mail-templates-structure.md)
 - [Template Content Examples](./template-content-examples.md)

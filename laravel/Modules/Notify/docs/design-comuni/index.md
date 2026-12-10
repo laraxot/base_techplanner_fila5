@@ -61,10 +61,13 @@ docs/
 - [Theme Analysis](./docs/theme/sixteen/analysis/)
 - [Homepage Results](./docs/theme/sixteen/analysis/results.md)
 - [Argomenti Analysis](./docs/design-comuni/pages/argomenti.md)
+<<<<<<< HEAD
 - [Argomenti Analysis](pages/argomenti.md)
 - [Theme Analysis](../theme/sixteen/analysis)
 - [Homepage Results](../theme/sixteen/analysis/results.md)
 - [Argomenti Analysis](./pages/argomenti.md)
+=======
+>>>>>>> laraxot/dev
 
 ---
 

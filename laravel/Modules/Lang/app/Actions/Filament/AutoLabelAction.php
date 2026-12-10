@@ -27,6 +27,7 @@ use Webmozart\Assert\Assert;
  *
  * @see Modules/Lang/docs/filament-auto-labels.md
  * @see docs/contracts/auto-label-action.md
+ *
  * @contract docs/contracts/auto-label-action.md
  */
 class AutoLabelAction
@@ -216,12 +217,13 @@ class AutoLabelAction
         if (is_string($label) && $label_key === $label && $type === 'label') {
             app(SaveTransAction::class)->execute($label_key, $default_val ?? $val);
         }
-        if ($isAuxiliaryText && is_string($label) && ($label === '' || $label === $val)) {
+        if ($isAuxiliaryText && $label === '') {
             return $component;
         }
-        // Un'azione con l'etichetta ancora uguale al proprio nome («edit», «delete», «restore») tiene
-        // l'etichetta già tradotta di Filament («Modifica», «Elimina», «Ripristina»).
-        if ($component instanceof Action && is_string($label) && $label === $val) {
+        // Un testo uguale al nome del componente e' un segnaposto, non una traduzione: resta quello di Filament
+        // («Modifica» per l'azione `edit`, l'etichetta ricavata dal nome per un campo; module_trade_fila5#36).
+        // Le icone fanno eccezione, tranne quelle delle azioni.
+        if ($label === $val && ($type !== 'icon' || $component instanceof Action)) {
             return $component;
         }
         if (! is_string($label)) {

@@ -3,7 +3,11 @@ title: "log"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "log"
 issues: []
 discussions: []
@@ -27,8 +31,13 @@ issues: []
 discussions: []
 ## [2026-04-15] maintenance | Initial wiki setup
 - Created: llm-wiki/ directory structure
+<<<<<<< HEAD
 - Created: AGENTS.md (agent instructions)
 - Created: AGENTS.md (agent instructions)
+=======
+- Created: agents-2.md (agent instructions)
+- Created: agents-2.md (agent instructions)
+>>>>>>> laraxot/dev
 - Created: index.md (content catalog)
 - Created: log.md (this file)
 - Directories initialized:

@@ -5,8 +5,8 @@ type: decision
 module: Xot
 tags: [adr, pest, test, testcase, phpstan]
 created: 2026-11-19
-updated: 2026-11-26
-status: superseded by 0007-module-local-pest-testcase-binding.md
+updated: 2026-12-09
+status: "superseded by ADR-0007"
 related:
   - ../../tests/Unit/ModulePestBootstrapDoesNotBindTestCaseTest.php
   - ../stories/sync-unrelated-histories-repair.story.md

@@ -3,7 +3,11 @@ title: "03 Architecture Zen"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "03 Architecture Zen"
 issues: []
 discussions: []
@@ -11,6 +15,15 @@ discussions: []
 
 # 🏛️ Architecture Zen Philosophy
 
+<<<<<<< HEAD
+=======
+**Part of**: [00-INDEX.md](00-index.md) — AI Agents Coordination  
+**Related**: [04-filament-philosophy-2.md](04-filament-philosophy.md) — Filament Widgets
+
+---
+
+title: "03 architecture zen"
+>>>>>>> laraxot/dev
 **Part of**: [00-index.md](00-index.md) — AI Agents Coordination  
 **Related**: [04-filament-philosophy.md](04-filament-philosophy.md) — Filament Widgets
 
@@ -21,7 +34,11 @@ type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< HEAD
 qmd: "03 ARCHITECTURE ZEN"
+=======
+qmd: "03 architecture zen"
+>>>>>>> laraxot/dev
 issues: []
 discussions: []
 ## 🔴 Fundamental Rules
@@ -61,7 +78,11 @@ laravel/docs/
 ✅ CORRECT
 docs/                          # Only CROSS-MODULE documents
   ├── ARCHITECTURE_ZEN.md
+<<<<<<< HEAD
   └── multi_agent_coordination.md
+=======
+  └── multi-agent-coordination-2.md
+>>>>>>> laraxot/dev
 
 Modules/Predict/docs/          # Predict-specific docs
   ├── PHILOSOPHY.md

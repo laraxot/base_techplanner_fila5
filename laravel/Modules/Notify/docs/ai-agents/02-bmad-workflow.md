@@ -3,7 +3,11 @@ title: "02 BMAD Workflow"
 type: note
 tags: [documentation]
 created: 2026-09-26
+<<<<<<< HEAD
 updated: 2026-09-26
+=======
+updated: 2026-11-23
+>>>>>>> laraxot/dev
 qmd: "02 BMAD Workflow"
 issues: []
 discussions: []
@@ -11,6 +15,15 @@ discussions: []
 
 # 🎨 BMAD Workflow (Breakthrough Method for Agile AI-Driven Development)
 
+<<<<<<< HEAD
+=======
+**Part of**: [00-INDEX.md](00-index.md) — AI Agents Coordination  
+**Related**: [01-gsd-workflow-2.md](01-gsd-workflow.md) — GSD Method
+
+---
+
+title: "02 bmad workflow"
+>>>>>>> laraxot/dev
 **Part of**: [00-index.md](00-index.md) — AI Agents Coordination  
 **Related**: [01-gsd-workflow.md](01-gsd-workflow.md) — GSD Method
 
@@ -21,7 +34,11 @@ type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
+<<<<<<< HEAD
 qmd: "02 BMAD WORKFLOW"
+=======
+qmd: "02 bmad workflow"
+>>>>>>> laraxot/dev
 issues: []
 discussions: []
 ## 📋 Overview
@@ -127,7 +144,11 @@ Agents discuss together and reach consensus.
 ### DO
 - ✅ Use specialized agents for their domain
 - ✅ Engage in structured discussions
+<<<<<<< HEAD
 - ✅ Document decisions in STATE.md
+=======
+- ✅ document decisions in state.md
+>>>>>>> laraxot/dev
 - ✅ Update requirements as you learn
 
 ### DON'T

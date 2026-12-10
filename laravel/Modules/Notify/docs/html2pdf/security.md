@@ -6,9 +6,15 @@ issues: []
 discussions: []
 title: "html2pdf security: puntatore"
 type: reference
+<<<<<<< HEAD
 updated: 2026-05-21
 related:
   - "../../../Media/docs/html2pdf/SECURITY.md"
+=======
+updated: 2026-11-23
+related:
+  - "../../../Geo/docs/root-md-files/security-2.md"
+>>>>>>> laraxot/dev
 status: draft
 ---
 

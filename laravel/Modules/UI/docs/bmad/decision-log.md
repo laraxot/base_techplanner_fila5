@@ -1,6 +1,4 @@
 ---
-bmad_status: active
-scope: ui-docs
 title: "Decision log — UI"
 type: decision-log
 status: review
