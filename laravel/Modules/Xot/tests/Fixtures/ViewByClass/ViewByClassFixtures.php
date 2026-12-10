@@ -14,17 +14,29 @@ use Modules\Xot\Filament\Traits\ResolvesViewByClass;
  * composer non si lancia nei test (`ComposerNeverRunsInTestsTest`).
  */
 
-/** Dichiara una vista che esiste: deve vincere sul nome ricavato. */
+/**
+ * Dichiara una vista che esiste: deve vincere sul nome ricavato.
+ *
+ * @see \Modules\Xot\Filament\Traits\ResolvesViewByClass
+ */
 final class ExplicitViewColumn extends XotBaseTextColumn
 {
     protected string $view = 'xot::filament.widgets.base';
 }
 
-/** Dichiara una vista che non esiste: deve cedere il posto al nome ricavato. */
+/**
+ * Dichiara una vista che non esiste: deve cedere il posto al nome ricavato.
+ *
+ * @see \Modules\Xot\Filament\Traits\ResolvesViewByClass
+ */
 final class MissingViewColumn extends XotBaseTextColumn
 {
     protected string $view = 'xot::filament.widgets.questa-vista-non-esiste';
 }
 
-/** Non dichiara niente: ha solo il default del vendor. */
+/**
+ * Non dichiara niente: ha solo il default del vendor.
+ *
+ * @see \Modules\Xot\Filament\Traits\ResolvesViewByClass
+ */
 final class InheritedViewColumn extends XotBaseTextColumn {}

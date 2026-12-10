@@ -11,6 +11,7 @@ related:
   - ./0041-no-docs-archive-folders.md
   - ../bmad/stories/0174-docs-ceiling-100-md.story.md
   - ../../tests/Unit/Docs/DocsCeilingTest.php
+  - ../digests/docs-consolidation-2026-12.md
 ---
 
 # Al massimo 100 file `.md` in `docs/` e in `.github/` di ogni pacchetto
@@ -72,6 +73,14 @@ viene annullato dal sync successivo.
 - Cattivo: finché non si uniscono le storie, il sync può riportare i file tagliati e il test tornerà rosso.
 
 ## Conferma
+
+### Consolidation record — 2026-12-10
+
+Notify, User, and Xot were brought to the ceiling by consolidating only
+duplicate, superseded, or completed stories and redundant nested indexes/manual
+entrypoints. The module digests record the consolidation and the surviving
+active stories. `docs/contracts/` and accepted ADRs were excluded from the
+candidate set; no behavioral contract was changed.
 
 - `DocsCeilingTest` (source-level, nessuna app). Riprodotto in rosso il 2026-11-30 con 13 moduli sopra il tetto.
 - Misura dopo il taglio: `find laravel/Modules/<Mod>/docs -name '*.md' | wc -l` dà ≤100 per 12 moduli su 14 e per `Themes/Four`;

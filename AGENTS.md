@@ -27,4 +27,15 @@ Regole, skill e memorie vivono solo in `docs/wiki/`. Caricamento on-demand via Q
 - `public_html` è la document root (non si cancella). Asset solo via symlink relativi: `public_html/themes/<Tema>` → `../../laravel/Themes/<Tema>/public`, `public_html/assets/<modulo minuscolo>` → `../../laravel/Modules/<Modulo>/public`; link creati con `php artisan xot:module-link` / `xot:theme-link` (o da `deploy.sh`) e versionati con `git add -f`; `.gitignore` accanto con `<nome>/` (ignora le copie vere) e `<nome>`. `AssetAction` non copia: i file vanno in `Modules/<Modulo>/public`. Niente `npm run copy`. Dettagli: `laravel/Modules/Xot/docs/wiki/concepts/public-html-symlink-assets.md`
 - Stesso task multi-agente → una BMAD story canonica nell'owner corretto (`docs/stories/`, `Modules/*/docs/stories/` o `Themes/*/docs/stories/`) + lock + issue GitHub (`git remote -v`). `docs/chat/` è solo storico legacy.
 
-*Stub ≤50 righe — SSoT: docs/wiki/*
+## Condotta dell'agente (Karpathy, adattata)
+
+Origine: `multica-ai/andrej-karpathy-skills`, 4 principi contro gli errori tipici degli LLM. Qui valgono così; se confliggono, prevale «Critical» sopra.
+
+1. **Pensa prima di scrivere.** Dichiara le assunzioni; con più letture possibili nominale e scegli la più semplice. Se qualcosa non è chiaro, scegli il default reversibile e prosegui (ordine permanente: niente conferme). Ti fermi solo per ciò che non si disfa (dati, produzione, segreti, cancellazioni) con `[ATTESA-UMANO]: <domanda>`.
+2. **Semplicità.** Il minimo che risolve: niente funzioni, config o astrazioni non richieste. Le astrazioni che impone l'architettura (Actions, XotBase, Folio/Volt, Data) non sono speculative: si usano.
+3. **Modifiche chirurgiche.** Ogni riga cambiata risale alla richiesta; il codice morto altrui si segnala, non si toglie; mai cancellare file. Le pulizie (ridondanza, DRY, docs) sono blocchi dichiarati con la propria story, non righe infilate in un altro diff. Pint solo sui file propri: `--dirty` (regola Boost) riformatta i file degli altri agenti.
+4. **Obiettivi verificabili.** Trasforma il compito in un controllo eseguibile (Pest, PHPStan a 0) e cicla finché passa; «fatto» solo con l'output. Bug: prima il test che lo riproduce.
+
+Funziona se: diff piccoli, meno riscritture, domande solo dove il dato è irreversibile. Motivazioni e mappatura: story Xot `harness-adr-e-contratti-in-ogni-pacchetto`.
+
+@laravel/CLAUDE.md

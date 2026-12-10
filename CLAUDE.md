@@ -23,3 +23,4 @@ cd laravel && composer test   # Pest
 Dettaglio architettura, XotBase, migrazioni, test: **wiki on-demand**, non preloadare questo file oltre lo stub.
 
 *Stub ≤50 righe — aggiornato 2026-06-06*
+@AGENTS.md

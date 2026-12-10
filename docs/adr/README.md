@@ -31,3 +31,4 @@ Inventario: [index.md](index.md).
 
 - [0001 — Repository git separati per modulo e tema, niente submodule](0001-repository-git-separati-niente-submodule.md)
 - [0002 — Confine di compatibilità dell'harness](0002-harness-compatibility-boundary.md)
+- [0003 — Confine ambientale degli host attendibili](0003-trusted-hosts-environment-boundary.md)
