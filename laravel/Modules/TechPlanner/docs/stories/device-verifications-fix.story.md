@@ -119,3 +119,13 @@ Causa misurata: `techplanner_data.device_verifications` ha la forma 2024 (`id`, 
 - Non applicato al DB di sviluppo da questa sessione: lo fa la sessione f5 con `migrate --path` su questo solo file.
 - Debito non mio, visto dal gate `Xot/tests/Unit/Database/MigrationsDeclareTheirModelTest.php`:
   `2026_11_10_000000_ensure_soft_delete_columns_on_techplanner_tables.php` non dichiara il modello.
+
+## Difetto gemello: `medical_directors` (2026-12-10, sessione claude)
+
+Stessa causa, tabella diversa: nel DB di sviluppo mancano `fiscal_code`, `license_expiry` e `notes`, che `$fillable`, il
+form e la scheda usano (0 righe). La `220020` le crea solo nel ramo `create` e `license_expiry` solo nell'update.
+Risolto allo stesso modo: `2026_12_10_000002_align_medical_directors_schema.php` (additiva, nullable, con
+`$model_class`) e `tests/Feature/MedicalDirectorsLegacyTableTest.php` (tabella nella forma reale con una riga, le due
+migrazioni nell'ordine reale, nessuna colonna ne' riga persa, doppia esecuzione, salvataggio con tutti i campi del
+form). 24 passati con `FormsMatchSchemaTest` e il test delle verifiche, PHPStan 0. Applicazione al DB di sviluppo:
+sessione f5, solo quel file.

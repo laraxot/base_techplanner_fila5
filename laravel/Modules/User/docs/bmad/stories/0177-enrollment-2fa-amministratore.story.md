@@ -121,3 +121,45 @@ il suo telefono. Il flusso autenticato con QR **non** è stato provato in un bro
 **Aperti.** `ProfilePageTest` ha 3 test su `quaeris::admin`, pannello assente in questo progetto (preesistente, non toccato);
 `MyProfilePage` ha testi fissi in inglese («Profile Information», «Update Password»); `Xot/lang/it/ensure_multi_factor_challenge_passed.php`
 è un segnaposto generato in automatico e non referenziato da nessun codice; restano pendenti altre migrazioni sul database di sviluppo.
+
+## Esito: «App di autenticazione disabilitata» sul profilo techplanner (claude f5, 2026-12-10)
+
+Richiesta del proprietario: «devi abilitare la app di autenticazione che risulta disabilitata in `/techplanner/admin/profile`, cerca di
+capire il perché, il senso, analizza, ragiona, fai brainstorming».
+
+**Perché è disabilitata (misurato).** `/techplanner/admin/profile` è `Modules\User\Filament\Pages\Auth\EditProfile` nel pannello
+`techplanner::admin`. Il dominio è `optional` (`XotData`): Filament offre l'app e non la impone. Il badge non è un'impostazione del
+dominio ma lo stato **per utente**: è «attiva» solo se l'utente ha `app_authentication_secret`. Nel database di sviluppo
+(`techplanner_user`): 2 utenti, **0 con segreto**, 2 con password. Nessuno l'ha mai configurata: «disabilitata» vuol dire «non ancora
+configurata», non «bloccata». Nulla la impedisce: colonne presenti, orologio sincronizzato (NTP), finestra del codice ampia (8 passi).
+
+**Il senso.** Il segreto del TOTP deve nascere sul telefono dell'utente e il server deve vederne un codice valido: è questo che rende la
+2FA una protezione. Un segreto creato dal server e consegnato a mano (chat, file) non è sul telefono: o chiude fuori l'utente, o
+(se copiato) annulla la protezione. È il motivo dello STOP qui sopra e dell'istruzione del proprietario del 2026-12-08, «a discrezione
+dell'utente; deve esserci abilitabile». Abilitabile vuol dire che il flusso funziona, non che lo esegua il server al suo posto.
+
+**Opzioni valutate.**
+
+| Opzione | Esito |
+|---|---|
+| A. Attivazione per utente dal profilo (QR + codice + password attuale) | **Scelta**: è già così, provata sotto |
+| B. Enrollment lato server sull'account del proprietario | Scartata (STOP 0177): segreto non sul telefono |
+| C. Dominio `required` (set-up forzato a ogni accesso) | Scartata dal proprietario: la 2FA è facoltativa |
+| D. Promemoria dopo il login finché non si decide | Non fatta (YAGNI): da valutare solo se serve più adozione |
+| E. Etichette meno ambigue: «Non attiva» / «Attiva con l'app» al posto di «Disabilitato» / «Configurazione» | Fatta dall'altra sessione (story 0179; `lang/vendor` è gitignorata e la correzione non era mai stata versionata) |
+
+**Come si attiva.** Profilo → «Verifica in due passaggi» → «Attiva con l'app»: scansiona il QR (o copia il codice), inserisci il codice a
+6 cifre e la **password attuale**, conserva gli 8 codici di recupero. Dal login successivo il codice è chiesto a ogni ingresso nel pannello
+(ADR Xot 0049). Cinque tentativi per volta (rate limit di Filament sulla password/codice).
+
+**Se si perde il telefono.** Prima i codici di recupero; poi `ResetAppAuthenticationAction` sul suo utente (procedura:
+`Modules/Quaeris/docs/gara/gestione-account.md`). Con l'MFA facoltativa, dopo il reset si rientra con la sola password e si può riattivare.
+
+**Prova.** `Modules/User/tests/Feature/TechplannerProfileAppAuthenticationTest.php`, con un utente di prova (mai il proprietario): la
+pagina dice «Facoltativa» e mostra stato e azione; l'azione si apre, il segreto del QR + un codice TOTP vero (Google2FA) + la password
+attivano l'app, salvano il segreto e 8 codici di recupero; con la password sbagliata resta non attiva. Le etichette si leggono dalle
+chiavi di traduzione (anche `MyProfilePageMfaTest`), così il test regge a un cambio di testo. PHPStan 0, Pint ok, 5 test verdi.
+
+**Non verificato.** Il browser vero: server sulla 8000 spento al momento della prova e nessuna credenziale. Il test percorre la logica
+del server (stessa del browser), non il rendering del QR a schermo né la fotocamera del telefono. Il QR (SVG) l'ha generato l'altra
+sessione sul database di sviluppo.

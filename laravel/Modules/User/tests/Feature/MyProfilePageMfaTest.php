@@ -34,9 +34,9 @@ test('dal profilo l\'utente vede l\'app di autenticazione e puo\' attivarla', fu
         ->assertSuccessful()
         ->assertSeeInOrder([
             'Autenticazione a due fattori (2FA)',
-            'App di autenticazione',
-            'Disabilitato',
-            'Configurazione',
+            (string) __('filament-panels::auth/multi-factor/app/provider.management_schema.actions.label'),
+            (string) __('filament-panels::auth/multi-factor/app/provider.management_schema.actions.messages.disabled'),
+            (string) __('filament-panels::auth/multi-factor/app/actions/set-up.label'),
         ]);
 });
 
