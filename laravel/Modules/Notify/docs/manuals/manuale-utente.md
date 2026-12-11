@@ -46,6 +46,8 @@ web pubblica.
   [Configurare i provider email](configurazione-provider-email.md) (Resend, Mailtrap, Mailgun,
   Postmark, SES, Mailjet, SMTP: nomi `.env` ufficiali, screenshot delle pagine dei provider, prova
   da **Notify → Test → Send Email**).
+- Auguri di Natale 2026: [scegliere il layout e provarlo](natale-2026-layout-email.md) (5 layout, prova
+  email e SMS dal cluster Test).
 - Queue/worker quando il canale o il flusso applicativo li richiede.
 - Ruolo `notify::admin` o autorizzazioni equivalenti per la gestione Filament.
 - Token/provider validi per gli endpoint webhook.
