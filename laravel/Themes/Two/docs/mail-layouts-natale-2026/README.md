@@ -22,10 +22,16 @@ divergere gli altri quattro.
 | `render-frames.sh` | rende i fotogrammi PNG dell'SVG animato con Chrome headless |
 | `encode.mjs` | codifica i fotogrammi in GIF: una palette per tutti i fotogrammi, frame differenziali |
 | `verify.mjs` | decodifica la GIF e la confronta con i PNG (errore medio, loop, ritardo) |
+| `gen_scenes.py` | disegna le scene v6 (chiusura) e v7 (raggi X) con l'elefante parametrico ridisegnato (ADR Notify 0009) |
+| `gen_topic_icons.py` | icone a tema: accensione, camice piombato, dosimetro, scadenzario, domanda, lampadina |
+| `export-png.sh` | esporta SVG in PNG 2× trasparenti con Chrome headless |
 
 ```bash
 # layout
 python3 gen_layouts.py ../../resources/mail-layouts
+
+# scene v6/v7 (poi rendi e codifica come sotto, con elephant-santa-chiusura / elephant-santa-raggi-x)
+python3 gen_scenes.py ../../public/images/mail/christmas-2026
 
 # mascotte animata: 16 fotogrammi da 150 ms, cioè un loop da 2,4 s; tutte le durate CSS dell'SVG lo dividono
 export CHROME=~/.cache/puppeteer/chrome-headless-shell/<versione>/chrome-headless-shell-linux64/chrome-headless-shell

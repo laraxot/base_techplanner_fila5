@@ -472,7 +472,226 @@ def essenziale():
           </tr>
 ''' + footer('#5a616d', blue) + WRAP_CLOSE
 
+# --------------------------------------------------------------------------- componenti v6/v7
+# v6 e v7 migliorano il v1 (ADR 0008, «migliorare, non riusare»): scena ridisegnata, timeline della chiusura,
+# link «segna le date», mailto precompilati, contenuto legato al lavoro dello studio, invito a rispondere.
+from urllib.parse import quote
+
+def mailto(subject, body):
+    return f'mailto:studio@sottana.com?subject={quote(subject)}&amp;body={quote(body)}'
+
+GCAL = ('https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=' + quote('Sottana Service chiuso per le feste')
+        + '&amp;dates=20261224/20270108&amp;details=' + quote('Riapriamo venerdì 8 gennaio 2027. studio@sottana.com - 041 455552')
+        + '&amp;location=' + quote('Mogliano Veneto (TV)'))
+OUTLOOK = ('https://outlook.live.com/calendar/0/action/compose?subject=' + quote('Sottana Service chiuso per le feste')
+           + '&amp;startdt=2026-12-24&amp;enddt=2027-01-08&amp;allday=true&amp;body=' + quote('Riapriamo venerdì 8 gennaio 2027. studio@sottana.com - 041 455552'))
+ICS = ASSET + '/chiusura-feste-2026.ics'
+
+V_BLUE, V_INK, V_BODY, V_MUTED, V_RED, V_GREEN = '#0071b0', '#0f2537', '#334155', '#55657a', '#c22735', '#1f7a50'
+V_CSS = dark_css('#0f1b26', '#16263a', '#1d3249', '#f1f5f9', '#cbd5e1', '#94a3b8', '#7cc4f0',
+                 '    .t-red { color:#ff8a93 !important; }\n    .t-green { color:#6fd3a0 !important; }\n    .bg-icon { background-color:#24405c !important; }\n    .bg-pill { background-color:#24405c !important; color:#f1f5f9 !important; }\n')
+
+def v_header(right):
+    return f'''          <tr>
+            <td class="px" style="padding:0 8px 16px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td align="left"><a href="https://sottana.com" style="text-decoration:none;"><span style="display:inline-block;background-color:{V_BLUE};color:#ffffff;font-family:{SANS};font-size:15px;font-weight:bold;letter-spacing:2px;padding:8px 14px;border-radius:6px;">SOTTANA</span></a></td>
+                <td align="right" class="t-muted" style="font-family:{SANS};font-size:13px;color:{V_MUTED};">{right}</td>
+              </tr></table>
+            </td>
+          </tr>
+'''
+
+def v_hero(gif, alt):
+    return f'''<tr>
+  <td style="background-color:#0c3a63;border-radius:16px 16px 0 0;line-height:0;font-size:0;">
+    <img src="{ASSET}/{gif}" width="600" height="320" alt="{alt}" style="display:block;width:100%;max-width:600px;height:auto;border-radius:16px 16px 0 0;background-color:#0c3a63;color:#ffffff;font-family:{SANS};font-size:16px;line-height:22px;">
+  </td>
+</tr>'''
+
+def v_title(eyebrow, title, lead):
+    return f'''<tr>
+  <td class="px" style="padding:32px 48px 0 48px;font-family:{SANS};">
+    <p class="t-red" style="margin:0 0 8px 0;font-size:13px;line-height:18px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{V_RED};">{eyebrow}</p>
+    <h1 class="h1 t-strong" style="margin:0;font-size:30px;line-height:38px;font-weight:800;color:{V_INK};">{title}</h1>
+    <p class="t-body" style="margin:12px 0 0 0;font-size:17px;line-height:26px;color:{V_BODY};">{lead}</p>
+  </td>
+</tr>'''
+
+def v_section_title(kicker, title, pad='34px 48px 6px 48px'):
+    return f'''<tr>
+  <td class="px" style="padding:{pad};font-family:{SANS};">
+    <p class="t-link" style="margin:0;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{V_BLUE};">{kicker}</p>
+    <h2 class="t-strong" style="margin:4px 0 0 0;font-size:21px;line-height:28px;font-weight:800;color:{V_INK};">{title}</h2>
+  </td>
+</tr>'''
+
+def v_timeline():
+    def cell(bar, when, title, sub, cls):
+        return f'''<td class="stack" width="33%" valign="top" style="padding:0 5px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td style="height:6px;background-color:{bar};border-radius:3px;font-size:0;line-height:0;">&nbsp;</td></tr>
+    <tr><td style="padding:10px 2px 4px 2px;font-family:{SANS};">
+      <p class="t-muted" style="margin:0;font-size:12px;line-height:16px;color:{V_MUTED};">{when}</p>
+      <p class="{cls}" style="margin:2px 0 0 0;font-size:16px;line-height:22px;font-weight:800;color:{bar};">{title}</p>
+      <p class="t-body" style="margin:2px 0 0 0;font-size:14px;line-height:20px;color:{V_BODY};">{sub}</p>
+    </td></tr>
+  </table>
+</td>'''
+    tel = f'<a href="tel:+39041455552" class="t-link" style="color:{V_BLUE};text-decoration:none;font-weight:bold;">041 455552</a>'
+    return f'''<tr>
+  <td class="px" style="padding:22px 43px 4px 43px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      {cell(V_GREEN, 'fino a mercoledì 23 dicembre', 'Aperti', 'ci trovi al ' + tel, 't-green')}
+      {cell(V_RED, 'da giovedì 24 dicembre<br>a giovedì 7 gennaio', 'Studio chiuso', 'scrivici: leggiamo tutto al rientro', 't-red')}
+      {cell(V_BLUE, 'da venerdì 8 gennaio 2027', 'Di nuovo in studio', 'si riparte con i controlli', 't-link')}
+    </tr></table>
+  </td>
+</tr>'''
+
+def v_calendar_links():
+    a = lambda href, label: f'<a href="{href}" class="t-link" style="color:{V_BLUE};text-decoration:underline;font-weight:bold;">{label}</a>'
+    return f'''<tr>
+  <td class="px" style="padding:12px 48px 0 48px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-soft" style="background-color:#f2f8fc;border:1px solid #cfe3f1;border-radius:12px;"><tr>
+      <td width="44" valign="middle" style="padding:12px 0 12px 14px;">{icon('calendar-check', 28)}</td>
+      <td valign="middle" class="t-body" style="padding:12px 14px;font-family:{SANS};font-size:14px;line-height:21px;color:{V_BODY};">
+        <strong class="t-strong" style="color:{V_INK};">Segna le date nel tuo calendario:</strong><br>
+        {a(GCAL, 'Google')} &nbsp;·&nbsp; {a(OUTLOOK, 'Outlook')} &nbsp;·&nbsp; {a(ICS, 'Apple e altri (.ics)')}
+      </td>
+    </tr></table>
+  </td>
+</tr>'''
+
+def v_signature(text):
+    return f'''<tr>
+  <td class="px" style="padding:30px 48px 34px 48px;font-family:{SANS};">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #e2e8f0;"><tr>
+      <td class="t-body" style="padding-top:22px;font-size:15px;line-height:23px;color:{V_BODY};">
+        {text}<br><br>
+        <span class="t-strong" style="font-weight:bold;color:{V_INK};">Marco Sottana</span><br>
+        <span class="t-muted" style="font-size:13px;color:{V_MUTED};">Sottana Service · radioprotezione e sicurezza degli elettromedicali</span>
+      </td>
+    </tr></table>
+  </td>
+</tr>'''
+
+def v_page(title, right, rows):
+    return head(title, V_CSS) + wrap_open('#eef3f8') + v_header(right) + f'''          <tr>
+            <td class="bg-card" style="background-color:#ffffff;border-radius:16px;">
+              <div role="article" aria-roledescription="email" lang="it">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+{rows}
+              </table>
+              </div>
+            </td>
+          </tr>
+''' + footer('#55657a', V_BLUE) + WRAP_CLOSE
+
+# --------------------------------------------------------------------------- 6. mascotte: chiusura
+def mascotte_chiusura():
+    def item(ic, title, text):
+        return f'''<tr>
+  <td width="52" valign="top" style="padding:0 14px 18px 0;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="bg-icon" style="background-color:#eaf4fb;border-radius:12px;padding:8px;">{icon(ic, 28)}</td></tr></table>
+  </td>
+  <td valign="top" style="padding:2px 0 18px 0;font-family:{SANS};">
+    <p class="t-strong" style="margin:0;font-size:16px;line-height:22px;font-weight:bold;color:{V_INK};">{title}</p>
+    <p class="t-body" style="margin:3px 0 0 0;font-size:15px;line-height:22px;color:{V_BODY};">{text}</p>
+  </td>
+</tr>'''
+    booking = mailto('Controlli di inizio 2027',
+                     'Buongiorno,\n\nvorrei programmare i controlli in scadenza a inizio 2027 (RX / elettromedicali).\n\nStudio:\nTelefono:\nPeriodo preferito:\n\nGrazie')
+    rows = '\n'.join([
+        v_hero('elephant-santa-chiusura.gif', "L'elefantino di Sottana Service, con cappello da Babbo Natale e sciarpa, gira la chiave nella porta dello studio. Sul cartello: chiuso fino al 7 gennaio."),
+        v_title('Buone feste', 'Chiudiamo lo studio, non la nostra attenzione', "Due settimane di pausa per ricaricarci. Prima di andare, l'elefantino ha preparato una piccola checklist per il tuo studio."),
+        body_slot(V_BODY, pad='18px 48px 0 48px'),
+        v_section_title('Le date', 'Quando siamo chiusi'),
+        v_timeline(),
+        v_calendar_links(),
+        v_section_title('Prima di chiudere anche tu', "La checklist dell'elefantino"),
+        f'''<tr>
+  <td class="px" style="padding:14px 48px 0 48px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      {item('power', 'Spegni gli apparecchi radiologici', "RX endorale, OPT e CBCT spenti dall'interruttore generale: niente accensioni accidentali durante la chiusura.")}
+      {item('apron', 'Appendi camici e collari piombati', 'Appesi o stesi, mai piegati: le pieghe crepano lo strato protettivo.')}
+      {item('dosimeter', 'Riponi i dosimetri al loro posto', 'Lontano dagli apparecchi e dalle fonti di calore, così misurano solo la dose del lavoro.')}
+      {item('calendar-check', 'Dai uno sguardo allo scadenzario', 'Verifiche RX o elettromedicali in scadenza a gennaio o febbraio? Scrivici ora: le mettiamo in agenda dalla riapertura.')}
+    </table>
+  </td>
+</tr>''',
+        f'<tr><td class="px" align="center" style="padding:10px 48px 8px 48px;">{button("Prenota i controlli di gennaio", booking, V_BLUE, width=300)}</td></tr>',
+        f'<tr><td class="px t-muted" align="center" style="padding:4px 48px 0 48px;font-family:{SANS};font-size:14px;line-height:20px;color:{V_MUTED};">Si apre una email già scritta per te: basta completarla. O{PHONE_LINE.format(c=V_BLUE)[1:]}.</td></tr>',
+        v_signature("Grazie per la fiducia di quest'anno: per noi il lavoro più bello è un tuo studio sicuro e in regola.<br>Buone feste a te, al tuo staff e ai tuoi pazienti."),
+    ])
+    return v_page('Chiudiamo per le feste — Sottana Service', 'Chiusura feste 2026', rows)
+
+# --------------------------------------------------------------------------- 7. mascotte: raggi X e quiz
+QUIZ = [
+    ('In che giorno Wilhelm Röntgen fece la prima radiografia della storia, la mano della moglie?',
+     ['14 febbraio 1895', '22 dicembre 1895', '1° aprile 1896'], 'B',
+     "22 dicembre 1895: la radiografia più famosa di sempre è nata a tre giorni da Natale. Röntgen presentò la scoperta il 28 dicembre."),
+    ('Una radiografia endorale dà una dose paragonabile a…',
+     ['circa un giorno di radioattività naturale', 'circa un mese', 'circa un anno'], 'A',
+     "Circa 0,005 mSv, più o meno quanto riceviamo in un giorno dall'ambiente. Bassa sì, ma sempre giustificata e ottimizzata: per questo esistono i controlli di qualità."),
+    ('Come «sentono» gli elefanti i richiami di altri elefanti lontani chilometri?',
+     ['con le zanne', 'alzando la proboscide come un\'antenna', 'anche con le zampe, dalle vibrazioni del terreno'], 'C',
+     'Con le zampe captano le vibrazioni a bassa frequenza che viaggiano nel terreno. Il nostro elefantino, per fortuna, legge anche le email.'),
+]
+
+def mascotte_raggi_x():
+    def question(n, q, options):
+        opts = ''.join(f'''<tr>
+  <td width="34" valign="top" style="padding:6px 0;"><div class="bg-pill" style="width:26px;height:26px;line-height:26px;border-radius:13px;background-color:#eaf4fb;color:{V_BLUE};font-family:{SANS};font-size:13px;font-weight:bold;text-align:center;">{'ABC'[i]}</div></td>
+  <td valign="top" class="t-body" style="padding:9px 0 6px 0;font-family:{SANS};font-size:15px;line-height:20px;color:{V_BODY};">{o}</td>
+</tr>''' for i, o in enumerate(options))
+        return f'''<tr>
+  <td class="px" style="padding:12px 48px 4px 48px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-soft" style="background-color:#f7fafc;border:1px solid #e2ebf3;border-radius:14px;">
+      <tr><td style="padding:18px 20px 12px 20px;font-family:{SANS};">
+        <p class="t-link" style="margin:0;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{V_BLUE};">Domanda {n} di 3</p>
+        <p class="t-strong" style="margin:4px 0 8px 0;font-size:17px;line-height:24px;font-weight:bold;color:{V_INK};">{q}</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{opts}</table>
+      </td></tr>
+    </table>
+  </td>
+</tr>'''
+    answers = ''.join(f'''<tr>
+  <td width="34" valign="top" style="padding:4px 0 12px 0;"><div style="width:26px;height:26px;line-height:26px;border-radius:13px;background-color:{V_GREEN};color:#ffffff;font-family:{SANS};font-size:13px;font-weight:bold;text-align:center;">{a}</div></td>
+  <td valign="top" class="t-body" style="padding:6px 0 12px 0;font-family:{SANS};font-size:14px;line-height:21px;color:{V_BODY};"><strong class="t-strong" style="color:{V_INK};">{n}.</strong> {why}</td>
+</tr>''' for n, (_, _, a, why) in enumerate(QUIZ, 1))
+    score = mailto('Quiz di Natale: ho fatto __/3', 'Ciao elefantino,\n\nal quiz delle feste ho fatto __ su 3.\n\nBuone feste!')
+    rows = '\n'.join([
+        v_hero('elephant-santa-raggi-x.gif', "L'elefantino di Sottana Service, con cappello da Babbo Natale, camice piombato e dosimetro, indica un negatoscopio: la radiografia del regalo mostra un osso e un dente. Nel fumetto: Tutto in regola!"),
+        v_title('Buone feste', 'Abbiamo controllato anche i regali: tutto in regola!', "Quest'anno ti salutiamo con un sorriso e tre domande. Ci vogliono trenta secondi, e le risposte sono in fondo."),
+        body_slot(V_BODY, pad='18px 48px 0 48px'),
+        v_section_title('Il quiz delle feste', '3 domande, 30 secondi', pad='30px 48px 2px 48px'),
+        *[question(n, q, o) for n, (q, o, _, _) in enumerate(QUIZ, 1)],
+        f'<tr><td class="px" align="center" style="padding:18px 48px 6px 48px;">{button("Rispondi con il tuo punteggio", score, V_BLUE, width=300)}</td></tr>',
+        f'<tr><td class="px t-muted" align="center" style="padding:2px 48px 0 48px;font-family:{SANS};font-size:14px;line-height:20px;color:{V_MUTED};">Ci fa piacere leggerti: rispondiamo a tutti dall\'8 gennaio.</td></tr>',
+        v_section_title('Le date', 'Lo studio va in pausa'),
+        v_timeline(),
+        v_calendar_links(),
+        v_signature("Grazie per la fiducia di quest'anno: per noi il regalo più bello è un tuo studio sicuro e in regola.<br>Buone feste a te, al tuo staff e ai tuoi pazienti."),
+        f'''<tr>
+  <td class="px" style="padding:0 48px 36px 48px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-soft" style="background-color:#f2faf5;border:1px solid #cfe9db;border-radius:14px;">
+      <tr><td style="padding:18px 20px 6px 20px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td valign="middle" style="padding-right:10px;">{icon('bulb', 28)}</td>
+          <td valign="middle" class="t-strong" style="font-family:{SANS};font-size:17px;line-height:24px;font-weight:800;color:{V_INK};">Le soluzioni</td>
+        </tr></table>
+      </td></tr>
+      <tr><td style="padding:8px 20px 8px 20px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{answers}</table></td></tr>
+    </table>
+  </td>
+</tr>''',
+    ])
+    return v_page('Il quiz delle feste — Sottana Service', 'Buone feste 2026', rows)
+
+
 for name, fn in [('natale-2026-1-mascotte', mascotte), ('natale-2026-2-biglietto', biglietto), ('natale-2026-3-lettera', lettera),
-                 ('natale-2026-4-calendario', calendario), ('natale-2026-5-essenziale', essenziale)]:
+                 ('natale-2026-4-calendario', calendario), ('natale-2026-5-essenziale', essenziale),
+                 ('natale-2026-6-mascotte-chiusura', mascotte_chiusura), ('natale-2026-7-mascotte-raggi-x', mascotte_raggi_x)]:
     (OUT / f'{name}.html').write_text(fn())
     print(name, len(fn()))

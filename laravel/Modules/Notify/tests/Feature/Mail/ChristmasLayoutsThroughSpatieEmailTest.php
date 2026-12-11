@@ -22,6 +22,8 @@ dataset('christmas 2026 layouts', [
     'natale-2026-3-lettera.html',
     'natale-2026-4-calendario.html',
     'natale-2026-5-essenziale.html',
+    'natale-2026-6-mascotte-chiusura.html',
+    'natale-2026-7-mascotte-raggi-x.html',
 ]);
 
 beforeEach(function (): void {

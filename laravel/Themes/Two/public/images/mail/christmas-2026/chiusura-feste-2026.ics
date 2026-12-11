@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sottana Service//Feste 2026//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:chiusura-feste-2026@sottana.com
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20270108
+SUMMARY:Sottana Service chiuso per le feste
+DESCRIPTION:Lo studio è chiuso dal 24 dicembre 2026 al 7 gennaio 2027 e riapre venerdì 8 gennaio 2027.\nPer scriverci: studio@sottana.com\, tel. 041 455552.
+LOCATION:Via Augusto Vanzo 86 A\, 31021 Mogliano Veneto (TV)
+URL:https://sottana.com
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

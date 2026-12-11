@@ -1,5 +1,5 @@
 ---
-title: "STORY — Cinque layout email «Buone feste 2026» con la mascotte, email-safe e senza emoji"
+title: "STORY — Sette layout email «Buone feste 2026» con la mascotte, email-safe e senza emoji"
 type: story
 status: review
 date: 2026-12-11
@@ -11,6 +11,7 @@ issues:
 related:
   - ../mail-layouts-natale-2026/README.md
   - ../../../../Modules/Notify/docs/adr/0008-seasonal-mail-layouts-are-email-safe.md
+  - ../../../../Modules/Notify/docs/adr/0009-new-mail-layout-versions-improve-not-reuse.md
   - ../../../../Modules/Notify/docs/manuals/natale-2026-layout-email.md
 ---
 
@@ -88,3 +89,67 @@ Consigli trasversali: un solo invito all'azione, informazione chiave sopra la pi
 1. Revisione visiva di Marco sugli screenshot (`Modules/Notify/docs/manuals/assets/natale-2026/`): l'agente non può guardare le immagini, solo misurarle.
 2. Prova di invio reale da Send Email in Gmail, Outlook e Apple Mail.
 3. Confermare o togliere la frase sui controlli in scadenza (assunzione 4).
+
+## Iterazione 2: le versioni 6 e 7 della mascotte
+
+Marco: «il più bello è quello con la mascotte: fai altre 2 versioni migliorando UX/UI, studiando di
+più di cosa tratta sottana.com, con più intrattenimento e coinvolgimento». Poi, a lavori in corso:
+«non devi riusare ma sempre migliorare». La prima bozza riusava l'elefante del v1 ed è stata scartata.
+Ne è nata la regola dell'[ADR Notify 0009](../../../../Modules/Notify/docs/adr/0009-new-mail-layout-versions-improve-not-reuse.md).
+
+### Cosa fa Sottana Service (da sottana.com)
+
+- **Radioprotezione** (D.Lgs 101/2020, Euratom 2013/59): nomina dell'Esperto di radioprotezione,
+  controlli di qualità su RX endorali, OPT e CBCT, dosimetria, schermature, camici e collari piombati.
+- **Verifiche di sicurezza elettrica** degli elettromedicali secondo la CEI EN 62353: riuniti,
+  ablatori, lampade, monitor veterinari.
+- **Documentazione e autorizzazioni sanitarie.**
+
+I clienti sono studi dentistici e cliniche veterinarie in Veneto. Il tono del sito è tecnico e
+rassicurante; la promessa è «un tuo studio sicuro e in regola».
+
+### Brainstorming: dal v1 al v6/v7
+
+| Leva | v1 | v6 / v7 |
+|---|---|---|
+| Illustrazione | elefante che saluta | elefante ridisegnato in 3/4 con coda, zanne e sciarpa a maglia, pose nuove. v6: a Mogliano, al tramonto, gira la chiave nella porta dello studio. v7: camice piombato e dosimetro, negatoscopio che rivela un osso e un dente nel regalo |
+| Date | box con due chip | timeline in tre fasi (aperti fino al 23, chiusi, di nuovo in studio l'8) e link per salvarle in Google, Outlook o Apple (.ics) |
+| Azione | «Scrivici una email» | `mailto` già scritto: v6 «Prenota i controlli di gennaio», v7 «Rispondi con il tuo punteggio» |
+| Contenuto | auguri | v6: checklist di radioprotezione prima delle ferie. v7: quiz di tre domande con soluzioni in fondo |
+| Coinvolgimento | — | risposte invitate (aiutano anche la deliverability), curiosità da raccontare in studio |
+| Idee scartate | — | gratta e vinci o checkbox interattive (solo Apple Mail); premi del quiz (servirebbe un regolamento); numeri sul «nostro 2026» (non verificabili) |
+
+### Assunzioni da confermare (la mail porta la firma di Marco)
+
+1. **Checklist v6:**
+   - spegnere RX endorale, OPT e CBCT dall'interruttore generale;
+   - appendere o stendere i camici piombati e non piegarli, perché si crepano;
+   - riporre i dosimetri lontano dagli apparecchi e dalle fonti di calore.
+2. **Quiz v7, fatti e fonti:**
+   - Röntgen radiografò la mano della moglie il 22/12/1895 e consegnò l'articolo il 28/12/1895 (storia della radiologia);
+   - un'endorale dà circa 0,005 mSv, pari a circa un giorno di fondo naturale (RadiologyInfo, ACR/RSNA);
+   - gli elefanti percepiscono con le zampe le vibrazioni sismiche (O'Connell-Rodwell, Stanford).
+3. Nessuna promessa di premio: «rispondiamo a tutti dall'8 gennaio».
+
+### Fatto
+
+- Scene `elephant-santa-chiusura` e `elephant-santa-raggi-x`: SVG generati da
+  `docs/mail-layouts-natale-2026/gen_scenes.py` e GIF 1200×640, 16 fotogrammi, 364 e 388 KB.
+- 6 icone a tema (accensione, camice, dosimetro, scadenzario, domanda, lampadina), da
+  `gen_topic_icons.py` ed esportate con `export-png.sh`.
+- `chiusura-feste-2026.ics`, evento giornaliero dal 24/12/2026 all'8/01/2027 escluso.
+- Layout `natale-2026-6-mascotte-chiusura.html` e `natale-2026-7-mascotte-raggi-x.html`.
+- Verifiche:
+  - 64 test verdi e PHPStan pulito;
+  - nessun overflow da 320 a 640 px;
+  - contrasto almeno 4,5:1 in chiaro e in scuro;
+  - tutte le immagini rispondono 200;
+  - ordine di lettura testuale verificato.
+- Il template 2 resta sul layout 1: il layout da usare lo sceglie Marco.
+
+### Aperti dell'iterazione 2
+
+1. Revisione visiva delle scene e degli screenshot (`natale-2026-6-*`, `natale-2026-7-*`).
+2. Conferma delle assunzioni 1–2.
+3. `.ics` servito come `application/octet-stream`: per far proporre «Aggiungi a Calendario» a iOS Mail
+   serve `text/calendar ics;` nei MIME di nginx. È una modifica al server, da decidere.

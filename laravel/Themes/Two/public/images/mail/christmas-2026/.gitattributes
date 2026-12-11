@@ -1,0 +1,2 @@
+# RFC 5545: le righe del calendario finiscono con CRLF, git non deve convertirle
+*.ics -text

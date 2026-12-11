@@ -14,7 +14,7 @@ related:
 
 # Auguri di Natale 2026: scegliere il layout e provarlo
 
-Ci sono cinque layout pronti. Tutti dicono che lo studio è **chiuso da giovedì 24 dicembre 2026 a
+Ci sono sette layout pronti. Tutti dicono che lo studio è **chiuso da giovedì 24 dicembre 2026 a
 giovedì 7 gennaio 2027** e **riapre venerdì 8 gennaio 2027**, e tutti mostrano contatti e firma.
 Cambia lo stile:
 
@@ -25,6 +25,8 @@ Cambia lo stile:
 | `natale-2026-3-lettera.html` | lettera personale di Marco, chiusura nel P.S. | ![lettera](assets/natale-2026/natale-2026-3-lettera-desktop.jpeg) |
 | `natale-2026-4-calendario.html` | avviso con dicembre e gennaio e i giorni di chiusura evidenziati | ![calendario](assets/natale-2026/natale-2026-4-calendario-desktop.jpeg) |
 | `natale-2026-5-essenziale.html` | minimal, icone a tratto | ![essenziale](assets/natale-2026/natale-2026-5-essenziale-desktop.jpeg) |
+| `natale-2026-6-mascotte-chiusura.html` | l'elefantino gira la chiave nello studio; timeline, «segna le date», checklist di radioprotezione prima delle ferie, «Prenota i controlli di gennaio» | ![chiusura](assets/natale-2026/natale-2026-6-mascotte-chiusura-desktop.jpeg) |
+| `natale-2026-7-mascotte-raggi-x.html` | l'elefantino controlla i regali ai raggi X; quiz di 3 domande con soluzioni, «Rispondi con il tuo punteggio», timeline e calendario | ![raggi X](assets/natale-2026/natale-2026-7-mascotte-raggi-x-desktop.jpeg) |
 
 Su telefono e in modalità scura: `assets/natale-2026/*-mobile-scuro.jpeg`.
 
@@ -56,3 +58,13 @@ Su telefono e in modalità scura: `assets/natale-2026/*-mobile-scuro.jpeg`.
 
 I layout sono generati: vedi `Themes/Two/docs/mail-layouts-natale-2026/README.md`. Non correggere a
 mano un solo file, altrimenti gli altri quattro restano diversi.
+
+## Le versioni 6 e 7: cosa trova il cliente
+
+- **Segna le date:** tre link aggiungono la chiusura al calendario.
+  - Google e Outlook aprono l'evento già compilato.
+  - «Apple e altri» scarica il file `.ics`; su iPhone potrebbe aprirsi come semplice download.
+- **Email già scritta:**
+  - in v6, «Prenota i controlli di gennaio» apre una email a studio@sottana.com con oggetto e testo pronti;
+  - in v7, «Rispondi con il tuo punteggio» fa lo stesso con il risultato del quiz.
+  Le risposte arrivano nella casella dello studio: ricordati di leggerle dall'8 gennaio.

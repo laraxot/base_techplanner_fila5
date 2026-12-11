@@ -86,4 +86,15 @@ Opzione 3.
   - immagini assolute esistenti con alt e dimensioni;
   - niente `backdrop-filter` né SVG nel contenuto;
   - date presenti, GIF animata e sotto 400 KB, calendario con i 15 giorni di chiusura e la riapertura.
-- `Modules/Notify/tests/Feature/Mail/ChristmasLayoutsThroughSpatieEmailTest.php`: i 5 layout sono nella select `HtmlLayoutPathSelect` e passano per il vero `SpatieEmail`.
+- `Modules/Notify/tests/Feature/Mail/ChristmasLayoutsThroughSpatieEmailTest.php`: i 7 layout sono nella select `HtmlLayoutPathSelect` e passano per il vero `SpatieEmail`.
+
+## Aggiornamento 2026-12-11: versioni 6 e 7
+
+Due nuove versioni della mascotte, fatte secondo l'[ADR 0009](0009-new-mail-layout-versions-improve-not-reuse.md):
+
+- `natale-2026-6-mascotte-chiusura`: l'elefante chiude lo studio, con la checklist di radioprotezione prima delle ferie;
+- `natale-2026-7-mascotte-raggi-x`: l'elefante ai raggi X, con il quiz delle feste.
+
+Le regole di questo ADR valgono anche per loro. Il file `.ics` per il calendario è servito come
+`application/octet-stream`: si scarica e si apre, ma iOS Mail potrebbe non proporre «Aggiungi a
+Calendario» finché nginx non lo serve come `text/calendar`.
