@@ -57,8 +57,9 @@ Ogni altra classe nel cluster e' un redirect (`RedirectsToCanonicalPage`) alla p
 Scelta: **pagina per canale + Action sincrone + enum**, perche' e' l'unica opzione in cui
 la pagina riporta l'esito del provider e in cui aggiungere un mailer/driver e' un solo case.
 
-- `MailerEnum` (`smtp`, `mailtrap`, `mailjet`, `ses`, `postmark`, `resend`, `sendmail`,
-  `log`, `custom-smtp`): `missingConfiguration()` elenca le chiavi mancanti (mai i valori);
+- `MailerEnum` (`smtp`, `mailtrap`, `mailjet`, `mailgun`, `ses`, `postmark`, `resend`, `sendmail`,
+  `log`, `custom-smtp`): `missingConfiguration()` elenca le variabili `.env` mancanti con il nome
+  ufficiale del provider, mai i valori (ADR [0007](0007-mailer-env-names-from-official-docs.md));
   la select le segnala con «non configurato». `custom-smtp` sostituisce `TestSmtpPage`.
 - `SmsDriverEnum` con tutti i driver e `actionClass()`: `SmsActionFactory` non ha piu' una
   mappa propria.

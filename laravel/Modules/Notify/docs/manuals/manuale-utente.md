@@ -42,7 +42,10 @@ web pubblica.
 ## Prerequisiti
 
 - Moduli User e Xot caricati.
-- Provider e credenziali del canale configurati dall'applicazione.
+- Provider e credenziali del canale configurati dall'applicazione. Per le email:
+  [Configurare i provider email](configurazione-provider-email.md) (Resend, Mailtrap, Mailgun,
+  Postmark, SES, Mailjet, SMTP: nomi `.env` ufficiali, screenshot delle pagine dei provider, prova
+  da **Notify → Test → Send Email**).
 - Queue/worker quando il canale o il flusso applicativo li richiede.
 - Ruolo `notify::admin` o autorizzazioni equivalenti per la gestione Filament.
 - Token/provider validi per gli endpoint webhook.

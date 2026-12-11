@@ -40,7 +40,7 @@ final class CreateMailjetTransportAction
         ?HttpClientInterface $client = null,
     ): TransportInterface {
         if (\trim($key) === '' || \trim($secret) === '') {
-            throw new InvalidArgumentException('Mailjet: mancano MAILJET_APIKEY_PUBLIC e MAILJET_APIKEY_PRIVATE (services.mailjet.key / secret).');
+            throw new InvalidArgumentException('Mailjet: mancano MJ_APIKEY_PUBLIC e MJ_APIKEY_PRIVATE (services.mailjet.key / secret).');
         }
 
         if (! \in_array($scheme, ['api', 'smtp'], true)) {

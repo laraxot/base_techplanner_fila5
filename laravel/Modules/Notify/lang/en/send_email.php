@@ -18,7 +18,7 @@ return [
         'from' => 'From: :from',
         'queue' => 'Queue: :queue',
         'default_mailer_missing' => 'WARNING: default mailer ":mailer" is not defined in config/mail.php or MailerEnum.',
-        'default_mailer_incomplete' => 'WARNING: default mailer ":mailer" is missing :keys.',
+        'default_mailer_incomplete' => 'WARNING: default mailer ":mailer" is missing in .env: :keys (see the "Email provider setup" manual).',
         'config_cache_stale' => 'WARNING: .env is newer than the cached config: .env changes are not active until php artisan config:cache.',
         'pending_jobs' => 'WARNING: :count email notifications stuck in the queue (no queue worker running?). This page sends without the queue.',
     ],

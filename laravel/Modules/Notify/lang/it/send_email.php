@@ -56,7 +56,7 @@ return [
         'from' => 'Mittente: :from',
         'queue' => 'Coda: :queue',
         'default_mailer_missing' => 'ATTENZIONE: il mailer predefinito ":mailer" non e\' definito in config/mail.php o in MailerEnum.',
-        'default_mailer_incomplete' => 'ATTENZIONE: al mailer predefinito ":mailer" mancano :keys.',
+        'default_mailer_incomplete' => 'ATTENZIONE: al mailer predefinito ":mailer" manca nel .env :keys (vedi il manuale "Configurazione provider email").',
         'config_cache_stale' => 'ATTENZIONE: .env e\' piu\' recente della config in cache: le modifiche a .env non sono attive finche\' non si esegue php artisan config:cache.',
         'pending_jobs' => 'ATTENZIONE: :count notifiche email ferme in coda (nessun queue worker attivo?). Questa pagina invia senza coda.',
     ],

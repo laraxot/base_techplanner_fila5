@@ -13,6 +13,9 @@ return [
         'mailjet' => [
             'label' => 'Mailjet',
         ],
+        'mailgun' => [
+            'label' => 'Mailgun',
+        ],
         'ses' => [
             'label' => 'Amazon SES',
         ],

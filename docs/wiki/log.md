@@ -18,6 +18,8 @@ discussions:
 
 ## 2026-12-11
 
+- **Notify: i nomi `.env` dei provider email si prendono dalla documentazione ufficiale (#426)** — un agente aveva segnalato come mancante `RESEND_KEY`. Il nome ufficiale è `RESEND_API_KEY`, era già presente e Resend funzionava. Allineati `config/services.php` (`RESEND_API_KEY`, `POSTMARK_API_KEY`, `MJ_APIKEY_*`, blocchi `mailgun`/`mailjet`) e `MailerEnum::requirements()`; la diagnostica ora nomina la variabile da scrivere nel `.env`. Regola: [ADR Notify 0007](../../laravel/Modules/Notify/docs/adr/0007-mailer-env-names-from-official-docs.md); guida con screenshot: [configurazione-provider-email](../../laravel/Modules/Notify/docs/manuals/configurazione-provider-email.md). Lezione: un nome di variabile si comunica solo dopo averlo verificato sulla documentazione del provider, nella chiamata `env()` della config e nel valore risolto.
+
 - **Notify, cluster Test: una pagina per canale (#423, #424, #425)** — l'email di prova «non arrivava» senza errori perché `RecordNotification` è `ShouldQueue` e in produzione non gira un queue worker. Il cluster ora ha sei pagine canoniche `Send{Canale}` (Email, Sms, Telegram, WhatsApp, Slack, PushNotification) che inviano in modo sincrono e mostrano l'errore del provider; le pagine legacy sono redirect fuori menu. Mailer da `MailerEnum` (con `mailtrap`, mancante in `config/mail.php`), driver da enum che sono la mappa delle Action. Regola: [ADR Notify 0006](../../laravel/Modules/Notify/docs/adr/0006-test-cluster-sends-synchronously-from-enums.md), verificata da `TestClusterCanonicalPagesTest`. Lezione di metodo: quando una richiesta nomina alcuni elementi, sono esempi di una regola; si applica a tutti e si trasforma in test.
 
 ## 2026-12-10

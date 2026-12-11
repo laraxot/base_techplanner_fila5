@@ -24,13 +24,33 @@ test('every mailer has a translated label', function (MailerEnum $mailer): void 
     Assert::assertStringNotContainsString('values.', $mailer->getLabel());
 })->with(MailerEnum::cases());
 
-test('missing configuration lists key names and flips isConfigured', function (): void {
+test('missing configuration names the .env variable, never the value, and flips isConfigured', function (): void {
     config(['services.mailtrap-sdk' => ['host' => 'send.api.mailtrap.io', 'apiKey' => '']]);
-    Assert::assertSame(['services.mailtrap-sdk.apiKey'], MailerEnum::MAILTRAP->missingConfiguration());
+    Assert::assertSame(['MAILTRAP_API_KEY'], MailerEnum::MAILTRAP->missingConfiguration());
     Assert::assertFalse(MailerEnum::MAILTRAP->isConfigured());
 
     config(['services.mailtrap-sdk.apiKey' => 'secret-value']);
     Assert::assertTrue(MailerEnum::MAILTRAP->isConfigured());
+    Assert::assertStringNotContainsString('secret-value', implode(' ', MailerEnum::MAILTRAP->missingConfiguration()));
+});
+
+test('resend asks for RESEND_API_KEY, the name in the Resend and Laravel docs', function (): void {
+    config(['services.resend.key' => null]);
+    Assert::assertSame(['RESEND_API_KEY'], MailerEnum::RESEND->missingConfiguration());
+
+    config(['services.resend.key' => 're_test']);
+    Assert::assertTrue(MailerEnum::RESEND->isConfigured());
+});
+
+test('postmark is configured with either services.postmark.key or token, like the Laravel transport', function (): void {
+    config(['services.postmark' => ['key' => 'pm-key']]);
+    Assert::assertTrue(MailerEnum::POSTMARK->isConfigured());
+
+    config(['services.postmark' => ['token' => 'pm-token']]);
+    Assert::assertTrue(MailerEnum::POSTMARK->isConfigured());
+
+    config(['services.postmark' => []]);
+    Assert::assertSame(['POSTMARK_API_KEY'], MailerEnum::POSTMARK->missingConfiguration());
 });
 
 test('custom smtp and log need no configuration', function (): void {

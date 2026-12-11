@@ -14,12 +14,31 @@ return [
     |
     */
 
+    /*
+     * Nomi .env ufficiali dei provider (docs Laravel 12 "Mail" e docs dei provider).
+     * Il secondo env() e' il nome legacy dello scheletro Laravel 11, tenuto per i .env esistenti.
+     * Ogni nome qui deve comparire in Modules\Notify\Enums\MailerEnum::requirements() (#426).
+     */
+    'mailgun' => [
+        'domain' => env('MAILGUN_DOMAIN'),
+        'secret' => env('MAILGUN_SECRET'),
+        'endpoint' => env('MAILGUN_ENDPOINT', 'api.mailgun.net'),
+        'scheme' => 'https',
+    ],
+
+    'mailjet' => [
+        'key' => env('MJ_APIKEY_PUBLIC', env('MAILJET_APIKEY_PUBLIC')),
+        'secret' => env('MJ_APIKEY_PRIVATE', env('MAILJET_APIKEY_PRIVATE')),
+        'sandbox' => env('MAILJET_SANDBOX', false),
+        'scheme' => env('MAILJET_SCHEME', 'api'),
+    ],
+
     'postmark' => [
-        'token' => env('POSTMARK_TOKEN'),
+        'key' => env('POSTMARK_API_KEY', env('POSTMARK_TOKEN')),
     ],
 
     'resend' => [
-        'key' => env('RESEND_KEY'),
+        'key' => env('RESEND_API_KEY', env('RESEND_KEY')),
     ],
 
     'ses' => [

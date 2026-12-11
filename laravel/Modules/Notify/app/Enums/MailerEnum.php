@@ -22,6 +22,7 @@ enum MailerEnum: string implements HasLabel
     case SMTP = 'smtp';
     case MAILTRAP = 'mailtrap';
     case MAILJET = 'mailjet';
+    case MAILGUN = 'mailgun';
     case SES = 'ses';
     case POSTMARK = 'postmark';
     case RESEND = 'resend';
@@ -30,26 +31,44 @@ enum MailerEnum: string implements HasLabel
     case CUSTOM_SMTP = 'custom-smtp';
 
     /**
-     * Chiavi di configurazione che devono avere un valore perche' il mailer possa inviare.
+     * Variabili `.env` che il mailer richiede, con il **nome ufficiale** del provider, e le chiavi di
+     * config che le leggono: basta che una di quelle chiavi abbia un valore.
      *
-     * @return list<string>
+     * I nomi vengono dalla documentazione ufficiale (Laravel 12 "Mail", Resend, Mailtrap, Mailgun,
+     * Postmark, AWS, Mailjet), mai dedotti dalla config: `RESEND_API_KEY`, non `RESEND_KEY` (#426).
+     * `ConfigReadsOfficialMailerEnvTest` verifica che ogni nome sia letto da un file di config.
+     *
+     * @return array<string, list<string>>
+     *
+     * @see ../../docs/adr/0007-mailer-env-names-from-official-docs.md
+     * @see ../../docs/manuals/configurazione-provider-email.md
      */
-    public function requiredConfigKeys(): array
+    public function requirements(): array
     {
         return match ($this) {
-            self::SMTP => ['mail.mailers.smtp.host'],
-            self::MAILTRAP => ['services.mailtrap-sdk.host', 'services.mailtrap-sdk.apiKey'],
-            self::MAILJET => ['services.mailjet.key', 'services.mailjet.secret'],
-            self::SES => ['services.ses.key', 'services.ses.secret', 'services.ses.region'],
-            self::POSTMARK => ['services.postmark.token'],
-            self::RESEND => ['services.resend.key'],
-            self::SENDMAIL => ['mail.mailers.sendmail.path'],
-            self::LOG, self::CUSTOM_SMTP => [],
+            self::SMTP => ['MAIL_HOST' => ['mail.mailers.smtp.host']],
+            self::MAILTRAP => ['MAILTRAP_API_KEY' => ['services.mailtrap-sdk.apiKey']],
+            self::MAILJET => [
+                'MJ_APIKEY_PUBLIC' => ['services.mailjet.key'],
+                'MJ_APIKEY_PRIVATE' => ['services.mailjet.secret'],
+            ],
+            self::MAILGUN => [
+                'MAILGUN_DOMAIN' => ['services.mailgun.domain'],
+                'MAILGUN_SECRET' => ['services.mailgun.secret'],
+            ],
+            self::SES => [
+                'AWS_ACCESS_KEY_ID' => ['services.ses.key'],
+                'AWS_SECRET_ACCESS_KEY' => ['services.ses.secret'],
+            ],
+            self::POSTMARK => ['POSTMARK_API_KEY' => ['services.postmark.key', 'services.postmark.token']],
+            self::RESEND => ['RESEND_API_KEY' => ['services.resend.key']],
+            self::SENDMAIL, self::LOG, self::CUSTOM_SMTP => [],
         };
     }
 
     /**
-     * Configurazione mancante (nomi delle chiavi, mai i valori).
+     * Cosa manca, con i nomi da scrivere nel `.env` (mai i valori). Se il mailer non esiste in
+     * `config/mail.php` riporta `mail.mailers.<nome>`.
      *
      * @return list<string>
      */
@@ -61,9 +80,9 @@ enum MailerEnum: string implements HasLabel
 
         $missing = is_array(config('mail.mailers.'.$this->value)) ? [] : ['mail.mailers.'.$this->value];
 
-        foreach ($this->requiredConfigKeys() as $key) {
-            if (blank(config($key))) {
-                $missing[] = $key;
+        foreach ($this->requirements() as $envName => $configKeys) {
+            if (array_filter($configKeys, static fn (string $key): bool => filled(config($key))) === []) {
+                $missing[] = $envName;
             }
         }
 

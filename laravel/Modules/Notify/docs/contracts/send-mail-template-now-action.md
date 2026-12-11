@@ -35,7 +35,7 @@ del cluster Test (`SendEmail`). ADR: `docs/adr/0006-test-cluster-sends-synchrono
 | ID | Regola | Group Pest |
 |---|---|---|
 | NOTIFY-MAILNOW-INV-1 | L'invio e' sincrono: nessun job in coda, anche se `RecordNotification` e' `ShouldQueue`. | NOTIFY-MAILNOW-INV-1 |
-| NOTIFY-MAILNOW-INV-2 | Mailer non configurato → `InvalidArgumentException` con i **nomi** delle chiavi mancanti (`MailerEnum::missingConfiguration()`), mai i valori; default fuori da `MailerEnum` → `InvalidArgumentException`. | NOTIFY-MAILNOW-INV-2 |
+| NOTIFY-MAILNOW-INV-2 | Mailer non configurato → `InvalidArgumentException` con i **nomi ufficiali delle variabili `.env`** mancanti (`MailerEnum::missingConfiguration()`, es. `RESEND_API_KEY`), mai i valori (ADR 0007); default fuori da `MailerEnum` → `InvalidArgumentException`. | NOTIFY-MAILNOW-INV-2 |
 | NOTIFY-MAILNOW-INV-3 | Destinatario vuoto → `InvalidArgumentException`. | NOTIFY-MAILNOW-INV-3 |
 | NOTIFY-MAILNOW-INV-4 | Un errore del trasporto (SMTP 535, SES, ...) risale al chiamante, non viene inghiottito. | NOTIFY-MAILNOW-INV-4 |
 | NOTIFY-MAILNOW-INV-5 | Il messaggio e' costruito da `RecordNotification::toMail()` (stesso codice del percorso di produzione). | — (sorgente: `execute()`) |

@@ -54,7 +54,7 @@ class SendMailTemplateNowAction
         $missing = $mailer->missingConfiguration();
         if ($missing !== []) {
             throw new InvalidArgumentException(sprintf(
-                'Mailer [%s] non configurato: mancano %s.',
+                'Mailer [%s] non configurato: manca nel .env %s.',
                 $mailer->value,
                 implode(', ', $missing),
             ));

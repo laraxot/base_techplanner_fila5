@@ -95,7 +95,7 @@ it('names the missing configuration keys of an unconfigured mailer, never their 
         'pest-send-now',
         'pest@example.com',
         MailerEnum::MAILTRAP,
-    ))->toThrow(InvalidArgumentException::class, 'Mailer [mailtrap] non configurato: mancano services.mailtrap-sdk.apiKey');
+    ))->toThrow(InvalidArgumentException::class, 'Mailer [mailtrap] non configurato: manca nel .env MAILTRAP_API_KEY');
 })->group('NOTIFY-MAILNOW-INV-2');
 
 it('rejects a default mailer that MailerEnum does not manage', function (): void {
