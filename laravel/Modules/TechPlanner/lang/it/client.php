@@ -182,6 +182,11 @@ return [
             'failed_title' => 'Geocoding non riuscito',
             'success_title' => 'Coordinate aggiornate dall\'indirizzo',
         ],
+        'createAnother' => [
+            'label' => 'createAnother',
+            'icon' => 'createAnother',
+            'tooltip' => 'createAnother',
+        ],
     ],
     'fields' => [
         'id' => [

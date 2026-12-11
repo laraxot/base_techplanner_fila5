@@ -43,6 +43,7 @@ class ClientsTable extends TechPlannerBaseTable
             'distance' => TextColumn::make('distance')
                 ->width('5rem')
                 ->extraAttributes(['class' => 'whitespace-nowrap'])
+                ->sortable()
                 ->formatStateUsing(static function (string|int|float|null $state): string {
                     return is_numeric($state) ? number_format((float) $state, 2, ',', '.').' km' : '—';
                 }),
@@ -255,7 +256,9 @@ class ClientsTable extends TechPlannerBaseTable
                     Cookie::queue('user_longitude', (string) $longitude, 60 * 24 * 30);
 
                     // Le sessioni sono aggiornate: la tabella deve riqueryare
-                    // con withDistance() e il CoordinatesWidget rileggere i campini.
+                    // con withDistance() e ordinare per distanza.
+                    $livewire->tableSortColumn = 'distance';
+                    $livewire->tableSortDirection = 'asc';
                     $livewire->dispatch('coordinates-updated');
                     $livewire->resetTable();
 

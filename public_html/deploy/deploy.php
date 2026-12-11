@@ -1,4 +1,10 @@
 <?php
+if (! is_file(__DIR__.'/config.php') || ! is_readable(__DIR__.'/config.php')) {
+    http_response_code(503);
+    header('Content-Type: text/plain; charset=UTF-8');
+    exit('Deployment is not configured.');
+}
+
 ini_set('memory_limit', '250M');
 ini_set('max_execution_time', 0);
 
