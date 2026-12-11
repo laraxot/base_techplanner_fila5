@@ -265,6 +265,18 @@ return [
         'cancel' => [
             'label' => 'cancel',
         ],
+        'applyFilters' => [
+            'label' => 'applyFilters',
+        ],
+        'resetFilters' => [
+            'label' => 'resetFilters',
+        ],
+        'openFilters' => [
+            'label' => 'openFilters',
+        ],
+        'reorderRecords' => [
+            'label' => 'reorderRecords',
+        ],
     ],
     'messages' => [
         'success' => 'Operazione completata con successo',
