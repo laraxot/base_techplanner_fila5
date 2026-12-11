@@ -146,7 +146,6 @@ $mapId = 'geo-map-'.\Illuminate\Support\Str::random(8);
             style="height: {{ $map_height }}; width: 100%; border-radius: 0.5rem;"
         ></div>
 
-
     </div>
     <div class="text-xs text-gray-500 mt-2">
         {{ $map_strings['footer'] }}

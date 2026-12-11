@@ -160,6 +160,12 @@ return [
         ],
         'submit' => [
             'tooltip' => 'submit',
+            'icon' => 'submit',
+        ],
+        'createAnother' => [
+            'label' => 'createAnother',
+            'icon' => 'createAnother',
+            'tooltip' => 'createAnother',
         ],
     ],
     'fields' => [
@@ -474,7 +480,8 @@ return [
         'label' => 'Cliente',
         'plural' => 'Clienti',
     ],
-    'sections' => [        'contacts' => [
+    'sections' => [
+        'contacts' => [
             'heading' => 'Contatti',
             'label' => 'Contatti',
         ],

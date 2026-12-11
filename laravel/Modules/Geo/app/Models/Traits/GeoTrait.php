@@ -95,6 +95,7 @@ trait GeoTrait
         $query->selectRaw($prefix.$expression, $bindings);
 
         if ($applyOrder) {
+            // Senza coords `distance` è NULL: MySQL li mette prima in ASC.
             $query->orderByRaw('CASE WHEN distance IS NULL THEN 1 ELSE 0 END')->orderBy('distance');
         }
 
