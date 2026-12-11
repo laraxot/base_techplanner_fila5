@@ -11,12 +11,10 @@ use Illuminate\Support\Facades\Storage;
 use Modules\Seo\Actions\IndexNow\ServeIndexNowKeyAction;
 use Modules\Seo\Actions\IndexNow\SubmitIndexNowAction;
 use Modules\Seo\Console\Commands\SubmitIndexNowCommand;
-use Modules\Seo\Contracts\SitemapLastModifiedContract;
 use Modules\Seo\Contracts\SitemapPathsContract;
 use Modules\Seo\Tests\Support\FakeTenantSeoConfig;
 use Modules\Seo\Tests\TestCase;
 use PHPUnit\Framework\Assert;
-use Safe\DateTimeImmutable;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 use function Safe\json_encode;
@@ -143,19 +141,3 @@ it('does nothing when IndexNow is off', function (): void {
     Assert::assertStringContainsString('IndexNow spento', Artisan::output());
     Http::assertNothingSent();
 });
-
-/** Fonte di prova: una pagina con data di modifica nota. */
-final class IndexNowProbeSource implements SitemapLastModifiedContract, SitemapPathsContract
-{
-    /** @return list<string> */
-    public function execute(): array
-    {
-        return ['zz-probe/1'];
-    }
-
-    /** @return array<string, \DateTimeInterface> */
-    public function lastModified(): array
-    {
-        return ['zz-probe/1' => new DateTimeImmutable('2026-03-01T00:00:00+00:00')];
-    }
-}
