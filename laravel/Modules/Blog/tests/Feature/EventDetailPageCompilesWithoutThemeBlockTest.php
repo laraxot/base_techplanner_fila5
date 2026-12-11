@@ -14,6 +14,10 @@ uses(XotBaseTestCase::class);
  * `set -e` + `--quiet` il deploy muore in silenzio. Il blocco va risolto a runtime e, se manca, la pagina e' 404.
  */
 it('compiles the event detail page even when the active theme has no events block', function (): void {
+    if (view()->exists('pub_theme::components.blocks.events.detail')) {
+        $this->markTestSkipped('Il tema attivo ha il blocco events.detail: il test non discrimina.');
+    }
+
     $page = dirname(__DIR__, 2).'/resources/views/pages/events/[slug].blade.php';
 
     expect(file_exists($page))->toBeTrue();
