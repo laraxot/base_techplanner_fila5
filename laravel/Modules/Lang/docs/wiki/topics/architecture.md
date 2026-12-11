@@ -48,7 +48,11 @@ Verificata sul codice il 2026-11-16 (72 PHP in `app/`, 0 Services). Sostituisce 
 | Risoluzione etichette | `Actions/Filament/AutoLabelAction` applicata da `configureUsing` a Field, Entry, Section, Column, BaseFilter, Step, Action |
 | Lettura/scrittura file di lingua | `GetTransPathAction`, `SaveTransAction` (`execute` filtrato, `persist` diretto), `SaveArrayAction` (Xot); morte: `WriteTranslationFileAction`, `ReadTranslationFileAction` |
 | Pannello | `TranslationFileResource` (modello Sushi `TranslationFile`), `LocaleSwitcherRefresh`, `LanguageSwitcherWidget`, `View/Components/LanguageSwitcher` |
+<<<<<<< HEAD
 | Locale | `ResolveTranslatableLocalesAction`, `ResolveDefaultTranslatableLocaleAction`, `ListLocaleOptionsAction`, `Datas/LangConfigData` |
+=======
+| Locale | `GetTranslatableLocalesAction`, `GetDefaultTranslatableLocaleAction`, `ListLocaleOptionsAction`, `Datas/LangConfigData` |
+>>>>>>> laraxot/dev
 | DB | `Translation`, `LanguageLine`, `Post` (11 migration, 3 generazioni) — non scritte in produzione dal modulo (vedi P1-1) |
 | Tracker DB (non cablato) | `Adapters/TranslatorAdapter` → `Actions/Translation/RecordM
 

@@ -53,7 +53,11 @@ class BuildLogViewerStateAction
 
         if ($file !== '') {
             try {
+<<<<<<< HEAD
                 $resolved = app(ResolveLogFilePathAction::class)->execute($file);
+=======
+                $resolved = app(GetLogFilePathAction::class)->execute($file);
+>>>>>>> laraxot/dev
                 $tail = app(ReadLogTailAction::class)->execute($resolved->absolutePath, $this->windowBytes($window));
                 $filtered = app(FilterLogEntriesAction::class)->execute(
                     app(ParseLogEntriesAction::class)->execute($tail->content),

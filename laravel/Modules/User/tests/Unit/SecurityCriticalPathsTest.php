@@ -1,6 +1,8 @@
 <?php
 
 declare(strict_types=1);
+
+use function Safe\file_get_contents;
 use Filament\Panel;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
@@ -125,7 +127,6 @@ test('deactivated account cannot access an admin panel even with an admin role',
 test('user panel access has no foreign restaurant panel bypass', function (): void {
     $source = file_get_contents(__DIR__.'/../../app/Models/BaseUser.php');
 
-    Assert::assertIsString($source);
     Assert::assertStringNotContainsString('restaurant::admin', $source);
 });
 

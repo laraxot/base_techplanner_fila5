@@ -20,7 +20,11 @@ Copertura = `coperto` solo se per ogni ID esiste `->group('<ID>')` nei test del 
 
 | Operazione | Contract | Classe | Invarianti | Copertura | Comando |
 |---|---|---|---|---|---|
+<<<<<<< HEAD
 | Risolvere il file di log scelto dall'utente | [resolve-log-file-path-action](resolve-log-file-path-action.md) | `Modules\Activity\Actions\Log\ResolveLogFilePathAction` | ACT-LOGPATH-INV-1, ACT-LOGPATH-INV-2, ACT-LOGPATH-INV-3, ACT-LOGPATH-INV-4 | non coperto (test esistenti senza group) | `vendor/bin/pest --group=ACT-LOGPATH-INV-1` |
+=======
+| Risolvere il file di log scelto dall'utente | [get-log-file-path-action](get-log-file-path-action.md) | `Modules\Activity\Actions\Log\GetLogFilePathAction` | ACT-LOGPATH-INV-1, ACT-LOGPATH-INV-2, ACT-LOGPATH-INV-3, ACT-LOGPATH-INV-4 | non coperto (test esistenti senza group) | `vendor/bin/pest --group=ACT-LOGPATH-INV-1` |
+>>>>>>> laraxot/dev
 | Autorizzare l'accesso ai log | [authorize-log-access-action](authorize-log-access-action.md) | `Modules\Activity\Actions\Log\AuthorizeLogAccessAction` | ACT-LOGAUTH-INV-1, ACT-LOGAUTH-INV-2 | non coperto (test esistenti senza group) | `vendor/bin/pest --group=ACT-LOGAUTH-INV-1` |
 | Cancellare le attivita' vecchie | [activity-maintenance-action](activity-maintenance-action.md) | `Modules\Activity\Actions\ActivityMaintenanceAction` | ACT-CLEAN-INV-1, ACT-CLEAN-INV-2 | non coperto | `vendor/bin/pest --group=ACT-CLEAN-INV-1` |
 

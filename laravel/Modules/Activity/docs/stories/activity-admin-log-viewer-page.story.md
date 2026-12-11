@@ -40,7 +40,11 @@ Pagina **Log** del pannello Activity, `/activity/admin/log-viewer`, voce «Log»
   con il partial ricorsivo `partials/log-tree-node.blade.php`.
 - Download: pagina Folio [log-download.blade.php](../../resources/views/pages/api/log-download.blade.php) su `/api/log-download`
   (nessun Controller, regola «No Controllers»).
+<<<<<<< HEAD
 - Action in `app/Actions/Log/`, ognuna con il solo `execute()`: `ResolveLogDirectoryAction`, `ResolveLogFilePathAction`,
+=======
+- Action in `app/Actions/Log/`, ognuna con il solo `execute()`: `GetLogDirectoryAction`, `GetLogFilePathAction`,
+>>>>>>> laraxot/dev
   `ListLogFilesAction`, `BuildLogFileTreeAction`, `ReadLogTailAction`, `ParseLogEntriesAction`, `FilterLogEntriesAction`,
   `BuildLogViewerStateAction`, `AuthorizeLogAccessAction`, `DownloadLogFileAction`.
 - Dati in `app/Datas/` (Spatie Data): `LogFileData`, `LogEntryData`, `LogTailData`, `FilteredLogEntriesData`,

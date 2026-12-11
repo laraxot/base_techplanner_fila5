@@ -34,7 +34,11 @@ class ListLogFilesAction
     public function execute(?string $baseDirectory = null, int $limit = self::DEFAULT_LIMIT): array
     {
         try {
+<<<<<<< HEAD
             $base = app(ResolveLogDirectoryAction::class)->execute($baseDirectory);
+=======
+            $base = app(GetLogDirectoryAction::class)->execute($baseDirectory);
+>>>>>>> laraxot/dev
         } catch (InvalidLogFileException) {
             return [];
         }

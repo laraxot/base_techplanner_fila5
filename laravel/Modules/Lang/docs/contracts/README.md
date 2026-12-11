@@ -100,7 +100,10 @@ Superfici che scrivono, ma senza contratto proprio:
 
 Classi senza chiamanti, candidate alla rimozione (nessun test né contratto da perdere; decide il proprietario del modulo):
 
+<<<<<<< HEAD
 - `app/Actions/ResolveDefaultTranslatableLocaleAction.php` e `app/Actions/ResolveTranslatableLocalesAction.php`: nome vietato da Xot ADR 0016, sostituite da `GetDefaultTranslatableLocaleAction` e `GetTranslatableLocalesAction`. Prova: da `laravel/`, `rg "ResolveDefaultTranslatableLocale|ResolveTranslatableLocales" Modules Themes app config routes database -g '*.php' -g '*.blade.php'` trova solo i due file e il richiamo della prima verso la seconda. Restano citate in `docs/bmad/architecture.md`.
+=======
+>>>>>>> laraxot/dev
 - `GetAllModuleTranslationAction`, `MergeTranslationsAction`, `PublishTranslationAction`, `SyncTranslationsAction`, `WriteTranslationFileAction`: solo test e docs, nessun chiamante in produzione (comando di prova per ciascuna nella sezione «Non fa» del suo contratto).
 
 ## Backlog test

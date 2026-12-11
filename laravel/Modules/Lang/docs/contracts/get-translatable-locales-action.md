@@ -12,7 +12,11 @@ qmd: "GetTranslatableLocalesAction lingue editor traduzioni lista vuota default 
 
 Restituisce le lingue con cui lavora l'editor delle traduzioni. Sorgente: `app/Actions/GetTranslatableLocalesAction.php:18-34`.
 Nome: prima `ResolveTranslatableLocalesAction` ([ADR Xot 0016](../../../Xot/docs/adr/0016-action-names-get-not-resolve.md) vieta `Resolve*`);
+<<<<<<< HEAD
 la vecchia classe (`app/Actions/ResolveTranslatableLocalesAction.php`, corpo identico) esiste ancora: vedi Limiti noti.
+=======
+la vecchia classe era una copia identica senza chiamanti ed e' stata rimossa il 2026-12-11 (issue #320).
+>>>>>>> laraxot/dev
 
 Test: `cd laravel && vendor/bin/pest Modules/Lang/tests/Unit/Datas/LangConfigDataTest.php` (oppure `--group=LANG-TRANSLOC-INV-1`).
 
@@ -49,6 +53,9 @@ Test: `cd laravel && vendor/bin/pest Modules/Lang/tests/Unit/Datas/LangConfigDat
 
 ## Limiti noti
 
+<<<<<<< HEAD
 - `ResolveTranslatableLocalesAction` è codice morto: `rg "ResolveTranslatableLocales"` in `laravel/` (esclusi `vendor/`, `node_modules/`) trova solo
   il file stesso e `ResolveDefaultTranslatableLocaleAction` (a sua volta senza chiamanti). Candidata alla rimozione (decisione del proprietario).
+=======
+>>>>>>> laraxot/dev
 - INV-2 non ha test: `tests/Unit/Datas/LangConfigDataTest.php` prova solo la lista vuota, non i valori non stringa.

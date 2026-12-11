@@ -35,7 +35,6 @@ class FineTuning extends XotBasePage
 
     public ?TemporaryUploadedFile $datasetFile = null;
 
-
     /**
      * Avvia il processo di fine-tuning.
      *

@@ -2,8 +2,13 @@
 
 declare(strict_types=1);
 
+<<<<<<< HEAD
 use Maatwebsite\Excel\Concerns\Export;
 use Maatwebsite\Excel\Concerns\WithMultipleSheets;
+=======
+use Maatwebsite\Excel\Concerns\WithMultipleSheets;
+use Modules\Xot\Contracts\ExcelExportPolyfillContract;
+>>>>>>> laraxot/dev
 use Modules\Xot\Exports\SheetsExport;
 use PHPUnit\Framework\Assert;
 
@@ -37,7 +42,11 @@ test('il multi-foglio vale come Export su entrambe le versioni', function (): vo
     // ricrea l'alias, PHPStan sa staticamente che `SheetsExport implements Export` e giudica
     // l'aspettativa di Pest ridondante. A runtime non lo e': e' esattamente cio' che distingue
     // la 3.x dalla 4.x, e il secondo test qui sotto lo verifica in un processo separato.
+<<<<<<< HEAD
     Assert::assertInstanceOf(Export::class, $export);
+=======
+    Assert::assertInstanceOf(ExcelExportPolyfillContract::class, $export);
+>>>>>>> laraxot/dev
 })->group('XOT-SHEETS-EXPORT-COMPAT-INV-1');
 
 test('with maatwebsite/excel 3.x, where Concerns\Export is missing, the class still loads', function (): void {

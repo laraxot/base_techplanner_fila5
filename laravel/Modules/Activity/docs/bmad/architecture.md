@@ -129,8 +129,13 @@ documentato per registrare un evento: prende `type`, `user`, `subject`,
 passato e crea la riga via `Activity::typedQuery()->create(...)`. E' una
 `QueueableAction`, come quasi tutte le Action del modulo.
 
+<<<<<<< HEAD
 **Log (`app/Actions/Log`, 12)** — il visualizzatore dei log di file:
 `ResolveLogDirectoryAction`, `ResolveLogFilePathAction`, `GetLogDirectoryAction`,
+=======
+**Log (`app/Actions/Log`, 10)** — il visualizzatore dei log di file:
+`GetLogDirectoryAction`,
+>>>>>>> laraxot/dev
 `GetLogFilePathAction`, `ListLogFilesAction`, `BuildLogFileTreeAction`,
 `ReadLogTailAction`, `DownloadLogFileAction`, `FilterLogEntriesAction`,
 `ParseLogEntriesAction`, `BuildLogViewerStateAction`, `AuthorizeLogAccessAction`.

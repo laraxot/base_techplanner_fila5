@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use function Safe\file_get_contents;
+
 test('Socialite callback passes the provider into the allowlist decision', function (): void {
     $source = file_get_contents(dirname(__DIR__, 4).'/app/Actions/Socialite/ProcessCallbackAction.php');
 

@@ -23,7 +23,14 @@ class ResetMultiFactorCommand extends Command
 
     public function handle(): int
     {
-        $email = mb_strtolower(trim((string) $this->option('email')));
+        $emailOption = $this->option('email');
+        if (! is_string($emailOption)) {
+            $this->error('Email non valida.');
+
+            return self::FAILURE;
+        }
+
+        $email = mb_strtolower(trim($emailOption));
         if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $this->error('Email non valida: '.$email);
 

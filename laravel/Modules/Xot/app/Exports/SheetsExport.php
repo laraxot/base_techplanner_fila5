@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Exports;
 
+<<<<<<< HEAD
 use Maatwebsite\Excel\Concerns\Export;
 use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 use Modules\Xot\Contracts\ExcelExportPolyfillContract;
@@ -15,6 +16,11 @@ if (! interface_exists(Export::class)) {
     class_alias(ExcelExportPolyfillContract::class, Export::class);
 }
 
+=======
+use Maatwebsite\Excel\Concerns\WithMultipleSheets;
+use Modules\Xot\Contracts\ExcelExportPolyfillContract;
+
+>>>>>>> laraxot/dev
 /**
  * Un file con piu' fogli, uno per gruppo di righe che condividono le stesse colonne.
  *
@@ -23,7 +29,11 @@ if (! interface_exists(Export::class)) {
  *
  * @see Modules/Xot/docs/bmad/stories/0184-sheets-export-maatwebsite-3x.story.md
  */
+<<<<<<< HEAD
 final class SheetsExport implements Export, WithMultipleSheets
+=======
+final class SheetsExport implements ExcelExportPolyfillContract, WithMultipleSheets
+>>>>>>> laraxot/dev
 {
     /**
      * @param  list<TitledCollectionExport>  $sheets

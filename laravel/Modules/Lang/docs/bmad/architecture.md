@@ -33,7 +33,11 @@ Verificata sul codice il 2026-11-16 e ricontrollata il 2026-12-03 (74 PHP in
 | Risoluzione etichette | `Actions/Filament/AutoLabelAction` applicata da `configureUsing` a `Select`, `Field`, `Entry`, `Section`, `Column`, `BaseFilter`, `Step`, `Action` |
 | Lettura/scrittura file di lingua | `GetTransPathAction`, `SaveTransAction` (`execute` filtrato, `persist` diretto), `SaveArrayAction` (Xot), `SyncTranslationsAction` (sincronizza una lingua sorgente verso lingue target, contract in `docs/contracts/sync-translations-action.md`), `MergeTranslationsAction`, `PublishTranslationAction`, `CleanPlaceholderTranslationsAction`; morte: `WriteTranslationFileAction`, `ReadTranslationFileAction` |
 | Pannello | `TranslationFileResource` (modello Sushi `TranslationFile`, con Pages/Schemas/Tables dedicate), `LangBaseResource` e `LangBase*Record`, `LocaleSwitcherRefresh`, `LanguageSwitcherWidget`, `View/Components/LanguageSwitcher`, `View/Components/Flag`, `Forms/Components/{NationalFlagSelect,TranslationEditor}` |
+<<<<<<< HEAD
 | Locale | `ResolveTranslatableLocalesAction`, `ResolveDefaultTranslatableLocaleAction`, `GetTranslatableLocalesAction`, `GetDefaultTranslatableLocaleAction`, `ListLocaleOptionsAction`, `Datas/LangConfigData` |
+=======
+| Locale | `GetTranslatableLocalesAction`, `GetDefaultTranslatableLocaleAction`, `ListLocaleOptionsAction`, `Datas/LangConfigData` |
+>>>>>>> laraxot/dev
 | Modelli | `BaseModel`, `BaseModelLang`, `BaseMorphPivot`, `TranslatableModel`, `TranslationFile` (Sushi), `Translation`, `LanguageLine`, `Post`; `Casts/LangField`, `Models/Contracts/HasTranslationsContract`, `Models/Traits/*` (`HasStrictTranslations`, `TranslationFileRowLoader`, …) |
 | DB | `Translation`, `LanguageLine`, `Post` (11 migration, 3 generazioni) — non scritte in produzione dal modulo (vedi P1-1) |
 | Tracker DB (non cablato) | `Adapters/TranslatorAdapter` → `Actions/Translation/RecordMissingTranslationAction` |

@@ -55,8 +55,13 @@ class AuthenticationLogPolicy extends UserBasePolicy
 
     public function view(UserContract $user, AuthenticationLog $authenticationLog): bool
     {
+        $userIdentifier = $user->getAuthIdentifier();
+        $logIdentifier = $authenticationLog->getAttribute('authenticatable_id');
+        $sameIdentifier = (is_int($userIdentifier) && is_int($logIdentifier))
+            || (is_string($userIdentifier) && is_string($logIdentifier));
         $isOwnLog = $authenticationLog->authenticatable_type === $user->getMorphClass()
-            && (string) $user->getAuthIdentifier() === (string) $authenticationLog->authenticatable_id;
+            && $sameIdentifier
+            && $userIdentifier === $logIdentifier;
 
         if ($user->hasRole('super-admin') || $isOwnLog) {
             return true;

@@ -58,9 +58,13 @@ it('trova la vista con il suffisso quando quella senza suffisso non esiste', fun
     expect(app(GetViewByClassAction::class)->executeInHierarchy($class))->toBe($view);
 })->with([
     'Geo' => [Modules\Geo\Filament\Widgets\GeoMapWidget::class, 'geo::filament.widgets.geo-map-widget'],
+<<<<<<< HEAD
     'Employee' => [Modules\Employee\Filament\Widgets\TodoWidget::class, 'employee::filament.widgets.todo-widget'],
     'UI' => [Modules\UI\Filament\Widgets\RedirectWidget::class, 'ui::filament.widgets.redirect-widget'],
     'TechPlanner' => [Modules\TechPlanner\Filament\Widgets\CoordinatesWidget::class, 'techplanner::filament.widgets.coordinates-widget'],
+=======
+    'UI' => [Modules\UI\Filament\Widgets\RedirectWidget::class, 'ui::filament.widgets.redirect-widget'],
+>>>>>>> laraxot/dev
 ]);
 
 it('preferisce il nome senza suffisso quando esiste', function (): void {

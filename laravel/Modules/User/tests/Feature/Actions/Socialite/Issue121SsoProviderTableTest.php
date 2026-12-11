@@ -35,7 +35,7 @@ describe('Issue121 sso_providers table', function (): void {
         });
     };
 
-    beforeEach(static function (): void {
+    beforeEach(function (): void {
         Config::set('socialite.domain_allowlist', []);
     });
 

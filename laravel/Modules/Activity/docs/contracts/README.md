@@ -53,8 +53,13 @@ sei sezioni: [_template.md](_template.md). Le decisioni dietro i contratti stann
 - [get-activities-by-type-action](get-activities-by-type-action.md) — Restituisce le attività recenti con un dato `event`, con causer e soggetto caricati.
 - [get-activity-statistics-action](get-activity-statistics-action.md) — Statistiche del log attività (totale, per tipo, oggi, settimana, mese) per la dashboard, con cache di 5 minuti per utente.
 - [get-log-directory-action](get-log-directory-action.md) — Restituisce il percorso reale della cartella dei log, `storage/logs` salvo indicazione diversa.
+<<<<<<< HEAD
 - [get-log-file-path-action](get-log-file-path-action.md) — Trasforma l'input dell'utente del visualizzatore di log in un percorso su disco (verificato il 2026-12-08: i chiamanti di produzione usano `ResolveLogFilePathAction`, non questa).
 - [resolve-log-file-path-action](resolve-log-file-path-action.md) — Punto in cui il file scelto dall'utente diventa un percorso su disco, sempre dentro la cartella dei log (`ACTIVITY-LOGFILE-INV-1`…`5`); la usano `BuildLogViewerStateAction`, `DownloadLogFileAction` e la pagina `LogViewer`.
+=======
+- [get-log-file-path-action](get-log-file-path-action.md) — Trasforma l'input dell'utente del visualizzatore di log in un percorso su disco (verificato il 2026-12-08: i chiamanti di produzione usano `GetLogFilePathAction`, non questa).
+- [get-log-file-path-action](get-log-file-path-action.md) — Punto in cui il file scelto dall'utente diventa un percorso su disco, sempre dentro la cartella dei log (`ACTIVITY-LOGFILE-INV-1`…`5`); la usano `BuildLogViewerStateAction`, `DownloadLogFileAction` e la pagina `LogViewer`.
+>>>>>>> laraxot/dev
 - [get-model-activities-action](get-model-activities-action.md) — Restituisce le attività recenti il cui soggetto è un dato modello Eloquent.
 - [get-recent-activities-action](get-recent-activities-action.md) — Restituisce le ultime attività registrate, senza filtri.
 - [get-subject-activity-log-action](get-subject-activity-log-action.md) — Restituisce il log di un soggetto identificato da classe e id, come array, senza bisogno di un'istanza del modello.
@@ -75,7 +80,11 @@ sei sezioni: [_template.md](_template.md). Le decisioni dietro i contratti stann
 
 ## Stato di copertura
 
+<<<<<<< HEAD
 Contratti: 30 (uno per Action in `app/Actions`, tutte con `@contract` nel docblock). Invarianti: 96, dimostrate da un test `->group('<ID>')`: 51 (conteggio del 2026-11-26 con `rg "group\(" tests`). Le altre portano «— (non dimostrato)» nella colonna Group. Il conteggio è precedente alla presenza in cartella di `resolve-log-file-path-action.md` accanto a `get-log-file-path-action.md` (verificato il 2026-12-08).
+=======
+Contratti: 30 (uno per Action in `app/Actions`, tutte con `@contract` nel docblock). Invarianti: 96, dimostrate da un test `->group('<ID>')`: 51 (conteggio del 2026-11-26 con `rg "group\(" tests`). Le altre portano «— (non dimostrato)» nella colonna Group. Il conteggio è precedente alla presenza in cartella di `get-log-file-path-action.md` accanto a `get-log-file-path-action.md` (verificato il 2026-12-08).
+>>>>>>> laraxot/dev
 
 ## Backlog contract
 
