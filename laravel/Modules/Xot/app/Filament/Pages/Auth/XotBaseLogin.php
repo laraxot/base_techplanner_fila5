@@ -9,7 +9,7 @@ use Filament\Auth\Pages\Login;
 use Filament\Facades\Filament;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Str;
-use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 
 /**
@@ -23,7 +23,7 @@ use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
  */
 abstract class XotBaseLogin extends Login
 {
-    use ResolvesViewByClass;
+    use GetViewByClass;
 
     /**
      * Accesso completato qui = codice MFA gia' chiesto da Filament a chi l'ha attivo: la sessione viene segnata

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Actions\Login;
 
 use Carbon\CarbonImmutable;
-use Modules\User\Actions\Login\Concerns\ResolvesLoginLogQuery;
+use Modules\User\Actions\Login\Concerns\GetLoginLogQuery;
 
 /**
  * @see docs/contracts/get-login-stats-action.md
@@ -14,7 +14,7 @@ use Modules\User\Actions\Login\Concerns\ResolvesLoginLogQuery;
  */
 final class GetLoginStatsAction
 {
-    use ResolvesLoginLogQuery;
+    use GetLoginLogQuery;
 
     /**
      * Get statistics based on the last login timestamp.

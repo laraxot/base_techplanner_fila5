@@ -7,7 +7,7 @@ issue: https://github.com/laraxot/module_xot_fila5/issues/157
 related:
   - ../../adr/0050-view-per-convenzione-mai-dichiarata.md
   - ../../filament/xotbasepage-form-and-generic-view.md
-qmd: "view ricavata dalla classe GetViewByClassAction getView resolveView protected string $view XotBasePage XotBaseWidget XotBaseColumn XotBaseEntry trait ResolvesViewByClass dichiarazione ridondante"
+qmd: "view ricavata dalla classe GetViewByClassAction getView resolveView protected string $view XotBasePage XotBaseWidget XotBaseColumn XotBaseEntry trait GetViewByClass dichiarazione ridondante"
 ---
 
 # La vista si ricava dalla classe
@@ -78,7 +78,7 @@ senza cambiare la vista resa da nessuna classe?
 Chosen: **opzione 4**, because applica la regola chiesta (il metodo sta nell'astratta XotBase, la sottoclasse non
 dichiara) senza cambiare nessuna vista resa, e lascia visibili le eccezioni.
 
-- Un trait `Modules\Xot\Filament\Traits\ResolvesViewByClass` con `getView(): string`: la `$view` dichiarata se esiste, altrimenti
+- Un trait `Modules\Xot\Filament\Traits\GetViewByClass` con `getView(): string`: la `$view` dichiarata se esiste, altrimenti
   il nome ricavato da `GetViewByClassAction`; se non esiste nemmeno quello l'eccezione dell'Action arriva a chi chiama.
   Lo usano dodici astratte che non ricavavano la vista (la tredicesima, `XotBaseResourcePage`, ha `HasConventionalView`: due trait con `getView()` sono un fatal) (non `XotBaseColumnGroup`: il `ColumnGroup` di Filament non e' un `ViewComponent`, non ha `getView()`; la `$view` di `DummyActionsColumn` e' una proprieta' morta). `@see` all'Action e all'ADR 0050.
 - **Ondata 1 (Xot, fatta)**: trait, dodici astratte, test Pest `ResolvesViewByClassTest` (le quattro regole di precedenza e l'elenco delle astratte che usano il trait).
@@ -148,7 +148,7 @@ distinte, e l'ADR lo dice. Lezione: prima di numerare un ADR o una story in Xot,
 ### Esito 2026-12-09 sera — zero dichiarazioni fuori dalle basi
 
 - `GetViewByClassAction::executeInHierarchy()` (classe, poi genitori `Modules\*` non `XotBase*`) usata da `XotBasePage`,
-  `XotBaseWidget`, `XotBaseInfolistWidget` e dal trait `ResolvesViewByClass`; test in `GetViewByClassActionTest`.
+  `XotBaseWidget`, `XotBaseInfolistWidget` e dal trait `GetViewByClass`; test in `GetViewByClassActionTest`.
 - In `Modules/*/app` restano 2 dichiarazioni, le due basi (`XotBaseWidget`, `XotBasePage`); guard test aggiornato.
   Blade spostati nel percorso convenzionale (Trade 11, Job 2, UI 2, User 5, Media 1, Xot 1; md5 identico), blade sottili
   con `@include` per le viste condivise (Notify 10, Cms 2), `VideoEntry` su `XotBaseEntry`, 2 stub vuoti cancellati.

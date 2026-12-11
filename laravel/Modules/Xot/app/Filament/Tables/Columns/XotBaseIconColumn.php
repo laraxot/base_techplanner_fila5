@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Tables\Columns;
 
 use Filament\Tables\Columns\IconColumn as FilamentIconColumn;
-use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 /**
  * Base class for icon columns.
@@ -17,5 +17,5 @@ use Modules\Xot\Filament\Traits\ResolvesViewByClass;
  */
 abstract class XotBaseIconColumn extends FilamentIconColumn
 {
-    use ResolvesViewByClass;
+    use GetViewByClass;
 }

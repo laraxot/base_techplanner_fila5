@@ -196,17 +196,10 @@ All tests are successful if:
 
 ## 📞 Related Resources
 
-<<<<<<< HEAD
 - **Test Plan**: `docs/github/sync_remote_repo_test_plan.md`
 - **Script**: `bashscripts/git/subtrees/sync_remote_repo.sh`
 - **Workflow**: `.github/workflows/sync-remote-repo.yml`
 - **Coordination Log**: `bashscripts/docs/git/sync_remote_repo_coordination.md`
-=======
-- **Test Plan**: `docs/github/sync-remote-repo-test-plan-3.md`
-- **Script**: `bashscripts/git/subtrees/sync_remote_repo.sh`
-- **Workflow**: `.github/workflows/sync-remote-repo.yml`
-- **Coordination Log**: `bashscripts/docs/git/sync-remote-repo-coordination-2.md`
->>>>>>> laraxot/dev
 - **Troubleshooting**: `bashscripts/docs/git/TROUBLESHOOTING.md`
 
 ---

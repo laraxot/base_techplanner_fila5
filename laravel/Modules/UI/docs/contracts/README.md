@@ -39,7 +39,11 @@ I group sono stati aggiunti il 2026-11-26 a `tests/Unit/GetAllIconsActionTest.ph
 | Contratto | Scopo | Invarianti dimostrate |
 |---|---|---|
 | [get-all-blocks-action](get-all-blocks-action.md) | Elenca i blocchi del page builder dalle cartelle `Filament/Blocks` dei moduli; il nome è la chiave `type` dei contenuti. | 2/2 |
+<<<<<<< HEAD
 | [resolve-localized-block-data-action](resolve-localized-block-data-action.md) | `GetLocalizedBlockDataAction`: delega a Cms la localizzazione dei dati di un blocco, senza dipendere da Cms. | 4/4 |
+=======
+| [get-localized-block-data-action](get-localized-block-data-action.md) | `GetLocalizedBlockDataAction`: delega a Cms la localizzazione dei dati di un blocco, senza dipendere da Cms. | 4/4 |
+>>>>>>> laraxot/dev
 | [get-user-data-action](get-user-data-action.md) | Dati dell'utente autenticato (nome, email, avatar, ruolo, permessi) per l'interfaccia; nessun chiamante in produzione. | 5/5 (INV-4: esito dei test da riverificare) |
 | [get-all-icons-action](get-all-icons-action.md) | Icone SVG di tutti i set blade-icons, lette dal filesystem per reflection. | 5/6 |
 | [get-days-mapping-action](get-days-mapping-action.md) | Giorni lunedì-sabato (senza domenica) del campo orari di apertura. | 0/4 |

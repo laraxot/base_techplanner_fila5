@@ -12,9 +12,9 @@ use Modules\User\Enums\NameSearchEnum;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * @see docs/contracts/resolve-user-name-fields-from-socialite-action.md
+ * @see docs/contracts/get-user-name-fields-from-socialite-action.md
  *
- * @contract docs/contracts/resolve-user-name-fields-from-socialite-action.md
+ * @contract docs/contracts/get-user-name-fields-from-socialite-action.md
  */
 final class GetUserNameFieldsFromSocialiteAction
 {

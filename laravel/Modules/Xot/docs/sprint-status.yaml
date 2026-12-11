@@ -64,3 +64,8 @@ stories:
     epic: "PHPStan Modules a zero a cache pulita: toolchain, vista dei widget, docblock di classe in un solo blocco"
     story: "bmad/stories/0196-composer-update-w-e-toolchain-phpstan.story.md"
     notes: "composer update -W (framework v13.46.0, 9 estensioni PHPStan): 14536 errori fantasma -> 11 veri -> 54 (secondo docblock su Activity/Snapshot) -> 0 a freddo. GetViewByClassAction prova anche il nome col suffisso Widget (10 widget con vista ignorata, 3 test), ADR 0054 + ClassDocblockIsSingleTest, Notify ADR 0005 in MADR inglese. Aperti, non di questa story: AdrsAreMadrFormatTest rosso su 4 ADR in HEAD, DocsCeilingTest su 9 aree (Xot 119: 49 ADR e 25 story attive protetti, serve decisione), 717 riferimenti docs rotti, 58 story non MADR."
+  "Xot/action-names-resolve-restore-20261211":
+    status: review
+    epic: "Naming delle Action: ADR 0016, le Resolve* tornate su dev e la guardia estesa a trait e concern"
+    story: "bmad/stories/0199-resolve-action-tornate-copia-non-spostamento.story.md"
+    notes: "Issue base_quaeris_fila5#320: 18 file spostati, 8 gemelli Resolve*/Get* tolti, 4 trait Resolves* rinominati, 201 file riscritti con una mappa; ADR Geo 0008 corretto, ADR Xot 0016 con ripristino. PHPStan 10 e php -l verdi su 107 file; Pest non eseguito (guardia replicata con find). Aperti: Resolve* dei worktree delle corsie, guardia in CI."

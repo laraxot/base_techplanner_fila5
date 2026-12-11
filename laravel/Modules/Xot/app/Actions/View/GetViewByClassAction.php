@@ -8,7 +8,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Filament\Pages\XotBasePage;
-use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
 use Spatie\QueueableAction\QueueableAction;
 
@@ -95,7 +95,7 @@ class GetViewByClassAction
      *
      * @see XotBasePage::getView()
      * @see XotBaseWidget
-     * @see ResolvesViewByClass
+     * @see GetViewByClass
      */
     public function executeInHierarchy(string $class, string $suffix = ''): string
     {

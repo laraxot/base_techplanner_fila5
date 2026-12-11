@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Forms\Components;
 
 use Filament\Forms\Components\Radio;
-use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 /**
  * Base class for custom Radio components following Laraxot philosophy.
@@ -19,7 +19,7 @@ use Modules\Xot\Filament\Traits\ResolvesViewByClass;
  */
 abstract class XotBaseRadio extends Radio
 {
-    use ResolvesViewByClass;
+    use GetViewByClass;
 
     protected function setUp(): void
     {

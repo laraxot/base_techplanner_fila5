@@ -32,7 +32,7 @@ test('il monitor esterno ha un indirizzo che legge l\'esito dei controlli', func
     expect(Route::has('health.simple'))->toBeTrue();
 });
 
-test('la storia dei controlli copre almeno un trimestre', function (): void {
+test('la storia dei controlli copre almeno 13 mesi', function (): void {
     expect(config('health.result_stores.'.EloquentHealthResultStore::class.'.keep_history_for_days'))
-        ->toBeGreaterThanOrEqual(90);
+        ->toBeGreaterThanOrEqual(395);
 });

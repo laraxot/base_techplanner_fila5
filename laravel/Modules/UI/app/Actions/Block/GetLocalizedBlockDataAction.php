@@ -11,14 +11,25 @@ use UnexpectedValueException;
  * Risolve dati block localizzati; delega al modulo Cms se presente.
  *
  * Il resolver di Cms e' nominato per stringa (UI non puo' importare Cms, ADR 0004): la
+<<<<<<< HEAD
  * classe che esiste e' `Modules\Cms\Actions\ResolveLocalizedBlockDataAction`. Fino al
  * 2026-11-25 la stringa diceva `GetLocalizedBlockDataAction`, nome che Cms non ha piu':
  * `class_exists` era sempre false e i blocchi non venivano mai localizzati, senza errori.
+=======
+ * classe che esiste e' `Modules\Cms\Actions\GetLocalizedBlockDataAction`, stesso nome corto
+ * di questa ma in un altro namespace. Se la stringa non corrisponde a una classe esistente
+ * `class_exists` e' false e i blocchi non vengono localizzati, senza errori: e' successo nel
+ * 2026-11 (Cms rinominata in `Resolve...`, ripristinata il 2026-12-11, issue #320).
+>>>>>>> laraxot/dev
  * Chi rinomina la classe di Cms deve aggiornare la costante e il test.
  *
  * @see Modules/UI/docs/adr/0004-optional-cms-delegation-for-block-data.md
  *
+<<<<<<< HEAD
  * @contract docs/contracts/resolve-localized-block-data-action.md
+=======
+ * @contract docs/contracts/get-localized-block-data-action.md
+>>>>>>> laraxot/dev
  */
 final class GetLocalizedBlockDataAction
 {
@@ -30,7 +41,11 @@ final class GetLocalizedBlockDataAction
      */
     public function execute(array $viewParams): array
     {
+<<<<<<< HEAD
         $cmsAction = 'Modules\\Cms\\Actions\\ResolveLocalizedBlockDataAction';
+=======
+        $cmsAction = 'Modules\\Cms\\Actions\\GetLocalizedBlockDataAction';
+>>>>>>> laraxot/dev
 
         if (! class_exists($cmsAction)) {
             return $viewParams;

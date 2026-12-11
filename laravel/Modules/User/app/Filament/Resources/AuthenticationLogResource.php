@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Resources;
 
 use Illuminate\Database\Eloquent\Builder;
+use Modules\User\Actions\Activity\ScopeAuthenticationLogsToViewerAction;
 use Modules\User\Filament\Resources\AuthenticationLogResource\Pages\ListAuthenticationLogs;
 use Modules\User\Filament\Resources\AuthenticationLogResource\Pages\ViewAuthenticationLog;
 use Modules\User\Models\AuthenticationLog;
@@ -24,6 +25,8 @@ class AuthenticationLogResource extends XotBaseResource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['authenticatable']);
+        return app(ScopeAuthenticationLogsToViewerAction::class)
+            ->execute(query: parent::getEloquentQuery())
+            ->with(['authenticatable']);
     }
 }

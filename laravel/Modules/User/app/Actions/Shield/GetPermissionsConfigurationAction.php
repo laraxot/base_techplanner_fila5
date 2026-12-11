@@ -18,9 +18,9 @@ use function Safe\class_implements;
  * isRolePolicyRegistered, doesResourceHaveCustomPermissions,
  * getResourcePermissionPrefixes, getRoleModel, getPermissionModel, roleResourceExists
  *
- * @see docs/contracts/resolve-permissions-configuration-action.md
+ * @see docs/contracts/get-permissions-configuration-action.md
  *
- * @contract docs/contracts/resolve-permissions-configuration-action.md
+ * @contract docs/contracts/get-permissions-configuration-action.md
  */
 class GetPermissionsConfigurationAction
 {

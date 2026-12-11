@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Forms\Components;
 
 use Filament\Forms\Components\DatePicker;
-use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 /**
  * Base class for date picker components.
@@ -14,5 +14,5 @@ use Modules\Xot\Filament\Traits\ResolvesViewByClass;
  */
 abstract class XotBaseDatePicker extends DatePicker
 {
-    use ResolvesViewByClass;
+    use GetViewByClass;
 }

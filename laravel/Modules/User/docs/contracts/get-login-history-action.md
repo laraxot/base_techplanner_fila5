@@ -37,7 +37,7 @@ Sola lettura: un `min()` (se `since` manca) e un `pluck()` sul timestamp. Nessun
 
 ## Errori
 
-- `InvalidArgumentException` per granularità non valida, configurazione non valida (ereditata da `ResolvesLoginLogQuery`) e serie oltre 5000 bucket.
+- `InvalidArgumentException` per granularità non valida, configurazione non valida (ereditata da `GetLoginLogQuery`) e serie oltre 5000 bucket.
 
 ## Non fa
 

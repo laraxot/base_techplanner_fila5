@@ -15,9 +15,9 @@ use Spatie\QueueableAction\QueueableAction;
  * getResourceNavigationSort, isResourceNavigationBadgeEnabled,
  * isResourceNavigationGroupEnabled, isResourceGloballySearchable
  *
- * @see docs/contracts/resolve-shield-resource-configuration-action.md
+ * @see docs/contracts/get-shield-resource-configuration-action.md
  *
- * @contract docs/contracts/resolve-shield-resource-configuration-action.md
+ * @contract docs/contracts/get-shield-resource-configuration-action.md
  */
 class GetShieldResourceConfigurationAction
 {

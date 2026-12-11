@@ -31,6 +31,39 @@ it('nessun file Resolve Action sotto app Actions dei moduli', function (): void 
     expect($offenders)->toBe([]);
 });
 
+it('nessun file Resolve Action ovunque sotto app dei moduli', function (): void {
+    $modulesRoot = dirname(__DIR__, 4);
+    $finder = Finder::create()
+        ->files()
+        ->in($modulesRoot)
+        ->path('#^[^/]+/app/#')
+        ->name('Resolve*Action.php');
+
+    $offenders = [];
+    foreach ($finder as $file) {
+        $offenders[] = $file->getRelativePathname();
+    }
+
+    expect($offenders)->toBe([]);
+});
+
+// ADR 0016 punto 3: la regola vale anche per trait e concern (`Resolves*` → `Get*`).
+it('nessun trait o concern Resolves sotto app dei moduli', function (): void {
+    $modulesRoot = dirname(__DIR__, 4);
+    $finder = Finder::create()
+        ->files()
+        ->in($modulesRoot)
+        ->path('#^[^/]+/app/#')
+        ->name('/^Resolves[A-Z]\w*\.php$/');
+
+    $offenders = [];
+    foreach ($finder as $file) {
+        $offenders[] = $file->getRelativePathname();
+    }
+
+    expect($offenders)->toBe([]);
+});
+
 it('nessuna class Resolve Action in app Actions dei moduli', function (): void {
     $modulesRoot = dirname(__DIR__, 4);
     $finder = Finder::create()

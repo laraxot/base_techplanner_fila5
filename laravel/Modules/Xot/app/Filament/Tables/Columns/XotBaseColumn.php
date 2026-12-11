@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Tables\Columns;
 
 use Filament\Tables\Columns\Column;
-use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 /**
  * Base class for table columns.
@@ -16,5 +16,5 @@ use Modules\Xot\Filament\Traits\ResolvesViewByClass;
  */
 abstract class XotBaseColumn extends Column
 {
-    use ResolvesViewByClass;
+    use GetViewByClass;
 }

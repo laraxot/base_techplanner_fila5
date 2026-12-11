@@ -62,14 +62,11 @@ class SetDefaultRolesBySocialiteUserAction
         }
 
         $rolesToSet = Role::query()
-            ->where(static function (Builder $query) use ($defaultRoleNames): void {
-                foreach ($defaultRoleNames as $roleName) {
-                    if (! is_string($roleName) || $roleName === '') {
-                        continue;
-                    }
-                    $query->orWhere('name', 'LIKE', $roleName);
-                }
-            })
+            // Role names are identifiers, not LIKE patterns: configuration must not broaden access.
+            ->whereIn('name', array_values(array_filter(
+                $defaultRoleNames,
+                static fn (mixed $roleName): bool => is_string($roleName) && $roleName !== ''
+            )))
             ->where('guard_name', '=', $defaultUserGuard)
             ->get();
 

@@ -7,6 +7,13 @@ qmd: "digest ceiling 100 aliases-removed"
 
 # Alias/superseded rimossi
 
-Rimossi 1 stub alias/superseded:
+Rimossi 8 stub alias/superseded:
 
-- `adr/INDEX.md`
+- `frameworks.md`
+- `on-demand-pattern.md`
+- `performance-optimization.md`
+- `prd.md`
+- `qmd-setup.md`
+- `translation-audit-completion-historical.md`
+- `translation-errors-correction-historical.md`
+- `translations/readme-3.it.md`

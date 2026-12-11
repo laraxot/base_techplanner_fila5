@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Schemas\Components;
 
 use Filament\Schemas\Components\Section;
-use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 /**
  * Base class for custom Section components following Laraxot philosophy.
@@ -19,7 +19,7 @@ use Modules\Xot\Filament\Traits\ResolvesViewByClass;
  */
 abstract class XotBaseSection extends Section
 {
-    use ResolvesViewByClass;
+    use GetViewByClass;
 
     protected function setUp(): void
     {

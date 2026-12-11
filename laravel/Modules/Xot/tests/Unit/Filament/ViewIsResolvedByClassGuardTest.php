@@ -11,7 +11,7 @@ use Modules\Xot\Actions\View\GetViewByClassAction;
 use Modules\Xot\Filament\Forms\Components\XotBaseField;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Modules\Xot\Filament\Tables\Columns\XotBaseViewColumn;
-use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 use Modules\Xot\Filament\Widgets\XotBaseInfolistWidget;
 use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
@@ -41,13 +41,13 @@ uses(TestCase::class);
  *   - il padre non porta una `$view` propria valida (Notify\SettingPage estende BaseSettingPage: senza la sua
  *     riga erediterebbe `xot::filament.pages.base-setting`);
  *   - una base che applica la convenzione sta nella catena (XotBasePage, XotBaseWidget, il trait
- *     ResolvesViewByClass...): senza quella la riga serve (Media VideoEntry estende Entry di Filament).
+ *     GetViewByClass...): senza quella la riga serve (Media VideoEntry estende Entry di Filament).
  * Le eccezioni che restano sono volute: la vista dichiarata esiste e la convenzione non trova nulla.
  * Le pagine delle Resource (HasConventionalView: la convenzione vince sulla `$view`) hanno un'altra regola e il loro
  * cricchetto, XotBaseSubclassesDoNotDeclareViewTest: qui non rientrano.
  *
  * @see Modules/Xot/docs/adr/0050-view-per-convenzione-mai-dichiarata.md
- * @see Modules/Xot/app/Filament/Traits/ResolvesViewByClass.php
+ * @see Modules/Xot/app/Filament/Traits/GetViewByClass.php
  */
 
 /**
@@ -151,7 +151,7 @@ function viewGuardBaseAppliesConvention(string $class): bool
         }
     }
     foreach (class_parents($class) as $parent) {
-        if (is_string($parent) && in_array(ResolvesViewByClass::class, class_uses($parent), true)) {
+        if (is_string($parent) && in_array(GetViewByClass::class, class_uses($parent), true)) {
             return true;
         }
     }

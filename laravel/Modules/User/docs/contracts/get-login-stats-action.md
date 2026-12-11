@@ -15,7 +15,7 @@ Statistiche di accesso per il widget di monitoraggio: totale, oggi, ieri, ultimi
 
 ## Input
 
-- Nessuno: legge la config `user.login-monitoring` (modello, colonna, fuso) tramite `ResolvesLoginLogQuery`.
+- Nessuno: legge la config `user.login-monitoring` (modello, colonna, fuso) tramite `GetLoginLogQuery`.
 
 ## Output
 
@@ -36,7 +36,7 @@ Sola lettura: 13 query di conteggio (7 per il trend, più last 7, previous 7, to
 
 ## Errori
 
-- Nessuna gestione esplicita; eccezioni della configurazione (ereditate da `ResolvesLoginLogQuery`) e del database si propagano.
+- Nessuna gestione esplicita; eccezioni della configurazione (ereditate da `GetLoginLogQuery`) e del database si propagano.
 
 ## Non fa
 

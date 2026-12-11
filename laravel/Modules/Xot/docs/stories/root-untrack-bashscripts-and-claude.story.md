@@ -85,7 +85,7 @@ ADR sostanziale, path in `## Verifica`), senza Pest:
   debito di `Geo/tests/Arch/debt.php`; User `frontoffice-login-page-ownership` dice che `resources/views/pages` e' assente,
   oggi esiste con `wire:submit="authenticate"`; `.harness/memory/lessons.md` e `composer harness:check` citati dalle
   docs non esistono.
-- Contratti: `Cms` ha due contratti sulla stessa Action (`page-resolution-action`, `resolve-page-action`); `Lang` ha tre
+- Contratti: `Cms` ha due contratti sulla stessa Action (`page-resolution-action`, `get-page-action`); `Lang` ha tre
   documenti sullo stesso switcher; gli `INDEX.md` legacy di Quaeris, Activity, Cms, User, UI, Lang, Media, Notify sono in
   parte sbagliati; Setting, Limesurvey, Chart e CloudStorage non hanno contratti (23 Action in Chart, tra cui
   `ApplyPlotStyleAction`, usata anche da Quaeris).

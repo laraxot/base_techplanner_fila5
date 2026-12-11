@@ -42,6 +42,8 @@ return [
     'scopes' => [
         'view-user' => 'View user information',
         'core-technicians' => 'Access to core technician features',
+        'quaeris-contacts-write' => 'Create contacts in the owner\'s Quaeris surveys',
+        'quaeris-progress-read' => 'Read progress of the owner\'s Quaeris surveys',
     ],
 
     /*

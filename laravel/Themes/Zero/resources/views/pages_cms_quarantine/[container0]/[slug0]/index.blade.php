@@ -5,7 +5,7 @@ declare(strict_types=1);
 use function Laravel\Folio\middleware;
 use function Laravel\Folio\name;
 use Livewire\Volt\Component;
-use Modules\Cms\Actions\ResolvePageAction;
+use Modules\Cms\Actions\GetPageAction;
 use Modules\Cms\Http\Middleware\PageSlugMiddleware;
 
 name('container0.view');
@@ -26,7 +26,7 @@ new class extends Component {
         $this->container0 = $container0;
         $this->slug0 = $slug0;
 
-        $resolved = app(ResolvePageAction::class)->execute($container0, $slug0);
+        $resolved = app(GetPageAction::class)->execute($container0, $slug0);
 
         $this->pageSlug = $resolved->pageSlug;
 

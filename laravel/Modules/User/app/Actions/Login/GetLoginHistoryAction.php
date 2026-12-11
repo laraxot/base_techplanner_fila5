@@ -6,7 +6,7 @@ namespace Modules\User\Actions\Login;
 
 use Carbon\CarbonImmutable;
 use InvalidArgumentException;
-use Modules\User\Actions\Login\Concerns\ResolvesLoginLogQuery;
+use Modules\User\Actions\Login\Concerns\GetLoginLogQuery;
 
 /**
  * Serie storica degli accessi da authentication_logs.
@@ -26,7 +26,7 @@ use Modules\User\Actions\Login\Concerns\ResolvesLoginLogQuery;
  */
 final class GetLoginHistoryAction
 {
-    use ResolvesLoginLogQuery;
+    use GetLoginLogQuery;
 
     private const int MAX_BUCKETS = 5000;
 

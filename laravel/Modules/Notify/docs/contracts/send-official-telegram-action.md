@@ -13,11 +13,7 @@ updated: 2026-11-26
 
 Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
 Sorgente: `app/Actions/Telegram/SendOfficialTelegramAction.php`. Invio messaggi Telegram
-<<<<<<< HEAD
 Bot API ufficiale (`api.telegram.org`), implementa `TelegramProviderActionContract`.
-=======
-Bot API ufficiale (`api.telegram.org`), implementa `TelegramProviderActionInterface`.
->>>>>>> laraxot/dev
 
 ## Input
 

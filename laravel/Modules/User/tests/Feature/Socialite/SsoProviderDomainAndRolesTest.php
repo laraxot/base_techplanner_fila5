@@ -6,15 +6,15 @@ use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 use Mockery\MockInterface;
 use Modules\User\Actions\Socialite\SetDefaultRolesBySocialiteUserAction;
 use Modules\User\Database\Factories\UserFactory;
+use Modules\User\Models\Role;
 use Modules\User\Models\SsoProvider;
-use Modules\User\Tests\TestCase;
 // `Modules\User\Models\Role` e non `Spatie\Permission\Models\Role`: solo il primo
 // dichiara `$connection = 'user'` (Role.php:82), ed e' quello a cui punta
 // `config/permission.php:32`, quindi quello che l'Action sotto test interroga.
 // Con la classe di Spatie `Role::findOrCreate()` scriveva sulla connessione di
 // difetto, dove la tabella non esiste: «Table 'quaeris_data_test.roles' doesn't
 // exist», e i tre casi su `role_mapping` fallivano per questo e non per il codice.
-use Modules\User\Models\Role;
+use Modules\User\Tests\TestCase;
 
 /*
  * module_quaeris_fila5#121 (REQ-03 della gara Viveracqua): `domain_whitelist` decide chi entra e
@@ -104,5 +104,15 @@ describe('ruoli da role_mapping', function (): void {
         app(SetDefaultRolesBySocialiteUserAction::class)->execute('microsoft', $user, ssoOauthUser((string) $user->email));
 
         expect($user->fresh()?->hasRole('quaeris::operator'))->toBeTrue();
+    });
+
+    test('un wildcard nel mapping non assegna ruoli simili', function (): void {
+        ssoProvider(['acqua-spa.example'], ['quaeris::op%']);
+        $user = UserFactory::new()->createOne(['email' => 'bruno.'.uniqid().'@acqua-spa.example']);
+
+        app(SetDefaultRolesBySocialiteUserAction::class)->execute('microsoft', $user, ssoOauthUser((string) $user->email));
+
+        expect($user->fresh()?->hasRole('quaeris::operator'))->toBeFalse()
+            ->and($user->fresh()?->hasRole('user'))->toBeTrue();
     });
 });

@@ -24,9 +24,9 @@ class IsUserAllowedAction
     /**
      * Execute the action.
      */
-    public function execute(SocialiteUserContract $user): bool
+    public function execute(SocialiteUserContract $user, ?string $provider = null): bool
     {
-        $domains = app(GetDomainAllowListAction::class)->execute();
+        $domains = app(GetDomainAllowListAction::class)->execute($provider);
 
         // When no domains are specified, all users are allowed
         if (\count($domains) < 1) {

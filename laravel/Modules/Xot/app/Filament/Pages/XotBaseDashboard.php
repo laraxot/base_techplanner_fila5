@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Pages;
 
 use Filament\Pages\Dashboard as FilamentDashboard;
-use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 abstract class XotBaseDashboard extends FilamentDashboard
 {
-    use ResolvesViewByClass;
+    use GetViewByClass;
 
     /**
      * @return array<string, mixed>

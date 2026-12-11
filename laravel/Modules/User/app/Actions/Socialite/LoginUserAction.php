@@ -49,7 +49,7 @@ class LoginUserAction
         // Letto dagli attributi grezzi: un modello appena creato non ha la colonna caricata e
         // Model::preventAccessingMissingAttributes() farebbe fallire getAttribute().
         $attributes = $related instanceof Model ? $related->getAttributes() : [];
-        if (($attributes['deleted_at'] ?? null) !== null) {
+        if (($attributes['deleted_at'] ?? null) !== null || in_array($attributes['is_active'] ?? true, [false, 0, '0'], true)) {
             return app(RedirectToLoginAction::class)->execute('auth.user-not-allowed');
         }
 

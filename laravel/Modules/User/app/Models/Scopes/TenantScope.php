@@ -15,9 +15,8 @@ use Modules\User\Infrastructure\Tenant\AuthenticatedTenantKey;
  *
  * Il tenant corrente e' quello Filament (pannelli con tenancy); in assenza si
  * ripiega sul tenant dell'utente autenticato, cosi' anche i pannelli operativi
- * senza tenancy (cameriere, cassa, cucina, bar, HACCP) vedono solo il proprio
- * ristorante. Solo senza utente autenticato (console, code, guest) lo scope non
- * filtra: la gestione vede tutto.
+ * senza tenancy vedono solo il proprio tenant. Solo senza utente autenticato
+ * (console, code, guest) lo scope non filtra: la gestione vede tutto.
  *
  * La colonna e' qualificata con la tabella del modello: senza, una join con un'altra
  * tabella che ha `tenant_id` rende la condizione ambigua (errore SQL) o, peggio,

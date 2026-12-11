@@ -14,7 +14,11 @@ Registro dei contratti: per ciascuno quante invarianti ci sono e quali hanno un 
 | Classe | Contratto | Invarianti | Con group (`INV-n`) | Comando di esempio |
 |---|---|---|---|---|
 | GetAllBlocksAction | [get-all-blocks-action](get-all-blocks-action.md) | 2 | 1, 2 | `vendor/bin/pest --group=UI-BLOCKS-INV-1` |
+<<<<<<< HEAD
 | GetLocalizedBlockDataAction | [resolve-localized-block-data-action](resolve-localized-block-data-action.md) | 4 | 1, 2, 3, 4 | `vendor/bin/pest --group=UI-BLOCKDATA-INV-1` |
+=======
+| GetLocalizedBlockDataAction | [get-localized-block-data-action](get-localized-block-data-action.md) | 4 | 1, 2, 3, 4 | `vendor/bin/pest --group=UI-BLOCKDATA-INV-1` |
+>>>>>>> laraxot/dev
 | GetUserDataAction | [get-user-data-action](get-user-data-action.md) | 5 | 1, 2, 3, 4, 5 | `vendor/bin/pest --group=UI-USERDATA-INV-1` |
 | GetAllIconsAction | [get-all-icons-action](get-all-icons-action.md) | 6 | 1, 2, 3, 4, 5 | `vendor/bin/pest --group=UI-ICONS-INV-1` |
 | GetDaysMappingAction | [get-days-mapping-action](get-days-mapping-action.md) | 4 | nessuno | — |

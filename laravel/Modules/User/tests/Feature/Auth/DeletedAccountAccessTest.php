@@ -40,7 +40,7 @@ test('the users provider remains usable while a legacy users table lacks deleted
     $callback = $provider->getQueryCallback();
     Assert::assertNotNull($callback);
 
-    $legacyModel = new User();
+    $legacyModel = new User;
     $legacyModel->setTable('users_legacy_provider_test');
     $query = $legacyModel->newQuery();
     Assert::assertInstanceOf(Builder::class, $query);
@@ -91,8 +91,25 @@ test('api login answers 401 for a deleted account and issues no token', function
     Assert::assertSame(0, OauthToken::query()->where('user_id', $user->getKey())->count());
 })->group('USER-PROVIDER-INV-4');
 
+test('api login answers 401 for an inactive account and issues no token', function (): void {
+    /** @var TestCase $this */
+    $user = UserFactory::new()->createOne(['is_active' => false]);
+
+    $this->postJson('/api/user/login', ['email' => (string) $user->email, 'password' => 'password123'])
+        ->assertStatus(401)
+        ->assertJsonPath('success', false);
+
+    Assert::assertSame(0, OauthToken::query()->where('user_id', $user->getKey())->count());
+})->group('USER-PROVIDER-INV-4');
+
 test('the passport password grant does not find a deleted account', function (): void {
     $user = UserFactory::new()->createOne(['deleted_at' => now()]);
+
+    Assert::assertNull(User::findForPassport((string) $user->email));
+})->group('USER-PROVIDER-INV-4');
+
+test('the passport password grant does not find an inactive account', function (): void {
+    $user = UserFactory::new()->createOne(['is_active' => false]);
 
     Assert::assertNull(User::findForPassport((string) $user->email));
 })->group('USER-PROVIDER-INV-4');

@@ -105,14 +105,14 @@ Autenticazione, registrazione, OAuth, identità SPID/CIE, token, ruoli: chi può
 | [RegenerateClientSecretAction](regenerate-client-secret-action.md) | Sostituisce il `secret` di un client OAuth2 con uno nuovo casuale e lo restituisce in chiaro. Codice: `app/Actions/Passport/RegenerateClientSecretActi | 0/2 |
 | [RememberLoginReturnUrlAction](remember-login-return-url-action.md) | Ricorda la pagina che ha mandato l'utente al login, così che `redirectIntended()` lo riporti indietro. Codice: `app/Actions/Auth/RememberLoginReturnUr | 0/4 |
 | [ResendEmailVerificationAction](resend-email-verification-action.md) | Reinvia la mail di verifica dell'indirizzo, senza verificare nulla (DCP-285, D-04). Codice: `app/Actions/Auth/ResendEmailVerificationAction.php:16-33` | 0/2 |
-| [GetExclusionsConfigurationAction](resolve-exclusions-configuration-action.md) | Legge da `config/filament-shield.php` la configurazione delle esclusioni (generale, risorse, pagine, widget) e la normalizza. Codice: `app/Actions/Shi | 0/2 |
-| [GetFilamentUserConfigurationAction](resolve-filament-user-configuration-action.md) | Riassume la configurazione del ruolo "filament user" di Shield, leggendola da `FilamentShieldData`. Codice: `app/Actions/Shield/GetFilamentUserConfigu | 0/2 |
-| [GetNotifiableEmailAction](resolve-notifiable-email-action.md) | Risolve l'indirizzo a cui spedire le email di autenticazione (reset password, verifica email). Codice: `app/Actions/Auth/GetNotifiableEmailAction.php: | 0/3 |
-| [GetPermissionsConfigurationAction](resolve-permissions-configuration-action.md) | Raccoglie in un array la configurazione di permessi ed entità di Filament Shield (prefissi, flag di entità, modelli Role/Permission) e fornisce due he | 0/2 |
-| [GetShieldAuthenticationConfigurationAction](resolve-shield-authentication-configuration-action.md) | Riassume guard e modello di autenticazione usati da Filament Shield. Codice: `app/Actions/Shield/GetShieldAuthenticationConfigurationAction.php`. | 0/3 |
-| [GetShieldResourceConfigurationAction](resolve-shield-resource-configuration-action.md) | Riassume la configurazione della risorsa Shield (slug, navigazione, ricerca globale) e verifica se la RoleResource è pubblicata. Codice: `app/Actions/ | 0/3 |
-| [GetSuperAdminConfigurationAction](resolve-super-admin-configuration-action.md) | Riassume la configurazione del super admin di Filament Shield (abilitazione, nome, definizione via gate, stato di intercettazione del gate). Codice: ` | 0/1 |
-| [GetUserNameFieldsFromSocialiteAction](resolve-user-name-fields-from-socialite-action.md) | Ricava nome e cognome da un'identità OAuth, con tre fonti in ordine: attributo `name`, campo `name` dei dati grezzi, parte locale dell'email. Codice:  | 0/3 |
+| [GetExclusionsConfigurationAction](get-exclusions-configuration-action.md) | Legge da `config/filament-shield.php` la configurazione delle esclusioni (generale, risorse, pagine, widget) e la normalizza. Codice: `app/Actions/Shi | 0/2 |
+| [GetFilamentUserConfigurationAction](get-filament-user-configuration-action.md) | Riassume la configurazione del ruolo "filament user" di Shield, leggendola da `FilamentShieldData`. Codice: `app/Actions/Shield/GetFilamentUserConfigu | 0/2 |
+| [GetNotifiableEmailAction](get-notifiable-email-action.md) | Risolve l'indirizzo a cui spedire le email di autenticazione (reset password, verifica email). Codice: `app/Actions/Auth/GetNotifiableEmailAction.php: | 0/3 |
+| [GetPermissionsConfigurationAction](get-permissions-configuration-action.md) | Raccoglie in un array la configurazione di permessi ed entità di Filament Shield (prefissi, flag di entità, modelli Role/Permission) e fornisce due he | 0/2 |
+| [GetShieldAuthenticationConfigurationAction](get-shield-authentication-configuration-action.md) | Riassume guard e modello di autenticazione usati da Filament Shield. Codice: `app/Actions/Shield/GetShieldAuthenticationConfigurationAction.php`. | 0/3 |
+| [GetShieldResourceConfigurationAction](get-shield-resource-configuration-action.md) | Riassume la configurazione della risorsa Shield (slug, navigazione, ricerca globale) e verifica se la RoleResource è pubblicata. Codice: `app/Actions/ | 0/3 |
+| [GetSuperAdminConfigurationAction](get-super-admin-configuration-action.md) | Riassume la configurazione del super admin di Filament Shield (abilitazione, nome, definizione via gate, stato di intercettazione del gate). Codice: ` | 0/1 |
+| [GetUserNameFieldsFromSocialiteAction](get-user-name-fields-from-socialite-action.md) | Ricava nome e cognome da un'identità OAuth, con tre fonti in ordine: attributo `name`, campo `name` dei dati grezzi, parte locale dell'email. Codice:  | 0/3 |
 | [RetrieveOauthUserAction](retrieve-oauth-user-action.md) | Completa lo scambio OAuth con il provider e restituisce l'utente. Su `InvalidStateException` dispatcha `InvalidState` e ritorna `null`. Codice: `app/A | 0/2 |
 | [RetrieveSocialiteUserAction](retrieve-socialite-user-action.md) | Cerca il collegamento SSO per provider e id esterno e ne aggiorna il campo `token` con il token ricevuto dal provider. Codice: `app/Actions/Socialite/ | 0/3 |
 | [RevokeClientAction](revoke-client-action.md) | Marca un client OAuth2 come revocato e, se richiesto, revoca in blocco i suoi access token. Codice: `app/Actions/Passport/RevokeClientAction.php`. | 0/3 |
@@ -137,11 +137,11 @@ Action in `app/Actions` senza contratto (nessuna scrive dati o chiama servizi es
 | File | Motivo |
 |---|---|
 | `Filament/NormalizeFormSchemaAction.php` | normalizza uno schema di form in memoria; nessun effetto esterno |
-| `Login/Concerns/ResolvesLoginLogQuery.php` | trait di supporto, non è un'Action |
+| `Login/Concerns/GetLoginLogQuery.php` | trait di supporto, non è un'Action |
 | `Otp/Hasher.php` | adattatore di hashing senza stato |
 | `Socialite/ProcessCallbackSession.php` | contiene la chiave di sessione `KEY` (coperta da [process-callback-action](process-callback-action.md)) |
 | `Socialite/Utils/EmailDomainAnalyzer.php` | riconoscimento del dominio che decide i ruoli di default: coperto indirettamente da [set-default-roles-by-socialite-user-action](set-default-roles-by-socialite-user-action.md); un contratto proprio è utile se la configurazione `email_domains` viene attivata |
-| `Socialite/Utils/UserNameFieldsResolver.php` | ricava nome e cognome dai dati del provider; coperta da [resolve-user-name-fields-from-socialite-action](resolve-user-name-fields-from-socialite-action.md) |
+| `Socialite/Utils/UserNameFieldsResolver.php` | ricava nome e cognome dai dati del provider; coperta da [get-user-name-fields-from-socialite-action](get-user-name-fields-from-socialite-action.md) |
 
 Da rileggere contro il codice per prime, tra le bozze ereditate (scrivono dati personali o credenziali): `create-client-action`, `create-generic-client-action`,
 `create-password-client-action`, `create-personal-access-client-action`, `regenerate-client-secret-action`, `revoke-client-action`, `revoke-token-action`,

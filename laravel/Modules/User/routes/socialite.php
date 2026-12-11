@@ -16,6 +16,6 @@ Route::prefix('{lang}')
                 Route::get(
                     '/auth/login/{provider}',
                     'RedirectToProviderController',
-                )->where('provider', 'google|microsoft|github')->name('oauth.redirect');
+                )->where('provider', 'google|microsoft|github|auth0')->name('oauth.redirect');
             });
     });

@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Actions\Socialite;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Arr;
 use Modules\User\Models\SsoProvider;
 use Spatie\QueueableAction\QueueableAction;
@@ -25,8 +26,8 @@ class GetDomainAllowListAction
     ) {}
 
     /**
-     * Domini ammessi: config `socialite.domain_allowlist` **più** le whitelist
-     * dei provider SSO attivi in tabella (`sso_providers.domain_whitelist`).
+     * Domini ammessi: config `socialite.domain_allowlist` **più** la whitelist
+     * del provider SSO richiesto, quando presente.
      *
      * Prima del 2026-12-02 la colonna DB non veniva mai letta (module_quaeris_fila5#121).
      * Lista vuota da entrambe le fonti = nessun vincolo (comportamento precedente
@@ -34,10 +35,10 @@ class GetDomainAllowListAction
      *
      * @return array<int, string>
      */
-    public function execute(): array
+    public function execute(?string $provider = null): array
     {
         $fromConfig = $this->normalizeList(config('socialite.domain_allowlist', []));
-        $fromProviders = $this->domainsFromActiveSsoProviders();
+        $fromProviders = $this->domainsFromActiveSsoProviders($provider);
 
         return array_values(array_unique([...$fromConfig, ...$fromProviders]));
     }
@@ -45,12 +46,16 @@ class GetDomainAllowListAction
     /**
      * @return array<int, string>
      */
-    private function domainsFromActiveSsoProviders(): array
+    private function domainsFromActiveSsoProviders(?string $provider): array
     {
         try {
-            $providers = SsoProvider::query()
-                ->where('is_active', true)
-                ->get(['domain_whitelist']);
+            $query = SsoProvider::query()->where('is_active', true);
+            if ($provider !== null && $provider !== '') {
+                $query->where(static function (Builder $builder) use ($provider): void {
+                    $builder->where('name', $provider)->orWhere('type', $provider);
+                });
+            }
+            $providers = $query->get(['domain_whitelist']);
         } catch (\Throwable) {
             // Tabella assente in ambienti senza migrazioni User: non bloccare il login.
             return [];

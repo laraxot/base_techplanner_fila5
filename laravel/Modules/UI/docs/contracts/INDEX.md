@@ -16,6 +16,10 @@ Elenco alfabetico dei file di contratto del modulo UI. Scopo, copertura e backlo
 - [get-all-icons-action](get-all-icons-action.md)
 - [get-days-mapping-action](get-days-mapping-action.md)
 - [get-user-data-action](get-user-data-action.md)
+<<<<<<< HEAD
 - [resolve-localized-block-data-action](resolve-localized-block-data-action.md): contratto di `GetLocalizedBlockDataAction` (nome file storico)
+=======
+- [get-localized-block-data-action](get-localized-block-data-action.md): contratto di `GetLocalizedBlockDataAction` (nome file storico)
+>>>>>>> laraxot/dev
 
 Standard: [contract-authoring-standard](../../../Xot/docs/contracts/contract-authoring-standard.md) e [_template](_template.md).

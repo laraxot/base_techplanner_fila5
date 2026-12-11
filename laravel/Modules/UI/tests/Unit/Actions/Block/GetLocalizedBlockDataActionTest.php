@@ -11,13 +11,22 @@ use function Safe\preg_match;
 uses(TestCase::class);
 
 /*
+<<<<<<< HEAD
  * Contratto: docs/contracts/resolve-localized-block-data-action.md
+=======
+ * Contratto: docs/contracts/get-localized-block-data-action.md
+>>>>>>> laraxot/dev
  * ADR: docs/adr/0004-optional-cms-delegation-for-block-data.md
  * Il resolver di Cms viene sostituito nel container: il test prova la delega, non la localizzazione di Cms.
  */
 
+<<<<<<< HEAD
 // Stessa stringa dell'Action: la classe reale di Cms (non esiste piu' `GetLocalizedBlockDataAction`).
 const UI_CMS_BLOCK_RESOLVER = 'Modules\Cms\Actions\ResolveLocalizedBlockDataAction';
+=======
+// Stessa stringa dell'Action: la classe reale di Cms (stesso nome corto di quella di UI, altro namespace).
+const UI_CMS_BLOCK_RESOLVER = 'Modules\Cms\Actions\GetLocalizedBlockDataAction';
+>>>>>>> laraxot/dev
 
 afterEach(function (): void {
     app()->forgetInstance(UI_CMS_BLOCK_RESOLVER);

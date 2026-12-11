@@ -122,6 +122,13 @@ test('deactivated account cannot access an admin panel even with an admin role',
     Assert::assertFalse($user->canAccessPanel(app(Panel::class)->id('admin')));
 });
 
+test('user panel access has no foreign restaurant panel bypass', function (): void {
+    $source = file_get_contents(__DIR__.'/../../app/Models/BaseUser.php');
+
+    Assert::assertIsString($source);
+    Assert::assertStringNotContainsString('restaurant::admin', $source);
+});
+
 test('password mutator hashes long passphrases instead of storing plaintext', function (): void {
     $user = new class extends BaseUser {};
     $longPassphrase = 'this-is-a-very-long-passphrase-that-exceeds-thirty-two-characters';

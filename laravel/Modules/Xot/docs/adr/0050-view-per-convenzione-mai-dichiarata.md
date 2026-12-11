@@ -106,14 +106,14 @@ la vista e le loro sottoclassi la dichiaravano perche' nessun altro lo faceva.
 
 **Decisione.**
 
-1. **Le basi che non la ricavavano usano il trait `Modules\Xot\Filament\Traits\ResolvesViewByClass`** (12 astratte:
+1. **Le basi che non la ricavavano usano il trait `Modules\Xot\Filament\Traits\GetViewByClass`** (12 astratte:
    `XotBaseDashboard`, `XotBaseViewRecord`, `XotBaseLogin`, `XotBaseColumn`, `XotBaseTextColumn`, `XotBaseIconColumn`,
    `XotBaseEntry`, `XotBaseViewField`, `XotBaseDatePicker`, `XotBaseRadio`, `XotBaseSection`, `XotBaseActionGroup`). Le pagine
    delle Resource restano su `HasConventionalView`, non ricevono il secondo trait: due trait con `getView()` sono un fatal.
 2. **Due famiglie, due precedenze, volutamente non unificate.**
    - `HasConventionalView` (pagine delle Resource): vince la convenzione `{modulo}::filament.pages.{classe}` risalendo la
      gerarchia; la `$view` dichiarata e' il ripiego legacy. Serve alle basi astratte condivise tra moduli (Ptv).
-   - `ResolvesViewByClass` (e `XotBasePage` delle Pages, e i widget): vince la `$view` esplicita che esiste, poi il nome
+   - `GetViewByClass` (e `XotBasePage` delle Pages, e i widget): vince la `$view` esplicita che esiste, poi il nome
      ricavato da `GetViewByClassAction`, poi `parent::getView()` (il comportamento di Filament, errore compreso). Qui una
      dichiarazione che esiste e' una scelta (vista condivisa, fuori convenzione) e un file omonimo capitato per caso non
      deve scavalcarla. Un default del vendor non e' una dichiarazione: e' esplicita solo una `$view` scritta in una classe
@@ -204,7 +204,7 @@ e `XotBasePage::$view = ''` (il «vuoto» che fa scattare la convenzione). Guard
 
 **Algoritmo.** `GetViewByClassAction::executeInHierarchy()`: prima il nome convenzionale della classe, poi quello di ciascun
 genitore `Modules\*` che non sia `XotBase*` (la vista di una XotBase e' il ripiego, non si eredita); vince il primo che esiste.
-Lo usano `XotBasePage::getView()`, `XotBaseWidget` / `XotBaseInfolistWidget::resolveView()` e il trait `ResolvesViewByClass`
+Lo usano `XotBasePage::getView()`, `XotBaseWidget` / `XotBaseInfolistWidget::resolveView()` e il trait `GetViewByClass`
 (colonne, entry, campi, dashboard). `XotBasePage` tiene prima di `GENERIC_VIEW` anche il ripiego piatto
 `{modulo}::filament.pages.{classe-kebab}` introdotto dall'addendum Trade (Trade: `portfolio-page`). Due regole di nome per le
 pagine sono un debito: [story 0190](../bmad/stories/0190-una-sola-regola-di-nome-della-vista.story.md).

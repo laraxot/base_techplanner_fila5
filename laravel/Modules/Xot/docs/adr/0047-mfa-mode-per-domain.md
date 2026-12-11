@@ -8,6 +8,7 @@ title: "Autenticazione a due fattori dei pannelli scelta per dominio (xra.php)"
 type: decision
 qmd: "ADR Xot 0047 MFA multi factor authentication due fattori dominio xra.php disabled optional required XotBasePanelProvider ApplyMultiFactorAuthenticationToPanelAction"
 related:
+  - ../bmad/stories/0182-mfa-configurabile-per-dominio.story.md
   - 0049-mfa-challenge-on-every-panel-entry.md
 ---
 
@@ -66,6 +67,7 @@ prima di poter lavorare, mentre per altri progetti la stessa scelta e' un requis
   tutto il sito («Cannot assign string to property», visto il 2026-12-04 su base_trade_fila5; test
   `Xot/tests/Unit/Datas/XotDataMultiFactorModeTest.php`).
 - Con `optional` chi ha attivato l'MFA deve comunque inserire il codice da qualunque ingresso: ADR 0049.
+<<<<<<< HEAD
 - Sul profilo lo stato dell'app di autenticazione e' PER UTENTE (segreto salvato o no), non del dominio: «Non attiva»
   vuol dire «non l'hai ancora attivata», e la attiva solo l'utente (QR, codice dal telefono, password attuale). Il server
   non puo' farlo al suo posto: il segreto deve nascere sul suo telefono (story User 0177). Le etichette di Filament in
@@ -73,6 +75,8 @@ prima di poter lavorare, mentre per altri progetti la stessa scelta e' un requis
   `laravel/lang/vendor/filament-panels/it/auth/multi-factor/app/` come file parziali (solo le chiavi cambiate). Quella
   cartella e' ignorata da git (`.gitignore`): i due file si aggiungono con `git add -f`, e una modifica a mano li' non si
   versiona (era successo alla story 0179 del progetto Trade).
+=======
+>>>>>>> laraxot/dev
 
 ## Conferma
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Models\Policies;
 
+use Modules\User\Actions\Activity\ScopeAuthenticationLogsToViewerAction;
 use Modules\User\Models\AuthenticationLog;
 use Modules\Xot\Contracts\UserContract;
 
@@ -54,9 +55,18 @@ class AuthenticationLogPolicy extends UserBasePolicy
 
     public function view(UserContract $user, AuthenticationLog $authenticationLog): bool
     {
+        $isOwnLog = $authenticationLog->authenticatable_type === $user->getMorphClass()
+            && (string) $user->getAuthIdentifier() === (string) $authenticationLog->authenticatable_id;
+
+        if ($user->hasRole('super-admin') || $isOwnLog) {
+            return true;
+        }
+
         return $user->hasPermissionToOrCreate('authentication-log.view')
-            || $user->id === $authenticationLog->authenticatable_id
-            || $user->hasRole('super-admin');
+            && app(ScopeAuthenticationLogsToViewerAction::class)
+                ->execute($user)
+                ->whereKey($authenticationLog)
+                ->exists();
     }
 
     public function create(UserContract $_user): bool

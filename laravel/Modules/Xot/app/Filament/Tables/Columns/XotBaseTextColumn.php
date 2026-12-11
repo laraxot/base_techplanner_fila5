@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Tables\Columns;
 
 use Filament\Tables\Columns\TextColumn as FilamentTextColumn;
-use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 /**
  * Base class for text columns.
@@ -17,5 +17,5 @@ use Modules\Xot\Filament\Traits\ResolvesViewByClass;
  */
 abstract class XotBaseTextColumn extends FilamentTextColumn
 {
-    use ResolvesViewByClass;
+    use GetViewByClass;
 }

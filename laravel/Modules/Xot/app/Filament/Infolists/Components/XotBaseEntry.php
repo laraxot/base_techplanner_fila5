@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Infolists\Components;
 
 use Filament\Infolists\Components\Entry as FilamentEntry;
-use Modules\Xot\Filament\Traits\ResolvesViewByClass;
+use Modules\Xot\Filament\Traits\GetViewByClass;
 
 /**
  * Base class for Entry.
@@ -15,5 +15,5 @@ use Modules\Xot\Filament\Traits\ResolvesViewByClass;
  */
 abstract class XotBaseEntry extends FilamentEntry
 {
-    use ResolvesViewByClass;
+    use GetViewByClass;
 }

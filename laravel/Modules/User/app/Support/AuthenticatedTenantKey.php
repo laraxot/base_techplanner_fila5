@@ -13,7 +13,7 @@ use Modules\Xot\Contracts\UserContract;
  * Usata da {@see \Modules\User\Models\Scopes\TenantScope} e
  * {@see \Modules\User\Models\Traits\InteractsWithTenant} come fallback quando
  * non c'e' un tenant Filament corrente: i pannelli operativi senza tenancy
- * (es. cameriere, cassa, cucina) vedono comunque solo il proprio tenant.
+ * vedono comunque solo il proprio tenant.
  *
  * Il risultato e' memoizzato in Context (per richiesta, sicuro sotto Octane)
  * per non ripetere la query su `tenant_user` a ogni apply() dello scope.

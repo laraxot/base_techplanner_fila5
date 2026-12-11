@@ -10,16 +10,6 @@ use Modules\Geo\Actions\Maps\LoadGeoMapDatasetAction;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
 
 /**
- * Mappa interattiva della dashboard di Geo: punti, cluster, heatmap e zone da un dataset GeoJSON.
- *
- * La vista non si dichiara: la ricava la convenzione di XotBaseWidget (ADR Xot 0050), che dopo il nome senza
- * suffisso prova anche `geo-map-widget`. Senza quel ripiego il widget cadeva su `xot::filament.widgets.base`
- * e la mappa spariva senza errori.
- *
- * @see Modules/Geo/docs/widgets/geo-map-widget.md architettura, dataset e custom element
- * @see Modules/Geo/resources/views/filament/widgets/geo-map-widget.blade.php la vista che la convenzione risolve
- * @see Modules/Xot/docs/adr/0050-view-per-convenzione-mai-dichiarata.md perche' la `$view` non si dichiara
- *
  * @phpstan-type GeoDataset array{type: string, features: list<array{
  *     type: string,
  *     properties: array<string, scalar|null>,
@@ -40,6 +30,16 @@ final class GeoMapWidget extends XotBaseWidget
 {
     /** Chiavi di `geo::geo_map_widget.popup` usate dal popup di `<geo-map-widget>`. */
     private const array POPUP_LABELS = ['address', 'open_on', 'opening_hours', 'more_data', 'unknown', 'probably_open', 'probably_closed', 'place'];
+
+    /**
+     * Vista esplicita: la risoluzione per classe di XotBaseWidget non trova `geo-map-widget`
+     * e ripiegherebbe su `xot::filament.widgets.base`, senza la mappa.
+     *
+     * @var view-string
+     */
+    protected string $view = 'geo::filament.widgets.geo-map-widget';
+
+    protected int|string|array $columnSpan = 'full';
 
     protected string $datasetRelativePath =
         'resources/data/geo-map-widget.geojson';
