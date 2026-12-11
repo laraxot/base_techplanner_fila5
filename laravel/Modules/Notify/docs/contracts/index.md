@@ -41,6 +41,7 @@ invarianti). Formato: [README.md](README.md); template: [_template.md](_template
 - [send-duocircle-mail-action.md](send-duocircle-mail-action.md)
 - [send-mail-action.md](send-mail-action.md)
 - [send-mailtrap-mail-action.md](send-mailtrap-mail-action.md)
+- [send-mail-template-now-action.md](send-mail-template-now-action.md)
 - [smtp-mail-send-action.md](smtp-mail-send-action.md)
 - [try-duocircle-mail-action.md](try-duocircle-mail-action.md)
 - [try-mail-action.md](try-mail-action.md)

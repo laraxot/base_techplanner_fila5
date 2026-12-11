@@ -21,10 +21,12 @@ use Modules\Notify\Filament\Clusters\Test;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
+use Throwable;
 use Webmozart\Assert\Assert;
 
 /**
  * @property Schema $emailForm
+ *
  * @see ../../../../../docs/smtp.md
  */
 class TestSmtpPage extends XotBasePage
@@ -35,7 +37,6 @@ class TestSmtpPage extends XotBasePage
     public ?array $emailData = [];
 
     public ?string $error_message = null;
-
 
     protected static ?string $cluster = Test::class;
 
@@ -90,9 +91,23 @@ class TestSmtpPage extends XotBasePage
         abort_unless(static::canAccess(), 403);
 
         $data = $this->emailForm->getState();
-        $smtp = SmtpData::from($data);
-        $emailData = EmailData::from($data);
-        $smtp->send($emailData);
+
+        try {
+            $smtp = SmtpData::from($data);
+            $emailData = EmailData::from($data);
+            $smtp->send($emailData);
+        } catch (Throwable $e) {
+            report($e);
+
+            Notification::make()
+                ->danger()
+                ->persistent()
+                ->title(__('notify::send_spatie_email.notifications.error.title'))
+                ->body(class_basename($e).': '.$e->getMessage())
+                ->send();
+
+            return;
+        }
 
         Notification::make()
             ->success()
