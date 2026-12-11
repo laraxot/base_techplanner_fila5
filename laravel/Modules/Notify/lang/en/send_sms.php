@@ -15,10 +15,42 @@ return [
             'description' => 'Manage sending SMS notifications',
         ],
         'label' => 'Invio SMS',
-        'icon' => 'heroicon-o-chat-bubble-left-right',
+        'icon' => 'heroicon-o-device-phone-mobile',
         'sort' => '15',
     ],
+    'diagnostics' => [
+        'title' => 'SMS configuration',
+        'default_driver' => 'Default driver: :driver',
+        'queue' => 'Queue: :queue',
+        'default_driver_missing' => 'WARNING: default driver ":driver" is not in SmsDriverEnum.',
+        'pending_jobs' => 'WARNING: :count notifications stuck in the queue (no queue worker running?). This page sends without the queue.',
+    ],
+    'notifications' => [
+        'sent' => [
+            'title' => 'SMS accepted by the provider',
+            'body' => 'Recipient: :recipient · driver: :driver · response: :response',
+        ],
+        'error' => [
+            'title' => 'SMS sending failed',
+        ],
+    ],
     'fields' => [
+        'recipient' => [
+            'label' => 'Recipient',
+            'helper_text' => 'International format, e.g. +393401234567.',
+        ],
+        'from' => [
+            'label' => 'Sender',
+            'helper_text' => 'Max 11 characters. Empty = template or config/sms.php sender.',
+        ],
+        'template_slug' => [
+            'label' => 'Template (optional)',
+            'helper_text' => 'Uses the MailTemplate sms_template; otherwise type the text below.',
+        ],
+        'body' => [
+            'label' => 'Text',
+            'helper_text' => '',
+        ],
         'driver' => [
             'description' => 'Driver SMS',
             'helper_text' => 'Select the provider used to send SMS',

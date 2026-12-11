@@ -5,29 +5,25 @@ declare(strict_types=1);
 namespace Modules\Notify\Filament\Clusters\Test\Pages;
 
 use Filament\Panel;
+use Modules\Notify\Enums\MailerEnum;
+use Modules\Notify\Filament\Clusters\Test\Concerns\RedirectsToCanonicalPage;
 
 /**
- * Unificata in SendSpatieEmailPage (template spatie/laravel-database-mail-templates):
- * il vecchio URL resta valido e reindirizza alla pagina unica con il mailer `ses` preselezionato.
+ * Unificata in SendEmail (mailer `ses` preselezionato): il vecchio URL resta valido e reindirizza.
  *
- * @see ../../../../../docs/stories/unify-test-email-pages.story.md
+ * @see ../../../../../docs/adr/0006-test-cluster-sends-synchronously-from-enums.md
  */
-class SendAwsEmailPage extends SendSpatieEmailPage
+class SendAwsEmailPage extends SendEmail
 {
-    public static function shouldRegisterNavigation(): bool
-    {
-        return false;
-    }
+    use RedirectsToCanonicalPage;
 
     public static function getSlug(?Panel $panel = null): string
     {
         return 'send-aws-email-page';
     }
 
-    public function mount(): void
+    public static function canonicalUrl(): string
     {
-        abort_unless(static::canAccess(), 403);
-
-        $this->redirect(SendSpatieEmailPage::getUrl(['mailer' => 'ses']));
+        return SendEmail::getUrl(['mailer' => MailerEnum::SES->value]);
     }
 }

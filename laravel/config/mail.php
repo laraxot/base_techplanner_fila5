@@ -53,6 +53,17 @@ return [
             'transport' => 'ses',
         ],
 
+        // railsware/mailtrap-php (MailtrapSdkProvider) registra il transport `mailtrap-sdk`;
+        // credenziali in services.mailtrap-sdk (MAILTRAP_HOST, MAILTRAP_API_KEY, MAILTRAP_SANDBOX_ID).
+        'mailtrap' => [
+            'transport' => 'mailtrap-sdk',
+        ],
+
+        // Transport registrato da NotifyServiceProvider::registerMailjetTransport(); chiavi in services.mailjet.
+        'mailjet' => [
+            'transport' => 'mailjet',
+        ],
+
         'postmark' => [
             'transport' => 'postmark',
             // 'message_stream_id' => env('POSTMARK_MESSAGE_STREAM_ID'),

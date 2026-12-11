@@ -15,10 +15,38 @@ return [
             'description' => 'Gestione dell\'invio di notifiche SMS',
         ],
         'label' => 'Invio SMS',
-        'icon' => 'heroicon-o-chat-bubble-left-right',
+        'icon' => 'heroicon-o-device-phone-mobile',
         'sort' => 15,
     ],
+    'diagnostics' => [
+        'title' => 'Configurazione SMS',
+        'default_driver' => 'Driver predefinito: :driver',
+        'queue' => 'Coda: :queue',
+        'default_driver_missing' => 'ATTENZIONE: il driver predefinito ":driver" non e\' in SmsDriverEnum.',
+        'pending_jobs' => 'ATTENZIONE: :count notifiche ferme in coda (nessun queue worker attivo?). Questa pagina invia senza coda.',
+    ],
+    'notifications' => [
+        'sent' => [
+            'title' => 'SMS accettato dal provider',
+            'body' => 'Destinatario: :recipient · driver: :driver · risposta: :response',
+        ],
+        'error' => [
+            'title' => 'Invio SMS non riuscito',
+        ],
+    ],
     'fields' => [
+        'recipient' => [
+            'label' => 'Destinatario',
+            'helper_text' => 'Formato internazionale, es. +393401234567.',
+        ],
+        'from' => [
+            'label' => 'Mittente',
+            'helper_text' => 'Max 11 caratteri. Vuoto = mittente del template o di config/sms.php.',
+        ],
+        'body' => [
+            'label' => 'Testo',
+            'helper_text' => '',
+        ],
         'driver' => [
             'description' => 'Driver SMS',
             'helper_text' => 'Seleziona il provider per l\'invio SMS',
@@ -56,9 +84,9 @@ return [
         ],
         'template_slug' => [
             'description' => 'template_slug',
-            'helper_text' => 'template_slug',
+            'helper_text' => 'Usa lo sms_template del MailTemplate; altrimenti scrivi il testo qui sotto.',
             'placeholder' => 'template_slug',
-            'label' => 'template_slug',
+            'label' => 'Template (facoltativo)',
             'tooltip' => '',
         ],
     ],
@@ -80,6 +108,9 @@ return [
             'label' => 'save',
             'icon' => 'save',
             'tooltip' => 'save',
+        ],
+        'sendSMS' => [
+            'label' => 'sendSMS',
         ],
     ],
     'messages' => [

@@ -45,6 +45,9 @@ return [
             'tooltip' => '',
             'description' => '']],
     'drivers' => [
+        'official' => 'Telegram Bot API (ufficiale)',
+        'nutgram' => 'Nutgram',
+        'botman' => 'BotMan',
         'telegram' => 'Telegram',
         'botapi' => 'Bot API',
         'laravel_telegram' => 'Laravel Telegram'],

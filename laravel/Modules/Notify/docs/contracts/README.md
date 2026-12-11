@@ -121,7 +121,12 @@ Invarianti senza test con group (da scrivere, o da annotare con `->group('<ID>')
 - [send-gammu-sms-action](send-gammu-sms-action.md): `NOTIFY-GAMMU-INV-1` †, `NOTIFY-GAMMU-INV-2` †, `NOTIFY-GAMMU-INV-3` †, `NOTIFY-GAMMU-INV-4`, `NOTIFY-GAMMU-INV-5`
 - [send-mail-action](send-mail-action.md): `NOTIFY-MAIL-INV-1`, `NOTIFY-MAIL-INV-2`, `NOTIFY-MAIL-INV-3`
 - [send-mailtrap-mail-action](send-mailtrap-mail-action.md): `NOTIFY-MAILTRAP-INV-1`, `NOTIFY-MAILTRAP-INV-2`, `NOTIFY-MAILTRAP-INV-3`
-- [send-mail-template-now-action](send-mail-template-now-action.md): `NOTIFY-MAILNOW-INV-1`…`NOTIFY-MAILNOW-INV-5`
+- [send-mail-template-now-action](send-mail-template-now-action.md): `NOTIFY-MAILNOW-INV-1`…`NOTIFY-MAILNOW-INV-7`
+- [send-sms-now-action](send-sms-now-action.md): `NOTIFY-SMSNOW-INV-1`…`NOTIFY-SMSNOW-INV-4`
+- [send-telegram-now-action](send-telegram-now-action.md): `SendTelegramNowAction`, invio sincrono dal cluster Test
+- [send-whats-app-now-action](send-whats-app-now-action.md): `SendWhatsAppNowAction`, invio sincrono dal cluster Test
+- [send-slack-now-action](send-slack-now-action.md): `SendSlackNowAction`, invio sincrono dal cluster Test
+- [send-firebase-push-now-action](send-firebase-push-now-action.md): `SendFirebasePushNowAction`, invio sincrono dal cluster Test
 - [send-netfun-sms-action](send-netfun-sms-action.md): `NOTIFY-NETFUNSMS-INV-1` †, `NOTIFY-NETFUNSMS-INV-2` †, `NOTIFY-NETFUNSMS-INV-3` †, `NOTIFY-NETFUNSMS-INV-5`
 - [send-nexmo-sms-action](send-nexmo-sms-action.md): `NOTIFY-NEXMO-INV-1` †, `NOTIFY-NEXMO-INV-2` †, `NOTIFY-NEXMO-INV-3` †, `NOTIFY-NEXMO-INV-4`
 - [send-notification-action](send-notification-action.md): `NOTIFY-SEND-INV-2`, `NOTIFY-SEND-INV-3`, `NOTIFY-SEND-INV-4`, `NOTIFY-SEND-INV-5`

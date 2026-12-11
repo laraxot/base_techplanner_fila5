@@ -12,7 +12,58 @@ return [
         'icon' => 'heroicon-o-envelope',
         'sort' => '49',
     ],
+    'diagnostics' => [
+        'title' => 'Email configuration',
+        'default_mailer' => 'Default mailer: :mailer',
+        'from' => 'From: :from',
+        'queue' => 'Queue: :queue',
+        'default_mailer_missing' => 'WARNING: default mailer ":mailer" is not defined in config/mail.php or MailerEnum.',
+        'default_mailer_incomplete' => 'WARNING: default mailer ":mailer" is missing :keys.',
+        'config_cache_stale' => 'WARNING: .env is newer than the cached config: .env changes are not active until php artisan config:cache.',
+        'pending_jobs' => 'WARNING: :count email notifications stuck in the queue (no queue worker running?). This page sends without the queue.',
+    ],
+    'notifications' => [
+        'sent' => [
+            'title' => 'Email accepted by the mail server',
+            'body' => 'Recipient: :recipient · mailer: :mailer · Message-ID: :message_id. If it does not arrive, check spam.',
+        ],
+        'error' => [
+            'title' => 'Sending failed',
+        ],
+    ],
     'fields' => [
+        'mailer' => [
+            'label' => 'Mailer',
+            'helper_text' => 'Transport used for this send. "Custom SMTP" uses the parameters below.',
+        ],
+        'from_address' => [
+            'label' => 'From (optional)',
+            'helper_text' => 'Empty = config/mail.php sender. With Mailtrap it must belong to a verified domain.',
+        ],
+        'mail_template_slug' => [
+            'label' => 'Template',
+            'helper_text' => 'spatie/laravel-database-mail-templates template.',
+        ],
+        'host' => [
+            'label' => 'SMTP host',
+            'helper_text' => '',
+        ],
+        'port' => [
+            'label' => 'Port',
+            'helper_text' => '',
+        ],
+        'username' => [
+            'label' => 'Username',
+            'helper_text' => '',
+        ],
+        'password' => [
+            'label' => 'Password',
+            'helper_text' => 'Not stored: used for this send only.',
+        ],
+        'encryption' => [
+            'label' => 'Encryption',
+            'helper_text' => '',
+        ],
         'subject' => [
             'label' => 'Subject',
             'placeholder' => 'Enter email subject',
@@ -151,6 +202,10 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'sections' => [
+        'custom_smtp' => [
+            'label' => 'Custom SMTP',
+            'description' => 'Parameters used for this test send only.',
+        ],
         'page' => [
             'title' => 'Email Sending Test',
             'description' => 'Use this form to test sending emails through different providers and configurations.',

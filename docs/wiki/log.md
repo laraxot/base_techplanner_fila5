@@ -6,7 +6,7 @@ tags:
   - qmd
   - techplanner
 created: "2026-06-06"
-updated: "2026-12-10"
+updated: "2026-12-11"
 qmd: "tp-wiki-root"
 issues:
   - "https://github.com/laraxot/base_techplanner_fila5/issues/11"
@@ -15,6 +15,10 @@ discussions:
 ---
 
 # TechPlanner LLM Wiki Log
+
+## 2026-12-11
+
+- **Notify, cluster Test: una pagina per canale (#423, #424, #425)** — l'email di prova «non arrivava» senza errori perché `RecordNotification` è `ShouldQueue` e in produzione non gira un queue worker. Il cluster ora ha sei pagine canoniche `Send{Canale}` (Email, Sms, Telegram, WhatsApp, Slack, PushNotification) che inviano in modo sincrono e mostrano l'errore del provider; le pagine legacy sono redirect fuori menu. Mailer da `MailerEnum` (con `mailtrap`, mancante in `config/mail.php`), driver da enum che sono la mappa delle Action. Regola: [ADR Notify 0006](../../laravel/Modules/Notify/docs/adr/0006-test-cluster-sends-synchronously-from-enums.md), verificata da `TestClusterCanonicalPagesTest`. Lezione di metodo: quando una richiesta nomina alcuni elementi, sono esempi di una regola; si applica a tutti e si trasforma in test.
 
 ## 2026-12-10
 

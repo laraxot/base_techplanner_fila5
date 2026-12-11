@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Modules\Notify\Filament\Clusters\Test\Pages\TestSmtpPage;
+use Modules\Notify\Filament\Clusters\Test\Pages\SendEmail;
 use Modules\Notify\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -31,10 +31,10 @@ const TEST_SMTP_PASSWORD_SENTINEL = 'sentinella-non-deve-uscire-7f3a91';
 /** @return array<string, mixed> */
 function testSmtpPageFormState(): array
 {
-    $method = new ReflectionMethod(TestSmtpPage::class, 'smtpFormState');
+    $method = new ReflectionMethod(SendEmail::class, 'smtpFormState');
 
     /** @var array<string, mixed> $state */
-    $state = $method->invoke(new TestSmtpPage);
+    $state = $method->invoke(new SendEmail());
 
     return $state;
 }

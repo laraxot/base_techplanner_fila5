@@ -15,7 +15,7 @@ return [
             'description' => 'Funzionalità per l\'invio di messaggi attraverso Telegram',
         ],
         'label' => 'Invio Telegram',
-        'icon' => 'notify-telegram-animated',
+        'icon' => 'heroicon-o-paper-airplane',
         'sort' => 50,
     ],
     'fields' => [

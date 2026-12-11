@@ -13,6 +13,10 @@ return [
         'sort' => 49,
     ],
     'sections' => [
+        'custom_smtp' => [
+            'label' => 'SMTP personalizzato',
+            'description' => 'Parametri usati solo per questo invio di prova.',
+        ],
         'email_details' => [
             'label' => 'Dettagli Email',
             'description' => 'Informazioni principali dell\'email',
@@ -46,7 +50,58 @@ return [
             'description' => 'Utilizza questo form per testare l\'invio di email tramite diversi provider e configurazioni.',
         ],
     ],
+    'diagnostics' => [
+        'title' => 'Configurazione email',
+        'default_mailer' => 'Mailer predefinito: :mailer',
+        'from' => 'Mittente: :from',
+        'queue' => 'Coda: :queue',
+        'default_mailer_missing' => 'ATTENZIONE: il mailer predefinito ":mailer" non e\' definito in config/mail.php o in MailerEnum.',
+        'default_mailer_incomplete' => 'ATTENZIONE: al mailer predefinito ":mailer" mancano :keys.',
+        'config_cache_stale' => 'ATTENZIONE: .env e\' piu\' recente della config in cache: le modifiche a .env non sono attive finche\' non si esegue php artisan config:cache.',
+        'pending_jobs' => 'ATTENZIONE: :count notifiche email ferme in coda (nessun queue worker attivo?). Questa pagina invia senza coda.',
+    ],
+    'notifications' => [
+        'sent' => [
+            'title' => 'Email accettata dal server di posta',
+            'body' => 'Destinatario: :recipient · mailer: :mailer · Message-ID: :message_id. Se non arriva, controlla lo spam.',
+        ],
+        'error' => [
+            'title' => 'Invio non riuscito',
+        ],
+    ],
     'fields' => [
+        'mailer' => [
+            'label' => 'Mailer',
+            'helper_text' => 'Trasporto usato per questo invio. «SMTP personalizzato» usa i parametri digitati qui sotto.',
+        ],
+        'from_address' => [
+            'label' => 'Mittente (facoltativo)',
+            'helper_text' => 'Vuoto = mittente di config/mail.php. Con Mailtrap deve appartenere a un dominio verificato.',
+        ],
+        'mail_template_slug' => [
+            'label' => 'Template',
+            'helper_text' => 'Template spatie/laravel-database-mail-templates (Notify → Mail templates).',
+        ],
+        'host' => [
+            'label' => 'Host SMTP',
+            'helper_text' => '',
+        ],
+        'port' => [
+            'label' => 'Porta',
+            'helper_text' => '',
+        ],
+        'username' => [
+            'label' => 'Utente',
+            'helper_text' => '',
+        ],
+        'password' => [
+            'label' => 'Password',
+            'helper_text' => 'Non viene salvata: serve solo per questo invio.',
+        ],
+        'encryption' => [
+            'label' => 'Cifratura',
+            'helper_text' => '',
+        ],
         'subject' => [
             'label' => 'Oggetto',
             'placeholder' => 'Inserisci l\'oggetto dell\'email',
@@ -268,6 +323,12 @@ return [
             'label' => 'profile',
             'icon' => 'profile',
             'tooltip' => 'profile',
+        ],
+        'showPassword' => [
+            'label' => 'showPassword',
+        ],
+        'hidePassword' => [
+            'label' => 'hidePassword',
         ],
     ],
     'messages' => [

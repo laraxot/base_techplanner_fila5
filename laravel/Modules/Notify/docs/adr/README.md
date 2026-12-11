@@ -5,7 +5,7 @@ module: Notify
 status: active
 tags: [adr, decisioni, notify]
 created: 2026-11-18
-updated: 2026-12-10
+updated: 2026-12-11
 qmd: "Notify adr architecture decision records madr formato"
 decision-makers: [team back office]
 ---
@@ -79,6 +79,7 @@ Ogni ADR ha i sei titoli sopra, in quest'ordine.
 | [0003-notify-owns-delivery-contract](0003-notify-owns-delivery-contract.md) | proposed | Notify possiede l'orchestrazione della consegna (template, canali, errori); le rotte web non hanno UI. | Parziale: `--group=NOTIFY-SEND-INV-1`, `NOTIFY-RECIPIENT-INV-1..3`; due test obsoleti (Stato attuale) |
 | [0004-webhooks-authenticate-with-a-token-in-the-path](0004-webhooks-authenticate-with-a-token-in-the-path.md) | accepted | I webhook in ingresso si autenticano con un token segreto nel percorso (fail-closed). | Sì: `--group=NOTIFY-MAILJET-INV-1`, `-4`, `NOTIFY-INBOUND-INV-1` |
 | [0005-contracts-use-contract-suffix-not-interface](0005-contracts-use-contract-suffix-not-interface.md) | accepted | I contratti Notify finiscono in `Contract`, mai in `Interface` (ADR Xot 0046): un patto = un nome = un file, niente duplicati che rompono i type-hint. | Sì: `--group=NOTIFY-CONTRACT-NAMING-INV-1` |
+| [0006-test-cluster-sends-synchronously-from-enums](0006-test-cluster-sends-synchronously-from-enums.md) | accepted | Il cluster Test ha una pagina per canale (`SendEmail`, `SendSms`), invia senza coda e una pagina `Send{Canale}` per canale (email, SMS, Telegram, WhatsApp, Slack, push), invio sincrono, provider da enum = mappa delle Action; tutto il resto è redirect. | Sì: `TestClusterCanonicalPagesTest`, `ChannelDriverEnumsMatchActionsTest`, `MailerEnumTest`, test delle Action |
 
 Elenco con stato: [index.md](index.md).
 

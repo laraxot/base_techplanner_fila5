@@ -1,7 +1,7 @@
 ---
 title: "STORY — Cluster Test: email che non arriva senza errori → pagina email unica Spatie, invio sincrono, diagnostica"
 type: story
-status: review
+status: done
 date: 2026-12-11
 module: Notify
 decision-makers: Marco Sottana
@@ -11,6 +11,7 @@ issues:
 related:
   - ../contracts/send-mail-template-now-action.md
   - ../adr/0003-notify-owns-delivery-contract.md
+  - ../adr/0006-test-cluster-sends-synchronously-from-enums.md
 ---
 
 # Cluster Test: un'unica pagina email Spatie che invia subito e mostra l'errore
@@ -77,3 +78,7 @@ i tre form senza perdere funzioni (il «AWS» diventa `?mailer=ses`).
    e `marco@...`. Un `config:clear`/`config:cache` (anche `composer test`!) rompe l'invio di
    tutte le email. Correggere `.env` prima di rigenerare la cache.
 3. I 2 job fermi in coda: eliminarli o elaborarli (`queue:work --once`) — partono email reali.
+
+## Seguito
+
+Estesa da [unify-test-cluster-channels](unify-test-cluster-channels.story.md) (#424): la pagina canonica ora e' `SendEmail`, `SendSpatieEmailPage` e' un redirect.
