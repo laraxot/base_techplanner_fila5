@@ -63,8 +63,8 @@ _No entities tracked yet._
 
 ## Comparisons
 
-- [f1-world-champion-2026-theme-analysis](./comparisons/f1-world-champion-2026-theme-analysis.md) — F1 World Champion 2026 theme integration analysis
-- [f1-world-champion-theme-analysis](./comparisons/f1-world-champion-theme-analysis.md) — F1 World Champion theme integration analysis
+- [f1-world-champion-theme-analysis](./comparisons/f1-world-champion-theme-analysis.md) — F1 World Champion theme integration analysis (canonico)
+- [f1-world-champion-2026-theme-analysis](./comparisons/f1-world-champion-theme-analysis.md) — stub `superseded` (nome datato) → canonico sopra
 
 ## Rules
 
@@ -93,7 +93,7 @@ _No entities tracked yet._
 
 ## Pagine di servizio della wiki
 
-- [README](./README.md) - a cosa serve la cartella `wiki/`
+- [README](./readme.md) - a cosa serve la cartella `wiki/`
 - [schema](./schema.md) - schema e convenzioni della wiki del tema
 - [agents](./agents.md) - istruzioni per gli agenti che mantengono la wiki (ex `AGENTS.md`; il blocco YAML nel corpo e' un modello da copiare, non un frontmatter)
 - [log](./log.md) - registro cronologico delle attivita'

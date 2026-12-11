@@ -42,7 +42,7 @@ Consolidated from **20** individual files.
 
 ## send-email-fix-1
 
-*Consolidated from: `send-email-fix.md`*
+*Consolidated from: `send-email-fix-2.md`*
 
 title: "Guida alla Correzione di SendEmail.php"
 type: concept
@@ -57,7 +57,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -179,7 +179,7 @@ class SendEmail extends XotBasePage
     {
         try {
             $data = $this->form->getState();
-            
+
             // Configura SMTP
             config([
                 'mail.mailers.smtp.host' => $data['smtp']['host'],
@@ -299,12 +299,12 @@ class SmtpData extends Data
 3. **Manutenzione**
    - Aggiornare regolarmente le dipendenze
    - Monitorare log errori
-   - Verificare configurazione SMTP 
+   - Verificare configurazione SMTP
 ---
 
 ## send-email-fix
 
-*Consolidated from: `send-email-fix.md`*
+*Consolidated from: `send-email-fix-2.md`*
 
 
 ## 🔍 Analisi del Problema
@@ -416,7 +416,7 @@ class SendEmail extends XotBasePage
     {
         try {
             $data = $this->form->getState();
-            
+
             // Configura SMTP
             config([
                 'mail.mailers.smtp.host' => $data['smtp']['host'],
@@ -539,13 +539,13 @@ class SmtpData extends Data
 3. **Manutenzione**
    - Aggiornare regolarmente le dipendenze
    - Monitorare log errori
-   - Verificare configurazione SMTP 
+   - Verificare configurazione SMTP
 ---
 
 ## send-email-translation-fix-1
 
-*Consolidated from: `send-email-translation-fix-1.md`*
-*Consolidated from: `send-email-translation-fix.md`*
+*Consolidated from: `send-email-translation-fix-2.md`*
+*Consolidated from: `send-email-translation-fix-2.md`*
 
 
 ## Problemi Identificati
@@ -673,164 +673,18 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## Collegamenti
 
-- [Documentazione Root](../../docs/translation_standards_links.md)
+- [Documentazione Root](../../docs/translation-standards-links-2.md)
 - [Regole Helper Text](../../docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../project_docs/translation_standards_links.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
-- [Documentazione Root](../project_docs/translation_standards_links.md)
+- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
+- [Documentazione Root](../../docs/translation-standards-links-2.md)
 - [Regole Helper Text](../../docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)
 - [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../../docs/translation_standards_links.md)
-- [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../project_docs/translation_standards_links.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
-- [Documentazione Root](../project_docs/translation_standards_links.md)
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 
@@ -860,7 +714,7 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## send-email-translation-fix-2
 
-*Consolidated from: `send-email-translation-fix.md`*
+*Consolidated from: `send-email-translation-fix-2.md`*
 
 title: "Fix Traduzioni File send_email.php - Modulo Notify"
 type: concept
@@ -875,7 +729,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1013,11 +867,11 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## Collegamenti
 
-- [Documentazione Root](../../docs/translation_standards_links.md)
+- [Documentazione Root](../../docs/translation-standards-links-2.md)
 - [Regole Helper Text](../../docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../project_docs/translation_standards_links.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
+- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 
@@ -1042,12 +896,12 @@ Ogni campo ora ha la struttura espansa completa:
 ],
 ```
 
-*Ultimo aggiornamento: 2025-01-06* 
+*Ultimo aggiornamento: 2025-01-06*
 ---
 
 ## send-email-translation-fix
 
-*Consolidated from: `send-email-translation-fix.md`*
+*Consolidated from: `send-email-translation-fix-2.md`*
 
 
 ## Problemi Identificati
@@ -1175,14 +1029,14 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## Collegamenti
 
-- [Documentazione Root](../../docs/translation_standards_links.md)
+- [Documentazione Root](../../docs/translation-standards-links-2.md)
 - [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../project_docs/translation_standards_links.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
+- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 
@@ -1207,12 +1061,12 @@ Ogni campo ora ha la struttura espansa completa:
 ],
 ```
 
-*Ultimo aggiornamento: [DATE]* 
+*Ultimo aggiornamento: [DATE]*
 ---
 
 ## send-email-translation-improvement-1
 
-*Consolidated from: `send-email-translation-improvement.md`*
+*Consolidated from: `send-email-translation-improvement-2.md`*
 
 
 ## 🔍 Analisi del Problema
@@ -1493,157 +1347,37 @@ php -l Modules/Notify/lang/it/send_email.php
 ### Documentazione Correlata
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Regole Traduzioni Laraxot](../../translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
-- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
@@ -1959,7 +1693,7 @@ php -l Modules/Notify/lang/it/send_email.php
 
 ## send-email-translation-improvement-2
 
-*Consolidated from: `send-email-translation-improvement.md`*
+*Consolidated from: `send-email-translation-improvement-2.md`*
 
 title: "Miglioramento File Traduzione send_email.php"
 type: concept
@@ -1974,7 +1708,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1992,7 +1726,7 @@ related:
 Il file `laravel/Modules/Notify/lang/it/send_email.php` presenta diversi problemi critici:
 
 ### 1. Conflitto di Merge Non Risolto
-- Presenza di marcatori 
+- Presenza di marcatori
 - Due versioni del file in conflitto
 - Sintassi PHP non valida che impedisce l'esecuzione
 
@@ -2039,7 +1773,7 @@ return [
 **Prima**:
 ```php
 return array (
-  'navigation' => 
+  'navigation' =>
   array (
     'label' => 'Invio Email',
     // ...
@@ -2265,24 +1999,24 @@ php -l Modules/Notify/lang/it/send_email.php
 ## 🔗 Collegamenti
 
 ### Documentazione Correlata
-- [Best Practice Filament](../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
-- [Best Practice Filament](../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
-- [Best Practice Filament](../../../project_docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Struttura Modulo Notify](./README.md)
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
 - `laravel/Modules/Notify/lang/it/send_email.php` - File principale migliorato
 - `laravel/Modules/Notify/docs/send-email-translation-improvement.md` - Questa documentazione
-- `laravel/Modules/Notify/project_docs/send-email-translation-improvement.md` - Questa documentazione
-- `laravel/Modules/Notify/docs/send-email-translation-improvement.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send-email-translation-improvement.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement.md` - Questa documentazione- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
 
 ## 📝 Note di Implementazione
 
@@ -2302,13 +2036,13 @@ php -l Modules/Notify/lang/it/send_email.php
 
 ---
 
-**Ultimo aggiornamento**: Gennaio 2025  
-**Autore**: Sistema di miglioramento automatico  
+**Ultimo aggiornamento**: Gennaio 2025
+**Autore**: Sistema di miglioramento automatico
 ---
 
 ## send-email-translation-improvement
 
-*Consolidated from: `send-email-translation-improvement.md`*
+*Consolidated from: `send-email-translation-improvement-2.md`*
 
 
 ## 🔍 Analisi del Problema
@@ -2589,15 +2323,15 @@ php -l Modules/Notify/lang/it/send_email.php
 ### Documentazione Correlata
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
 - `laravel/Modules/Notify/lang/it/send_email.php` - File principale migliorato
-- `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
-- `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
 
 ## 📝 Note di Implementazione
 
@@ -2872,17 +2606,17 @@ php -l Modules/Notify/lang/it/send_email.php
 ### Documentazione Correlata
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
 - [Regole Traduzioni Laraxot](../../translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
 - `laravel/Modules/Notify/lang/it/send_email.php` - File principale migliorato
-- `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
-- `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione
-- `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send-email-translation-improvement-2.md` - Questa documentazione
 
 ## 📝 Note di Implementazione
 
@@ -3037,9 +2771,9 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## Collegamenti
 
-- [Documentazione Root](../../docs/translation_standards_links.md)
+- [Documentazione Root](../../docs/translation-standards-links-2.md)
 - [Regole Helper Text](../../docs/translation-helper-text-standards.md)
-- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
+- [Best Practices Filament](../../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 - [Best Practices Filament](../../docs/filament_translation_best_practices.md)
@@ -3182,7 +2916,7 @@ class SendEmail extends XotBasePage
     {
         try {
             $data = $this->form->getState();
-            
+
             // Configura SMTP
             config([
                 'mail.mailers.smtp.host' => $data['smtp']['host'],
@@ -3305,7 +3039,7 @@ class SmtpData extends Data
 3. **Manutenzione**
    - Aggiornare regolarmente le dipendenze
    - Monitorare log errori
-   - Verificare configurazione SMTP 
+   - Verificare configurazione SMTP
 ---
 
 ## send-notification-bulk-action
@@ -3313,12 +3047,12 @@ class SmtpData extends Data
 *Consolidated from: `send-notification-bulk-action.md`*
 
 
-**Status**: ✅ Implementazione completata e PHPStan Level 10 compliant  
+**Status**: ✅ Implementazione completata e PHPStan Level 10 compliant
 **Module**: Notify
 
 ## Overview
 
-`SendNotificationBulkAction` è la BulkAction Filament riutilizzabile che permette di inviare notifiche a più record contemporaneamente utilizzando template MailTemplate e canali multipli (Email, SMS, WhatsApp).  
+`SendNotificationBulkAction` è la BulkAction Filament riutilizzabile che permette di inviare notifiche a più record contemporaneamente utilizzando template MailTemplate e canali multipli (Email, SMS, WhatsApp).
 Dal 2025‑12‑18 la catena interna è stata ulteriormente semplificata:
 
 ```
@@ -3636,7 +3370,7 @@ Vedi: [Actions Calling Actions Pattern](./actions-calling-actions-pattern.md)
 - [RecordNotification Class](../../app/Notifications/RecordNotification.php)
 - [App Client Management](../App/docs/README.md#client-management)
 - [TechPlanner Client Management](../TechPlanner/docs/README.md#client-management)
-- [Geo Module Reusable Components Philosophy](../geo/docs/reusable-components-philosophy.md)
+- [Geo Module Reusable Components Philosophy](../../ai-agents/guidelines/reusable-components-philosophy.md)
 Vedi: [Actions Calling Actions Pattern](../../actions-calling-actions-pattern.md)
 
 ## Backlink e Collegamenti
@@ -3652,8 +3386,8 @@ Vedi: [Actions Calling Actions Pattern](../../actions-calling-actions-pattern.md
 
 ---
 
-**Ultimo aggiornamento**: [DATE]  
-**PHPStan Level**: ✅ 10  
+**Ultimo aggiornamento**: [DATE]
+**PHPStan Level**: ✅ 10
 **Quality**: ✅ PHPMD, PHPInsights compliant
 
 ---
@@ -3699,9 +3433,9 @@ Vedi: [Actions Calling Actions Pattern](../../actions-calling-actions-pattern.md
 *Consolidated from: `send-record-notification-action-refactoring.md`*
 
 
-**Date**: 18 Dicembre 2025  
-**Status**: ✅ Refactoring Completed  
-**Module**: Notify  
+**Date**: 18 Dicembre 2025
+**Status**: ✅ Refactoring Completed
+**Module**: Notify
 **Focus**: DRY + KISS + Clean Code Principles
 
 ## Overview
@@ -3747,7 +3481,7 @@ The `sendWhatsApp()` method was slightly different but still shared the core not
 - Method repetition: 3 similar notification methods (with 2 nearly identical)
 - Attribute lookup duplication: 3 similar lookup methods
 
-### After Refactoring  
+### After Refactoring
 - Lines of Code: ~140 (slightly reduced due to better organization)
 - Method repetition: Eliminated through `extractRecordAttribute()` and `sendGenericNotification()` abstractions
 - Attribute lookup: Unified through generic approach
@@ -3755,10 +3489,10 @@ The `sendWhatsApp()` method was slightly different but still shared the core not
 
 ## Architecture Compliance
 
-✅ **QueueableAction Pattern**: Maintained proper action structure  
-✅ **Error Handling**: Preserved comprehensive exception handling  
-✅ **Type Safety**: Maintained strict typing throughout  
-✅ **Backward Compatibility**: Public interface unchanged  
+✅ **QueueableAction Pattern**: Maintained proper action structure
+✅ **Error Handling**: Preserved comprehensive exception handling
+✅ **Type Safety**: Maintained strict typing throughout
+✅ **Backward Compatibility**: Public interface unchanged
 ✅ **Laraxot Philosophy**: Follows established architectural patterns
 
 ---
@@ -3768,7 +3502,7 @@ The `sendWhatsApp()` method was slightly different but still shared the core not
 
 ## send_email_fix
 
-*Consolidated from: `send_email_fix.md`*
+*Consolidated from: `send-email-fix-2.md`*
 
 
 ## 🔍 Analisi del Problema
@@ -3880,7 +3614,7 @@ class SendEmail extends XotBasePage
     {
         try {
             $data = $this->form->getState();
-            
+
             // Configura SMTP
             config([
                 'mail.mailers.smtp.host' => $data['smtp']['host'],
@@ -4000,12 +3734,12 @@ class SmtpData extends Data
 3. **Manutenzione**
    - Aggiornare regolarmente le dipendenze
    - Monitorare log errori
-   - Verificare configurazione SMTP 
+   - Verificare configurazione SMTP
 ---
 
 ## send_email_translation_fix
 
-*Consolidated from: `send_email_translation_fix.md`*
+*Consolidated from: `send-email-translation-fix-2.md`*
 
 
 ## Problemi Identificati
@@ -4133,11 +3867,11 @@ Ogni campo ora ha la struttura espansa completa:
 
 ## Collegamenti
 
-- [Documentazione Root](../docs/translation_standards_links.md)
+- [Documentazione Root](../docs/translation-standards-links-2.md)
 - [Regole Helper Text](../docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../docs/filament_translation_best_practices.md)
-- [Documentazione Root](../project_docs/translation_standards_links.md)
-- [Best Practices Filament](../docs/filament_translation_best_practices.md)- [Documentazione Root](../project_docs/translation_standards_links.md)
+- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
+- [Best Practices Filament](../docs/filament_translation_best_practices.md)- [Documentazione Root](../../../../Lang/docs/translation-standards-links-2.md)
 - [Regole Helper Text](../project_docs/translation-helper-text-standards.md)
 - [Best Practices Filament](../project_docs/filament_translation_best_practices.md)
 
@@ -4162,13 +3896,13 @@ Ogni campo ora ha la struttura espansa completa:
 ],
 ```
 
-*Ultimo aggiornamento: 2025-01-06* 
+*Ultimo aggiornamento: 2025-01-06*
 
 ---
 
 ## send_email_translation_improvement
 
-*Consolidated from: `send_email_translation_improvement.md`*
+*Consolidated from: `send-email-translation-improvement-2.md`*
 
 
 ## 🔍 Analisi del Problema
@@ -4177,7 +3911,7 @@ Il file `laravel/Modules/Notify/lang/it/send_email.php` presenta diversi problem
 
 ### 1. Conflitto di Merge Non Risolto
 - Presenza di marcatori
-- Presenza di marcatori 
+- Presenza di marcatori
 - Due versioni del file in conflitto
 - Sintassi PHP non valida che impedisce l'esecuzione
 
@@ -4225,7 +3959,7 @@ return [
 ```php
 return array (
   'navigation' =>
-  'navigation' => 
+  'navigation' =>
   array (
     'label' => 'Invio Email',
     // ...
@@ -4428,7 +4162,7 @@ return [
 cd /var/www/html/_bases/base_<nome progetto>/laravel
 cd /var/www/_bases/<nome repository>/laravel
 cd /var/www/html/_bases/base_saluteora/laravel
-cd /var/www/html/_bases/base_techplanner_fila3_mono/laravel
+cd /var/www/html/_bases/base_techplanner_fila5/laravel
 php -l Modules/Notify/lang/it/send_email.php
 
 # Output: No syntax errors detected
@@ -4453,17 +4187,17 @@ php -l Modules/Notify/lang/it/send_email.php
 
 ### Documentazione Correlata
 - [Regole Traduzioni Laraxot](../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
-- [Best Practice Filament](../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
-- [Best Practice Filament](../../../project_docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../project_docs/translation-standards.md)
+- [Best Practice Filament](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
 - `laravel/Modules/Notify/lang/it/send_email.php` - File principale migliorato
-- `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione
-- `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
-- `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/project_docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send-email-translation-improvement-2.md` - Questa documentazione
 
 ## 📝 Note di Implementazione
 
@@ -4485,14 +4219,14 @@ php -l Modules/Notify/lang/it/send_email.php
 
 **Ultimo aggiornamento**: Gennaio 2025
 **Autore**: Sistema di miglioramento automatico
-**Ultimo aggiornamento**: Gennaio 2025  
-**Autore**: Sistema di miglioramento automatico  
+**Ultimo aggiornamento**: Gennaio 2025
+**Autore**: Sistema di miglioramento automatico
 
 ---
 
 ## sendemail-troubleshooting-1
 
-*Consolidated from: `sendemail-troubleshooting.md`*
+*Consolidated from: `sendemail-troubleshooting-2.md`*
 
 title: "Troubleshooting SendEmail"
 type: concept
@@ -4507,7 +4241,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -4578,14 +4312,14 @@ public function sendEmail(): void
             ->success()
             ->title(__('Email inviata con successo'))
             ->send();
-            
+
     } catch (\Exception $e) {
         Notification::make()
             ->danger()
             ->title(__('Errore nell\'invio dell\'email'))
             ->body($e->getMessage())
             ->send();
-            
+
         // Log dell'errore
         \Log::error('Errore invio email: ' . $e->getMessage(), [
             'exception' => $e,
@@ -4630,7 +4364,7 @@ Crea o aggiorna il file di configurazione `config/mail.php`:
 ```php
 return [
     'default' => env('MAIL_MAILER', 'smtp'),
-    
+
     'mailers' => [
         'smtp' => [
             'transport' => 'smtp',
@@ -4669,7 +4403,7 @@ public function handle()
             $message->to(env('MAIL_TEST_RECIPIENT'))
                   ->subject('Test Email');
         });
-        
+
         $this->info('Email inviata con successo!');
     } catch (\Exception $e) {
         $this->error("Errore: ".$e->getMessage());
@@ -4717,7 +4451,7 @@ php artisan email:test
 
 ## sendemail-troubleshooting
 
-*Consolidated from: `sendemail-troubleshooting.md`*
+*Consolidated from: `sendemail-troubleshooting-2.md`*
 
 
 ## Problema
@@ -4778,14 +4512,14 @@ public function sendEmail(): void
             ->success()
             ->title(__('Email inviata con successo'))
             ->send();
-            
+
     } catch (\Exception $e) {
         Notification::make()
             ->danger()
             ->title(__('Errore nell\'invio dell\'email'))
             ->body($e->getMessage())
             ->send();
-            
+
         // Log dell'errore
         \Log::error('Errore invio email: ' . $e->getMessage(), [
             'exception' => $e,
@@ -4830,7 +4564,7 @@ Crea o aggiorna il file di configurazione `config/mail.php`:
 ```php
 return [
     'default' => env('MAIL_MAILER', 'smtp'),
-    
+
     'mailers' => [
         'smtp' => [
             'transport' => 'smtp',
@@ -4869,7 +4603,7 @@ public function handle()
             $message->to(env('MAIL_TEST_RECIPIENT'))
                   ->subject('Test Email');
         });
-        
+
         $this->info('Email inviata con successo!');
     } catch (\Exception $e) {
         $this->error("Errore: ".$e->getMessage());
@@ -4917,7 +4651,7 @@ php artisan email:test
 
 ## sendemail_troubleshooting
 
-*Consolidated from: `sendemail_troubleshooting.md`*
+*Consolidated from: `sendemail-troubleshooting-2.md`*
 
 
 ## Problema
@@ -4978,14 +4712,14 @@ public function sendEmail(): void
             ->success()
             ->title(__('Email inviata con successo'))
             ->send();
-            
+
     } catch (\Exception $e) {
         Notification::make()
             ->danger()
             ->title(__('Errore nell\'invio dell\'email'))
             ->body($e->getMessage())
             ->send();
-            
+
         // Log dell'errore
         \Log::error('Errore invio email: ' . $e->getMessage(), [
             'exception' => $e,
@@ -5030,7 +4764,7 @@ Crea o aggiorna il file di configurazione `config/mail.php`:
 ```php
 return [
     'default' => env('MAIL_MAILER', 'smtp'),
-    
+
     'mailers' => [
         'smtp' => [
             'transport' => 'smtp',
@@ -5069,7 +4803,7 @@ public function handle()
             $message->to(env('MAIL_TEST_RECIPIENT'))
                   ->subject('Test Email');
         });
-        
+
         $this->info('Email inviata con successo!');
     } catch (\Exception $e) {
         $this->error("Errore: ".$e->getMessage());

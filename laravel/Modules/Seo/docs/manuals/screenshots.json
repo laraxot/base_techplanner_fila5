@@ -1,0 +1,46 @@
+{
+  "shots": [
+    {
+      "name": "seo-admin-login",
+      "path": "/seo/admin/login",
+      "auth": false,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:26:53.854Z",
+        "status": 200,
+        "url": "http://trade.local/seo/admin/login",
+        "bytes": 9306,
+        "sha256": "32c02e107e32648f1d6af58df2f0ce2cc06fa519fde90a7b36be206f8b2f9cd5"
+      }
+    },
+    {
+      "name": "seo-admin-dashboard",
+      "path": "/seo/admin",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:27:01.268Z",
+        "status": 200,
+        "url": "http://trade.local/seo/admin",
+        "bytes": 15116,
+        "sha256": "6f16d2760a16e7e871e108de472186a2ef1c45f97032d3a3f6095c4cd4491621"
+      }
+    },
+    {
+      "name": "seo-admin-setting",
+      "path": "/seo/admin/setting",
+      "auth": true,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-12-01T11:27:05.248Z",
+        "status": 200,
+        "url": "http://trade.local/seo/admin/setting",
+        "bytes": 43692,
+        "sha256": "b6f3f937b727e1940e9f5ffeaa8d39d88c79f5f6bcf6a6e2e1f82b1eb9e6c08f"
+      }
+    }
+  ]
+}

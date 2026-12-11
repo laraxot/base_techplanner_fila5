@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\Cms\Tests;
 
+use Filament\Navigation\NavigationItem;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Modules\Cms\Models\Module;
 use Modules\User\Models\User;
 use Modules\Xot\Actions\Filament\GetModulesNavigationItems;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Tests\CreatesApplication;
-use Spatie\Permission\Contracts\Role;
 
 /**
  * @method mixed getAttribute(string $key)
@@ -37,7 +37,7 @@ abstract class TestHelper extends BaseTestCase
 
                 return null;
             })
-            ->filter(fn ($value): bool => $value !== null)
+            ->filter(fn (?UserContract $value): bool => $value !== null)
             ->first();
 
         return $user;
@@ -69,7 +69,7 @@ abstract class TestHelper extends BaseTestCase
     public function getMainAdminNavigationUrlItems(): array
     {
         $items = collect(app(GetModulesNavigationItems::class)->execute())
-            ->map(function ($item): ?string {
+            ->map(function (NavigationItem $item): ?string {
                 $url = $item->getUrl();
                 if (is_string($url) && $url) {
                     return $url;
@@ -77,7 +77,7 @@ abstract class TestHelper extends BaseTestCase
 
                 return null;
             })
-            ->filter(fn ($url): bool => $url !== null)
+            ->filter(fn (?string $url): bool => $url !== null)
             ->values()
             ->all();
 

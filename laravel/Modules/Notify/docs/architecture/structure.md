@@ -4,6 +4,7 @@ type: concept
 tags: [notify, docs, architecture, structure]
 module: Notify
 created: 2026-07-20
+updated: 2026-11-23
 updated: 2026-07-20
 qmd: "notify documentazione architecture structure modulo notify frontmatter qmd search"
 issues:
@@ -16,7 +17,6 @@ related:
   - ../conventions/README.md
   - ../rules/README.md
   - ../best-practices/naming-conventions.md
-status: draft
 ---
 # Modulo Notify
 
@@ -57,10 +57,8 @@ Il file `routes/web.php` del modulo Notify **deve essere vuoto**:
 > - Mantiene il modulo riutilizzabile e conforme alle best practice
 
 **Collegamenti:**
-- [database-mail.md](database-mail.md#regola-sulle-rotte)
-- [grapesjs-filament.md](grapesjs-filament.md#regola-sulle-rotte)
-- [database-mail.md](../database-mail.md#regola-sulle-rotte)
-- [grapesjs-filament.md](../grapesjs-filament.md#regola-sulle-rotte)
+- [database-mail-2.md](database-mail-2.md#regola-sulle-rotte)
+- [grapesjs-filament-2.md](grapesjs-filament-2.md#regola-sulle-rotte)
 
 ## Struttura delle directory
 
@@ -449,10 +447,8 @@ tests/Unit
 ---
 
 ## Collegamenti correlati
-- [Regola sulle rotte vuote in database-mail.md](database-mail.md#regola-sulle-rotte)
-- [Regola sulle rotte vuote in grapesjs-filament.md](grapesjs-filament.md#regola-sulle-rotte)
-- [Regola sulle rotte vuote in database-mail.md](../database-mail.md#regola-sulle-rotte)
-- [Regola sulle rotte vuote in grapesjs-filament.md](../grapesjs-filament.md#regola-sulle-rotte)
+- [Regola sulle rotte vuote in database-mail-2.md](database-mail-2.md#regola-sulle-rotte)
+- [Regola sulle rotte vuote in grapesjs-filament-2.md](grapesjs-filament-2.md#regola-sulle-rotte)
 ### Versione HEAD
 
 

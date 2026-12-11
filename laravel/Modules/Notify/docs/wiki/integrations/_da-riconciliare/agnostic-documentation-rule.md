@@ -8,20 +8,14 @@ qmd: "agnostic-documentation-rule agnostic documentation rule"
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
 related:
-  - "./00-index.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
-  - "../../../00-index-documentation.md"
+  - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion-notify-completamento-assoluto.md"
-  - "../../../acronym-naming-conventions.md"
   - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
   - "./action-plan-immediate.md"
-status: draft
 ---
 
 # Agnostic Documentation Rule
@@ -167,7 +161,7 @@ Before committing documentation changes, verify:
 
 ## Related Documents
 
-- [Documentation Standards](../../../docs/documentation_standards.md)
+- [Documentation Standards](../../../docs/documentation-standards-2.md)
 - [Module Development Guidelines](./module-development.md)
 - [Naming Conventions](./naming-conventions.md)
 
@@ -187,7 +181,7 @@ Modules/
 │       ├── README.md              # Generic CMS module docs
 │       ├── pages-content-blocks.md  # No "Notify" references
 │       ├── pages-content-blocks.md  # No "<nome progetto>" references
-│       └── content-management.md  # Project-agnostic
+│       └── content-management-2.md  # Project-agnostic
 └── User/
     └── docs/
         └── README.md              # Generic user management docs

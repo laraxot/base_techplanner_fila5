@@ -4,11 +4,19 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Arr;
 
+use Illuminate\Support\Facades\File;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\file_put_contents;
 use function Safe\json_encode;
 
+/**
+ * Scrive un array come JSON, creando la cartella se manca.
+ *
+ * @see docs/contracts/save-json-array-action.md
+ *
+ * @contract docs/contracts/save-json-array-action.md
+ */
 class SaveJsonArrayAction
 {
     use QueueableAction;
@@ -18,11 +26,14 @@ class SaveJsonArrayAction
      */
     public function execute(array $data, string $filename): bool
     {
+        SaveArrayAction::assertNotWritingVersionedConfigDuringTests($filename);
+
         $content = json_encode($data, JSON_PRETTY_PRINT);
 
-        // if ($content === false) {
-        //    return false;
-        // }
+        // La cartella dei JSON (es. config/local/{tenant}/database/content) non esiste in un'installazione
+        // nuova: senza crearla la scrittura falliva e i badge di navigazione mostravano "--".
+        File::ensureDirectoryExists(\dirname($filename));
+
         return (bool) file_put_contents($filename, $content);
     }
 }

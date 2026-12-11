@@ -8,12 +8,13 @@ use Illuminate\Support\Facades\Log;
 use Modules\Notify\Actions\RenderNotificationTemplateStringAction;
 use Modules\Notify\Models\NotificationTemplate;
 use Modules\Notify\Tests\Fixtures\NotifyNotificationTemplateProxy;
+use Modules\Notify\Tests\TestCase;
 use Monolog\Handler\TestHandler;
 use Monolog\Level;
 use Monolog\Logger as Monolog;
 use PHPUnit\Framework\Assert;
 
-uses(\Modules\Notify\Tests\TestCase::class);
+uses(TestCase::class);
 /*
  * DCP-283 (C-08): i template di notifica sono letti dal database. Blade::render eseguiva PHP (`{{ system('id') }}`,
  * `@php`). Il sostituto accetta solo i segnaposto: nome o percorso con punti, con o senza `$`, sempre escapati.
@@ -85,19 +86,19 @@ test('rende gli stessi segnaposto di Blade, con la stessa escapatura', function 
     foreach (dcp283ParityCases() as $label => [$template, $data]) {
         Assert::assertSame(Blade::render($template, $data), dcp283Render($template, $data), $label);
     }
-});
+})->group('NOTIFY-TPL-INV-1');
 
 test('accetta anche la forma senza dollaro usata dai fixture di Notify', function (): void {
     Assert::assertSame('Benvenuto Mario Rossi!', dcp283Render('Benvenuto {{name}}!', ['name' => 'Mario Rossi']));
     Assert::assertSame('Benvenuto Mario Rossi!', dcp283Render('Benvenuto {{ name }}!', ['name' => 'Mario Rossi']));
-});
+})->group('NOTIFY-TPL-INV-1');
 
 test('segue i percorsi con punti su array e oggetti', function (): void {
     $data = ['user' => ['name' => 'Anna', 'address' => ['city' => 'Roma']], 'obj' => (object) ['title' => 'Buca']];
 
     Assert::assertSame('Anna di Roma', dcp283Render('{{ $user.name }} di {{ user.address.city }}', $data));
     Assert::assertSame('Buca', dcp283Render('{{ $obj.title }}', $data));
-});
+})->group('NOTIFY-TPL-INV-1');
 
 test('un valore Stringable viene reso come stringa', function (): void {
     $data = ['code' => new class implements Stringable
@@ -119,7 +120,7 @@ test('una variabile mancante o non stampabile diventa vuota e viene segnalata se
 
     Assert::assertGreaterThanOrEqual(2, count($contexts));
     Assert::assertStringNotContainsString('SECRETVALUE', json_encode($contexts, JSON_THROW_ON_ERROR));
-});
+})->group('NOTIFY-TPL-INV-3', 'NOTIFY-TPL-INV-4');
 
 test('i valori dei dati non vengono rivalutati', function (): void {
     $out = dcp283Render('{{ $a }} {{ $b }}', ['a' => '{{ $b }}', 'b' => '{{ dcp283NotifyMarker() }}']);
@@ -157,13 +158,13 @@ test('non esegue PHP: espressioni, direttive e uscita non escapata restano testo
     'foreach blade' => ['@foreach([1] as $i) {{ dcp283NotifyMarker() }} @endforeach'],
     'include' => ["@include('notify::email')"],
     'inject' => ["@inject('m', 'Illuminate\\\\Support\\\\Facades\\\\DB')"],
-]);
+])->group('NOTIFY-TPL-INV-2', 'NOTIFY-TPL-INV-5');
 
 test('la direttiva php fuori dalle graffe non viene interpretata', function (): void {
     $out = dcp283Render('@php dcp283NotifyMarker(); @endphp {{ $name }}', ['name' => 'Mario']);
 
     Assert::assertSame('@php dcp283NotifyMarker(); @endphp Mario', $out);
-});
+})->group('NOTIFY-TPL-INV-5');
 
 test('compileString del modello non esegue piu il template del database', function (): void {
     $proxy = new NotifyNotificationTemplateProxy;

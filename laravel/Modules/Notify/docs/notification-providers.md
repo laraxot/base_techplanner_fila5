@@ -3,16 +3,16 @@ title: "notification providers"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "notification providers"
 issues: []
 discussions: []
 status: draft
 ---
 
-# Guida Completa ai Provider di Notifiche 
+# Guida Completa ai Provider di Notifiche
 
-Questo documento fornisce una panoramica completa dell'architettura standardizzata per tutti i provider di notifiche supportati nel modulo Notify di Quaeris.
+Questo documento fornisce una panoramica completa dell'architettura standardizzata per tutti i provider di notifiche supportati nel modulo Notify di <nome progetto>.
 
 ## Principi Architetturali per Tutti i Provider
 
@@ -70,9 +70,9 @@ use Spatie\QueueableAction\QueueableAction;
 final class Send{Provider}{Type}Action implements {Type}ProviderActionInterface
 {
     use QueueableAction;
-    
+
     // Costruttore con configurazione
-    
+
     // Metodo execute standardizzato
     public function execute({Type}Data $data): array
     {
@@ -87,7 +87,7 @@ final class Send{Provider}{Type}Action implements {Type}ProviderActionInterface
 // config/{type}.php
 return [
     'default' => env('{TYPE}_PROVIDER', 'default_provider'),
-    
+
     'providers' => [
         'provider1' => [
             // Configurazione specifica
@@ -96,7 +96,7 @@ return [
             // Configurazione specifica
         ],
     ],
-    
+
     // Parametri globali
     'from' => env('{TYPE}_FROM'),
     'debug' => (bool) env('{TYPE}_DEBUG', false),
@@ -143,6 +143,6 @@ Quando si implementa un nuovo provider (es. WhatsApp, Push, ecc.):
 5. **Documentazione**: Mantenere aggiornata la documentazione con nuovi provider
 
 Per implementazioni specifiche, vedere i documenti:
-- [PROVIDER_ACTIONS_ARCHITECTURE.md](./provider_actions_architecture.md)
-- [SMS_ACTIONS_PATTERN.md](./sms_actions_pattern.md)
-- [WHATSAPP_PROVIDER_ARCHITECTURE.md](./whatsapp_provider_architecture.md)
+- [provider-actions-architecture-2.md](./provider-actions-architecture-2.md)
+- [sms-actions-pattern-2.md](./sms-actions-pattern-2.md)
+- [whatsapp-provider-architecture-2.md](./whatsapp-provider-architecture-2.md)

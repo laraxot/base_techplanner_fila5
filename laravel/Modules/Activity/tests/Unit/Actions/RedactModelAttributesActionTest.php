@@ -8,9 +8,7 @@ use Modules\Activity\Models\StoredEvent;
 use Modules\Activity\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
-uses(TestCase::class);
-
-uses()->group('no-activity-db');
+uses(TestCase::class)->group('no-activity-db');
 
 describe('coverage senza database activity_log', function (): void {
     test('RedactModelAttributesAction rimuove chiavi sensibili', function (): void {
@@ -26,7 +24,7 @@ describe('coverage senza database activity_log', function (): void {
         ]);
 
         Assert::assertSame(['name' => 'Marco', 'email' => 'a@b.it'], $redacted);
-    });
+    })->group('ACT-REDACT-INV-1');
 
     test('Activity espone connection e scopes SQL', function (): void {
         $batchUuid = 'batch-123';
@@ -38,9 +36,10 @@ describe('coverage senza database activity_log', function (): void {
         Assert::assertStringContainsString('not null', strtolower($hasBatchSql));
     });
 
-    test('modelli event-sourcing usano connection activity', function (): void {
+    test('modelli event-sourcing usano la connessione di default in testing', function (): void {
         Assert::assertSame('activity', (new Activity)->getConnectionName());
-        Assert::assertSame('activity', (new Snapshot)->getConnectionName());
-        Assert::assertSame('activity', (new StoredEvent)->getConnectionName());
+        // Snapshot/StoredEvent forzano `database.default` quando APP_ENV=testing.
+        Assert::assertSame(config('database.default'), (new Snapshot)->getConnectionName());
+        Assert::assertSame(config('database.default'), (new StoredEvent)->getConnectionName());
     });
 });

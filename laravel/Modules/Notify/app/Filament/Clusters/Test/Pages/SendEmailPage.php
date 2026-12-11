@@ -25,6 +25,7 @@ use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
 /**
  * @property Schema $emailForm
+ * @see ../../../../../docs/contracts/send-email-page.md
  */
 class SendEmailPage extends XotBasePage
 {
@@ -35,9 +36,6 @@ class SendEmailPage extends XotBasePage
     /** @var array<string, mixed>|null */
     public ?array $emailData = [];
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
-
-    protected string $view = 'notify::filament.pages.send-email';
 
     protected static ?string $cluster = Test::class;
 
@@ -87,6 +85,7 @@ class SendEmailPage extends XotBasePage
             ->send();
     }
 
+    /** @return array<int|string, string|Schema> */
     protected function getForms(): array
     {
         return [

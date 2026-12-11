@@ -8,8 +8,6 @@ updated: 2026-07-14
 qmd: "migration filament 4"
 related:
   - "./italian-text-refined-audit-report.md"
-  - "../italian-text-refined-audit-report.md"
-status: draft
 ---
 # Architectural Rules & Guidelines
 
@@ -19,13 +17,13 @@ For strict coding standards, Filament extension rules, and PHPStan guidelines, p
 
 -   [Super Cow Methodology](../../Xot/docs/super_cow_methodology.md)
 -   [PHP Quality Guide](../../Xot/docs/php_quality_guide.md)
--   [Filament Extension Rules](../../Xot/docs/filament_extension_rules.md)
+-   [Filament Extension Rules](../../Xot/docs/filament-extension-rules-2.md)
 -   [Super Cow Methodology](../../Xot/docs/super_cow_methodology.md)
 -   [PHP Quality Guide](../../Xot/docs/php_quality_guide.md)
--   [Filament Extension Rules](../../Xot/docs/filament_extension_rules.md)
+-   [Filament Extension Rules](../../Xot/docs/filament-extension-rules-2.md)
 -   [Super Cow Methodology](../../Xot/docs/super_cow_methodology.md)
 -   [PHP Quality Guide](../../Xot/docs/php_quality_guide.md)
--   [Filament Extension Rules](../../Xot/docs/filament_extension_rules.md)
+-   [Filament Extension Rules](../../Xot/docs/filament-extension-rules-2.md)
 
 **Key Principles:**
 1.  **DRY & KISS**: Don't repeat yourself, keep it simple.

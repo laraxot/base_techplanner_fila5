@@ -1,5 +1,28 @@
 ---
+title: "04 Filament Philosophy"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-11-23
+qmd: "04 Filament Philosophy"
+issues: []
+discussions: []
+---
+
+# 🎨 Filament Forms & Tables Philosophy
+
+**Part of**: [00-INDEX.md](00-index.md) — AI Agents Coordination  
+**Related**: [03-architecture-zen-2.md](03-architecture-zen.md) — Architecture
+
+---
+
 title: "04 filament philosophy"
+**Part of**: [00-index.md](00-index.md) — AI Agents Coordination  
+**Related**: [03-architecture-zen.md](03-architecture-zen.md) — Architecture
+
+---
+
+title: "04 FILAMENT PHILOSOPHY"
 type: note
 tags: [documentation]
 created: 2026-09-26
@@ -7,15 +30,6 @@ updated: 2026-09-26
 qmd: "04 filament philosophy"
 issues: []
 discussions: []
-status: draft
----
-
-# 🎨 Filament Forms & Tables Philosophy
-
-**Part of**: [00-INDEX.md](00-INDEX.md): AI Agents Coordination  
-**Related**: [03-ARCHITECTURE-ZEN.md](03-ARCHITECTURE-ZEN.md): Architecture
-
----
 ## 🔴 Fundamental Rule
 
 **NEVER create custom forms or tables in blade.**
@@ -347,8 +361,8 @@ Before approving a PR:
 
 ## 🔗 Related Documentation
 
-- **Architecture Zen**: [03-ARCHITECTURE-ZEN.md](03-ARCHITECTURE-ZEN.md)
-- **Front Office Audit**: [05-FRONT-OFFICE-AUDIT.md](05-FRONT-OFFICE-AUDIT.md)
+- **Architecture Zen**: [03-architecture-zen.md](03-architecture-zen.md)
+- **Front Office Audit**: [05-front-office-audit.md](05-front-office-audit.md)
 - **External**: https://filamentphp.com/docs/5.x/tables/overview
 
 ---

@@ -7,7 +7,6 @@ updated: 2026-09-26
 qmd: "conflict resolution"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Conflict Resolution — Module Cms
@@ -18,7 +17,7 @@ status: draft
 - **Root cause**: Nested stash-on-merge conflicts
 
 ## PHP Files
-- app/Actions/ResolvePageAction.php
+- app/Actions/GetPageAction.php
 
 ## Documentation Files
 - docs/nestedset-migration-best-practices.md

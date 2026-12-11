@@ -12,7 +12,7 @@ uses(TestCase::class);
 
 function makeTransArrayAction(): TransArrayAction
 {
-    return new TransArrayAction();
+    return new TransArrayAction;
 }
 
 describe('TransArrayAction Business Logic', function () {
@@ -29,7 +29,7 @@ describe('TransArrayAction Business Logic', function () {
 
         Assert::assertSame('value1', $result['a']);
         Assert::assertSame('value2', $result['b']);
-    });
+    })->group('LANG-TRANSARR-INV-3');
 
     test('handles empty array', function () {
         $input = [];

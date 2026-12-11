@@ -4,7 +4,7 @@ type: index
 tags: [notify, docs, spatie-email]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione spatie email index documentazione spatieemail index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -13,10 +13,9 @@ discussions:
 related:
   - ../README.md
   - ../wiki/index.md
-  - ../notifications/readme.md
-  - ../integrations/readme.md
-  - ../templates/readme.md
-status: draft
+  - ../notifications/README.md
+  - ../integrations/README.md
+  - ../templates/README.md
 ---
 # Documentazione SpatieEmail
 
@@ -31,14 +30,8 @@ Questa directory contiene la documentazione relativa all'implementazione delle e
 ## Riferimenti Esterni
 
 - [Documentazione Laravel Translatable](../lang/docs/translatable/index.md)
-- [Best Practices per Laravel Translatable](../lang/docs/translatable/best-practices.md)
+- [Best Practices per Laravel Translatable](../../../Activity/docs/best-practices.md)
 - [Documentazione Laravel Translatable](modules/lang/docs/translatable/index.md)
-- [Best Practices per Laravel Translatable](modules/lang/docs/translatable/best-practices.md)
+- [Best Practices per Laravel Translatable](../../../Activity/docs/best-practices.md)
 - [Documentazione Laravel Translatable](../lang/docs/translatable/index.md)
 - [Best Practices per Laravel Translatable](../lang/docs/translatable/best-practices.md)
-- [Documentazione Laravel Translatable](../../../Lang/docs/translatable/index.md)
-- [Best Practices per Laravel Translatable](../../../Lang/docs/translatable/best-practices.md)
-- [Documentazione Laravel Translatable](modules/lang/docs/translatable/index.md)
-- [Best Practices per Laravel Translatable](../best-practices.md)
-- [Documentazione Laravel Translatable](../../../Lang/docs/translatable/index.md)
-- [Best Practices per Laravel Translatable](../../../Lang/docs/translatable/best-practices.md)

@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+use Modules\Job\Models\Frequency;
 use Modules\Job\Models\Result;
 use Modules\Job\Models\Task;
 use Modules\Job\Tests\TestCase;
@@ -107,6 +108,14 @@ it('can manage task frequencies', function (): void {
         'label' => 'weekly',
         'interval' => json_encode(['day' => 'monday', 'time' => '09:00']),
     ]);
+
+    // I modelli nati da una relazione ->create() mantengono la connection
+    // dichiarata ('job'), mentre quelli idratati da una query ereditano il nome
+    // della connection PDO condivisa dai test ('sqlite'): Model::is() — usato da
+    // Collection::contains() — li considera modelli diversi e il contains()
+    // fallirebbe pur essendo la stessa riga. Si rileggono quindi dal database.
+    $frequency1 = Frequency::query()->whereKey($frequency1->getKey())->firstOrFail();
+    $frequency2 = Frequency::query()->whereKey($frequency2->getKey())->firstOrFail();
 
     Assert::assertCount(2, $task->frequencies);
     Assert::assertTrue($task->frequencies->contains($frequency1));

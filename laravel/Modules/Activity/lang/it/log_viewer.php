@@ -28,8 +28,14 @@ return [
         'refresh' => [
             'label' => 'Aggiorna',
         ],
+        'logout' => [
+            'label' => 'logout',
+        ],
+        'profile' => [
+            'label' => 'profile',
+        ],
         'download' => [
-            'label' => 'Scarica il file',
+            'label' => 'download',
         ],
     ],
     'messages' => [

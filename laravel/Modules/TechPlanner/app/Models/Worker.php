@@ -9,6 +9,7 @@ use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Geo\Models\Traits\GeoTrait;
 // --- traits ---
 use Modules\TechPlanner\Contracts\WorkerContract;
@@ -18,7 +19,7 @@ use Override;
 /**
  * Modules\TechPlanner\Models\Worker.
  *
- * @property mixed $address
+ * @property array<array-key, mixed>|null $address
  * @property string $full_address
  * @property float|null $latitude
  * @property float|null $longitude
@@ -74,6 +75,7 @@ use Override;
  * @property-read int|null $devices_count
  * @property-read Profile|null $updater
  *
+<<<<<<< .merge_file_dx3Fgo
  * @method static Builder newModelQuery()
  * @method static Builder newQuery()
  * @method static Builder ofInPolygon(string $polygon_field, float $lat, float $lng)
@@ -132,6 +134,65 @@ use Override;
  * @method static Builder whereWebsite($value)
  * @method static Builder withDistance(float $lat, float $lng)
  * @method static Builder withDistanceCustomField(string $lat_field, string $lng_field, float $lat, float $lng)
+=======
+ * @method static Builder<static>|Worker newModelQuery()
+ * @method static Builder<static>|Worker newQuery()
+ * @method static Builder<static>|Worker ofInPolygon(string $polygon_field, float $lat, float $lng)
+ * @method static Builder<static>|Worker query()
+ * @method static Builder<static>|Worker whereAddress($value)
+ * @method static Builder<static>|Worker whereAdministrativeAreaLevel1($value)
+ * @method static Builder<static>|Worker whereAdministrativeAreaLevel1Short($value)
+ * @method static Builder<static>|Worker whereAdministrativeAreaLevel2($value)
+ * @method static Builder<static>|Worker whereAdministrativeAreaLevel2Short($value)
+ * @method static Builder<static>|Worker whereAdministrativeAreaLevel3($value)
+ * @method static Builder<static>|Worker whereAdministrativeAreaLevel3Short($value)
+ * @method static Builder<static>|Worker whereBirthDay($value)
+ * @method static Builder<static>|Worker whereBirthPlace($value)
+ * @method static Builder<static>|Worker whereClientId($value)
+ * @method static Builder<static>|Worker whereCodFisc($value)
+ * @method static Builder<static>|Worker whereCountry($value)
+ * @method static Builder<static>|Worker whereCountryShort($value)
+ * @method static Builder<static>|Worker whereCreatedAt($value)
+ * @method static Builder<static>|Worker whereCreatedBy($value)
+ * @method static Builder<static>|Worker whereDateEnd($value)
+ * @method static Builder<static>|Worker whereDateStart($value)
+ * @method static Builder<static>|Worker whereDeletedAt($value)
+ * @method static Builder<static>|Worker whereDeletedBy($value)
+ * @method static Builder<static>|Worker whereEmail($value)
+ * @method static Builder<static>|Worker whereFirstName($value)
+ * @method static Builder<static>|Worker whereFormattedAddress($value)
+ * @method static Builder<static>|Worker whereFullAddress($value)
+ * @method static Builder<static>|Worker whereFullName($value)
+ * @method static Builder<static>|Worker whereId($value)
+ * @method static Builder<static>|Worker whereLastName($value)
+ * @method static Builder<static>|Worker whereLatitude($value)
+ * @method static Builder<static>|Worker whereLocality($value)
+ * @method static Builder<static>|Worker whereLocalityShort($value)
+ * @method static Builder<static>|Worker whereLongitude($value)
+ * @method static Builder<static>|Worker whereNote($value)
+ * @method static Builder<static>|Worker wherePIva($value)
+ * @method static Builder<static>|Worker wherePhone($value)
+ * @method static Builder<static>|Worker wherePointOfInterest($value)
+ * @method static Builder<static>|Worker wherePointOfInterestShort($value)
+ * @method static Builder<static>|Worker wherePolitical($value)
+ * @method static Builder<static>|Worker wherePoliticalShort($value)
+ * @method static Builder<static>|Worker wherePostalCode($value)
+ * @method static Builder<static>|Worker wherePostalCodeShort($value)
+ * @method static Builder<static>|Worker wherePostalTown($value)
+ * @method static Builder<static>|Worker wherePostalTownShort($value)
+ * @method static Builder<static>|Worker wherePremise($value)
+ * @method static Builder<static>|Worker wherePremiseShort($value)
+ * @method static Builder<static>|Worker whereRoute($value)
+ * @method static Builder<static>|Worker whereRouteShort($value)
+ * @method static Builder<static>|Worker whereStreetNumber($value)
+ * @method static Builder<static>|Worker whereStreetNumberShort($value)
+ * @method static Builder<static>|Worker whereType($value)
+ * @method static Builder<static>|Worker whereUpdatedAt($value)
+ * @method static Builder<static>|Worker whereUpdatedBy($value)
+ * @method static Builder<static>|Worker whereWebsite($value)
+ * @method static Builder<static>|Worker withDistance(float $lat, float $lng)
+ * @method static Builder<static>|Worker withDistanceCustomField(string $lat_field, string $lng_field, float $lat, float $lng)
+>>>>>>> .merge_file_MmkCPh
  *
  * @property string|null $googleplace_url
  * @property string|null $googleplace_url_short
@@ -149,6 +210,7 @@ use Override;
 class Worker extends BaseModel implements WorkerContract
 {
     use GeoTrait;
+    use SoftDeletes;
 
     // protected $connection = 'customer'; // this will use the specified database conneciton
 
@@ -203,7 +265,7 @@ class Worker extends BaseModel implements WorkerContract
 
                 return;
             }
-            $valueString = $this->safeStringCast($value);
+            $valueString = SafeStringCastAction::cast($value);
             if ($valueString !== '') {
                 $this->attributes['birth_day'] = Carbon::createFromFormat('d/m/Y', $valueString);
             }
@@ -215,51 +277,20 @@ class Worker extends BaseModel implements WorkerContract
     public function getFullNameAttribute(string|int|float|bool|null $value): string
     {
         if ($value !== null && $value !== '') {
-            return $this->safeStringCast($value);
+            return SafeStringCastAction::cast($value);
         }
         $type = $this->getAttribute('type');
         $lastName = $this->getAttribute('last_name');
         $firstName = $this->getAttribute('first_name');
 
         // Safe string casting for all components
-        $typeStr = $this->safeStringCast(is_scalar($type) || $type === null ? $type : '');
-        $lastNameStr = $this->safeStringCast(is_scalar($lastName) || $lastName === null ? $lastName : '');
-        $firstNameStr = $this->safeStringCast(is_scalar($firstName) || $firstName === null ? $firstName : '');
+        $typeStr = SafeStringCastAction::cast(is_scalar($type) || $type === null ? $type : '');
+        $lastNameStr = SafeStringCastAction::cast(is_scalar($lastName) || $lastName === null ? $lastName : '');
+        $firstNameStr = SafeStringCastAction::cast(is_scalar($firstName) || $firstName === null ? $firstName : '');
 
         $computed = trim($typeStr.' '.$lastNameStr.' '.$firstNameStr);
 
         return $computed;
-    }
-
-    /**
-     * Converte in modo sicuro un valore in string usando l'action centralizzata.
-     *
-     * @param  string|int|float|bool|null|mixed  $value  Il valore da convertire
-     * @return string Il valore convertito in string
-     */
-    private function safeStringCast(mixed $value): string
-    {
-        return app(SafeStringCastAction::class)->execute($value);
-    }
-
-    // ------------------- scopes ------------------------
-
-    /**
-     * @param  Builder<static>  $query
-     * @return Builder<static>
-     */
-    public function scopeOfJobRoleId(Builder $query, int $id): Builder
-    {
-        // TODO: Implement jobRoles relation before using this scope
-        return $query->where('id', '>', 0); // Temporary placeholder
-
-        /*
-         * return $query->whereHas(
-         * 'jobRoles', function (Builder $query) use ($id): void {
-         * $query->where('job_role_id', $id);
-         * }
-         * );
-         */
     }
 
     public function getCodFiscAttribute(?string $value): ?string

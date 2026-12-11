@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 return [
     'fields' => [
-        'qty' => ['label' => 'qty', 'tooltip' => '', 'helper_text' => '', 'description' => '', 'placeholder' => 'qty'],
+        'qty' => [
+            'tooltip' => '',
+            'helper_text' => '',
+            'description' => '',
+            'label' => 'qty',
+        ],
     ],
     'label' => 'Fake Seeder Header',
     'plural_label' => 'Fake Seeder Header (Plurale)',

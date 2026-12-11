@@ -3,7 +3,7 @@ title: "roadmap master index"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "roadmap master index"
 issues: []
 discussions: []
@@ -235,14 +235,14 @@ status: draft
 ## 📚 DOCUMENTAZIONE CORRELATA
 
 ### Session Reports
-- [📊 Session Summary 2025-10-01](./phpstan/session-summary.md)
+- [📊 Session Summary 2025-10-01](wiki/session-summary-2.md)
 - [📝 Final Report 2025-10-01](./phpstan/final-report-session.md)
 - [🛠️ Fixes Session](./phpstan/filament-v4-fixes-session.md)
 
 ### Project Overview
 - [🎯 Project Analysis & Roadmap](./project-analysis-and-roadmap.md)
 - [🏗️ Architecture](./index.md)
-- [📖 PHPStan Index](./phpstan/phpstan.md)
+- [📖 PHPStan Index](phpstan.md)
 
 ### Module Roadmaps (Dettagliate)
 - [🎯 Fixcity Roadmap](../Modules/Fixcity/docs/roadmap-and-issues.md) ⭐ CORE

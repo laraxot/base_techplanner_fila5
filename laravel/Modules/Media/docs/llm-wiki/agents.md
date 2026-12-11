@@ -10,9 +10,7 @@ updated: 2026-07-14
 qmd: "agents"
 related:
   - "./webm.md"
-status: draft
 ---
-
 # Media {{TYPE^}} LLM Wiki Agent Instructions
 
 > **Module/Theme:** Media
@@ -151,12 +149,12 @@ Related:
 ## Related Documentation
 
 - [Project Wiki Integration](../../docs/wiki/README.md)
-- [Project Wiki Agent Instructions](../../docs/wiki/AGENTS.md)
+- [Project Wiki Agent Instructions](../../docs/wiki/agents-2.md)
 - [Module Documentation](../README.md)
 
 ---
 
-<!-- Merged from agents.md, which collided with this file on case-insensitive filesystems. -->
+<!-- Merged from agents-2.md, which collided with this file on case-insensitive filesystems. -->
 
 ---
 title: "Agent instructions"
@@ -309,5 +307,5 @@ Related:
 ## Related Documentation
 
 - [Project Wiki Integration](../../docs/wiki/README.md)
-- [Project Wiki Agent Instructions](../../docs/wiki/AGENTS.md)
+- [Project Wiki Agent Instructions](../../docs/wiki/agents-2.md)
 - [Module Documentation](../README.md)

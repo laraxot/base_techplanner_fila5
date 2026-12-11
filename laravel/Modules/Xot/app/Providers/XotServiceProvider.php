@@ -12,14 +12,17 @@ use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Field;
 use Filament\Forms\Components\TimePicker;
 use Filament\Infolists\Components\Entry;
+use Filament\Schemas\Schema;
 use Filament\Support\Components\Component;
 use Filament\Support\Facades\FilamentColor;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\URL;
@@ -27,16 +30,13 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Modules\Xot\Actions\Composer\RegisterRuntimePsr4NamespacesAction;
 use Modules\Xot\Actions\Factory\GetFactoryAction;
+use Modules\Xot\Actions\Health\GetHealthChecksAction;
 use Modules\Xot\Actions\PaDesignColorsAction;
-use Modules\Xot\Console\Commands\BuildTestSqliteCommand;
-use Modules\Xot\Console\Commands\CheckAccessorTwinsCommand;
-use Modules\Xot\Console\Commands\GenerateFilamentResources;
-use Modules\Xot\Console\Commands\ModuleLinkCommand;
-use Modules\Xot\Console\Commands\ThemeLinkCommand;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Exports\Jobs\XotCreateXlsxFile;
 use Modules\Xot\Filament\Traits\HasXotTable;
 use Modules\Xot\View\Composers\XotComposer;
+use Spatie\Health\Facades\Health;
 use Webmozart\Assert\Assert;
 
 use function Safe\realpath;
@@ -56,6 +56,7 @@ class XotServiceProvider extends XotBaseServiceProvider
     public function boot(): void
     {
         parent::boot();
+        $this->prohibitDestructiveDatabaseCommands();
         $this->redirectSSL();
         $this->registerViewComposers();
         $this->registerEvents();
@@ -66,6 +67,20 @@ class XotServiceProvider extends XotBaseServiceProvider
         $this->registerBulkDeleteAuthorization();
         $this->registerXotLivewireComponents();
         $this->registerProviders();
+        $this->registerHealthChecks();
+    }
+
+    /**
+     * I controlli di salute registrati all'avvio, non solo dalla pagina: cosi' `health:check`
+     * schedulato li trova (REQ-29, module_quaeris_fila5#167).
+     */
+    private function registerHealthChecks(): void
+    {
+        if (! class_exists(Health::class)) {
+            return;
+        }
+
+        Health::checks(app(GetHealthChecksAction::class)->execute());
     }
 
     #[\Override]
@@ -77,7 +92,6 @@ class XotServiceProvider extends XotBaseServiceProvider
 
         // $this->registerExceptionHandlersRepository();
         // $this->extendExceptionHandler();
-        $this->registerCommands();
         $this->registerExportJobs();
         $this->registerFactoryNameResolver();
     }
@@ -141,6 +155,16 @@ class XotServiceProvider extends XotBaseServiceProvider
         (new RegisterRuntimePsr4NamespacesAction())->execute($loader);
     }
 
+    /**
+     * In produzione db:wipe, migrate:fresh, migrate:refresh, migrate:reset e migrate:rollback si rifiutano
+     * (difese a strati, Modules/Xot/docs/testing/difese-database-nei-test.md). Un errore in produzione si
+     * corregge con una nuova migrazione, non cancellando tabelle. `migrate --force` resta permesso.
+     */
+    private function prohibitDestructiveDatabaseCommands(): void
+    {
+        DB::prohibitDestructiveCommands($this->app->isProduction());
+    }
+
     public function registerTimezone(): void
     {
         Assert::string(
@@ -159,10 +183,16 @@ class XotServiceProvider extends XotBaseServiceProvider
 
         DateTimePicker::configureUsing(fn (DateTimePicker $component) => $component->timezone($timezone));
         DatePicker::configureUsing(
-            fn (DatePicker $component) => $component->timezone($timezone)->displayFormat($date_format),
+            // native(false): il campo nativo del browser ignora displayFormat e mostra il formato della lingua del
+            // browser (mm/dd/yyyy con un browser inglese), anche in una pagina italiana (#114).
+            fn (DatePicker $component) => $component->timezone($timezone)->displayFormat($date_format)->native(false),
         );
         TimePicker::configureUsing(fn (TimePicker $component) => $component->timezone($timezone));
         TextColumn::configureUsing(fn (TextColumn $column) => $column->timezone($timezone));
+        // Colonne e voci con ->date()/->dateTime() senza formato: stesso formato dei campi data, non
+        // quello di Filament (`M j, Y`), che in italiano dava «dic 19, 2026» (#114).
+        Table::configureUsing(fn (Table $table) => $table->defaultDateDisplayFormat($date_format)->defaultDateTimeDisplayFormat($date_format.' H:i'));
+        Schema::configureUsing(fn (Schema $schema) => $schema->defaultDateDisplayFormat($date_format)->defaultDateTimeDisplayFormat($date_format.' H:i'));
     }
 
     /**
@@ -247,23 +277,6 @@ class XotServiceProvider extends XotBaseServiceProvider
             }
 
             include_once $realPath;
-        }
-    }
-
-    /**
-     * Register console commands.
-     */
-    public function registerCommands(): void
-    {
-        if ($this->app->runningInConsole()) {
-            $this->commands([
-                GenerateFilamentResources::class,
-                CheckAccessorTwinsCommand::class,
-                BuildTestSqliteCommand::class,
-                ThemeLinkCommand::class,
-                ModuleLinkCommand::class,
-                // \Modules\Xot\Console\Commands\OptimizeFilamentMemoryCommand::class,
-            ]);
         }
     }
 

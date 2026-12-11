@@ -26,13 +26,17 @@ return [
                 ],
             ],
         ],
-        'Informazioni Aggiuntive' => [
-            'heading' => 'Informazioni Aggiuntive',
-            'label' => 'Informazioni Aggiuntive',
-        ],
         'Informazioni Azienda' => [
             'label' => 'Informazioni Azienda',
             'heading' => 'Informazioni Azienda',
+        ],
+        'Informazioni Contatto' => [
+            'label' => 'Informazioni Contatto',
+            'heading' => 'Informazioni Contatto',
+        ],
+        'Informazioni Aggiuntive' => [
+            'label' => 'Informazioni Aggiuntive',
+            'heading' => 'Informazioni Aggiuntive',
         ],
         'Indirizzo' => [
             'label' => 'Indirizzo',
@@ -45,67 +49,67 @@ return [
     ],
     'fields' => [
         'company_name' => [
-            'label' => 'company_name',
+            'label' => 'Ragione sociale',
         ],
         'activity' => [
-            'label' => 'activity',
+            'label' => 'Attività',
         ],
         'business_closed' => [
-            'label' => 'business_closed',
+            'label' => 'Cessato',
         ],
         'tax_code' => [
-            'label' => 'tax_code',
+            'label' => 'Codice fiscale',
         ],
         'vat_number' => [
-            'label' => 'vat_number',
+            'label' => 'Partita IVA',
         ],
         'fiscal_code' => [
-            'label' => 'fiscal_code',
+            'label' => 'Codice fiscale (persona)',
         ],
         'address' => [
-            'label' => 'address',
+            'label' => 'Via',
         ],
         'street_number' => [
-            'label' => 'street_number',
+            'label' => 'Numero civico',
         ],
         'city' => [
-            'label' => 'city',
+            'label' => 'Comune',
         ],
         'postal_code' => [
-            'label' => 'postal_code',
+            'label' => 'CAP',
         ],
         'province' => [
-            'label' => 'province',
+            'label' => 'Provincia',
         ],
         'country' => [
-            'label' => 'country',
+            'label' => 'Nazione',
         ],
         'phone' => [
-            'label' => 'phone',
+            'label' => 'Telefono',
         ],
         'mobile' => [
-            'label' => 'mobile',
+            'label' => 'Cellulare',
         ],
         'fax' => [
-            'label' => 'fax',
+            'label' => 'Fax',
         ],
         'email' => [
-            'label' => 'email',
+            'label' => 'E-mail',
         ],
         'competent_health_unit' => [
-            'label' => 'competent_health_unit',
+            'label' => 'ASL/ULSS competente',
         ],
         'company_office' => [
-            'label' => 'company_office',
+            'label' => 'Sede',
         ],
         'notes' => [
-            'label' => 'notes',
+            'label' => 'Note',
         ],
         'pec' => [
-            'label' => 'pec',
+            'label' => 'PEC',
         ],
         'whatsapp' => [
-            'label' => 'whatsapp',
+            'label' => 'WhatsApp',
         ],
     ],
 ];

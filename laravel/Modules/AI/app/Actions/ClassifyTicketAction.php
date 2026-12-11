@@ -6,7 +6,6 @@ namespace Modules\AI\Actions;
 
 use Illuminate\Support\Facades\Cache;
 use Modules\AI\Actions\Prompt\BuildAIPromptAction;
-use Modules\AI\Actions\MakeAIRequestAction;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -21,6 +20,10 @@ use Spatie\QueueableAction\QueueableAction;
  * Essendo un'azione queueable puo' essere eseguita in modo sincrono
  * (`app(ClassifyTicketAction::class)->execute($title, $description)`) oppure
  * dispatchata su coda (`ClassifyTicketAction::dispatch($title, $description)`).
+ *
+ * @see docs/contracts/classify-ticket-action.md
+ *
+ * @contract docs/contracts/classify-ticket-action.md
  */
 final class ClassifyTicketAction
 {

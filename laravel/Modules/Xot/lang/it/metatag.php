@@ -224,21 +224,18 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'placeholder' => 'key',
         ],
         'color' => [
-            'label' => 'color',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'placeholder' => 'color',
+            'label' => 'color',
         ],
         'hex' => [
-            'label' => 'hex',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'placeholder' => 'hex',
+            'label' => 'hex',
         ],
         'timezone' => [
             'label' => 'Fuso orario',
@@ -328,9 +325,44 @@ return [
             ],
         ],
         'save' => [
-            'label' => 'save',
             'icon' => 'save',
-            'tooltip' => 'save',
+            'label' => 'save',
+        ],
+        'add' => [
+            'label' => 'add',
+        ],
+        'addBetween' => [
+            'label' => 'addBetween',
+        ],
+        'clone' => [
+            'label' => 'clone',
+        ],
+        'collapse' => [
+            'label' => 'collapse',
+        ],
+        'collapseAll' => [
+            'label' => 'collapseAll',
+        ],
+        'expand' => [
+            'label' => 'expand',
+        ],
+        'expandAll' => [
+            'label' => 'expandAll',
+        ],
+        'moveDown' => [
+            'label' => 'moveDown',
+        ],
+        'moveUp' => [
+            'label' => 'moveUp',
+        ],
+        'reorder' => [
+            'label' => 'reorder',
+        ],
+        'profile' => [
+            'label' => 'profile',
+        ],
+        'logout' => [
+            'label' => 'logout',
         ],
     ],
     'label' => 'Metatag',

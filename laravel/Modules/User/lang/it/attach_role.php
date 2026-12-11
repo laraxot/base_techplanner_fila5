@@ -2,51 +2,47 @@
 
 declare(strict_types=1);
 
+// Finestra "Assegna un ruolo" (Utenti → modifica → Organizzazione → icona catena): AttachRoleAction.
 return [
+    'heading' => 'Assegna un ruolo',
     'fields' => [
         'recordId' => [
-            'label' => 'recordId',
-            'placeholder' => 'recordId',
-            'helper_text' => 'recordId',
-            'description' => 'recordId',
+            'label' => 'Ruolo',
             'tooltip' => '',
         ],
         'team_id' => [
-            'label' => 'team_id',
-            'placeholder' => 'team_id',
-            'helper_text' => 'team_id',
-            'description' => 'team_id',
+            'label' => 'Team',
+            'helper_text' => 'Facoltativo: lascia vuoto se il ruolo vale per tutto il sito.',
             'tooltip' => '',
+            'placeholder' => 'team_id',
+            'description' => 'team_id',
         ],
     ],
     'actions' => [
         'submit' => [
-            'label' => 'submit',
+            'label' => 'Collega',
             'icon' => 'submit',
-            'tooltip' => 'submit',
         ],
         'attachAnother' => [
-            'label' => 'attachAnother',
+            'label' => 'Collega e aggiungine un altro',
             'icon' => 'attachAnother',
-            'tooltip' => 'attachAnother',
         ],
         'cancel' => [
-            'label' => 'cancel',
+            'label' => 'Annulla',
             'icon' => 'cancel',
-            'tooltip' => 'cancel',
         ],
     ],
     'navigation' => [
-        'name' => 'Attach Role',
-        'plural' => 'Attach Role',
+        'name' => 'Assegna un ruolo',
+        'plural' => 'Assegna un ruolo',
         'group' => [
-            'name' => 'General',
-            'description' => 'General Settings',
+            'name' => 'Generale',
+            'description' => 'Impostazioni generali',
         ],
-        'label' => 'Attach Role',
+        'label' => 'Assegna un ruolo',
         'sort' => 1,
         'icon' => 'heroicon-o-collection',
     ],
-    'label' => 'Attach Role',
-    'plural_label' => 'Attach Role (Plurale)',
+    'label' => 'Assegna un ruolo',
+    'plural_label' => 'Assegna un ruolo',
 ];

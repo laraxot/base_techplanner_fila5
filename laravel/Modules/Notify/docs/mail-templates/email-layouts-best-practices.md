@@ -3,16 +3,16 @@ title: "email layouts best practices"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "email layouts best practices"
 issues: []
 discussions: []
 status: draft
 ---
 
-# Email Layouts Best Practices 
+# Email Layouts Best Practices
 
-Questa documentazione descrive le best practices da seguire per i layout email quando si utilizza `spatie/laravel-database-mail-templates` nel modulo Notify di Quaeris.
+Questa documentazione descrive le best practices da seguire per i layout email quando si utilizza `spatie/laravel-database-mail-templates` nel modulo Notify di <nome progetto>.
 Questa documentazione descrive le best practices da seguire per i layout email quando si utilizza `spatie/laravel-database-mail-templates` nel modulo Notify di App.
 
 ## Indice
@@ -28,7 +28,7 @@ Questa documentazione descrive le best practices da seguire per i layout email q
 
 ## Introduzione
 
-Quaeris utilizza `spatie/laravel-database-mail-templates` per memorizzare e gestire i template email nel database. Questo approccio separa nettamente:
+<nome progetto> utilizza `spatie/laravel-database-mail-templates` per memorizzare e gestire i template email nel database. Questo approccio separa nettamente:
 App utilizza `spatie/laravel-database-mail-templates` per memorizzare e gestire i template email nel database. Questo approccio separa nettamente:
 
 1. **Layout HTML base**: Struttura generale dell'email (`resources/mail-layouts/*.html`)
@@ -217,8 +217,8 @@ Il supporto per la Dark Mode migliora l'esperienza utente e riduce l'affaticamen
 ## Riferimenti
 
 - [Documentazione Spatie Laravel Database Mail Templates](https://github.com/spatie/laravel-database-mail-templates)
-- [Email Templates Guide](./email_templates_guide.md)
-- [Spatie Mail Templates Structure](./spatie_mail_templates_structure.md)
-- [Template Content Examples](./template_content_examples.md)
+- [Email Templates Guide](./email-templates-guide-2.md)
+- [Spatie Mail Templates Structure](./spatie-mail-templates-structure-2.md)
+- [Template Content Examples](./template-content-examples-2.md)
 - [Spatie Mail Templates Structure](./spatie-mail-templates-structure.md)
 - [Template Content Examples](./template-content-examples.md)

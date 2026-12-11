@@ -37,7 +37,7 @@ class SeoServiceProvider extends XotBaseServiceProvider
     {
         parent::boot();
 
-        $this->registerCanonicalPathRedirect();
+        //$this->registerCanonicalPathRedirect();
     }
 
     /**

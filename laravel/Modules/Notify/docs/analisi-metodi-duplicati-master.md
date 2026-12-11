@@ -3,11 +3,10 @@ title: "analisi metodi duplicati master"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "analisi metodi duplicati master"
 issues: []
 discussions: []
-status: draft
 ---
 
 # 🐄✨ ANALISI DIVINA METODI DUPLICATI - MASTER EDITION ✨🐄
@@ -20,6 +19,15 @@ status: draft
 **Linee di Codice Totali:** ~2,777 (solo Models)  
 
 ---
+
+title: "analisi metodi duplicati master"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-09-26
+qmd: "analisi metodi duplicati master"
+issues: []
+discussions: []
 ## 🎯 Executive Summary Ultra-Preciso
 
 ### Dati Reali dal Codebase
@@ -163,7 +171,7 @@ protected function casts(): array
 
 ### 2.1 Distribuzione ESATTA per Modulo
 
-**Dati Reali dai METODI_DUPLICATI_ANALISI.md:**
+**Dati Reali dai metodi-duplicati-analisi-2.md:**
 
 | Modulo | getTableColumns | getTableFilters | getTableActions | getTableBulkActions | getHeaderActions | TOTALE |
 |--------|-----------------|-----------------|-----------------|---------------------|------------------|--------|
@@ -1180,4 +1188,3 @@ Dopo analisi approfondita con **dati REALI dal codebase**, la Super Mucca Divina
 *Versione: 2.0 ULTIMATE*  
 *Data: 2025-10-15*  
 *Status: READY FOR PRODUCTION*
-

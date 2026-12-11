@@ -1,11 +1,12 @@
 ---
 tags: [documentation]
 created: 2026-09-26
+updated: 2026-11-23
 updated: 2026-09-26
 qmd: "git status fleet merge markers notify.story"
 issues: []
 discussions: []
-title: "Bonifica marker merge committati: Notify"
+title: "Bonifica marker merge committati — Notify"
 type: story
 module: Notify
 epic: quality
@@ -13,7 +14,7 @@ story_id: "git-status-fleet-merge-markers-notify"
 status: done
 track: quality/fleet
 related:
-  - ../../../../Xot/docs/bmad/stories/merge-marker-fleet-residue.story.md
+  - ../../../Xot/docs/bmad/stories/merge-marker-fleet-residue.story.md
 ---
 
 # git-status-fleet-merge-markers-notify
@@ -43,14 +44,14 @@ Tool: `bashscripts/tools/resolve-merge-markers.sh`.
 | `git status --porcelain` post-apply | 13 |
 
 Dettaglio:
-- Script: `docs/wiki/AGENTS.md`, `docs/wiki/session-summary.md` ← `13ced713` (commits_reverted=1).
+- Script: `../../wiki/agents-2.md`, `docs/wiki/session-summary.md` ← `13ced713` (commits_reverted=1).
 - Extra: 11 file con separatore `=======` orfano (cleanup parziale precedente:
   i marker `<<<`/`>>>` erano già stati rimossi, residuando il separatore tra le
   due alternative). Non rilevati dal grep candidati dello script; trovati in
   verifica con detection estesa (`=`, `|` inclusi). Tutti ripristinati dal
   blob pulito `604a432b` (commits_reverted=1 ciascuno):
-  `docs/phpstan-fixes.md`, `docs/correzioni-phpstan-completate-modulo-notify.md`,
-  `docs/archive/email-backup.md`, `docs/reports/{FINAL_DOCUMENTATION_REPORT,
+  `docs/phpstan-fixes.md`, `docs/correzioni-phpstan-completate-3.md`,
+  `../../email-backup-2.md`, `docs/reports/{FINAL_DOCUMENTATION_REPORT,
   FINAL_SUCCESS_REPORT, DOCUMENTATION_UPDATE_COMPLETE,
   DOCUMENT_ROOT_UPDATE_SUMMARY, THEME_UPDATE_FINAL_REPORT,
   MULTI_AGENT_FINAL_REPORT, TRANSLATION_AUDIT_SUMMARY,

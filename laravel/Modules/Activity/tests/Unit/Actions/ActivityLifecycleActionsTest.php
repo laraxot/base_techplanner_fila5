@@ -24,7 +24,6 @@ function createUser(array $attributes = []): User
 }
 
 test('Activity Lifecycle Actions', function () {
-
     test('can log model creation via LogModelCreatedAction', function () {
         $user = createUser(['name' => 'New User']);
         $action = new LogModelCreatedAction;

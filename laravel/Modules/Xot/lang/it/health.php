@@ -25,19 +25,27 @@ return [
             ],
         ],
     ],
+    'title' => 'Salute applicazione',
+    'heading' => 'Salute applicazione',
+    'sub_heading' => 'Controlli di stato dell\'applicazione, dell\'ambiente e dei servizi.',
     'actions' => [
         'refresh' => [
-            'label' => 'refresh',
-            'tooltip' => 'refresh',
+            'label' => 'Aggiorna',
+            'tooltip' => '',
             'icon' => 'refresh',
         ],
         'logout' => [
-            'tooltip' => 'logout',
+            'tooltip' => '',
+            'icon' => 'logout',
+            'label' => 'logout',
         ],
         'save' => [
-            'label' => 'save',
+            'label' => 'Salva',
             'icon' => 'save',
-            'tooltip' => 'save',
+            'tooltip' => '',
+        ],
+        'profile' => [
+            'label' => 'profile',
         ],
     ],
     'label' => 'Health',

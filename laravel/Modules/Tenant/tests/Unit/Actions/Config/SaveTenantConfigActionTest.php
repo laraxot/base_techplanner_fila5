@@ -29,7 +29,7 @@ it('saves tenant config by merging with existing data', function (): void {
         ->andReturn(['connections' => ['mysql' => ['host' => 'localhost']]]);
 
     $this->mockService(SaveArrayAction::class, static function (MockInterface $mock): void {
-        TestCase::expectMockery($mock, 'execute')
+        $mock->shouldReceive('execute')
             ->once()
             ->withArgs(static function (array $data, string $filename): bool {
                 Assert::assertSame('/path/to/tenant/database.php', $filename);
@@ -49,7 +49,7 @@ it('saves tenant config by merging with existing data', function (): void {
     app(SaveTenantConfigAction::class)->execute('database', [
         'connections' => ['mysql' => ['database' => 'test_db']],
     ]);
-});
+})->group('TENANT-CONFIG-SAVE-INV-1');
 
 it('saves tenant config when file does not exist', function (): void {
     /** @var TestCase $this */
@@ -62,7 +62,7 @@ it('saves tenant config when file does not exist', function (): void {
         ->andReturn(false);
 
     $this->mockService(SaveArrayAction::class, static function (MockInterface $mock): void {
-        TestCase::expectMockery($mock, 'execute')
+        $mock->shouldReceive('execute')
             ->once()
             ->withArgs(static function (array $data, string $filename): bool {
                 Assert::assertSame('/path/to/tenant/app.php', $filename);
@@ -73,7 +73,7 @@ it('saves tenant config when file does not exist', function (): void {
     });
 
     app(SaveTenantConfigAction::class)->execute('app', ['name' => 'Test App']);
-});
+})->group('TENANT-CONFIG-SAVE-INV-3');
 
 it('replaces lists instead of merging them by index', function (): void {
     /** @var TestCase $this */
@@ -93,7 +93,7 @@ it('replaces lists instead of merging them by index', function (): void {
         ]);
 
     $this->mockService(SaveArrayAction::class, static function (MockInterface $mock): void {
-        TestCase::expectMockery($mock, 'execute')
+        $mock->shouldReceive('execute')
             ->once()
             ->withArgs(static function (array $data, string $filename): bool {
                 Assert::assertSame('/path/to/tenant/progressioni.php', $filename);
@@ -107,4 +107,4 @@ it('replaces lists instead of merging them by index', function (): void {
     });
 
     app(SaveTenantConfigAction::class)->execute('progressioni', ['anni' => [2026]]);
-});
+})->group('TENANT-CONFIG-SAVE-INV-2');

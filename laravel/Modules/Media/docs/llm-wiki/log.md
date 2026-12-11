@@ -10,7 +10,6 @@ updated: 2026-07-14
 qmd: "log"
 related:
   - "./webm.md"
-status: draft
 ---
 # Media Activity Log
 
@@ -22,7 +21,7 @@ status: draft
 
 ## [2026-04-15] maintenance | Initial wiki setup
 - Created: llm-wiki/ directory structure
-- Created: AGENTS.md (agent instructions)
+- Created: agents-2.md (agent instructions)
 - Created: index.md (content catalog)
 - Created: log.md (this file)
 - Directories initialized:

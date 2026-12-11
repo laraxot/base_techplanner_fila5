@@ -2,16 +2,15 @@
 qmd: "conflict consolidated"
 issues: []
 discussions: []
-title: "conflict: Consolidated Documentation"
+title: "conflict — Consolidated Documentation"
 module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
-status: draft
+updated: 2026-11-23
 ---
 
-# conflict: Consolidated Documentation
+# conflict — Consolidated Documentation
 
 Consolidated from **15** individual files.
 
@@ -25,7 +24,7 @@ Consolidated from **15** individual files.
 - [Risoluzione Conflitti SmsChannel.php](#conflict-resolution-smschannel)
 - [---](#conflict-resolution-smsdriverenum-1)
 - [Risoluzione Conflitto SmsDriverEnum](#conflict-resolution-smsdriverenum)
-- [Conflict Resolution: Module Notify](#conflict-resolution)
+- [Conflict Resolution — Module Notify](#conflict-resolution)
 - [Risoluzione Conflitti RecordNotification.php](#conflict_resolution_recordnotification)
 - [Risoluzione Conflitti SendSmsPage.php](#conflict_resolution_sendsmspage)
 - [Risoluzione Conflitti SmsChannel.php](#conflict_resolution_smschannel)
@@ -37,7 +36,7 @@ Consolidated from **15** individual files.
 
 ## conflict-resolution-recordnotification-1
 
-*Consolidated from: `conflict-resolution-recordnotification.md`*
+*Consolidated from: `conflict-resolution-recordnotification-1.md`*
 
 title: "Risoluzione Conflitti RecordNotification.php"
 type: concept
@@ -48,18 +47,13 @@ qmd: "conflict-resolution-recordnotification-1 risoluzione conflitti recordnotif
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
 related:
-  - "./00-index.md"
+  - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
-  - "./00-index-documentation.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion-completamento-assoluto.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -142,13 +136,13 @@ Verificare che:
 ## Collegamenti
 - [Notify Module Documentation](README.md)
 - [RecordNotification Implementation](notifications/record_notification.md)
-- [SpatieEmail Integration](spatie-email-usage-guide.md)
+- [SpatieEmail Integration](spatie-email-usage-guide-1.md)
 - [Root Conflict Resolution Guidelines](../../../project_docs/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
-- [Notify Module Documentation](readme.md)
+- [Notify Module Documentation](README.md)
 - [RecordNotification Implementation](notifications/record_notification.md)
-- [SpatieEmail Integration](spatie-email-usage-guide.md)
+- [SpatieEmail Integration](spatie-email-usage-guide-1.md)
 - [Root Conflict Resolution Guidelines](../../../../docs/project/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -156,7 +150,7 @@ Verificare che:
 
 ## conflict-resolution-recordnotification
 
-*Consolidated from: `conflict-resolution-recordnotification.md`*
+*Consolidated from: `conflict-resolution-recordnotification-2.md`*
 
 
 ## Contesto del Conflitto
@@ -235,8 +229,7 @@ Verificare che:
 ## Collegamenti
 - [Notify Module Documentation](README.md)
 - [RecordNotification Implementation](notifications/record_notification.md)
-- [SpatieEmail Integration](spatie-email-usage-guide.md)
-- [SpatieEmail Integration](../../spatie-email-usage-guide.md)
+- [SpatieEmail Integration](spatie-email-usage-guide-2.md)
 - [Root Conflict Resolution Guidelines](../../../../docs/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -318,8 +311,7 @@ Verificare che:
 ## Collegamenti
 - [Notify Module Documentation](README.md)
 - [RecordNotification Implementation](notifications/record_notification.md)
-- [SpatieEmail Integration](spatie-email-usage-guide.md)
-- [SpatieEmail Integration](../../spatie-email-usage-guide.md)
+- [SpatieEmail Integration](spatie-email-usage-guide-2.md)
 - [Root Conflict Resolution Guidelines](../../../../docs/project/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -328,7 +320,7 @@ Verificare che:
 
 ## conflict-resolution-sendsmspage-1
 
-*Consolidated from: `conflict-resolution-sendsmspage.md`*
+*Consolidated from: `conflict-resolution-sendsmspage-1.md`*
 
 title: "Risoluzione Conflitti SendSmsPage.php"
 type: concept
@@ -339,18 +331,13 @@ qmd: "conflict-resolution-sendsmspage-1 risoluzione conflitti sendsmspage.php"
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
 related:
-  - "./00-index.md"
+  - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
-  - "./00-index-documentation.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion-completamento-assoluto.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -420,13 +407,13 @@ Verificare che:
 ## Collegamenti
 - [Notify Module Documentation](README.md)
 - [SMS Testing Guide](sms/testing.md)
-- [MailTemplate Integration](mail-templates-structure.md)
+- [MailTemplate Integration](mail-templates-structure-1.md)
 - [Root Conflict Resolution Guidelines](../../../project_docs/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
-- [Notify Module Documentation](readme.md)
+- [Notify Module Documentation](README.md)
 - [SMS Testing Guide](sms/testing.md)
-- [MailTemplate Integration](mail-templates-structure.md)
+- [MailTemplate Integration](mail-templates-structure-1.md)
 - [Root Conflict Resolution Guidelines](../../../../docs/project/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -434,7 +421,7 @@ Verificare che:
 
 ## conflict-resolution-sendsmspage
 
-*Consolidated from: `conflict-resolution-sendsmspage.md`*
+*Consolidated from: `conflict-resolution-sendsmspage-2.md`*
 
 
 ## Contesto del Conflitto
@@ -501,8 +488,7 @@ Verificare che:
 ## Collegamenti
 - [Notify Module Documentation](README.md)
 - [SMS Testing Guide](sms/testing.md)
-- [MailTemplate Integration](mail_templates_structure.md)
-- [MailTemplate Integration](../../mail_templates_structure.md)
+- [MailTemplate Integration](mail-templates-structure-2.md)
 - [Root Conflict Resolution Guidelines](../../../../docs/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -572,8 +558,7 @@ Verificare che:
 ## Collegamenti
 - [Notify Module Documentation](README.md)
 - [SMS Testing Guide](sms/testing.md)
-- [MailTemplate Integration](mail_templates_structure.md)
-- [MailTemplate Integration](../../mail_templates_structure.md)
+- [MailTemplate Integration](mail-templates-structure-2.md)
 - [Root Conflict Resolution Guidelines](../../../../docs/project/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -582,7 +567,7 @@ Verificare che:
 
 ## conflict-resolution-smschannel-1
 
-*Consolidated from: `conflict-resolution-smschannel.md`*
+*Consolidated from: `conflict-resolution-smschannel-1.md`*
 
 title: "Risoluzione Conflitti SmsChannel.php"
 type: concept
@@ -593,18 +578,13 @@ qmd: "conflict-resolution-smschannel-1 risoluzione conflitti smschannel.php"
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
 related:
-  - "./00-index.md"
+  - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
-  - "./00-index-documentation.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion-completamento-assoluto.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -661,12 +641,12 @@ return $action->execute($smsData);
 
 ## Collegamenti
 - [Notify Module Documentation](README.md)
-- [SMS Channel Architecture](sms-channel-action-resolution.md)
+- [SMS Channel Architecture](sms-channel-action-resolution-1.md)
 - [Root Conflict Resolution Guidelines](../../../project_docs/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
-- [Notify Module Documentation](readme.md)
-- [SMS Channel Architecture](sms-channel-action-resolution.md)
+- [Notify Module Documentation](README.md)
+- [SMS Channel Architecture](sms-channel-action-resolution-1.md)
 - [Root Conflict Resolution Guidelines](../../../../docs/project/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -674,7 +654,7 @@ return $action->execute($smsData);
 
 ## conflict-resolution-smschannel
 
-*Consolidated from: `conflict-resolution-smschannel.md`*
+*Consolidated from: `conflict-resolution-smschannel-2.md`*
 
 
 ## Contesto del Conflitto
@@ -727,9 +707,8 @@ return $action->execute($smsData);
 - Solo miglioramento della leggibilità del codice
 
 ## Collegamenti
-- [Notify Module Documentation](readme.md)
-- [SMS Channel Architecture](sms-channel-action-resolution.md)
-- [SMS Channel Architecture](../../sms-channel-action-resolution.md)
+- [Notify Module Documentation](README.md)
+- [SMS Channel Architecture](sms-channel-action-resolution-2.md)
 - [Root Conflict Resolution Guidelines](../../../../docs/project/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -786,8 +765,7 @@ return $action->execute($smsData);
 
 ## Collegamenti
 - [Notify Module Documentation](README.md)
-- [SMS Channel Architecture](sms-channel-action-resolution.md)
-- [SMS Channel Architecture](../../sms-channel-action-resolution.md)
+- [SMS Channel Architecture](sms-channel-action-resolution-2.md)
 - [Root Conflict Resolution Guidelines](../../../../docs/project/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -796,7 +774,7 @@ return $action->execute($smsData);
 
 ## conflict-resolution-smsdriverenum-1
 
-*Consolidated from: `conflict-resolution-smsdriverenum.md`*
+*Consolidated from: `conflict-resolution-smsdriverenum-1.md`*
 
 title: "Risoluzione Conflitto SmsDriverEnum"
 type: concept
@@ -807,18 +785,13 @@ qmd: "conflict-resolution-smsdriverenum-1 risoluzione conflitto smsdriverenum"
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
 related:
-  - "./00-index.md"
+  - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
-  - "./00-index-documentation.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion-completamento-assoluto.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -1042,8 +1015,7 @@ enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 - [Notify Module](../README.md)
 - [SMS Configuration](../sms-configuration.md)
 - [Translation Standards](../../Lang/project_docs/translation-standards.md)
-- [Translation Standards](../../translation-standards.md)
-- [Filament Integration](../../Xot/project_docs/filament-translations.md)
+- [Filament Integration](../../../../Lang/docs/filament-translations-2.md)
 
 ## Note per Sviluppatori Futuri
 
@@ -1063,7 +1035,7 @@ enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 
 ## conflict-resolution-smsdriverenum
 
-*Consolidated from: `conflict-resolution-smsdriverenum.md`*
+*Consolidated from: `conflict-resolution-smsdriverenum-2.md`*
 
 
 ## Problema Identificato
@@ -1281,11 +1253,10 @@ enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 
 ## Collegamenti Correlati
 
-- [Notify Module](../readme.md)
+- [Notify Module](../README.md)
 - [SMS Configuration](../sms-configuration.md)
 - [Translation Standards](../../lang/docs/translation-standards.md)
-- [Translation Standards](../../../../Lang/docs/translation-standards.md)
-- [Filament Integration](../../xot/docs/filament-translations.md)
+- [Filament Integration](../../../../Lang/docs/filament-translations-2.md)
 
 ## Note per Sviluppatori Futuri
 
@@ -1305,7 +1276,7 @@ enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 
 ## conflict-resolution
 
-*Consolidated from: `conflict-resolution.md`*
+*Consolidated from: `conflict-resolution-2.md`*
 
 
 ## Summary
@@ -1350,9 +1321,9 @@ enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 - docs/notifications/sms-implementation-details.md
 - docs/notifications/sms-provider-configuration.md
 - docs/notifications/telegram-notifications-guide.md
-- docs/phpstan-fixes-gennaio.md
+- docs/phpstan-fixes-early-cycle.md
 - docs/provider-actions-architecture.md
-- docs/readme.md
+- docs/README.md
 - docs/reusabilitylines.md
 - docs/roadmap.md
 - docs/sms-provider-configuration-best-practices.md
@@ -1364,13 +1335,13 @@ enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 - composer.json
 
 ## Backlinks
-- [Root conflict resolution report](../../../../docs/conflict-resolution-report.md)
+- [Root conflict resolution report](../../../../User/docs/conflict-resolution-report-3.md)
 
 ---
 
 ## conflict_resolution_recordnotification
 
-*Consolidated from: `conflict_resolution_recordnotification.md`*
+*Consolidated from: `conflict-resolution-recordnotification-2.md`*
 
 
 ## Contesto del Conflitto
@@ -1450,8 +1421,7 @@ Verificare che:
 ## Collegamenti
 - [Notify Module Documentation](README.md)
 - [RecordNotification Implementation](notifications/record_notification.md)
-- [SpatieEmail Integration](spatie-email-usage-guide.md)
-- [SpatieEmail Integration](../../spatie-email-usage-guide.md)
+- [SpatieEmail Integration](spatie-email-usage-guide-2.md)
 - [Root Conflict Resolution Guidelines](../../../project_docs/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -1460,7 +1430,7 @@ Verificare che:
 
 ## conflict_resolution_sendsmspage
 
-*Consolidated from: `conflict_resolution_sendsmspage.md`*
+*Consolidated from: `conflict-resolution-sendsmspage-2.md`*
 
 
 ## Contesto del Conflitto
@@ -1527,8 +1497,7 @@ Verificare che:
 ## Collegamenti
 - [Notify Module Documentation](README.md)
 - [SMS Testing Guide](sms/testing.md)
-- [MailTemplate Integration](mail_templates_structure.md)
-- [MailTemplate Integration](../../mail_templates_structure.md)
+- [MailTemplate Integration](mail-templates-structure-2.md)
 - [Root Conflict Resolution Guidelines](../../../project_docs/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -1537,7 +1506,7 @@ Verificare che:
 
 ## conflict_resolution_smschannel
 
-*Consolidated from: `conflict_resolution_smschannel.md`*
+*Consolidated from: `conflict-resolution-smschannel-2.md`*
 
 
 ## Contesto del Conflitto
@@ -1591,8 +1560,7 @@ return $action->execute($smsData);
 
 ## Collegamenti
 - [Notify Module Documentation](README.md)
-- [SMS Channel Architecture](sms-channel-action-resolution.md)
-- [SMS Channel Architecture](../../sms-channel-action-resolution.md)
+- [SMS Channel Architecture](sms-channel-action-resolution-2.md)
 - [Root Conflict Resolution Guidelines](../../../project_docs/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -1601,7 +1569,7 @@ return $action->execute($smsData);
 
 ## conflict_resolution_smsdriverenum
 
-*Consolidated from: `conflict_resolution_smsdriverenum.md`*
+*Consolidated from: `conflict-resolution-smsdriverenum-2.md`*
 
 
 ## Problema Identificato
@@ -1822,8 +1790,7 @@ enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 - [Notify Module](../README.md)
 - [SMS Configuration](../sms-configuration.md)
 - [Translation Standards](../../Lang/project_docs/translation-standards.md)
-- [Translation Standards](../../translation-standards.md)
-- [Filament Integration](../../Xot/project_docs/filament-translations.md)
+- [Filament Integration](../../../../Lang/docs/filament-translations-2.md)
 
 ## Note per Sviluppatori Futuri
 

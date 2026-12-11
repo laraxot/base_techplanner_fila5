@@ -5,11 +5,10 @@ tags: [hasteamsandusercontract]
 created: 2026-07-14
 updated: 2026-07-14
 qmd: "hasteamsandusercontract hasteamsandusercontract"
-issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
-discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
+issues: []
+discussions: []
 related:
   - "./teamcontract.md"
-status: draft
 ---
 
 # HasTeamsAndUserContract

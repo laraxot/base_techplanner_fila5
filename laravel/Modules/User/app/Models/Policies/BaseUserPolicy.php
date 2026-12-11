@@ -20,7 +20,7 @@ use Modules\Xot\Models\Policies\XotBasePolicy;
 class BaseUserPolicy extends XotBasePolicy
 {
     /**
-     * Ruoli che amministrano gli utenti, oltre a `super-admin`.
+     * Ruoli User che amministrano gli utenti, oltre a `super-admin`.
      *
      * @var list<string>
      */
@@ -40,7 +40,10 @@ class BaseUserPolicy extends XotBasePolicy
             return false;
         }
 
-        return parent::before($user, $ability);
+        // Solo il super-admin passa a priori. Il bypass generico di XotBasePolicy per il ruolo `{modulo}::admin`
+        // qui non vale: `user::admin` e' un amministratore come `admin` (ADMIN_ROLES) e le regole sotto
+        // gli vietano di toccare un super-admin, di ripristinare o eliminare definitivamente.
+        return $user->hasRole('super-admin') ? true : null;
     }
 
     /**
@@ -56,7 +59,7 @@ class BaseUserPolicy extends XotBasePolicy
      */
     public function view(UserContract $user, Model $model): bool
     {
-        return $this->isUserAdmin($user) || $this->isSelf($user, $model);
+        return $this->isSelf($user, $model) || ($this->isUserAdmin($user) && $this->inSameTenantScope($user, $model));
     }
 
     /**
@@ -72,7 +75,9 @@ class BaseUserPolicy extends XotBasePolicy
      */
     public function update(UserContract $user, Model $model): bool
     {
-        return ($this->isUserAdmin($user) || $this->isSelf($user, $model)) && ! $this->isSuperAdmin($model);
+        $isAdminOfTarget = $this->isUserAdmin($user) && $this->inSameTenantScope($user, $model);
+
+        return ($isAdminOfTarget || $this->isSelf($user, $model)) && ! $this->isSuperAdmin($model);
     }
 
     /**
@@ -80,7 +85,10 @@ class BaseUserPolicy extends XotBasePolicy
      */
     public function delete(UserContract $user, Model $model): bool
     {
-        return $this->isUserAdmin($user) && ! $this->isSelf($user, $model) && ! $this->isSuperAdmin($model);
+        return $this->isUserAdmin($user)
+            && $this->inSameTenantScope($user, $model)
+            && ! $this->isSelf($user, $model)
+            && ! $this->isSuperAdmin($model);
     }
 
     /**
@@ -154,6 +162,39 @@ class BaseUserPolicy extends XotBasePolicy
     protected function isSuperAdmin(Model $model): bool
     {
         return $model->hasRole('super-admin');
+    }
+
+    /**
+     * Un amministratore legato a uno o piu' gestori agisce solo sugli utenti dei propri (module_quaeris_fila5#110).
+     *
+     * Senza gestori (installazione non multi-tenant, amministratore di piattaforma) la regola resta quella di prima:
+     * un `admin` agisce su tutti. Un utente senza gestore non e' "del proprio gestore" di nessuno, quindi un
+     * amministratore legato a un gestore non lo tocca.
+     */
+    protected function inSameTenantScope(UserContract $actor, Model $target): bool
+    {
+        $actorTenants = $this->tenantKeys($actor);
+
+        return $actorTenants === [] || array_intersect($actorTenants, $this->tenantKeys($target)) !== [];
+    }
+
+    /**
+     * Chiavi di tutti i gestori dell'utente, senza lo scope di tenancy del pannello: la policy deve dare la stessa
+     * risposta in qualunque pannello, non solo in quello del gestore corrente.
+     *
+     * @return list<int|string>
+     */
+    protected function tenantKeys(UserContract $user): array
+    {
+        $relation = $user->tenants();
+        $keys = [];
+        foreach ($relation->withoutGlobalScopes()->pluck($relation->getRelated()->getQualifiedKeyName()) as $key) {
+            if (\is_int($key) || \is_string($key)) {
+                $keys[] = $key;
+            }
+        }
+
+        return $keys;
     }
 
     protected function isSelf(UserContract $user, Model $model): bool

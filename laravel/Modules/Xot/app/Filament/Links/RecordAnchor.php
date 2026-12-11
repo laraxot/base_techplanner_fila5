@@ -12,6 +12,8 @@ use function Safe\preg_match;
 
 /**
  * Ancora HTML di una riga di elenco.
+ *
+ * @see Modules/Xot/docs/xotbase-extension-rules.md
  */
 final class RecordAnchor
 {
@@ -63,6 +65,68 @@ final class RecordAnchor
         return $url.$separator.http_build_query([
             self::RETURN_TO_PARAMETER => $returnTo,
         ], '', '&', PHP_QUERY_RFC3986);
+    }
+
+    /**
+     * La pagina precedente vale come ritorno solo se e' una pagina della stessa resource (elenco o
+     * dettaglio). Chi apre "Nuovo" da un altro pannello o dalla dashboard, dopo il salvataggio deve
+     * arrivare alla resource, non tornare alla dashboard con un'ancora che li' non esiste.
+     *
+     * @see Modules/Xot/docs/xotbase-extension-rules.md
+     */
+    public static function previousWithinResource(?string $previousUrl, mixed $resourceIndexUrl): ?string
+    {
+        if (! is_string($previousUrl) || $previousUrl === '' || ! is_string($resourceIndexUrl)) {
+            return null;
+        }
+
+        $previousPath = self::pathOf($previousUrl);
+        $indexPath = self::pathOf($resourceIndexUrl);
+        if ($previousPath === null || $indexPath === null) {
+            return null;
+        }
+
+        return $previousPath === $indexPath || str_starts_with($previousPath, rtrim($indexPath, '/').'/') ? $previousUrl : null;
+    }
+
+    private static function pathOf(string $url): ?string
+    {
+        try {
+            $path = parse_url($url, PHP_URL_PATH);
+        } catch (UrlException) {
+            return null;
+        }
+
+        return is_string($path) ? $path : null;
+    }
+
+    /**
+     * Dove torna una pagina "di lavoro su un record" (compila, assenze…): l'elenco come l'utente l'ha lasciato
+     * (pagina, filtri) con l'ancora del record. Ordine: `return_to` esplicito → pagina precedente se e' l'elenco →
+     * `return_to` portato dalla pagina precedente della stessa resource (view/edit) → elenco + ancora.
+     * Ogni candidato passa da {@see resolveReturnTo()} (solo URL interni).
+     *
+     * @see Modules/Ptv/docs/adr/0010-indietro-torna-alla-riga-dell-elenco.md
+     */
+    public static function returnUrl(?string $returnTo, ?string $previousUrl, string $indexUrl, int|string $key): string
+    {
+        $candidates = [$returnTo];
+        $previous = self::previousWithinResource($previousUrl, $indexUrl);
+        if ($previous !== null) {
+            $isIndex = self::pathOf($previous) === self::pathOf($indexUrl);
+            parse_str(explode('?', explode('#', $previous, 2)[0], 2)[1] ?? '', $query);
+            $nested = $query[self::RETURN_TO_PARAMETER] ?? null;
+            $candidates[] = $isIndex ? $previous : (is_string($nested) ? $nested : null);
+        }
+
+        foreach ($candidates as $candidate) {
+            $resolved = self::resolveReturnTo($candidate, $key);
+            if ($resolved !== null) {
+                return $resolved;
+            }
+        }
+
+        return self::appendTo($indexUrl, $key);
     }
 
     public static function resolveReturnTo(?string $returnTo, int|string $key): ?string

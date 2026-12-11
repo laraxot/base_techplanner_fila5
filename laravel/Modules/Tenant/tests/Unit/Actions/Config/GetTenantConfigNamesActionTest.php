@@ -6,11 +6,8 @@ namespace Modules\Tenant\Tests\Unit\Actions\Config;
 
 use Illuminate\Support\Facades\File;
 use Modules\Tenant\Actions\Config\GetTenantConfigNamesAction;
-use Modules\Tenant\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 use Symfony\Component\Finder\SplFileInfo;
-
-uses(TestCase::class);
 
 it('gets tenant config names', function (): void {
     $file1 = mock(SplFileInfo::class);
@@ -37,4 +34,4 @@ it('gets tenant config names', function (): void {
     Assert::assertCount(2, $result);
     Assert::assertSame(['id' => 1, 'name' => 'database'], $result[0]);
     Assert::assertSame(['id' => 2, 'name' => 'app'], $result[1]);
-});
+})->group('TENANT-CFG-NAMES-INV-1', 'TENANT-CFG-NAMES-INV-2');

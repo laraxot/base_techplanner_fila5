@@ -9,11 +9,11 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.4",
         "filament/filament": "^5.0",
-        "nwidart/laravel-modules": "^13.2"
+        "nwidart/laravel-modules": "^13.2",
+        "spatie/laravel-feed": "^4.5"
     },
-    "require-dev": {},
     "autoload": {
         "psr-4": {
             "App\\": "app/",
@@ -81,6 +81,9 @@
             "@php artisan filament:optimize",
             "@php artisan optimize",
             "@php artisan route:clear"
+        ],
+        "harness:check": [
+            "vendor/bin/pest Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php Modules/Xot/tests/Unit/Harness"
         ]
     },
     "repositories": [
@@ -115,5 +118,8 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "scripts-descriptions": {
+        "harness:check": "Sensori dell'harness (ADR, contratti, guard): source-level, girano anche senza app. Prima di dire «fatto»."
+    }
 }

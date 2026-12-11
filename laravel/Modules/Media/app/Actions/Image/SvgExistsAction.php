@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 namespace Modules\Media\Actions\Image;
 
-use Spatie\QueueableAction\QueueableAction;
-
 use Modules\UI\Actions\Icon\GetAllIconsAction;
+use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
 /**
  * Verifica l'esistenza di un SVG registrato utilizzando BladeUI Icons.
  *
  * @method bool execute(string $svgName)
+ *
+ * @see docs/contracts/svg-exists-action.md
+ *
+ * @contract docs/contracts/svg-exists-action.md
  */
 class SvgExistsAction
 {

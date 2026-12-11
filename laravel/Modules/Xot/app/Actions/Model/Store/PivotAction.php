@@ -8,6 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/store-pivot-action.md
+ *
+ * @contract docs/contracts/store-pivot-action.md
+ */
 class PivotAction
 {
     use QueueableAction;
@@ -16,7 +21,6 @@ class PivotAction
     {
         // Assert::isInstanceOf($rows = $relationDTO->rows, MorphToOne::class);
         throw new \LogicException('Store\PivotAction not implemented');
-
         /*
          *
          * $parent_panel = $this->panel->getParent();

@@ -9,8 +9,7 @@ created: 2026-07-14
 updated: 2026-07-14
 qmd: "integration"
 related:
-  - "./phpstan-fixes-archive-2.md"
-status: draft
+  - "./phpstan-fixes-archive-gennaio.md"
 ---
 # Integrazione Documentazione
 
@@ -18,18 +17,18 @@ status: draft
 
 ### Filament
 - [Risorse Filament](../../docs/filament-risorse.md)
-- [Personalizzazioni Avanzate](../../docs/filament-personalizzazioni-avanzate.md)
+- [Personalizzazioni Avanzate](../../../../Cms/docs/filament-personalizzazioni-avanzate-2.md)
 - [Gestione Contenuti](../../docs/gestione-contenuti-json.md)
 
 ### Struttura e Convenzioni
 - [Namespace Convention](../../docs/namespace-convention.md)
 - [Namespace Structure](../../docs/namespace-structure.md)
-- [Namespace Rules](../../docs/namespace-rules.md)
+- [Namespace Rules](../../../../Notify/docs/namespace-rules-2.md)
 
 ### Implementazione
 - [Standard Codice](../../docs/standard-codice.md)
 - [Traduzioni](../../docs/traduzioni.md)
-- [Componenti e Blocchi](../../docs/componenti-blocchi-contenuto.md)
+- [Componenti e Blocchi](../../../../Cms/docs/componenti-blocchi-contenuto-2.md)
 
 ## Best Practices
 
@@ -78,19 +77,10 @@ status: draft
 - Verificare la compatibilità
 - Testare le modifiche
 - Documentare i cambiamenti
-### Versione HEAD
-
-### Versione HEAD
 
 ## Collegamenti tra versioni di integration.md
-* [integration.md](../../../../Gdpr/docs/integration.md)
+* [integration.md](../../../gdpr/docs/integration.md)
 * [integration.md](../../../xot/docs/integration.md)
-* [integration.md](../../integration.md)
-
-### Versione Incoming
-
----
-
-### Versione Incoming
+* [integration.md](../../../job/docs/integration.md)
 
 ---

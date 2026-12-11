@@ -7,10 +7,18 @@ namespace Modules\Cms\Http\Middleware;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Modules\Cms\Actions\GetPageAction;
 use Modules\Cms\Actions\ValidatePageMiddlewareAction;
 use Modules\Cms\Models\Page;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Applica la protezione dichiarata dal contenuto CMS senza conoscere domini applicativi.
+ *
+ * @contract docs/contracts/page-slug-middleware.md
+ *
+ * @see Modules/Cms/docs/contracts/page-slug-middleware.md
+ */
 class PageSlugMiddleware
 {
     /**
@@ -21,12 +29,40 @@ class PageSlugMiddleware
 
     protected Kernel $kernel;
 
+    /** @see Modules/Cms/docs/adr/0001-cms-owns-page-resolution.md */
     public function handle(Request $request, \Closure $next): Response
     {
+        $this->rejectLegacyProfileRoutes($request);
         $middlewares = $this->middlewaresOrRefuse($request);
 
         // Execute middlewares manually in a chain (con lista vuota la catena chiama solo `$next`).
         return $this->executeMiddlewareChain($request, $middlewares, $next);
+    }
+
+    /**
+     * @see Modules/Cms/docs/adr/0001-cms-owns-page-resolution.md
+     */
+    private function rejectLegacyProfileRoutes(Request $request): void
+    {
+        $route = $request->route();
+        if ($route === null) {
+            return;
+        }
+
+        $container0 = $route->parameter('container0');
+        $slug0 = $route->parameter('slug0');
+        if (! is_string($container0) || ! is_string($slug0) || $slug0 === '') {
+            return;
+        }
+
+        if (! in_array($container0, ['profile', 'user', 'users'], true)) {
+            return;
+        }
+
+        $resolved = app(GetPageAction::class)->execute($container0, $slug0);
+        if ($resolved->item === null) {
+            abort(404);
+        }
     }
 
     /**
@@ -116,8 +152,20 @@ class PageSlugMiddleware
             return null;
         }
 
+        // Primo candidato: il percorso stesso (/events/my -> "events.my", file pages/events/my.json). È il più specifico:
+        // il nome della rotta Folio (es. "profile.view" per pages/profile/[id]) indica la pagina generica del contenitore
+        // e, se controllato per primo, nascondeva il middleware di una sotto-pagina (pages/profile/edit.json, "auth").
+        // Con il fallback di Folio (nome "laravel-folio", nessun parametro slug) è anche l'unico modo di trovare la pagina.
+        // Una sola convenzione: niente varianti con il trattino (events-my). Docs: Modules/Cms/docs/cms-subpages-folders.md
         /** @var list<string> $candidates */
         $candidates = [];
+        $segments = array_values(array_filter($request->segments(), is_string(...)));
+        if ($segments !== [] && \in_array($segments[0], array_keys((array) config('laravellocalization.supportedLocales', [])), true)) {
+            array_shift($segments);
+        }
+        if ($segments !== []) {
+            $candidates[] = implode('.', $segments);
+        }
 
         $name = $route->getName();
         if (\is_string($name) && $name !== '') {
@@ -128,6 +176,13 @@ class PageSlugMiddleware
         $slug0 = $route->parameter('slug0');
         if (\is_string($container0) && $container0 !== '' && \is_string($slug0) && $slug0 !== '') {
             $candidates[] = $container0.'.'.$slug0;
+        }
+
+        // Route a 3 segmenti ({container0}/{slug0}/{container1}, es. /restaurants/{slug}/menu):
+        // la pagina CMS e' quella del sotto-sezione `{container0}.{container1}` (es. restaurants.menu).
+        $container1 = $route->parameter('container1');
+        if (\is_string($container0) && $container0 !== '' && \is_string($container1) && $container1 !== '') {
+            $candidates[] = $container0.'.'.$container1;
         }
 
         $container = $route->parameter('container');
@@ -245,13 +300,9 @@ class PageSlugMiddleware
      */
     protected function resolveMiddlewareClass(string $middleware): string
     {
-        // Get middleware aliases from HTTP kernel
-        // $kernel = app(\Illuminate\Contracts\Http\Kernel::class);
-
-        // Try to get from route middleware (custom middleware)
-        // method_exists will always be true for Http\Kernel, so we can remove the check
+        // `getRouteMiddleware()` e' deprecato: si chiama `getMiddlewareAliases()` direttamente. Niente `method_exists()`:
+        // sul mock del contratto e' falso, gli alias sparirebbero e la protezione dichiarata dalla pagina non si risolverebbe.
         /** @var array<string, class-string> $routeMiddleware */
-        // `getRouteMiddleware()` e' deprecato e delega a `getMiddlewareAliases()`.
         $routeMiddleware = $this->kernel->getMiddlewareAliases();
         if (isset($routeMiddleware[$middleware])) {
             /* @var class-string */

@@ -6,7 +6,7 @@ tags:
   - qmd
   - techplanner
 created: "2026-06-06"
-updated: "2026-11-01"
+updated: "2026-12-10"
 qmd: "tp-wiki-root"
 issues:
   - "https://github.com/laraxot/base_techplanner_fila5/issues/11"
@@ -15,6 +15,14 @@ discussions:
 ---
 
 # TechPlanner LLM Wiki Log
+
+## 2026-12-10
+
+- **Linee guida Karpathy adattate, non installate** — richiesta «studia multica-ai/andrej-karpathy-skills e adottalo e adattalo al meglio»: i 4 principi (pensa prima, semplicita', modifiche chirurgiche, obiettivi verificabili) coincidono con cio' che il progetto gia' chiede, ma 3 punti upstream contraddicono ordini permanenti (chiedere se incerto, non toccare il codice vicino, niente astrazioni per un solo uso). Scelta: digest di 4 righe in `AGENTS.md` (da 96 a 41 righe) + canone on-demand `bashscripts/ai/wiki/rules/karpathy-guidelines.md` + stub + riga «Condotta» in trigger map; niente plugin ne' regola Cursor sempre accesa. Story: `laravel/Modules/AI/docs/bmad/stories/0001-linee-guida-karpathy-adattate-al-progetto.story.md`. Aperti per l'utente: `CURSOR.md` con riferimenti morti, link morto a `agent-harness-guide.md` in `AGENTS.md`.
+- **2FA di techplanner facoltativa, scelta per dominio** — richiesta «configurata a livello di dominio in `laravel/config/local/techplanner`, poi da profilo uno sceglie se abilitarla, abilita anche l'app di autenticazione»: la chiave `multi_factor_authentication` mancava (default `required` = set-up forzato a ogni accesso) ed erano assenti le colonne `app_authentication_*` su `users` (connessione `user`, non quella di default). Ora `optional` in `xra.php`, applicata solo quella migrazione al DB di sviluppo e a `test_data.sqlite` (`xot:build-test-sqlite`), link «Profilo» del menu corretto (era `#`). Nessun enrollment lato server. Story: `laravel/Modules/User/docs/bmad/stories/0177-enrollment-2fa-amministratore.story.md` (sezione «Esito: dominio techplanner»); ADR Xot 0047. Non provato: il flusso con QR in un browser autenticato.
+- **400 su `192.168.1.40:8000` = host non attendibile** — `trustHosts()` in `bootstrap/app.php` risponde 400 a ogni rotta dinamica con host diverso da `APP_URL` quando `APP_ENV` non e' `local`; la configurazione ora e' `local` ma i due `artisan serve` gia' in vita (`:8000`, `:8080`) tengono la variabile vecchia: vanno riavviati. Story: `laravel/Modules/Cms/docs/bmad/stories/0001-host-diverso-da-app-url-400-in-sviluppo.story.md`.
+- **Dashboard techplanner: colonna `next_verification_date` mancante** — richiesta: l'errore SQL incollato su `/techplanner/admin`. Causa misurata: `device_verifications` sul DB di sviluppo aveva ancora lo schema 2024 (0 righe); la migrazione che la descrive per intero era pendente e `tableCreate()` salta le tabelle esistenti, quindi non aggiungeva le colonne (stessa trappola per qualunque create rinominata). Fix: migrazione additiva `2026_12_10_000001_align_device_verifications_schema` (nullable, `$model_class` dichiarato: senza, `getModelClass()` muore per il nome non `create_*_table`), applicata da sola al DB dev. Servono tre schermate (widget scadenze, overview, lista apparecchi). Aperto: `medical_directors` senza `fiscal_code`/`license_expiry`. Dettagli: story TechPlanner `device-verifications-fix`.
+- **Profilo techplanner: «App di autenticazione disabilitata» spiegata e provata** — richiesta «devi abilitare la app di autenticazione che risulta disabilitata in /techplanner/admin/profile, capisci il perche', il senso, brainstorming». Il badge e' lo stato per utente (0 su 2 utenti hanno un segreto), il dominio e' `optional`: non e' un blocco. Non si enrolla il proprietario lato server (story 0177). Flusso intero provato con utente di prova (QR, TOTP vero, password attuale, 8 codici di recupero), test `TechplannerProfileAppAuthenticationTest`; etichette «Non attiva»/«Attiva con l'app» (story 0179) rimesse dall'altra sessione perche' `lang/vendor` e' gitignorata. Non provato in un browser (server spento).
 
 ## 2026-11-01
 
@@ -109,4 +117,4 @@ discussions:
 - **git merge sweep** — risolti ~3700 conflitti `dev` ↔ `origin/dev`; codice ours, stub AGENTS/CLAUDE theirs; how-to: [git-merge-marker-sweep](./how-to/git-merge-marker-sweep.md); story: [STORY-GIT-001](../stories/story-git-collision-resolution.md)
 - **corruzione post-merge** — 59 PHP syntax error ripristinati da `origin/master`; bootstrap `php artisan about` OK; recovery docblock/import/`$name` comandi; quality gate: `laravel/tools/post-edit-php.sh`
 - **phpstan Modules** — parse blocker risolti (alias `Builder` duplicati); full run 4800 file → **413 errori** tipizzati; memoria: [phpstan-modules-zero-2026-06-06](./memories/phpstan-modules-zero-2026-06-06.md), Fix #2 in [phpstan-fixes-log](../laravel/Modules/Xot/docs/wiki/concepts/phpstan-fixes-log.md)
-- Added `public-theme-resolution-and-vite-assets`: prevent wrong `pub_theme` diagnosis and missing Vite deploy assets for Theme Two.
+- Added `public-theme-resolution-and-vite-assets`: prevent wrong `pub_theme` diagnosis and missing Vite deploy assets for Theme Two.- **harness agenti (2026-11-24)** — studiato il workshop laravelday-harness (Gallea) + OpenAI/Böckeler/Anthropic; canon ADR (con `## Verifica`) e contratti (invarianti `<PREFISSO>-INV-<N>` ↔ group Pest, `@contract`) in [action-behavioral-contract](../../laravel/Modules/Xot/docs/rules/action-behavioral-contract.md); perché/uso: [agent-harness-guide](../../laravel/Modules/Xot/docs/concepts/agent-harness-guide.md); guard `.harness/bin/guard` attivo (hook condiviso), lezioni `.harness/memory/lessons.md`; story: [harness-adr-e-contratti-in-ogni-pacchetto](../../laravel/Modules/Xot/docs/stories/harness-adr-e-contratti-in-ogni-pacchetto.story.md)

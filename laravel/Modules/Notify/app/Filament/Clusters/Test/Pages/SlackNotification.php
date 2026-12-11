@@ -8,13 +8,16 @@ use Modules\Notify\Filament\Clusters\Test;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
+/**
+ * Entry point for the Notify Slack test page.
+ *
+ * @see ../../../../../docs/notification_channels_implementation.md
+ */
+
 class SlackNotification extends XotBasePage
 {
     use SuperAdminOnlyTrait;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
-
-    protected string $view = 'notify::filament.clusters.test.pages.slack-notification';
 
     protected static ?string $cluster = Test::class;
 }

@@ -12,7 +12,7 @@ use PHPUnit\Framework\Assert;
 
 use function Safe\class_uses;
 
-uses(\Modules\Notify\Tests\TestCase::class);
+uses(TestCase::class);
 describe('Send360dialogWhatsAppAction', function () {
     it('can be referenced via ReflectionClass without instantiation', function () {
         $reflection = new \ReflectionClass(Send360dialogWhatsAppAction::class);
@@ -59,7 +59,7 @@ describe('Send360dialogWhatsAppAction', function () {
         $content = TestCase::notifyReflectionSource(new \ReflectionClass(Send360dialogWhatsAppAction::class));
 
         Assert::assertStringContainsString('declare(strict_types=1)', $content);
-        Assert::assertStringContainsString('use Modules\\Notify\\Contracts\\WhatsAppProviderActionInterface;', $content);
+        Assert::assertStringContainsString('use Modules\\Notify\\Contracts\\WhatsAppProviderActionContract;', $content);
         Assert::assertStringContainsString('use Modules\\Notify\\Datas\\WhatsAppData;', $content);
         Assert::assertStringContainsString('use Spatie\\QueueableAction\\QueueableAction;', $content);
         Assert::assertStringContainsString('use Modules\\Xot\\Actions\\Cast\\SafeIntCastAction;', $content);
@@ -68,13 +68,6 @@ describe('Send360dialogWhatsAppAction', function () {
     it('uses QueueableAction trait', function () {
         $traits = class_uses(Send360dialogWhatsAppAction::class);
         Assert::assertArrayHasKey('Spatie\QueueableAction\QueueableAction', $traits);
-    });
-
-    it('has protected debug property', function () {
-        $reflection = new \ReflectionClass(Send360dialogWhatsAppAction::class);
-        $property = $reflection->getProperty('debug');
-
-        Assert::assertTrue($property->isProtected());
     });
 
     it('has protected timeout property', function () {

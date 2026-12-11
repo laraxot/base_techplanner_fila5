@@ -4,7 +4,7 @@ type: index
 tags: [notify, docs, theme, sixteen, analysis]
 module: Notify
 created: 2026-07-20
-updated: 2026-07-20
+updated: 2026-11-23
 qmd: "notify documentazione theme sixteen analysis index theme sixteen analysis index index readme frontmatter qmd search"
 issues:
   - "https://github.com/laraxot/module_notify_fila5/issues/56"
@@ -16,7 +16,6 @@ related:
   - ../../../notifications/README.md
   - ../../../integrations/README.md
   - ../../../templates/README.md
-status: draft
 ---
 # Theme Sixteen Analysis Index
 

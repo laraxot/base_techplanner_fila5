@@ -2,16 +2,15 @@
 qmd: "dto consolidated"
 issues: []
 discussions: []
-title: "dto: Consolidated Documentation"
+title: "dto — Consolidated Documentation"
 module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
-status: draft
+updated: 2026-11-23
 ---
 
-# dto: Consolidated Documentation
+# dto — Consolidated Documentation
 
 Consolidated from **11** individual files.
 
@@ -33,7 +32,7 @@ Consolidated from **11** individual files.
 
 ## dto-structure-conventions-1
 
-*Consolidated from: `dto-structure-conventions.md`*
+*Consolidated from: `dto-structure-conventions-1.md`*
 
 title: "Convenzioni per la Struttura dei DTO nel Modulo Notify"
 type: concept
@@ -44,18 +43,13 @@ qmd: "dto-structure-conventions-1 convenzioni per la struttura dei dto nel modul
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
 related:
-  - "./00-index.md"
+  - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
-  - "./00-index-documentation.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion-completamento-assoluto.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -227,7 +221,7 @@ Prima di creare un nuovo DTO, verificare che:
 
 ## dto-structure-conventions
 
-*Consolidated from: `dto-structure-conventions.md`*
+*Consolidated from: `dto-structure-conventions-2.md`*
 
 
 ## Introduzione
@@ -396,7 +390,7 @@ Prima di creare un nuovo DTO, verificare che:
 
 ## dto-structure-rules-1
 
-*Consolidated from: `dto-structure-rules.md`*
+*Consolidated from: `dto-structure-rules-1.md`*
 
 title: "Regole per la Struttura dei DTO"
 type: rule
@@ -407,18 +401,13 @@ qmd: "dto-structure-rules-1 regole per la struttura dei dto"
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
 related:
-  - "./00-index.md"
+  - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
-  - "./00-index-documentation.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion-completamento-assoluto.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -543,7 +532,7 @@ related:
 
 ## dto-structure-rules
 
-*Consolidated from: `dto-structure-rules.md`*
+*Consolidated from: `dto-structure-rules-2.md`*
 
 
 ## Directory e Namespace
@@ -787,7 +776,7 @@ related:
 
 ## dto-vs-factory-analysis-1
 
-*Consolidated from: `dto-vs-factory-analysis.md`*
+*Consolidated from: `dto-vs-factory-analysis-1.md`*
 
 title: "Analisi: Logica di Selezione del Driver nel DTO vs Factory vs Canale"
 type: concept
@@ -798,18 +787,13 @@ qmd: "dto-vs-factory-analysis-1 analisi: logica di selezione del driver nel dto 
 issues: ["https://github.com/provtv/<nome repository>/issues/124"]
 discussions: ["https://github.com/provtv/<nome repository>/discussions/1"]
 related:
-  - "./00-index.md"
+  - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
-  - "./00-index-documentation.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion-completamento-assoluto.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
+  - "_da-riconciliare/absolute-completion-100.md"
+  - "../../acronym-naming-conventions-2.md"
+  - "./acronym-naming-conventions-2.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./action-plan-immediate.md"
 ---
 
@@ -1001,7 +985,7 @@ Basandoci sull'analisi percentuale:
 
 ## dto-vs-factory-analysis
 
-*Consolidated from: `dto-vs-factory-analysis.md`*
+*Consolidated from: `dto-vs-factory-analysis-2.md`*
 
 
 Questo documento analizza in dettaglio i vantaggi e gli svantaggi di posizionare la logica di selezione del driver SMS all'interno del DTO `SmsData`, confrontando questo approccio con il pattern Factory implementato e con l'approccio originale (nel canale).
@@ -1379,7 +1363,7 @@ Basandoci sull'analisi percentuale:
 
 ## dto_structure_conventions
 
-*Consolidated from: `dto_structure_conventions.md`*
+*Consolidated from: `dto-structure-conventions-2.md`*
 
 
 ## Introduzione
@@ -1548,7 +1532,7 @@ Prima di creare un nuovo DTO, verificare che:
 
 ## dto_structure_rules
 
-*Consolidated from: `dto_structure_rules.md`*
+*Consolidated from: `dto-structure-rules-2.md`*
 
 
 ## Directory e Namespace
@@ -1670,7 +1654,7 @@ Prima di creare un nuovo DTO, verificare che:
 
 ## dto_vs_factory_analysis
 
-*Consolidated from: `dto_vs_factory_analysis.md`*
+*Consolidated from: `dto-vs-factory-analysis-2.md`*
 
 
 Questo documento analizza in dettaglio i vantaggi e gli svantaggi di posizionare la logica di selezione del driver SMS all'interno del DTO `SmsData`, confrontando questo approccio con il pattern Factory implementato e con l'approccio originale (nel canale).

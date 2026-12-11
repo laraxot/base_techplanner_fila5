@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\Notify\Tests\Unit\Models;
 
 use Modules\Notify\Models\Contact;
-use Tests\TestCase;
+use Modules\Notify\Tests\TestCase;
 
-uses(\Modules\Notify\Tests\TestCase::class);
+uses(TestCase::class);
 class ContactTest extends TestCase
 {
     protected function setUp(): void

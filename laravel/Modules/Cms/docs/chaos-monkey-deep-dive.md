@@ -7,7 +7,6 @@ updated: 2026-09-26
 qmd: "chaos monkey deep dive"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Chaos Monkey - Deep Dive Tecnico
@@ -27,7 +26,7 @@ Analisi approfondita della catena di rendering per debugging sistematico.
 
 - **Path**: `base_path('config/'.$tenantName.'/'.$filename)`
 - **Esempio**: `database/content/pages` → `config/local/laravelpizza/database/content/pages`
-- **SushiToJsons**: `filePath('database/content/pages')` = directory, poi `File::allFiles` (anche le sottocartelle). La cartella viene prefissata a `id` e `slug`.
+- **SushiToJsons**: `filePath('database/content/pages')` = directory, poi `File::glob($path.'/*.json')`
 
 ### Config xra.php
 
@@ -41,10 +40,10 @@ Analisi approfondita della catena di rendering per debugging sistematico.
 
 1. `Page::getRows()` → `getSushiRows()`
 2. `$path = TenantService::filePath('database/content/pages')`
-3. `$files = File::allFiles($path)` (non solo i json in cima alla cartella)
+3. `$files = File::glob($path.'/*.json')`
 4. Per ogni file: estrae campi dallo `schema` del model
-5. **Slug**: campo `slug` del file, poi il prefisso della cartella (`blog/view.json` + `view` = `blog.view`)
-6. **Naming**: il nome file non è lo slug; lo è il campo, più la cartella se c'è
+5. **Slug**: letto da `$json['slug']` nel file, NON dal nome file
+6. **Naming**: `events_view.json` → slug nel JSON = `events.view`
 
 ### Schema Page
 
@@ -69,16 +68,16 @@ Analisi approfondita della catena di rendering per debugging sistematico.
 
 Se `page.blade.php` non riceve `container0`/`slug0` (es. da `[slug].blade.php`), le view incluse non le hanno. Per `[slug].blade.php` il Page è chiamato senza `:data` → `$data = []` → `container0` e `slug0` vuoti.
 
-## 4. BlockData e ResolveBlockQueryAction
+## 4. BlockData e GetBlockQueryAction
 
 ### BlockData constructor
 
-1. Merge `data.query` → `ResolveBlockQueryAction::execute()` → merge risultato in `$data`
+1. Merge `data.query` → `GetBlockQueryAction::execute()` → merge risultato in `$data`
 2. `$data['view']` obbligatorio
 3. Se view non esiste → `throw new \Exception('view not found: '.$view)`
 4. **wrap_in**: default `items`; events.json usa `events` → merge `['events' => [...]]`
 
-### ResolveBlockQueryAction
+### GetBlockQueryAction
 
 - **model** inesistente → ritorna `[]`
 - **scope** inesistente → `BadMethodCallException` catchata, skip
@@ -88,7 +87,7 @@ Se `page.blade.php` non riceve `container0`/`slug0` (es. da `[slug].blade.php`),
 
 ### Path A: BlockData (preferito)
 
-- `data.query` in JSON → ResolveBlockQueryAction in BlockData
+- `data.query` in JSON → GetBlockQueryAction in BlockData
 - Merge `['events' => $transformedItems]` (wrap_in: events)
 - View riceve `$data['events']` popolato
 
@@ -121,7 +120,7 @@ Se `page.blade.php` non riceve `container0`/`slug0` (es. da `[slug].blade.php`),
 | wrap_in sbagliato | events list vuota | wrap_in: "events" in JSON, list cerca $data['events'] |
 | toBlockArray senza url | Link senza locale | Aggiungere url in Event::toBlockArray() |
 | slug0 non propagato | Detail 404 | Page deve ricevere :data con container0, slug0 |
-| events.view mancante | /events/slug 500 | Creare events_view.json con slug events.view |
+| events.view mancante | /events/slug 500 | Creare events/view.json con slug events.view |
 
 ## 8. File canonici (ordine debug)
 
@@ -131,7 +130,7 @@ Se `page.blade.php` non riceve `container0`/`slug0` (es. da `[slug].blade.php`),
 4. `CmsServiceProvider` - registerNamespaces pub_theme
 5. `ThemeServiceProvider` - loadViewsFrom, loadTranslationsFrom
 6. `config/local/{tenant}/database/content/pages/*.json`
-7. `Page`, `HasBlocks`, `BlockData`, `ResolveBlockQueryAction`
+7. `Page`, `HasBlocks`, `BlockData`, `GetBlockQueryAction`
 8. `Event::toBlockArray()`
 9. `events/list.blade.php`, `events/detail.blade.php`
 

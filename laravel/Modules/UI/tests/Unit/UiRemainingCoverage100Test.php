@@ -26,7 +26,6 @@ use Modules\UI\View\Components\Std;
 use Modules\UI\View\Components\Svg;
 use Modules\Xot\Actions\GetViewAction;
 use PHPUnit\Framework\Assert;
-use ReflectionClass;
 
 use function Safe\mkdir;
 
@@ -102,7 +101,7 @@ describe('UI remaining 100 — altri componenti', function (): void {
         File::put($tmp.'/sample.svg', '<svg></svg>');
 
         $factory = App::make(IconFactory::class);
-        $prop = (new ReflectionClass($factory))->getProperty('sets');
+        $prop = (new \ReflectionClass($factory))->getProperty('sets');
         $prop->setAccessible(true);
         $prop->setValue($factory, [
             'test' => ['paths' => [$tmp], 'prefix' => 't'],
@@ -114,6 +113,9 @@ describe('UI remaining 100 — altri componenti', function (): void {
         File::deleteDirectory($tmp);
     });
 
+    /**
+     * @see Modules/UI/docs/contracts/get-user-data-action.md
+     */
     test('GetUserDataAction avatar da profile_photo_path', function (): void {
         $user = new UiCoverageAuthUser;
         $user->forceFill([
@@ -126,13 +128,14 @@ describe('UI remaining 100 — altri componenti', function (): void {
         $data = app(GetUserDataAction::class)->execute();
         Assert::assertNotNull($data);
         Assert::assertSame('avatars/5.jpg', $data->avatar);
-        Auth::logout();
+        // forgetGuards, non logout(): logout() dispatcha l'evento Logout, i cui listener (Activity) scrivono su DB.
+        Auth::forgetGuards();
     });
 });
 
 function uiRemainingSetProperty(object $target, string $name, mixed $value): void
 {
-    $ref = new ReflectionClass($target);
+    $ref = new \ReflectionClass($target);
 
     while ($ref !== false) {
         if ($ref->hasProperty($name)) {
@@ -151,7 +154,7 @@ function uiRemainingSetProperty(object $target, string $name, mixed $value): voi
 
 function uiRemainingGetProperty(object $target, string $name): mixed
 {
-    $ref = new ReflectionClass($target);
+    $ref = new \ReflectionClass($target);
 
     while ($ref !== false) {
         if ($ref->hasProperty($name)) {

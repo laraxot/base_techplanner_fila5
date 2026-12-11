@@ -3,11 +3,11 @@ title: "mcp tools"
 type: note
 tags: [documentation]
 created: 2026-09-26
+updated: 2026-11-23
 updated: 2026-09-26
 qmd: "mcp tools"
 issues: []
 discussions: []
-status: draft
 ---
 
 # MCP Tools
@@ -31,7 +31,6 @@ La configurazione MCP si trova in:
 ## 🔗 Link
 
 **Di ritorno:**
-- → [CLAUDE.md - MCP Tools Section](../../CLAUDE.md)
-- → [CLAUDE.md - MCP Tools Section](../CLAUDE.md)
+- → [CLAUDE.md - MCP Tools Section](../../../Geo/docs/root-md-files/claude.md)
 - → [mcp.md](mcp.md)
 - → [INDEX](index.md)

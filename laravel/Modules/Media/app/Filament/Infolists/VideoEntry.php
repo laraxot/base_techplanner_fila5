@@ -5,19 +5,23 @@ declare(strict_types=1);
 namespace Modules\Media\Filament\Infolists;
 
 use Closure;
-use Filament\Infolists\Components\Entry;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\ComponentAttributeBag;
 use League\Flysystem\UnableToCheckFileExistence;
+use Modules\Xot\Filament\Infolists\Components\XotBaseEntry;
 use Throwable;
 use Webmozart\Assert\Assert;
 
-class VideoEntry extends Entry
+/**
+ * Estende XotBaseEntry (mai l'Entry di Filament): la vista `media::filament.infolists.video-entry` si ricava dalla
+ * classe, qui non si dichiara `$view` (ADR Xot 0050).
+ *
+ * @see \Modules\Xot\Filament\Traits\GetViewByClass
+ */
+class VideoEntry extends XotBaseEntry
 {
-    protected string $view = 'media::filament.infolists.video-entry';
-
     protected string|Closure|null $disk = null;
 
     protected int|string|Closure|null $height = null;

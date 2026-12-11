@@ -1,14 +1,9 @@
 ---
 module: theme
 topic: source
-canonical: ../../../../../Themes/docs/shared-components/source.md
+canonical: ../../../../AI/docs/wiki/_templates/source.md
+qmd: "source"
 title: "source"
-type: note
-updated: 2026-10-07
-tags: [docs, activity, wiki]
-qmd: "source activity"
-status: superseded
-superseded_by: ../../llm-wiki/_templates/source.md
 ---
 
-See canonical documentation: ../../../../../Themes/docs/shared-components/source.md
+See canonical documentation: ../../../../AI/docs/wiki/_templates/source.md

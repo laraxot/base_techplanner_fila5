@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\UI\Tests\Unit;
 
 use Illuminate\Translation\PotentiallyTranslatedString;
-use Mockery;
 use Mockery\MockInterface;
 use Modules\UI\Enums\FieldTypeEnum;
 use Modules\UI\Enums\TableLayout;
@@ -18,12 +17,11 @@ use Modules\UI\Tests\TestCase;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Tests\FilamentSchemaCoverage;
 use PHPUnit\Framework\Assert;
-use SplFileInfo;
 
 uses(TestCase::class);
 
 afterEach(function (): void {
-    Mockery::close();
+    \Mockery::close();
 });
 
 describe('UI Filament widgets and components coverage', function (): void {
@@ -45,7 +43,7 @@ describe('UI Filament widgets and components coverage', function (): void {
         $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($appRoot.'/Filament/Forms'));
         $count = 0;
         foreach ($iterator as $file) {
-            if (! $file instanceof SplFileInfo || ! $file->isFile() || ! str_ends_with($file->getFilename(), '.php')) {
+            if (! $file instanceof \SplFileInfo || ! $file->isFile() || ! str_ends_with($file->getFilename(), '.php')) {
                 continue;
             }
             $class = 'Modules\\UI\\'.str_replace(['/', '.php'], ['\\', ''], substr($file->getPathname(), strlen($appRoot) + 1));
@@ -85,16 +83,27 @@ describe('UI coverage boost — Rules and policies', function (): void {
         Assert::assertFalse($failed);
     });
 
-    test('UiBasePolicy before grants super-admin', function (): void {
+    /**
+     * `before()` concede a super-admin e al ruolo del pannello `ui::admin`, e lascia decidere alla policy a tutti gli altri.
+     *
+     * @see Modules/Xot/docs/wiki/decisions/module-admin-role-policy-bypass.md
+     */
+    test('UiBasePolicy before grants super-admin and the ui::admin panel role', function (): void {
         /** @var MockInterface&UserContract $superAdmin */
-        $superAdmin = Mockery::mock(UserContract::class);
+        $superAdmin = \Mockery::mock(UserContract::class);
         TestCase::expectMethod($superAdmin, 'hasRole')->with('super-admin')->andReturn(true);
+        /** @var MockInterface&UserContract $panelAdmin */
+        $panelAdmin = \Mockery::mock(UserContract::class);
+        TestCase::expectMethod($panelAdmin, 'hasRole')->with('super-admin')->andReturn(false);
+        TestCase::expectMethod($panelAdmin, 'hasRole')->with('ui::admin')->andReturn(true);
         /** @var MockInterface&UserContract $regular */
-        $regular = Mockery::mock(UserContract::class);
+        $regular = \Mockery::mock(UserContract::class);
         TestCase::expectMethod($regular, 'hasRole')->with('super-admin')->andReturn(false);
+        TestCase::expectMethod($regular, 'hasRole')->with('ui::admin')->andReturn(false);
 
         $policy = new class extends UiBasePolicy {};
         Assert::assertTrue($policy->before($superAdmin, 'viewAny'));
+        Assert::assertTrue($policy->before($panelAdmin, 'viewAny'));
         Assert::assertNull($policy->before($regular, 'viewAny'));
     });
 });

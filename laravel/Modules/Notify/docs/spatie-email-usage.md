@@ -3,11 +3,10 @@ title: "spatie email usage"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "spatie email usage"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Guida all'utilizzo di SpatieEmail
@@ -18,13 +17,12 @@ Questa guida illustra come utilizzare la classe `SpatieEmail` per inviare email 
 
 ## Collegamenti correlati
 
-- [README del modulo Notify](./readme.md)
-- [Documentazione Email Templates](./email_templates.md)
-- [Email Specifiche per Dottori](./doctor_emails.md)
+- [README del modulo Notify](./README.md)
+- [Documentazione Email Templates](./email-templates-2.md)
+- [Email Specifiche per Dottori](./doctor-emails-2.md)
 - [Implementazione Database Mail](./database-mail.md)
 - [Documentazione Centrale](../../../../../docs/collegamenti-documentazione.md)
-- [Modulo Xot](../../../xot/docs/readme.md)
-- [Modulo Xot](../../Xot/docs/README.md)
+- [Modulo Xot](../../../xot/docs/README.md)
 
 ## Implementazione attuale
 

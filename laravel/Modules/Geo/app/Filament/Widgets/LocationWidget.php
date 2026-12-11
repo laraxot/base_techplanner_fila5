@@ -43,8 +43,6 @@ class LocationWidget extends XotBaseSchemaWidget
      */
     protected int|string|array $columnSpan = 'full';
 
-    /** @var view-string */
-    protected string $view;
 
     /**
      * Form per la selezione della località.
@@ -60,7 +58,7 @@ class LocationWidget extends XotBaseSchemaWidget
         $view = 'geo::filament.widgets.location';
         $this->view = $view;
 
-        $this->locationForm = new LocationForm();
+        $this->locationForm = new LocationForm;
 
         parent::__construct();
     }

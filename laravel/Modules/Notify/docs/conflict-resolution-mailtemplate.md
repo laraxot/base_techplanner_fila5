@@ -3,11 +3,11 @@ title: "conflict resolution mailtemplate"
 type: note
 tags: [documentation]
 created: 2026-09-26
+updated: 2026-11-23
 updated: 2026-09-26
 qmd: "conflict resolution mailtemplate"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Risoluzione Conflitti MailTemplate.php
@@ -78,9 +78,9 @@ Verificare che:
 
 ## Collegamenti
 - [Notify Module Documentation](README.md)
-- [SMS Implementation Guide](sms_implementation.md)
-- [Mail Templates Structure](mail_templates_structure.md)
-- [Translation Standards](translation_standards.md)
+- [SMS Implementation Guide](sms-implementation-2.md)
+- [Mail Templates Structure](mail-templates-structure-2.md)
+- [Translation Standards](translation-standards-2.md)
 - [Root Conflict Resolution Guidelines](../../../../docs/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*
@@ -152,9 +152,9 @@ Verificare che:
 
 ## Collegamenti
 - [Notify Module Documentation](README.md)
-- [SMS Implementation Guide](sms_implementation.md)
-- [Mail Templates Structure](mail_templates_structure.md)
-- [Translation Standards](translation_standards.md)
+- [SMS Implementation Guide](sms-implementation-2.md)
+- [Mail Templates Structure](mail-templates-structure-2.md)
+- [Translation Standards](translation-standards-2.md)
 - [Root Conflict Resolution Guidelines](../../../../docs/project/conflict-resolution-guidelines.md)
 
 *Ultimo aggiornamento: giugno 2025*

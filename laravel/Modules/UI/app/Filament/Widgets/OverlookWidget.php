@@ -30,8 +30,6 @@ final class OverlookWidget extends XotBaseSchemaWidget
     /** @var array<int, array<string, mixed>> */
     public array $stats = [];
 
-    /** @var view-string */
-    protected string $view;
 
     public function __construct()
     {

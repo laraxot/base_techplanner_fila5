@@ -1,10 +1,11 @@
 <?php
 
 declare(strict_types=1);
+use PHPUnit\Framework\TestCase;
 
 use function Safe\file_get_contents;
 
-uses(PHPUnit\Framework\TestCase::class);
+uses(TestCase::class);
 
 /**
  * Gate facts:
@@ -32,9 +33,9 @@ test('record authentication log action guards missing table', function (): void 
 
     expect($source)
         ->toContain('hasTable')
-        ->toContain("Log::warning")
+        ->toContain('Log::warning')
         ->toContain('authentication_logs missing on user connection');
-});
+})->group('USER-AUTHLOG-INV-1');
 
 test('record authentication log action types UserContract and HasAuthentications not BaseUser', function (): void {
     $source = file_get_contents(
@@ -47,7 +48,7 @@ test('record authentication log action types UserContract and HasAuthentications
         ->toContain('use Modules\User\Contracts\HasAuthentications')
         ->not->toContain('use Modules\User\Models\BaseUser')
         ->not->toContain('BaseUser $user');
-});
+})->group('USER-AUTHLOG-INV-3');
 
 test('auth login listeners guard UserContract not BaseUser', function (): void {
     $login = file_get_contents(
@@ -62,5 +63,20 @@ test('auth login listeners guard UserContract not BaseUser', function (): void {
             ->toContain('instanceof UserContract')
             ->toContain('instanceof HasAuthentications')
             ->not->toContain('instanceof BaseUser');
+    }
+});
+
+test('auth login listeners record the pulse metric for the same timestamp', function (): void {
+    $sources = [
+        file_get_contents(dirname(__DIR__, 4).'/app/Listeners/LoginListener.php'),
+        file_get_contents(dirname(__DIR__, 4).'/app/Listeners/FailedLoginListener.php'),
+    ];
+
+    foreach ($sources as $source) {
+        expect($source)
+            ->toContain('use Modules\User\Actions\Login\RecordLoginPulseAction')
+            ->toContain('$loginAt = now()')
+            ->toContain("'login_at' => \$loginAt")
+            ->toContain('app(RecordLoginPulseAction::class)->execute($loginAt)');
     }
 });

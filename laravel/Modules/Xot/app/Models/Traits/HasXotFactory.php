@@ -6,6 +6,7 @@ namespace Modules\Xot\Models\Traits;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
+use InvalidArgumentException;
 use Modules\Xot\Actions\Factory\GetFactoryAction;
 
 /**
@@ -23,7 +24,7 @@ use Modules\Xot\Actions\Factory\GetFactoryAction;
  * PHPStan: return is `Factory<static>` so `Model::factory()->create()` is typed.
  * Prefer this over per-test `ModelFactory::new()` when the trait contract holds.
  *
- * @see docs/wiki/second-brain/phpstan-journey.md (Model::factory → mixed)
+ * @see docs/wiki/analysis/modules/xot/phpstan-journey.md (Model::factory → mixed)
  * @see docs/wiki/patterns/phpstan-eloquent-typing-without-baseline.md
  *
  * @mixin Model
@@ -40,9 +41,14 @@ trait HasXotFactory
     public static function factory(callable|array|int|null $count = null, callable|array $state = []): Factory
     {
         $factory = (new GetFactoryAction)->execute(static::class);
-        $factoryState = is_callable($count)
-            ? $count
-            : (is_array($count) ? self::normalizeState($count) : $state);
+        // Prima l'array, poi la callable. Con is_callable() per primo PHPStan 2.4 tipizza come
+        // array<0|1|string, mixed> il ramo dell'array callable ([$oggetto, 'metodo']), che
+        // Factory::state() non accetta. Cosi' un array e' sempre uno stato a chiavi stringa e
+        // l'array callable, che nessun chiamante usa, viene rifiutato da normalizeState() con un
+        // errore esplicito; closure e oggetti invocabili restano callable (Xot story 0192).
+        $factoryState = is_array($count)
+            ? self::normalizeState($count)
+            : (is_callable($count) ? $count : $state);
 
         return $factory
             ->count(is_numeric($count) ? (int) $count : null)
@@ -59,7 +65,7 @@ trait HasXotFactory
 
         foreach ($state as $key => $value) {
             if (! is_string($key)) {
-                throw new \InvalidArgumentException('Factory state keys must be strings.');
+                throw new InvalidArgumentException('Factory state keys must be strings.');
             }
 
             $normalized[$key] = $value;

@@ -53,8 +53,9 @@ class XlsxCellFactory
     }
 
     /**
-     * `0 + $value` di PhpSpreadsheet: int per le intere in range, float con `.`,
-     * esponente o oltre int64 (`(int)` saturerebbe a PHP_INT_MAX).
+     * `0 + $value` di PhpSpreadsheet: int per le intere fino a 15 cifre, float con `.` o
+     * esponente. Le intere piu' lunghe non arrivano qui: `DefaultValueBinder` le tiene
+     * stringa (Excel ha 15 cifre significative) e `(int)` le saturerebbe a PHP_INT_MAX.
      */
     private static function numericValue(string $value): int|float
     {

@@ -11,6 +11,10 @@ use Composer\Autoload\ClassLoader;
  *
  * Il root skeleton mantiene solo App\\ e Tests\\; i namespace qui non devono
  * comparire in laravel/composer.json.
+ *
+ * @see docs/contracts/register-runtime-psr4-namespaces-action.md
+ *
+ * @contract docs/contracts/register-runtime-psr4-namespaces-action.md
  */
 final class RegisterRuntimePsr4NamespacesAction
 {
@@ -25,6 +29,8 @@ final class RegisterRuntimePsr4NamespacesAction
             'Themes\\TwentyOne\\' => $base.'/Themes/TwentyOne/app',
             'Themes\\Sixteen\\' => $base.'/Themes/Sixteen/app',
             'Themes\\Sixteen\\Tests\\' => $base.'/Themes/Sixteen/tests',
+            'Themes\\Civic\\' => $base.'/Themes/Civic/app',
+            'Themes\\Civic\\Tests\\' => $base.'/Themes/Civic/tests',
             'Themes\\Two\\' => $base.'/Themes/Two/app',
             'Database\\Seeders\\' => $base.'/database/seeders',
         ];

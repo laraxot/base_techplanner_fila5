@@ -3,7 +3,8 @@ title: "files created session 007"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
+updated: 2026-11-23
 qmd: "files created session 007"
 issues: []
 discussions: []
@@ -39,7 +40,7 @@ bashscripts/
 ### Documentation (Theme Level)
 ```
 laravel/Themes/Sixteen/docs/
-├── INDEX.md                                     ✨ NEW (theme index)
+├── index.md                                     ✨ NEW (theme index)
 ├── index.md                                     ✨ NEW (theme index)
 ├── complete-visual-parity-report.md            ✨ NEW (54-page ranking)
 ├── PRIORITY-MATRIX.json                        ✨ NEW (work planning)
@@ -57,7 +58,7 @@ laravel/Themes/Sixteen/docs/
 ### Bash Scripts Documentation
 ```
 bashscripts/docs/
-├── INDEX.md                                     ✨ NEW (tools reference)
+├── index.md                                     ✨ NEW (tools reference)
 ├── index.md                                     ✨ NEW (tools reference)
 ├── github-issues-batch.md                       ✨ NEW (CLI guide)
 └── [future README for other areas]
@@ -90,7 +91,7 @@ laravel/Themes/Sixteen/docs/pages/segnalazioni-elenco/
 ### Project Root Documentation
 ```
 Project Root/
-├── DESIGN-CONVERSION-ROADMAP.md                ✨ NEW (executive summary)
+├── design-conversion-roadmap-2.md                ✨ NEW (executive summary)
 ├── FILES-CREATED-SESSION-007.md                ✨ NEW (this file)
 └── [existing files unchanged]
 ```
@@ -149,12 +150,12 @@ Project Root/
 
 ### Most Important Files (Must Read)
 
-1. **DESIGN-CONVERSION-ROADMAP.md** (Project Root)
+1. **design-conversion-roadmap-2.md** (Project Root)
    - Executive summary for all stakeholders
    - Phase breakdown (1-3) with timelines
    - Start here if new to the project
 
-2. **laravel/Themes/Sixteen/docs/INDEX.md**
+2. **laravel/Themes/Sixteen/docs/index.md**
 2. **laravel/Themes/Sixteen/docs/index.md**
    - Theme documentation hub
    - Cross-linked to all other docs
@@ -177,12 +178,10 @@ Project Root/
 ### Usage Recommendations
 
 **For Project Managers**:
-- Read: DESIGN-CONVERSION-ROADMAP.md
+- Read: design-conversion-roadmap-2.md
 - Reference: PRIORITY-MATRIX.json (for timeline/effort)
 
 **For Developers**:
-- Read: laravel/Themes/Sixteen/docs/INDEX.md
-- Reference: bashscripts/docs/INDEX.md (for tools)
 - Read: laravel/Themes/Sixteen/docs/index.md
 - Reference: bashscripts/docs/index.md (for tools)
 - Analyze: pages/<page-name>/DETAILED-ANALYSIS.md (per page)
@@ -216,7 +215,7 @@ complete-visual-parity-report.md
     ↓ (analyzed to create)
 PRIORITY-MATRIX.json
     ↓ (used for)
-DESIGN-CONVERSION-ROADMAP.md
+design-conversion-roadmap-2.md
     ↓ (communicates)
 GitHub Issues (created by script)
 ```
@@ -264,7 +263,7 @@ cat laravel/Themes/Sixteen/docs/pages/persona/DETAILED-ANALYSIS.md
 # 4. Start CSS fixing
 cd laravel/Themes/Sixteen
 vim resources/css/app.css
-npm run build && npm run copy
+npm run build
 ```
 
 ### Weekly
@@ -285,7 +284,7 @@ diff <(cat laravel/Themes/Sixteen/docs/visual-parity-data.json) <(previous.json)
 2. Take screenshots (provided by script)
 3. Identify CSS changes needed
 4. Apply fixes
-5. Run npm run build && npm run copy
+5. Run npm run build
 6. Take new screenshots
 7. Compare old vs new
 8. Commit with before/after attached
@@ -305,7 +304,7 @@ diff <(cat laravel/Themes/Sixteen/docs/visual-parity-data.json) <(previous.json)
 - batch-visual-assessment-parallel.mjs (reusable)
 - page-detailed-analysis.mjs (reusable)
 - PRIORITY-MATRIX.json (reference)
-- DESIGN-CONVERSION-ROADMAP.md (historical)
+- design-conversion-roadmap-2.md (historical)
 - Per-page detailed-analysis.md (proof of work)
 
 ### Update Regularly

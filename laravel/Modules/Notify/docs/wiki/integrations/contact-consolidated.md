@@ -2,16 +2,15 @@
 qmd: "contact consolidated"
 issues: []
 discussions: []
-title: "contact: Consolidated Documentation"
+title: "contact — Consolidated Documentation"
 module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
-status: draft
+updated: 2026-11-23
 ---
 
-# contact: Consolidated Documentation
+# contact — Consolidated Documentation
 
 Consolidated from **7** individual files.
 
@@ -497,8 +496,6 @@ La sintassi `@svg()` utilizzata nella view Blade non è compatibile con il siste
 ### **Documentazione Correlata**
 - [contact-column-implementation.md](./contact-column-implementation.md)
 - [contactcolumn-errors-and-antipatterns.md](./contactcolumn-errors-and-antipatterns.md)
-- [contact-column-implementation.md](../../contact-column-implementation.md)
-- [contactcolumn-errors-and-antipatterns.md](../../contactcolumn-errors-and-antipatterns.md)
 - [Filament Icons Documentation](https://filamentphp.com/docs/3.x/support/icons)
 
 ### **File Coinvolti**
@@ -536,7 +533,6 @@ Implementare `ContactColumn.php` come colonna Filament riutilizzabile che utiliz
 ## 🚨 **PROBLEMA CRITICO IDENTIFICATO** (2025-08-01)
 **ICONE NON VISIBILI**: La sintassi `@svg()` nel template Blade non è compatibile con Filament 3.x
 - 📋 **Analisi Completa**: [contact-column-icon-issue-analysis.md](./contact-column-icon-issue-analysis.md)
-- 📋 **Analisi Completa**: [contact-column-icon-issue-analysis.md](../../contact-column-icon-issue-analysis.md)
 - 🛠️ **Soluzione**: Sostituire `@svg()` con `<x-filament::icon>`
 - ⚡ **Priorità**: ALTA (Funzionalità core non funzionante)
 
@@ -1734,8 +1730,6 @@ Utilizzo:
 
 - [DRY Composition Pattern](./dry-composition-pattern.md) - Pattern composizione Actions
 - [SendRecordNotificationAction](../../app/Actions/SendRecordNotificationAction.php) - Implementazione completa
-- [DRY Composition Pattern](../../dry-composition-pattern.md) - Pattern composizione Actions
-- [SendRecordNotificationAction](../../../app/Actions/SendRecordNotificationAction.php) - Implementazione completa
 - [SendNotificationBulkAction](./send-notification-bulk-action.md) - Azione bulk che usa SendRecordNotificationAction
 
 ---
@@ -1869,7 +1863,7 @@ private function formatContacts(Client $record): string
 ### Pattern Corretti
 - [App ContactsColumn](../../laraxot/docs/contacts-column-implementation-complete.md)
 - [TechPlanner ContactsColumn](../../techplanner/docs/contacts-column-implementation-complete.md)
-- [Filament Best Practices](../../../../docs/filament-best-practices.md)
+- [Filament Best Practices](../../../../Xot/docs/consolidated/filament-best-practices-2.md)
 
 ## AZIONI CORRETTIVE
 

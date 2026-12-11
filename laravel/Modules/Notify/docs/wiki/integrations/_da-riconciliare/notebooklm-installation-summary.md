@@ -7,8 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
-status: draft
+updated: 2026-11-23
 ---
 
 # NotebookLM Skill - Installation & Integration Summary
@@ -39,7 +38,7 @@ ls -la ~/.claude/skills/notebooklm/
 # - scripts/ (automation scripts)
 # - data/ (authentication + library)
 # - requirements.txt
-# - README.md, changelog.md, LICENSE
+# - README.md, CHANGELOG.md, LICENSE
 ```
 
 ## What is NotebookLM Skill?
@@ -237,7 +236,7 @@ Every NotebookLM answer ends with: **"Is that ALL you need to know?"**
 Create these NotebookLM notebooks:
 
 ### 1. Laraxot Framework Docs
-- **Upload**: Laraxot documentation, agents.md, .windsurfrules
+- **Upload**: Laraxot documentation, agents-2.md, .windsurfrules
 - **Topics**: laravel, architecture, modules, filament, xot
 - **Use**: Technical research, implementation verification
 
@@ -262,7 +261,7 @@ Create these NotebookLM notebooks:
 
 ### Created
 1. ✅ `docs/project/notebooklm-integration.md` - Complete integration guide
-2. ✅ `docs/NOTEBOOKLM_INSTALLATION_SUMMARY.md` - This summary
+2. ✅ `../../../notebooklm-installation-summary-2.md` - This summary
 
 ### Updated
 1. ✅ `.windsurfrules` - Added AI Tools Integration section

@@ -3,21 +3,26 @@
 declare(strict_types=1);
 
 return [
-    'fields' => [
-        'id' => [
-            'label' => 'id',
+    'actions' => [
+        'delete' => [
+            'label' => 'delete',
         ],
+        'create' => [
+            'label' => 'create',
+        ],
+        'layout' => [
+            'label' => 'layout',
+        ],
+        'view' => [
+            'label' => 'view',
+        ],
+        'edit' => [
+            'label' => 'edit',
+        ],
+    ],
+    'fields' => [
         'event_class' => [
             'label' => 'event_class',
-        ],
-        'properties' => [
-            'label' => 'properties',
-        ],
-        'created_at' => [
-            'label' => 'created_at',
-        ],
-        'updated_at' => [
-            'label' => 'updated_at',
         ],
         'aggregate_uuid' => [
             'label' => 'aggregate_uuid',
@@ -31,10 +36,11 @@ return [
         'event_properties' => [
             'label' => 'event_properties',
         ],
-    ],
-    'actions' => [
-        'delete' => [
-            'tooltip' => 'delete',
+        'created_at' => [
+            'label' => 'created_at',
+        ],
+        'updated_at' => [
+            'label' => 'updated_at',
         ],
     ],
 ];

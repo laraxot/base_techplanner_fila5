@@ -22,7 +22,7 @@ status: draft
 # Implementazione Corretta del Logout con Widget Filament
 
 ## Collegamenti correlati
-- [Documentazione centrale](/docs/readme.md)
+- [Documentazione centrale](/docs/README.md)
 - [Collegamenti documentazione](/docs/collegamenti-documentazione.md)
 - [Implementazione Auth Pages](auth-pages-implementation.md)
 - [Implementazione Logout](logout-blade-implementation-posizione-corretta.md)
@@ -108,7 +108,8 @@ class LogoutWidget extends XotBaseWidget
 
             // Ottieni l'utente prima del logout per il logging
             $user = Auth::user();
-            
+
+
             // Evento pre-logout
             Event::dispatch('auth.logout.attempting', [$user]);
 
@@ -181,7 +182,7 @@ class LogoutWidget extends XotBaseWidget
                 {{ $this->form }}
 
                 <div class="mt-6 flex flex-col gap-3">
-                    <x-filament::button 
+                    <x-filament::button
                         type="submit"
                         color="danger"
                         size="lg"
@@ -190,8 +191,8 @@ class LogoutWidget extends XotBaseWidget
                         {{ __('Conferma Logout') }}
                     </x-filament::button>
 
-                    <x-filament::button 
-                        tag="a" 
+                    <x-filament::button
+                        tag="a"
                         :href="'/' . app()->getLocale()"
                         color="gray"
                         size="lg"

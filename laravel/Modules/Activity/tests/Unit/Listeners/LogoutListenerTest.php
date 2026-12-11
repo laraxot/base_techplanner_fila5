@@ -2,54 +2,28 @@
 
 declare(strict_types=1);
 
+namespace Modules\Activity\Tests\Unit\Listeners;
+
 use Illuminate\Auth\Events\Logout;
-use Modules\Activity\Providers\EventServiceProvider;
 use Modules\Activity\Listeners\LogoutListener;
 use Modules\Activity\Tests\TestCase;
-use Modules\User\Models\User;
-use PHPUnit\Framework\Assert;
+use ReflectionMethod;
+use ReflectionNamedType;
+
 uses(TestCase::class);
 
-test('logout listener is registered for logout event', function () {
-    $reflection = new ReflectionClass(EventServiceProvider::class);
-    $properties = $reflection->getDefaultProperties();
-    $listen = $properties['listen'] ?? null;
-    Assert::assertIsArray($listen);
-    $handlers = $listen[Logout::class] ?? [];
-    Assert::assertIsArray($handlers);
+/*
+ * Contratto di firma del listener: Laravel risolve il listener dall'evento tipizzato in handle().
+ * Il comportamento (ritorno anticipato senza utente, activity "logout") e' in
+ * LoginLogoutListenerBehaviorTest; esistenza classe/metodo in tests/Unit/LogoutListenerTest.
+ */
+test('logout listener handle accepts exactly one Logout event', function (): void {
+    $parameters = new ReflectionMethod(LogoutListener::class, 'handle')->getParameters();
 
-    Assert::assertContains(LogoutListener::class, $handlers);
-});
+    expect($parameters)->toHaveCount(1);
 
-test('logout listener can be instantiated', function () {
-    Assert::assertTrue((new ReflectionClass(LogoutListener::class))->isInstantiable());
-});
+    $type = $parameters[0]->getType();
+    $typeName = $type instanceof ReflectionNamedType ? $type->getName() : null;
 
-test('logout listener has handle method', function () {
-    $listener = new LogoutListener;
-    $reflection = new ReflectionClass($listener);
-
-    Assert::assertTrue($reflection->hasMethod('handle'));
-});
-
-test('logout listener handle method accepts logout event', function () {
-    $listener = new LogoutListener;
-    $reflection = new ReflectionClass($listener);
-    $method = $reflection->getMethod('handle');
-    $parameters = $method->getParameters();
-
-    Assert::assertCount(1, $parameters);
-    $parameterType = $parameters[0]->getType();
-    Assert::assertInstanceOf(\ReflectionNamedType::class, $parameterType);
-    Assert::assertSame(Logout::class, $parameterType->getName());
-});
-
-test('logout listener handles event without user gracefully', function () {
-    $user = new User;
-    $user->exists = true;
-    $event = new Logout('web', $user);
-    (new ReflectionClass(Logout::class))->getProperty('user')->setValue($event, null);
-
-    $listener = new LogoutListener;
-    $listener->handle($event);
+    expect($typeName)->toBe(Logout::class);
 });

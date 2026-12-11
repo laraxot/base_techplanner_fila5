@@ -4,13 +4,13 @@ title: "translation keys"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "translation keys"
 issues: []
 discussions: []
 ---
 
-## [2024-07-07] Aggiornamento regole e best practice traduzioni modulo Notify
+## [[DATE]] Aggiornamento regole e best practice traduzioni modulo Notify
 
 ### Errori riscontrati
 - Chiavi di traduzione non strutturate gerarchicamente
@@ -56,5 +56,9 @@ return [
 ```
 
 ### Riferimenti
-- [TRANSLATION_KEYS_RULES.md](../../Lang/docs/translation-keys-rules.md)
-- [TRANSLATION_KEYS_BEST_PRACTICES.md](../../Lang/docs/translation-keys-best-practices.md)
+- [translation-keys-rules-2.md](../../lang/docs/translation-keys-rules-2.md)
+- [translation-keys-best-practices-2.md](../../lang/docs/translation-keys-best-practices-2.md) 
+- [translation-keys-best-practices-2.md](../../Lang/docs/translation-keys-best-practices-2.md) 
+- [translation-keys-rules-2.md](../../Lang/docs/translation-keys-rules-2.md)
+- [translation-keys-best-practices-2.md](../../Lang/docs/translation-keys-best-practices-2.md) 
+- [translation-keys-best-practices-2.md](../../Lang/docs/translation-keys-best-practices.md) 

@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Modules\TechPlanner\Actions\CheckAppointmentConflictAction;
 use Modules\TechPlanner\Enums\AppointmentStatusEnum;
+use Modules\TechPlanner\Filament\Support\HiddenInRelationManager;
 use Modules\TechPlanner\Models\Appointment;
 use Modules\TechPlanner\Models\Client;
 use Modules\TechPlanner\Models\Worker;
@@ -36,7 +37,9 @@ class AppointmentForm extends XotBaseResourceForm
                 )
                 ->searchable()
                 ->preload()
-                ->required(),
+                ->required()
+                // Dalla scheda del cliente il cliente è già quello: il campo non serve.
+                ->hidden(HiddenInRelationManager::make()),
             'worker_id' => Select::make('worker_id')
                 ->relationship('worker', 'first_name')
                 ->getOptionLabelFromRecordUsing(

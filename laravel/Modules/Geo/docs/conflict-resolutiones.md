@@ -3,11 +3,10 @@ title: "conflict resolutiones"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "conflict resolutiones"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Risoluzione Conflitti Git - Modulo Geo

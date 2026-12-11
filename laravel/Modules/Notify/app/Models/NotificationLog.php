@@ -16,7 +16,12 @@ use Modules\Xot\Contracts\ProfileContract;
 use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
 
 /**
+ * Persisted delivery record for a Notify channel.
+ *
+ * @see Modules/Notify/docs/contracts/notification-manager.md
+ *
  * @property-read ProfileContract|null $creator
+ * @property-read ProfileContract|null $deleter
  * @property-read MediaCollection<int, Media> $media
  * @property-read int|null $media_count
  * @property-read Model $notifiable
@@ -28,6 +33,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * @method static Builder<static>|NotificationLog newModelQuery()
  * @method static Builder<static>|NotificationLog newQuery()
  * @method static Builder<static>|NotificationLog query()
+ * @method static Builder<static>|NotificationLog where(string $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')
+ * @method static NotificationLog|null find(mixed $id, array<int, string>|string $columns = ['*'])
  * @method static Builder<static>|NotificationLog withStatus(NotificationLogStatusEnum $status)
  *
  * @property string $id
@@ -70,7 +77,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * @method static Builder<static>|NotificationLog whereUpdatedAt($value)
  * @method static Builder<static>|NotificationLog whereUpdatedBy($value)
  *
- * @mixin \Illuminate\Database\Eloquent\Model
+ * @mixin Model
  */
 class NotificationLog extends BaseModel
 {

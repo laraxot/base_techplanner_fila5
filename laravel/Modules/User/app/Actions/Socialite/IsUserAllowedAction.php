@@ -12,6 +12,11 @@ use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * @see docs/contracts/is-user-allowed-action.md
+ *
+ * @contract docs/contracts/is-user-allowed-action.md
+ */
 class IsUserAllowedAction
 {
     use QueueableAction;
@@ -19,9 +24,9 @@ class IsUserAllowedAction
     /**
      * Execute the action.
      */
-    public function execute(SocialiteUserContract $user): bool
+    public function execute(SocialiteUserContract $user, ?string $provider = null): bool
     {
-        $domains = app(GetDomainAllowListAction::class)->execute();
+        $domains = app(GetDomainAllowListAction::class)->execute($provider);
 
         // When no domains are specified, all users are allowed
         if (\count($domains) < 1) {

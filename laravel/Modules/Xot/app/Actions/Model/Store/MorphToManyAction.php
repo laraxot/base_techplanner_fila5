@@ -11,6 +11,11 @@ use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * @see docs/contracts/store-morph-to-many-action.md
+ *
+ * @contract docs/contracts/store-morph-to-many-action.md
+ */
 class MorphToManyAction
 {
     use QueueableAction;
@@ -37,7 +42,6 @@ class MorphToManyAction
         }
 
         throw new \LogicException('Store\MorphToManyAction with associative (pivot) data not implemented');
-
         /*
          * foreach ($data as $k => $v) {
          * if (\is_array($v)) {

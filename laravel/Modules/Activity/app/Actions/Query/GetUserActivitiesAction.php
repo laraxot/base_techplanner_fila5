@@ -13,6 +13,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Get activities caused by a user.
+ *
+ * @see docs/contracts/get-user-activities-action.md
+ *
+ * @contract docs/contracts/get-user-activities-action.md
  */
 class GetUserActivitiesAction
 {
@@ -35,8 +39,7 @@ class GetUserActivitiesAction
             ->whereIn('causer_id', [$user->getKey()])
             ->where('causer_type', $user::class)
             ->latest()
-            ->limit($limit)
-            ;
+            ->limit($limit);
 
         return Activity::typedGet($query);
     }

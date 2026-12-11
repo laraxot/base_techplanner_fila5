@@ -13,8 +13,13 @@ use Exception;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Gate;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\Export\ExportXlsByCollection;
+use Modules\Xot\Actions\Export\ExportXlsSheetsByCollection;
+use Modules\Xot\Actions\Export\GetEffectiveTableFiltersAction;
 use Modules\Xot\Actions\Export\GetExportFileNameAction;
 use Modules\Xot\Actions\GetTransKeyAction;
 use Modules\Xot\Exports\XlsFieldsExporter;
@@ -48,7 +53,12 @@ class ExportXlsAction extends XotBaseAction
                 return (string) __('xot::export_xls.tooltip');
             })
             ->icon('xot-files.xls')
+            // Ability dichiarata (default deny) in XotBasePolicy: senza il metodo Laravel salta before() e nega anche super-admin.
+            ->authorize('xlsExport')
             ->action(static function (ListRecords $livewire, ExportXlsAction $action) {
+                $modelClass = $livewire->getResource()::getModel();
+                /** @var class-string<Model> $modelClass */
+                Gate::authorize('xlsExport', new $modelClass);
                 // Stesso nome file del canale nativo (XotBaseExportAction::fileName).
                 $filename = app(GetExportFileNameAction::class)->execute($livewire).'.xlsx';
                 $transKey = app(GetTransKeyAction::class)->execute($livewire::class);
@@ -62,7 +72,9 @@ class ExportXlsAction extends XotBaseAction
                 // Stesso eager del canale nativo (XotBaseExporter::modifyQuery).
                 XlsFieldsExporter::modifyQuery($query);
 
-                $fields = self::resolveXlsFields($livewire);
+                // Filtri effettivi: applied/deferred + anni query (ADR Xot 0042/0043,
+                // Rating 0003) — niente Excel solo-anagrafica senza totali/importi.
+                $fields = self::resolveXlsFields($livewire, $query);
 
                 if ($fields === []) {
                     // Stesso esito del nativo (CanExportRecords, columnMap vuoto):
@@ -71,10 +83,24 @@ class ExportXlsAction extends XotBaseAction
                     self::notifyNoColumns();
                     $action->halt();
 
-                    return null;
+                    return;
                 }
 
-                return app(ExportXlsByCollection::class)->execute($query->get(), $filename, $transKey, $fields);
+                $rows = $query->get();
+
+                // Liste STI (colonna `type`): le colonne dipendono dal type (criteri di
+                // valutazione per anno + type), quindi un foglio per type con la sua
+                // getXlsFields(). Un type solo, o modello senza `type`: foglio unico.
+                $sheets = app(ExportXlsSheetsByCollection::class)->sheetsByColumn(
+                    $rows,
+                    'type',
+                    static fn (string $type): array => self::resolveXlsFields($livewire, $query, ['type' => ['type' => $type]]),
+                );
+                if ($sheets !== []) {
+                    return app(ExportXlsSheetsByCollection::class)->execute($sheets, $filename, $transKey);
+                }
+
+                return app(ExportXlsByCollection::class)->execute($rows, $filename, $transKey, $fields);
             });
     }
 
@@ -87,9 +113,11 @@ class ExportXlsAction extends XotBaseAction
      * Chiave stringa = percorso data_get, valore = intestazione esplicita
      * (title rating); chiave intera = percorso tradotto.
      *
+     * @param  Builder<Model>|null  $query
+     * @param  array<string, mixed>  $extraFilters  filtri aggiunti a quelli della lista (es. il type di un foglio)
      * @return array<int|string, string>
      */
-    private static function resolveXlsFields(ListRecords $livewire): array
+    private static function resolveXlsFields(ListRecords $livewire, ?Builder $query = null, array $extraFilters = []): array
     {
         $resource = $livewire->getResource();
 
@@ -98,7 +126,11 @@ class ExportXlsAction extends XotBaseAction
             // un caso da ispezionare con un dump: story 5.160, AC 3.
             throw new RuntimeException('method getXlsFields does not exist in '.$resource);
         }
-        $rawFields = $resource::getXlsFields($livewire->tableFilters ?? []);
+
+        $rawFields = $resource::getXlsFields(array_replace(
+            app(GetEffectiveTableFiltersAction::class)->execute($livewire, $query),
+            $extraFilters,
+        ));
         Assert::isArray($rawFields);
         Assert::allString($rawFields);
 

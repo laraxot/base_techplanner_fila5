@@ -7,7 +7,6 @@ updated: 2026-09-26
 qmd: "agents gsd bmad"
 issues: []
 discussions: []
-status: draft
 ---
 
 # 🚀 GSD + BMAD Workflow
@@ -17,6 +16,15 @@ status: draft
 **Stato**: ✅ IMPLEMENTATO
 
 ---
+
+title: "agents gsd bmad"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-09-26
+qmd: "agents gsd bmad"
+issues: []
+discussions: []
 ## 🎯 GSD (Get Shit Done)
 
 ### Comandi Principali
@@ -106,7 +114,7 @@ status: draft
 .github/get-shit-done/
 ├── workflows/           # 33 workflow automatizzati
 ├── agents/              # Agenti AI (gsd-*.agent.md)
-├── templates/           # Template (project.md, state.md)
+├── templates/           # Template (project.md, state-2.md)
 └── bin/                 # Strumenti CLI
 ```
 
@@ -135,7 +143,7 @@ docs/project/
 - [ ] **1. Leggi Documentazione Esistente**
   - [ ] `docs/project/` per architettura
   - [ ] `.agents/docs/` per regole AI
-  - [ ] `QWEN.md`, `AGENTS.md` per contesto
+  - [ ] `qwen-2.md`, `agents-2.md` per contesto
 
 - [ ] **2. Apri GitHub Issue**
   - [ ] Descrivi problema/feature
@@ -242,8 +250,8 @@ jobs:
 ### Documentazione Interna
 - `docs/project/gsd-and-bmad-workflow.md`
 - `docs/project/gsd-agent-coordination.md`
-- `AGENTS.md`
-- `QWEN.md`
+- `agents-2.md`
+- `qwen-2.md`
 
 ### Risorse Esterne
 - [GSD GitHub](https://github.com/gsd-build/get-shit-done)

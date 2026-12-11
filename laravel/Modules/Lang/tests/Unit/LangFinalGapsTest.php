@@ -60,7 +60,7 @@ uses(TestCase::class);
  * Locale dell'app dopo normalizeLocale()+applyLocale(), partendo ogni volta da 'it':
  * un 'en' letto dopo la chiamata prova il fallback, non un locale rimasto da prima.
  *
- * @param  array<string, mixed>  $data
+ * @param  array{locale?: string|int}  $data
  */
 function langLocaleAfterApplying(LocaleSwitcherRefresh $action, array $data): string
 {
@@ -102,7 +102,7 @@ test('TranslatorAdapter coerces non-string loaded values', function (): void {
     // connessione a SQLite avrebbe dato l'impressione di proteggere qualcosa
     // che non e' in pericolo, e avrebbe contraddetto la regola per cui i test
     // girano sulle repliche MySQL. Story LANG-17.4.
-    $loader = new ArrayLoader();
+    $loader = new ArrayLoader;
     $adapter = new TranslatorAdapter($loader, 'it');
     $loaded = new ReflectionProperty(LaravelTranslator::class, 'loaded');
     $loaded->setAccessible(true);
@@ -448,7 +448,11 @@ test('NationalFlagSelect finalizeFilteredCountries defensive continue', function
 });
 
 test('SaveTransAction early return when persist disabled in unit tests', function (): void {
-    config(['lang.persist_trans_in_tests' => false]);
+    // La chiave vera e' questa. Il test impostava `lang.persist_trans_in_tests`,
+    // che in produzione non esiste: la guardia non la legge, quindi il test
+    // passava o falliva per ragioni che non c'entravano con quello che dice.
+    // Vedi il commento in SaveTransAction::execute() (base_quaeris_fila5#234).
+    config(['lang.save_missing_translations' => false]);
     app()->instance(SaveTransAction::class, new SaveTransAction);
     app(SaveTransAction::class)->execute('lang::should_not_write.nested', 'x');
     Assert::assertFileDoesNotExist(base_path('Modules/Lang/lang/'.app()->getLocale().'/should_not_write.php'));

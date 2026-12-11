@@ -3,27 +3,37 @@
 declare(strict_types=1);
 
 return [
-    'fields' => [
-        'id' => ['label' => 'id'],
-        'created_at' => ['label' => 'created_at'],
-        'updated_at' => ['label' => 'updated_at'],
-        'key' => ['label' => 'key'],
-        'owner' => ['label' => 'owner'],
-        'expiration' => ['label' => 'expiration'],
-    ],
     'actions' => [
-        'create' => ['label' => 'create', 'icon' => 'create', 'tooltip' => 'create'],
-        'layout' => ['label' => 'layout', 'icon' => 'layout', 'tooltip' => 'layout'],
-        'delete' => ['label' => 'delete', 'icon' => 'delete', 'tooltip' => 'delete'],
+        'create' => [
+            'icon' => 'create',
+            'label' => 'create',
+        ],
+        'layout' => [
+            'icon' => 'layout',
+            'label' => 'layout',
+        ],
+        'delete' => [
+            'icon' => 'delete',
+            'label' => 'delete',
+        ],
         'view' => [
-            'label' => 'view',
             'icon' => 'view',
-            'tooltip' => 'view',
+            'label' => 'view',
         ],
         'edit' => [
-            'label' => 'edit',
             'icon' => 'edit',
-            'tooltip' => 'edit',
+            'label' => 'edit',
+        ],
+    ],
+    'fields' => [
+        'key' => [
+            'label' => 'Chiave',
+        ],
+        'owner' => [
+            'label' => 'Proprietario',
+        ],
+        'expiration' => [
+            'label' => 'Scadenza',
         ],
     ],
 ];

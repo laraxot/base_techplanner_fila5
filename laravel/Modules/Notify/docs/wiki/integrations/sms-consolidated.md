@@ -66,7 +66,7 @@ Consolidated from **63** individual files.
 - [Azioni SMS](#sms_actions)
 - [Best Practices per l'Invio SMS](#sms_best_practices)
 - [Dove posizionare la logica di risoluzione dell'action SMS?](#sms_channel_action_resolution)
-- [<<<<<<< HEAD](#sms_config_structure)
+- [Sms Config Structure](#sms_config_structure)
 - [Traduzioni SmsDriverEnum - Modulo Notify](#sms_driver_enum_translations)
 - [Analisi: Spostamento Logica Selezione Driver in SmsData](#sms_driver_selection_analysis)
 - [Analisi Specifica: Validazione e Selezione Driver in SmsData](#sms_driver_selection_specific_analysis)
@@ -74,7 +74,7 @@ Consolidated from **63** individual files.
 - [Parametri a Livello di Root vs Specifici per Provider nella Configurazione SMS](#sms_global_vs_specific_params)
 - [Implementazione SMS in Laravel](#sms_implementation)
 - [Integrazione Netfun SMS Channel in Laravel](#sms_netfun_channel)
-- [<<<<<<< HEAD](#sms_provider_configuration)
+- [Sms Provider Configuration](#sms_provider_configuration)
 - [Best Practices per la Configurazione dei Provider SMS](#sms_provider_configuration_best_practices)
 - [Troubleshooting SMS](#sms_troubleshooting)
 - [Traduzioni SmsDriverEnum - Modulo Notify](#smsriver-enum-translations)
@@ -85,7 +85,7 @@ Consolidated from **63** individual files.
 
 ## sms-action-factory-analysis-1
 
-*Consolidated from: `sms-action-factory-analysis.md`*
+*Consolidated from: `sms-action-factory-analysis-2.md`*
 
 title: "Analisi: Sostituzione Match con Formula nel SmsActionFactory"
 type: concept
@@ -100,7 +100,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -191,13 +191,13 @@ public function make(string $driver): SmsActionInterface
     }
 
     $actionClass = "Modules\\Notify\\Actions\\SMS\\Send" . ucfirst($driver) . "SMSAction";
-    
+
     if (!class_exists($actionClass)) {
         throw new \Exception("Classe action non trovata per il driver: {$driver}");
     }
 
     $action = app($actionClass);
-    
+
     if (!$action instanceof SmsActionInterface) {
         throw new \Exception("La classe {$actionClass} non implementa SmsActionInterface");
     }
@@ -220,13 +220,13 @@ La soluzione ibrida offre il miglior compromesso tra:
 - Manutenibilità e documentazione
 - Robustezza e gestione degli errori
 
-Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entrambi gli approcci mantenendo un alto livello di sicurezza e manutenibilità. 
+Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entrambi gli approcci mantenendo un alto livello di sicurezza e manutenibilità.
 
 ---
 
 ## sms-action-factory-analysis
 
-*Consolidated from: `sms-action-factory-analysis.md`*
+*Consolidated from: `sms-action-factory-analysis-2.md`*
 
 
 ## Contesto Attuale
@@ -307,13 +307,13 @@ public function make(string $driver): SmsActionInterface
     }
 
     $actionClass = "Modules\\Notify\\Actions\\SMS\\Send" . ucfirst($driver) . "SMSAction";
-    
+
     if (!class_exists($actionClass)) {
         throw new \Exception("Classe action non trovata per il driver: {$driver}");
     }
 
     $action = app($actionClass);
-    
+
     if (!$action instanceof SmsActionInterface) {
         throw new \Exception("La classe {$actionClass} non implementa SmsActionInterface");
     }
@@ -336,13 +336,13 @@ La soluzione ibrida offre il miglior compromesso tra:
 - Manutenibilità e documentazione
 - Robustezza e gestione degli errori
 
-Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entrambi gli approcci mantenendo un alto livello di sicurezza e manutenibilità. 
+Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entrambi gli approcci mantenendo un alto livello di sicurezza e manutenibilità.
 
 ---
 
 ## sms-action-factory-resolution-1
 
-*Consolidated from: `sms-action-factory-resolution.md`*
+*Consolidated from: `sms-action-factory-resolution-2.md`*
 
 title: "Risoluzione dinamica vs match esplicito in SmsActionFactory"
 type: concept
@@ -357,7 +357,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -448,13 +448,13 @@ return app($class);
 
 ## 7. Conclusione
 
-La risoluzione dinamica tramite formula è **più scalabile e manutenibile** rispetto al match esplicito, ma richiede disciplina nella naming convention e test automatici di coerenza. In progetti modulari e in crescita è la scelta preferibile, purché ben documentata e sorvegliata. 
+La risoluzione dinamica tramite formula è **più scalabile e manutenibile** rispetto al match esplicito, ma richiede disciplina nella naming convention e test automatici di coerenza. In progetti modulari e in crescita è la scelta preferibile, purché ben documentata e sorvegliata.
 
 ---
 
 ## sms-action-factory-resolution
 
-*Consolidated from: `sms-action-factory-resolution.md`*
+*Consolidated from: `sms-action-factory-resolution-2.md`*
 
 
 ## Contesto
@@ -535,7 +535,7 @@ return app($class);
 
 ## 7. Conclusione
 
-La risoluzione dinamica tramite formula è **più scalabile e manutenibile** rispetto al match esplicito, ma richiede disciplina nella naming convention e test automatici di coerenza. In progetti modulari e in crescita è la scelta preferibile, purché ben documentata e sorvegliata. 
+La risoluzione dinamica tramite formula è **più scalabile e manutenibile** rispetto al match esplicito, ma richiede disciplina nella naming convention e test automatici di coerenza. In progetti modulari e in crescita è la scelta preferibile, purché ben documentata e sorvegliata.
 
 ---
 
@@ -622,13 +622,13 @@ public function make(string $driver): SmsActionInterface
     }
 
     $actionClass = "Modules\\Notify\\Actions\\SMS\\Send" . ucfirst($driver) . "SMSAction";
-    
+
     if (!class_exists($actionClass)) {
         throw new \Exception("Classe action non trovata per il driver: {$driver}");
     }
 
     $action = app($actionClass);
-    
+
     if (!$action instanceof SmsActionInterface) {
         throw new \Exception("La classe {$actionClass} non implementa SmsActionInterface");
     }
@@ -651,13 +651,13 @@ La soluzione ibrida offre il miglior compromesso tra:
 - Manutenibilità e documentazione
 - Robustezza e gestione degli errori
 
-Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entrambi gli approcci mantenendo un alto livello di sicurezza e manutenibilità. 
+Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entrambi gli approcci mantenendo un alto livello di sicurezza e manutenibilità.
 
 ---
 
 ## sms-actions-1
 
-*Consolidated from: `sms-actions.md`*
+*Consolidated from: `sms-actions-2.md`*
 
 
 ## Interfaccia
@@ -736,7 +736,7 @@ $result = $action->execute($smsData);
 
 ## sms-actions-2
 
-*Consolidated from: `sms-actions.md`*
+*Consolidated from: `sms-actions-2.md`*
 
 title: "Azioni SMS"
 type: concept
@@ -751,7 +751,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -839,7 +839,7 @@ $result = $action->execute($smsData);
 
 ## sms-actions
 
-*Consolidated from: `sms-actions.md`*
+*Consolidated from: `sms-actions-2.md`*
 
 
 ## Interfaccia
@@ -919,7 +919,7 @@ $result = $action->execute($smsData);
 
 ## sms-best-practices-1
 
-*Consolidated from: `sms-best-practices.md`*
+*Consolidated from: `sms-best-practices-2.md`*
 
 title: "Best Practices per l'Invio SMS"
 type: concept
@@ -934,7 +934,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1194,13 +1194,13 @@ try {
 - Documentare procedure
 - Mantenere SLA
 - Monitorare ticket
-- Analizzare feedback 
+- Analizzare feedback
 
 ---
 
 ## sms-best-practices
 
-*Consolidated from: `sms-best-practices.md`*
+*Consolidated from: `sms-best-practices-2.md`*
 
 
 ## 1. Gestione dei Template
@@ -1450,13 +1450,13 @@ try {
 - Documentare procedure
 - Mantenere SLA
 - Monitorare ticket
-- Analizzare feedback 
+- Analizzare feedback
 
 ---
 
 ## sms-channel-action-resolution-1
 
-*Consolidated from: `sms-channel-action-resolution.md`*
+*Consolidated from: `sms-channel-action-resolution-2.md`*
 
 title: "Dove posizionare la logica di risoluzione dell'action SMS?"
 type: concept
@@ -1471,7 +1471,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1563,13 +1563,13 @@ $action = match ($driver) {
 - Logica nel canale/factory: **85% pro, 15% contro**
 - Logica nel DTO: **20% pro, 80% contro**
 
-**Motivazione:** Separation of Concerns, testabilità, estendibilità, aderenza alle best practice Laravel e DDD. 
+**Motivazione:** Separation of Concerns, testabilità, estendibilità, aderenza alle best practice Laravel e DDD.
 
 ---
 
 ## sms-channel-action-resolution
 
-*Consolidated from: `sms-channel-action-resolution.md`*
+*Consolidated from: `sms-channel-action-resolution-2.md`*
 
 
 ## Contesto
@@ -1651,13 +1651,13 @@ $action = match ($driver) {
 - Logica nel canale/factory: **85% pro, 15% contro**
 - Logica nel DTO: **20% pro, 80% contro**
 
-**Motivazione:** Separation of Concerns, testabilità, estendibilità, aderenza alle best practice Laravel e DDD. 
+**Motivazione:** Separation of Concerns, testabilità, estendibilità, aderenza alle best practice Laravel e DDD.
 
 ---
 
 ## sms-config-structure-1
 
-*Consolidated from: `sms-config-structure.md`*
+*Consolidated from: `sms-config-structure-2.md`*
 *Consolidated from: `sms-config-structure-struttura-configurazione.md`*
 
 
@@ -1810,8 +1810,8 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## Collegamenti
 
-- [Configurazione Netfun](./NETFUN_CONFIG_REQUIREMENTS.md)
-- [Configurazione Netfun](../../netfun_config_requirements.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
 - [Provider SMS Supportati](./notifications/SMS_PROVIDER_CONFIGURATION.md)
 
 ---
@@ -1822,7 +1822,7 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## sms-config-structure-2
 
-*Consolidated from: `sms-config-structure.md`*
+*Consolidated from: `sms-config-structure-2.md`*
 
 title: "Struttura della Configurazione SMS"
 type: concept
@@ -1837,7 +1837,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1848,7 +1848,7 @@ related:
   - "./action-plan-immediate.md"
 ---
 
-# Struttura della Configurazione SMS 
+# Struttura della Configurazione SMS
 
 ## Introduzione
 
@@ -1862,12 +1862,12 @@ Il file `config/sms.php` è organizzato in sezioni distinte:
 return [
     // Driver predefinito
     'default' => env('SMS_DRIVER', 'default_provider'),
-    
+
     // Configurazione dei driver/provider
     'drivers' => [
         // Configurazioni specifiche per provider...
     ],
-    
+
     // Configurazioni generiche per tutti i provider
     'queue' => env('SMS_QUEUE', 'default'),
     'retry' => [...],
@@ -1908,20 +1908,20 @@ Le configurazioni specifiche per provider sono definite all'interno della sezion
         'password' => env('NETFUN_PASSWORD'),
 'sender' => env('NETFUN_SENDER', 'App'),
         'api_url' => env('NETFUN_API_URL', 'https://v2.smsviainternet.it/api/rest/v1/sms-batch.json'),
-        
+
         // Configurazioni avanzate specifiche per Netfun
         'circuit_breaker' => [
             'threshold' => env('NETFUN_CIRCUIT_BREAKER_THRESHOLD', 5),
             'timeout' => env('NETFUN_CIRCUIT_BREAKER_TIMEOUT', 60),
         ],
     ],
-    
+
     'twilio' => [
         'account_sid' => env('TWILIO_ACCOUNT_SID'),
         'auth_token' => env('TWILIO_AUTH_TOKEN'),
         'from' => env('TWILIO_FROM'),
     ],
-    
+
     // Altri provider...
 ],
 ```
@@ -1965,7 +1965,7 @@ Le configurazioni specifiche per provider sono definite all'interno della sezion
         'password' => env('NETFUN_PASSWORD'),
 'sender' => env('NETFUN_SENDER', 'App'),
         'api_url' => env('NETFUN_API_URL', 'https://v2.smsviainternet.it/api/rest/v1/sms-batch.json'),
-        
+
         // Solo configurazioni veramente specifiche per Netfun
         'circuit_breaker' => [
             'threshold' => env('NETFUN_CIRCUIT_BREAKER_THRESHOLD', 5),
@@ -1999,12 +1999,12 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## Collegamenti
 
-- [Configurazione Netfun](./netfun-config-requirements.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
 - [Provider SMS Supportati](./notifications/sms-provider-configuration.md)
 
 ---
 
-- [Configurazione Netfun](./netfun-config-requirements.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
 - [Configurazione Netfun](../../netfun-config-requirements.md)
 - [Provider SMS Supportati](./notifications/SMS_PROVIDER_CONFIGURATION.md)
 
@@ -2015,7 +2015,7 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## sms-config-structure
 
-*Consolidated from: `sms-config-structure.md`*
+*Consolidated from: `sms-config-structure-2.md`*
 
 
 ## Introduzione
@@ -2030,12 +2030,12 @@ Il file `config/sms.php` è organizzato in sezioni distinte:
 return [
     // Driver predefinito
     'default' => env('SMS_DRIVER', 'default_provider'),
-    
+
     // Configurazione dei driver/provider
     'drivers' => [
         // Configurazioni specifiche per provider...
     ],
-    
+
     // Configurazioni generiche per tutti i provider
     'queue' => env('SMS_QUEUE', 'default'),
     'retry' => [...],
@@ -2077,20 +2077,20 @@ Le configurazioni specifiche per provider sono definite all'interno della sezion
         'sender' => env('NETFUN_SENDER', ''),
         'sender' => env('NETFUN_SENDER', '<nome progetto>'),
         'api_url' => env('NETFUN_API_URL', 'https://v2.smsviainternet.it/api/rest/v1/sms-batch.json'),
-        
+
         // Configurazioni avanzate specifiche per Netfun
         'circuit_breaker' => [
             'threshold' => env('NETFUN_CIRCUIT_BREAKER_THRESHOLD', 5),
             'timeout' => env('NETFUN_CIRCUIT_BREAKER_TIMEOUT', 60),
         ],
     ],
-    
+
     'twilio' => [
         'account_sid' => env('TWILIO_ACCOUNT_SID'),
         'auth_token' => env('TWILIO_AUTH_TOKEN'),
         'from' => env('TWILIO_FROM'),
     ],
-    
+
     // Altri provider...
 ],
 ```
@@ -2135,7 +2135,7 @@ Le configurazioni specifiche per provider sono definite all'interno della sezion
         'sender' => env('NETFUN_SENDER', ''),
         'sender' => env('NETFUN_SENDER', '<nome progetto>'),
         'api_url' => env('NETFUN_API_URL', 'https://v2.smsviainternet.it/api/rest/v1/sms-batch.json'),
-        
+
         // Solo configurazioni veramente specifiche per Netfun
         'circuit_breaker' => [
             'threshold' => env('NETFUN_CIRCUIT_BREAKER_THRESHOLD', 5),
@@ -2169,9 +2169,9 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## Collegamenti
 
-- [Configurazione Netfun](./netfun_config_requirements.md)
-- [Configurazione Netfun](../../netfun_config_requirements.md)
-- [Provider SMS Supportati](./notifications/sms_provider_configuration.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Provider SMS Supportati](./notifications/sms-provider-configuration-2.md)
 
 ---
 
@@ -2224,8 +2224,8 @@ $timeout = (int) config('sms.timeout', 30);
 1. **Coerenza**: Tutte le configurazioni relative agli SMS devono provenire dal file `config/sms.php`
 2. **Modularità**: Ogni modulo gestisce le proprie configurazioni
 3. **Manutenibilità**: Facilita la manutenzione avendo un'unica fonte di verità per le configurazioni
-4. **Standardizzazione**: Segue la struttura standardizzata documentata in [SMS_CONFIG_STRUCTURE.md](./sms_config_structure.md)
-4. **Standardizzazione**: Segue la struttura standardizzata documentata in [SMS_CONFIG_STRUCTURE.md](../../sms_config_structure.md)
+4. **Standardizzazione**: Segue la struttura standardizzata documentata in [sms-config-structure-2.md](../../sms-config-structure-2.md)
+4. **Standardizzazione**: Segue la struttura standardizzata documentata in [sms-config-structure-2.md](../../sms-config-structure-2.md)
 
 ## Checklist di Verifica
 
@@ -2239,18 +2239,18 @@ Per ogni azione SMS, verificare che:
 
 ## Collegamenti
 
-- [Struttura della Configurazione SMS](./sms_config_structure.md)
-- [Requisiti di Configurazione Netfun](./netfun_config_requirements.md)
-- [Pattern Factory per SMS](./sms-action-factory-analysis.md)
-- [Struttura della Configurazione SMS](../../sms_config_structure.md)
-- [Requisiti di Configurazione Netfun](../../netfun_config_requirements.md)
+- [Struttura della Configurazione SMS](../../sms-config-structure-2.md)
+- [Requisiti di Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Pattern Factory per SMS](../../sms-action-factory-analysis-2.md)
+- [Struttura della Configurazione SMS](../../sms-config-structure-2.md)
+- [Requisiti di Configurazione Netfun](../../netfun-config-requirements-2.md)
 - [Pattern Factory per SMS](../../sms-action-factory-analysis.md)
 
 ---
 
 ## sms-driver-enum-translations-1
 
-*Consolidated from: `sms-driver-enum-translations.md`*
+*Consolidated from: `sms-driver-enum-translations-2.md`*
 
 
 ## Panoramica
@@ -3159,7 +3159,7 @@ php -l laravel/Modules/Notify/lang/de/sms_driver_enum.php
 
 ## sms-driver-enum-translations-2
 
-*Consolidated from: `sms-driver-enum-translations.md`*
+*Consolidated from: `sms-driver-enum-translations-2.md`*
 
 title: "Traduzioni SmsDriverEnum - Modulo Notify"
 type: concept
@@ -3174,7 +3174,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -3197,7 +3197,7 @@ Il `SmsDriverEnum` utilizza il `TransTrait` per gestire automaticamente le tradu
 enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 {
     use TransTrait;
-    
+
     case SMSFACTOR = 'smsfactor';
     case TWILIO = 'twilio';
     case NEXMO = 'nexmo';
@@ -3383,7 +3383,7 @@ php -l laravel/Modules/Notify/lang/de/sms_driver_enum.php
 
 ## sms-driver-enum-translations
 
-*Consolidated from: `sms-driver-enum-translations.md`*
+*Consolidated from: `sms-driver-enum-translations-2.md`*
 
 
 ## Panoramica
@@ -3396,7 +3396,7 @@ Il `SmsDriverEnum` utilizza il `TransTrait` per gestire automaticamente le tradu
 enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 {
     use TransTrait;
-    
+
     case SMSFACTOR = 'smsfactor';
     case TWILIO = 'twilio';
     case NEXMO = 'nexmo';
@@ -3584,7 +3584,7 @@ php -l laravel/Modules/Notify/lang/de/sms_driver_enum.php
 
 ## sms-driver-selection-analysis-1
 
-*Consolidated from: `sms-driver-selection-analysis.md`*
+*Consolidated from: `sms-driver-selection-analysis-2.md`*
 
 title: "Analisi: Spostamento Logica Selezione Driver in SmsData"
 type: concept
@@ -3599,7 +3599,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -3638,7 +3638,7 @@ class SmsData extends Data
     public function getAction(): SendSmsActionInterface
     {
         $driver = Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -3714,7 +3714,7 @@ class SmsDriverService
     public function getAction(string $driver = null): SendSmsActionInterface
     {
         $driver = $driver ?? Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -3732,13 +3732,13 @@ Questa soluzione:
 - Mantiene la separazione delle responsabilità
 - Centralizza la logica di selezione
 - È più facile da testare e mantenere
-- Non viola i principi SOLID 
+- Non viola i principi SOLID
 
 ---
 
 ## sms-driver-selection-analysis
 
-*Consolidated from: `sms-driver-selection-analysis.md`*
+*Consolidated from: `sms-driver-selection-analysis-2.md`*
 
 
 ## Contesto Attuale
@@ -3767,7 +3767,7 @@ class SmsData extends Data
     public function getAction(): SendSmsActionInterface
     {
         $driver = Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -3843,7 +3843,7 @@ class SmsDriverService
     public function getAction(string $driver = null): SendSmsActionInterface
     {
         $driver = $driver ?? Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -3861,13 +3861,13 @@ Questa soluzione:
 - Mantiene la separazione delle responsabilità
 - Centralizza la logica di selezione
 - È più facile da testare e mantenere
-- Non viola i principi SOLID 
+- Non viola i principi SOLID
 
 ---
 
 ## sms-driver-selection-specific-analysis-1
 
-*Consolidated from: `sms-driver-selection-specific-analysis.md`*
+*Consolidated from: `sms-driver-selection-specific-analysis-2.md`*
 
 title: "Analisi Specifica: Validazione e Selezione Driver in SmsData"
 type: concept
@@ -3882,7 +3882,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -3975,7 +3975,7 @@ class SmsService
         }
 
         $driver = Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -3994,13 +3994,13 @@ Questa soluzione:
 - Centralizza sia la validazione che la selezione del driver
 - È più facile da testare e mantenere
 - Non viola i principi SOLID
-- Mantiene `SmsData` focalizzato sulla sua responsabilità primaria 
+- Mantiene `SmsData` focalizzato sulla sua responsabilità primaria
 
 ---
 
 ## sms-driver-selection-specific-analysis
 
-*Consolidated from: `sms-driver-selection-specific-analysis.md`*
+*Consolidated from: `sms-driver-selection-specific-analysis-2.md`*
 
 
 ## Contesto Specifico
@@ -4083,7 +4083,7 @@ class SmsService
         }
 
         $driver = Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -4102,13 +4102,13 @@ Questa soluzione:
 - Centralizza sia la validazione che la selezione del driver
 - È più facile da testare e mantenere
 - Non viola i principi SOLID
-- Mantiene `SmsData` focalizzato sulla sua responsabilità primaria 
+- Mantiene `SmsData` focalizzato sulla sua responsabilità primaria
 
 ---
 
 ## sms-factor-data-implementation-1
 
-*Consolidated from: `sms-factor-data-implementation.md`*
+*Consolidated from: `sms-factor-data-implementation-2.md`*
 
 title: "SmsFactorData Implementation Summary"
 type: concept
@@ -4123,7 +4123,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -4198,7 +4198,7 @@ private SmsFactorData $smsFactorData;
 public function __construct()
 {
     $this->smsFactorData = SmsFactorData::make();
-    
+
     if (!$this->smsFactorData->token) {
         throw new Exception('Token SMSFactor non configurato in sms.php');
     }
@@ -4209,7 +4209,7 @@ public function __construct()
 
 **Files Created/Updated**:
 - `/Modules/Notify/project_docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
-- `/Modules/Notify/project_docs/sms-implementation.md`: Updated to include data class information
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
 
 **Documentation Includes**:
 - Complete class structure and properties
@@ -4312,7 +4312,7 @@ $this->assertEquals('Bearer test_token', $headers['Authorization']);
 - `/Modules/Notify/app/Datas/SMS/AgiletelecomData.php`: Similar implementation for Agiletelecom
 - `/Modules/Notify/app/Actions/SMS/SendSmsFactorSMSAction.php`: Refactored action class
 - `/Modules/Notify/config/sms.php`: SMS configuration file
-- `/Modules/Notify/project_docs/sms-implementation.md`: General SMS implementation documentation
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
 
 ## Conclusion
 
@@ -4322,7 +4322,7 @@ The implementation of `SmsFactorData` and the refactoring of `SendSmsFactorSMSAc
 
 ## sms-factor-data-implementation
 
-*Consolidated from: `sms-factor-data-implementation.md`*
+*Consolidated from: `sms-factor-data-implementation-2.md`*
 
 
 ## Overview
@@ -4387,7 +4387,7 @@ private SmsFactorData $smsFactorData;
 public function __construct()
 {
     $this->smsFactorData = SmsFactorData::make();
-    
+
     if (!$this->smsFactorData->token) {
         throw new Exception('Token SMSFactor non configurato in sms.php');
     }
@@ -4398,9 +4398,9 @@ public function __construct()
 
 **Files Created/Updated**:
 - `/Modules/Notify/project_docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
-- `/Modules/Notify/project_docs/sms_implementation.md`: Updated to include data class information
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
 - `/Modules/Notify/docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
-- `/Modules/Notify/docs/sms_implementation.md`: Updated to include data class information
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
 
 **Documentation Includes**:
 - Complete class structure and properties
@@ -4503,8 +4503,8 @@ $this->assertEquals('Bearer test_token', $headers['Authorization']);
 - `/Modules/Notify/app/Datas/SMS/AgiletelecomData.php`: Similar implementation for Agiletelecom
 - `/Modules/Notify/app/Actions/SMS/SendSmsFactorSMSAction.php`: Refactored action class
 - `/Modules/Notify/config/sms.php`: SMS configuration file
-- `/Modules/Notify/project_docs/sms_implementation.md`: General SMS implementation documentation
-- `/Modules/Notify/docs/sms_implementation.md`: General SMS implementation documentation
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
 
 ## Conclusion
 
@@ -4579,7 +4579,7 @@ private SmsFactorData $smsFactorData;
 public function __construct()
 {
     $this->smsFactorData = SmsFactorData::make();
-    
+
     if (!$this->smsFactorData->token) {
         throw new Exception('Token SMSFactor non configurato in sms.php');
     }
@@ -4590,9 +4590,9 @@ public function __construct()
 
 **Files Created/Updated**:
 - `/Modules/Notify/project_docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
-- `/Modules/Notify/project_docs/sms_implementation.md`: Updated to include data class information
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
 - `/Modules/Notify/docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
-- `/Modules/Notify/docs/sms_implementation.md`: Updated to include data class information
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
 
 **Documentation Includes**:
 - Complete class structure and properties
@@ -4695,8 +4695,8 @@ $this->assertEquals('Bearer test_token', $headers['Authorization']);
 - `/Modules/Notify/app/Datas/SMS/AgiletelecomData.php`: Similar implementation for Agiletelecom
 - `/Modules/Notify/app/Actions/SMS/SendSmsFactorSMSAction.php`: Refactored action class
 - `/Modules/Notify/config/sms.php`: SMS configuration file
-- `/Modules/Notify/project_docs/sms_implementation.md`: General SMS implementation documentation
-- `/Modules/Notify/docs/sms_implementation.md`: General SMS implementation documentation
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
 
 ## Conclusion
 
@@ -4706,7 +4706,7 @@ The implementation of `SmsFactorData` and the refactoring of `SendSmsFactorSMSAc
 
 ## sms-global-vs-specific-params-1
 
-*Consolidated from: `sms-global-vs-specific-params.md`*
+*Consolidated from: `sms-global-vs-specific-params-2.md`*
 
 title: "Parametri a Livello di Root vs Specifici per Provider nella Configurazione SMS"
 type: concept
@@ -4721,7 +4721,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -4755,7 +4755,7 @@ return [
     'retry' => [...],
     'rate_limit' => [...],
     'circuit_breaker' => [...],
-    
+
     // Parametri specifici per provider (nella sezione 'drivers')
     'drivers' => [
         'provider1' => [
@@ -4905,11 +4905,11 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## Riferimenti
 
-- [Struttura Standardizzata della Configurazione SMS](./standardized-sms-config-structure.md)
-- [Configurazione Netfun](./netfun-config-requirements.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
 - [Configurazione Netfun](../../netfun-config-requirements.md)
-- [Struttura Standardizzata della Configurazione SMS](./standardized-sms-config-structure.md)
-- [Configurazione Netfun](./netfun-config-requirements.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
 - [Laravel Configuration Best Practices](https://laravel.com/docs/configuration)
 
 ---
@@ -4919,7 +4919,7 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## sms-global-vs-specific-params
 
-*Consolidated from: `sms-global-vs-specific-params.md`*
+*Consolidated from: `sms-global-vs-specific-params-2.md`*
 
 
 ## Introduzione
@@ -4943,7 +4943,7 @@ return [
     'retry' => [...],
     'rate_limit' => [...],
     'circuit_breaker' => [...],
-    
+
     // Parametri specifici per provider (nella sezione 'drivers')
     'drivers' => [
         'provider1' => [
@@ -5093,10 +5093,10 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## Riferimenti
 
-- [Struttura Standardizzata della Configurazione SMS](./standardized_sms_config_structure.md)
-- [Configurazione Netfun](./netfun_config_requirements.md)
-- [Struttura Standardizzata della Configurazione SMS](../../standardized_sms_config_structure.md)
-- [Configurazione Netfun](../../netfun_config_requirements.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
 - [Laravel Configuration Best Practices](https://laravel.com/docs/configuration)
 
 ---
@@ -5107,7 +5107,7 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## sms-implementation-1
 
-*Consolidated from: `sms-implementation.md`*
+*Consolidated from: `sms-implementation-2.md`*
 
 title: "Implementazione SMS in Laravel"
 type: concept
@@ -5122,7 +5122,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -5161,7 +5161,7 @@ Queste classi implementano il pattern singleton e forniscono metodi helper per l
 // config/sms.php
 return [
     'default' => env('SMS_DRIVER', 'smsfactor'),
-    
+
     'drivers' => [
         'smsfactor' => [
             'token' => env('SMSFACTOR_TOKEN'),
@@ -5273,7 +5273,7 @@ class SmsChannel
     public function send($notifiable, Notification $notification)
     {
         $message = $notification->toSms($notifiable);
-        
+
         return $this->sms->send(
             $notifiable->phone_number,
             $message
@@ -5425,7 +5425,7 @@ class SmsIntegrationTest extends TestCase
             'name' => 'Test',
             'content' => 'Hello {{name}}!'
         ]);
-        
+
         $result = $template->render(['name' => 'John']);
         $this->assertEquals('Hello John!', $result);
     }
@@ -5502,13 +5502,13 @@ SMSFACTOR_SENDER=YourApp
 - [Documentazione SMSFactor](https://www.smsfactor.com)
 - [Documentazione Twilio](https://www.twilio.com/docs)
 - [Documentazione Nexmo](https://developer.nexmo.com)
-- [Documentazione Plivo](https://www.plivo.com/docs) 
+- [Documentazione Plivo](https://www.plivo.com/docs)
 
 ---
 
 ## sms-implementation
 
-*Consolidated from: `sms-implementation.md`*
+*Consolidated from: `sms-implementation-2.md`*
 
 
 ## Panoramica
@@ -5537,7 +5537,7 @@ Queste classi implementano il pattern singleton e forniscono metodi helper per l
 // config/sms.php
 return [
     'default' => env('SMS_DRIVER', 'smsfactor'),
-    
+
     'drivers' => [
         'smsfactor' => [
             'token' => env('SMSFACTOR_TOKEN'),
@@ -5649,7 +5649,7 @@ class SmsChannel
     public function send($notifiable, Notification $notification)
     {
         $message = $notification->toSms($notifiable);
-        
+
         return $this->sms->send(
             $notifiable->phone_number,
             $message
@@ -5801,7 +5801,7 @@ class SmsIntegrationTest extends TestCase
             'name' => 'Test',
             'content' => 'Hello {{name}}!'
         ]);
-        
+
         $result = $template->render(['name' => 'John']);
         $this->assertEquals('Hello John!', $result);
     }
@@ -5878,7 +5878,7 @@ SMSFACTOR_SENDER=YourApp
 - [Documentazione SMSFactor](https://www.smsfactor.com)
 - [Documentazione Twilio](https://www.twilio.com/docs)
 - [Documentazione Nexmo](https://developer.nexmo.com)
-- [Documentazione Plivo](https://www.plivo.com/docs) 
+- [Documentazione Plivo](https://www.plivo.com/docs)
 
 ---
 
@@ -5891,15 +5891,15 @@ SMSFACTOR_SENDER=YourApp
 
 ## sms-netfun-channel-1
 
-*Consolidated from: `sms-netfun-channel.md`*
+*Consolidated from: `sms-netfun-channel-2.md`*
 *Consolidated from: `sms-netfun-channel-integrazione-laravel.md`*
 
 
 ## Introduzione
 Questa guida spiega come integrare il provider Netfun come canale custom per l'invio di SMS in Laravel, seguendo le best practice del framework e sfruttando il pacchetto [`spatie/laravel-queueable-action`](https://github.com/spatie/laravel-queueable-action) per la gestione asincrona.
 
-> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](./NETFUN_CONFIG_REQUIREMENTS.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
-> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun_config_requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
 
 ---
 
@@ -5993,8 +5993,8 @@ $response = Http::post($endpoint, $payload);
 
 ### 1.2. Configurazione
 
-**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](./NETFUN_AUTHENTICATION_METHODS.md).
-**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun_authentication_methods.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
 
 Configurazione con API key in `config/sms.php` (documentata ma non implementata nel modulo):
 
@@ -6429,7 +6429,7 @@ class NetfunSMSTest extends TestCase
 
 ## sms-netfun-channel-2
 
-*Consolidated from: `sms-netfun-channel.md`*
+*Consolidated from: `sms-netfun-channel-2.md`*
 
 title: "Integrazione Netfun SMS Channel in Laravel"
 type: concept
@@ -6444,7 +6444,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -6460,9 +6460,9 @@ related:
 ## Introduzione
 Questa guida spiega come integrare il provider Netfun come canale custom per l'invio di SMS in Laravel, seguendo le best practice del framework e sfruttando il pacchetto [`spatie/laravel-queueable-action`](https://github.com/spatie/laravel-queueable-action) per la gestione asincrona.
 
-> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](./netfun-config-requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
 > **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
-> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](./netfun-config-requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
 
 ---
 
@@ -6556,9 +6556,9 @@ $response = Http::post($endpoint, $payload);
 
 ### 1.2. Configurazione
 
-**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](./netfun-authentication-methods.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
 **IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods.md).
-**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](./netfun-authentication-methods.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
 
 Configurazione con API key in `config/sms.php` (documentata ma non implementata nel modulo):
 
@@ -6822,7 +6822,7 @@ Notification::assertSentTo($user, OrderShipped::class);
 ## 9. Riferimenti
 - [Netfun SMS API](https://www.netfunitalia.it/)
 - [spatie/laravel-queueable-action](https://github.com/spatie/laravel-queueable-action)
-- [Laravel Notifications](https://laravel.com/docs/notifications) 
+- [Laravel Notifications](https://laravel.com/docs/notifications)
 
 ---
 
@@ -6876,7 +6876,7 @@ $payload = [
 - Validare i dati con regole custom (es. formato numero, lunghezza mittente)
 - Documentare ogni DTO e aggiornarlo in caso di modifiche API
 
---- 
+---
 
 # Canale SMS Netfun
 
@@ -6989,19 +6989,19 @@ class NetfunSMSTest extends TestCase
 }
 ```
 
---- 
+---
 ---
 
 ## sms-netfun-channel
 
-*Consolidated from: `sms-netfun-channel.md`*
+*Consolidated from: `sms-netfun-channel-2.md`*
 
 
 ## Introduzione
 Questa guida spiega come integrare il provider Netfun come canale custom per l'invio di SMS in Laravel, seguendo le best practice del framework e sfruttando il pacchetto [`spatie/laravel-queueable-action`](https://github.com/spatie/laravel-queueable-action) per la gestione asincrona.
 
-> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](./netfun_config_requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
-> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun_config_requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
 
 ---
 
@@ -7095,8 +7095,8 @@ $response = Http::post($endpoint, $payload);
 
 ### 1.2. Configurazione
 
-**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](./netfun_authentication_methods.md).
-**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun_authentication_methods.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
 
 Configurazione con API key in `config/sms.php` (documentata ma non implementata nel modulo):
 
@@ -7361,7 +7361,7 @@ Notification::assertSentTo($user, OrderShipped::class);
 ## 9. Riferimenti
 - [Netfun SMS API](https://www.netfunitalia.it/)
 - [spatie/laravel-queueable-action](https://github.com/spatie/laravel-queueable-action)
-- [Laravel Notifications](https://laravel.com/docs/notifications) 
+- [Laravel Notifications](https://laravel.com/docs/notifications)
 
 ---
 
@@ -7415,7 +7415,7 @@ $payload = [
 - Validare i dati con regole custom (es. formato numero, lunghezza mittente)
 - Documentare ogni DTO e aggiornarlo in caso di modifiche API
 
---- 
+---
 
 # Canale SMS Netfun
 
@@ -7528,7 +7528,7 @@ class NetfunSMSTest extends TestCase
 }
 ```
 
---- 
+---
 
 ---
 
@@ -7562,7 +7562,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -7573,7 +7573,7 @@ related:
   - "./action-plan-immediate.md"
 ---
 
-# Configurazione Corretta dei Provider SMS 
+# Configurazione Corretta dei Provider SMS
 
 ## Regola Fondamentale
 
@@ -7596,7 +7596,7 @@ return [
         'max_attempts' => env('SMS_RATE_LIMIT_MAX_ATTEMPTS', 60),
         'decay_minutes' => env('SMS_RATE_LIMIT_DECAY_MINUTES', 1),
     ],
-    
+
     // Configurazione specifiche dei provider
     'drivers' => [
         'netfun' => [
@@ -7632,7 +7632,7 @@ public function __construct()
     if (!is_string($this->token)) {
         throw new Exception('API Key Netfun non configurata in sms.php');
     }
-    
+
     // Parametri generici a livello di root
     $this->defaultSender = config('sms.from');
     $this->timeout = config('sms.timeout', 30);
@@ -7693,7 +7693,7 @@ TWILIO_AUTH_TOKEN=your_auth_token_here
 
 ## sms-provider-configuration-best-practices-1
 
-*Consolidated from: `sms-provider-configuration-best-practices.md`*
+*Consolidated from: `sms-provider-configuration-best-practices-2.md`*
 
 
 ## Struttura Corretta della Configurazione
@@ -7807,20 +7807,20 @@ $token = config('services.netfun.token');
 
 ## Documentazione Correlata
 
-- [SMS Provider Architecture](./SMS_PROVIDER_ARCHITECTURE.md)
-- [SMS Implementation](./SMS_IMPLEMENTATION.md)
-- [SMS Best Practices](./SMS_BEST_PRACTICES.md)
-- [Netfun Authentication Methods](./NETFUN_AUTHENTICATION_METHODS.md)
-- [SMS Provider Architecture](../../sms_provider_architecture.md)
-- [SMS Implementation](../../sms_implementation.md)
-- [SMS Best Practices](../../sms_best_practices.md)
-- [Netfun Authentication Methods](../../netfun_authentication_methods.md)
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
 
 ---
 
 ## sms-provider-configuration-best-practices-2
 
-*Consolidated from: `sms-provider-configuration-best-practices.md`*
+*Consolidated from: `sms-provider-configuration-best-practices-2.md`*
 
 title: "Best Practices per la Configurazione dei Provider SMS"
 type: concept
@@ -7835,7 +7835,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -7860,25 +7860,25 @@ related:
 return [
     // Driver predefinito
     'default' => env('SMS_DRIVER', 'netfun'),
-    
+
     // Configurazioni generiche applicabili a tutti i driver
     'from' => env('SMS_FROM'),
     'timeout' => (int) env('SMS_TIMEOUT', 30),
     'debug' => (bool) env('SMS_DEBUG', false),
-    
+
     // Configurazione per retry e circuit breaker
     'retry' => [
         'attempts' => (int) env('SMS_RETRY_ATTEMPTS', 3),
         'delay' => (int) env('SMS_RETRY_DELAY', 60),
     ],
-    
+
     // Configurazione per rate limiting
     'rate_limit' => [
         'enabled' => (bool) env('SMS_RATE_LIMIT_ENABLED', true),
         'max_attempts' => (int) env('SMS_RATE_LIMIT_MAX_ATTEMPTS', 60),
         'decay_minutes' => (int) env('SMS_RATE_LIMIT_DECAY_MINUTES', 1),
     ],
-    
+
     // Configurazioni specifiche per driver
     'drivers' => [
         'netfun' => [
@@ -7888,14 +7888,14 @@ return [
             'sender' => env('NETFUN_SENDER'),
             'api_url' => env('NETFUN_API_URL', 'https://v2.smsviainternet.it/api/rest/v1/sms-batch.json'),
         ],
-        
+
         'twilio' => [
             // Solo parametri specifici per Twilio
             'account_sid' => env('TWILIO_ACCOUNT_SID'),
             'auth_token' => env('TWILIO_AUTH_TOKEN'),
             'from' => env('TWILIO_FROM'),
         ],
-        
+
         // Altri provider...
     ],
 ];
@@ -7910,7 +7910,7 @@ return [
   - MAI includere retry, rate limiting, circuit breaker, timeout, debug flags
 
 - **Configurazione Generica** (sezioni separate):
-  - Sezione `retry` per tentativi di ripetizione 
+  - Sezione `retry` per tentativi di ripetizione
   - Sezione `rate_limit` per limitazione delle richieste
   - Sezione `timeout` per timeout globale
   - Sezione `debug` per flag di debug
@@ -7975,7 +7975,7 @@ $token = config('services.netfun.token');
 
 ## sms-provider-configuration-best-practices
 
-*Consolidated from: `sms-provider-configuration-best-practices.md`*
+*Consolidated from: `sms-provider-configuration-best-practices-2.md`*
 
 
 ## Struttura Corretta della Configurazione
@@ -7990,25 +7990,25 @@ $token = config('services.netfun.token');
 return [
     // Driver predefinito
     'default' => env('SMS_DRIVER', 'netfun'),
-    
+
     // Configurazioni generiche applicabili a tutti i driver
     'from' => env('SMS_FROM'),
     'timeout' => (int) env('SMS_TIMEOUT', 30),
     'debug' => (bool) env('SMS_DEBUG', false),
-    
+
     // Configurazione per retry e circuit breaker
     'retry' => [
         'attempts' => (int) env('SMS_RETRY_ATTEMPTS', 3),
         'delay' => (int) env('SMS_RETRY_DELAY', 60),
     ],
-    
+
     // Configurazione per rate limiting
     'rate_limit' => [
         'enabled' => (bool) env('SMS_RATE_LIMIT_ENABLED', true),
         'max_attempts' => (int) env('SMS_RATE_LIMIT_MAX_ATTEMPTS', 60),
         'decay_minutes' => (int) env('SMS_RATE_LIMIT_DECAY_MINUTES', 1),
     ],
-    
+
     // Configurazioni specifiche per driver
     'drivers' => [
         'netfun' => [
@@ -8018,14 +8018,14 @@ return [
             'sender' => env('NETFUN_SENDER'),
             'api_url' => env('NETFUN_API_URL', 'https://v2.smsviainternet.it/api/rest/v1/sms-batch.json'),
         ],
-        
+
         'twilio' => [
             // Solo parametri specifici per Twilio
             'account_sid' => env('TWILIO_ACCOUNT_SID'),
             'auth_token' => env('TWILIO_AUTH_TOKEN'),
             'from' => env('TWILIO_FROM'),
         ],
-        
+
         // Altri provider...
     ],
 ];
@@ -8040,7 +8040,7 @@ return [
   - MAI includere retry, rate limiting, circuit breaker, timeout, debug flags
 
 - **Configurazione Generica** (sezioni separate):
-  - Sezione `retry` per tentativi di ripetizione 
+  - Sezione `retry` per tentativi di ripetizione
   - Sezione `rate_limit` per limitazione delle richieste
   - Sezione `timeout` per timeout globale
   - Sezione `debug` per flag di debug
@@ -8052,7 +8052,7 @@ Per parametri critici come `sender`, non utilizzare valori predefiniti:
 ```php
 // ❌ ERRATO
 'sender' => env('NETFUN_SENDER', 'App'),
-'sender' => env('NETFUN_SENDER', 'Quaeris'),
+'sender' => env('NETFUN_SENDER', '<nome progetto>'),
 
 // ✅ CORRETTO
 'sender' => env('NETFUN_SENDER'),
@@ -8090,14 +8090,14 @@ $token = config('services.netfun.token');
 
 ## Documentazione Correlata
 
-- [SMS Provider Architecture](./SMS_PROVIDER_ARCHITECTURE.md)
-- [SMS Implementation](./SMS_IMPLEMENTATION.md)
-- [SMS Best Practices](./SMS_BEST_PRACTICES.md)
-- [Netfun Authentication Methods](./NETFUN_AUTHENTICATION_METHODS.md)
-- [SMS Provider Architecture](../../sms_provider_architecture.md)
-- [SMS Implementation](../../sms_implementation.md)
-- [SMS Best Practices](../../sms_best_practices.md)
-- [Netfun Authentication Methods](../../netfun_authentication_methods.md)
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
 
 ---
 
@@ -8334,7 +8334,7 @@ TWILIO_AUTH_TOKEN=your_auth_token_here
 
 ## sms-troubleshooting-1
 
-*Consolidated from: `sms-troubleshooting.md`*
+*Consolidated from: `sms-troubleshooting-2.md`*
 
 
 ## Errori Comuni e Soluzioni
@@ -8554,7 +8554,7 @@ Log::debug('SMS Debug', [
 
 ## sms-troubleshooting-2
 
-*Consolidated from: `sms-troubleshooting.md`*
+*Consolidated from: `sms-troubleshooting-2.md`*
 
 title: "Troubleshooting SMS"
 type: concept
@@ -8569,7 +8569,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -8778,13 +8778,13 @@ Log::debug('SMS Debug', [
 ### 3. Monitoraggio
 - Check periodici
 - Alert system
-- Report mensili 
+- Report mensili
 
 ---
 
 ## sms-troubleshooting
 
-*Consolidated from: `sms-troubleshooting.md`*
+*Consolidated from: `sms-troubleshooting-2.md`*
 
 
 ## Errori Comuni e Soluzioni
@@ -8982,7 +8982,7 @@ Log::debug('SMS Debug', [
 ### 3. Monitoraggio
 - Check periodici
 - Alert system
-- Report mensili 
+- Report mensili
 
 ---
 
@@ -8995,7 +8995,7 @@ Log::debug('SMS Debug', [
 
 ## sms_action_factory_analysis
 
-*Consolidated from: `sms_action_factory_analysis.md`*
+*Consolidated from: `sms-action-factory-analysis-2.md`*
 
 
 ## Contesto Attuale
@@ -9076,13 +9076,13 @@ public function make(string $driver): SmsActionInterface
     }
 
     $actionClass = "Modules\\Notify\\Actions\\SMS\\Send" . ucfirst($driver) . "SMSAction";
-    
+
     if (!class_exists($actionClass)) {
         throw new \Exception("Classe action non trovata per il driver: {$driver}");
     }
 
     $action = app($actionClass);
-    
+
     if (!$action instanceof SmsActionInterface) {
         throw new \Exception("La classe {$actionClass} non implementa SmsActionInterface");
     }
@@ -9105,13 +9105,13 @@ La soluzione ibrida offre il miglior compromesso tra:
 - Manutenibilità e documentazione
 - Robustezza e gestione degli errori
 
-Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entrambi gli approcci mantenendo un alto livello di sicurezza e manutenibilità. 
+Si consiglia di implementare la soluzione ibrida per ottenere i vantaggi di entrambi gli approcci mantenendo un alto livello di sicurezza e manutenibilità.
 
 ---
 
 ## sms_action_factory_resolution
 
-*Consolidated from: `sms_action_factory_resolution.md`*
+*Consolidated from: `sms-action-factory-resolution-2.md`*
 
 
 ## Contesto
@@ -9192,13 +9192,13 @@ return app($class);
 
 ## 7. Conclusione
 
-La risoluzione dinamica tramite formula è **più scalabile e manutenibile** rispetto al match esplicito, ma richiede disciplina nella naming convention e test automatici di coerenza. In progetti modulari e in crescita è la scelta preferibile, purché ben documentata e sorvegliata. 
+La risoluzione dinamica tramite formula è **più scalabile e manutenibile** rispetto al match esplicito, ma richiede disciplina nella naming convention e test automatici di coerenza. In progetti modulari e in crescita è la scelta preferibile, purché ben documentata e sorvegliata.
 
 ---
 
 ## sms_actions
 
-*Consolidated from: `sms_actions.md`*
+*Consolidated from: `sms-actions-2.md`*
 
 
 ## Interfaccia
@@ -9278,7 +9278,7 @@ $result = $action->execute($smsData);
 
 ## sms_best_practices
 
-*Consolidated from: `sms_best_practices.md`*
+*Consolidated from: `sms-best-practices-2.md`*
 
 
 ## 1. Gestione dei Template
@@ -9528,13 +9528,13 @@ try {
 - Documentare procedure
 - Mantenere SLA
 - Monitorare ticket
-- Analizzare feedback 
+- Analizzare feedback
 
 ---
 
 ## sms_channel_action_resolution
 
-*Consolidated from: `sms_channel_action_resolution.md`*
+*Consolidated from: `sms-channel-action-resolution-2.md`*
 
 
 ## Contesto
@@ -9616,13 +9616,13 @@ $action = match ($driver) {
 - Logica nel canale/factory: **85% pro, 15% contro**
 - Logica nel DTO: **20% pro, 80% contro**
 
-**Motivazione:** Separation of Concerns, testabilità, estendibilità, aderenza alle best practice Laravel e DDD. 
+**Motivazione:** Separation of Concerns, testabilità, estendibilità, aderenza alle best practice Laravel e DDD.
 
 ---
 
 ## sms_config_structure
 
-*Consolidated from: `sms_config_structure.md`*
+*Consolidated from: `sms-config-structure-2.md`*
 
 # Struttura della Configurazione SMS
 ## Introduzione
@@ -9638,13 +9638,13 @@ return [
     // Driver predefinito
     'default' => env('SMS_DRIVER', 'default_provider'),
 
-    
+
     // Configurazione dei driver/provider
     'drivers' => [
         // Configurazioni specifiche per provider...
     ],
 
-    
+
     // Configurazioni generiche per tutti i provider
     'queue' => env('SMS_QUEUE', 'default'),
     'retry' => [...],
@@ -9688,7 +9688,7 @@ Le configurazioni specifiche per provider sono definite all'interno della sezion
 
         'sender' => env('NETFUN_SENDER', 'SaluteOra'),
         'api_url' => env('NETFUN_API_URL', 'https://v2.smsviainternet.it/api/rest/v1/sms-batch.json'),
-        
+
         // Configurazioni avanzate specifiche per Netfun
         'circuit_breaker' => [
             'threshold' => env('NETFUN_CIRCUIT_BREAKER_THRESHOLD', 5),
@@ -9696,14 +9696,14 @@ Le configurazioni specifiche per provider sono definite all'interno della sezion
         ],
     ],
 
-    
+
     'twilio' => [
         'account_sid' => env('TWILIO_ACCOUNT_SID'),
         'auth_token' => env('TWILIO_AUTH_TOKEN'),
         'from' => env('TWILIO_FROM'),
     ],
 
-    
+
     // Altri provider...
 ],
 ```
@@ -9750,7 +9750,7 @@ Le configurazioni specifiche per provider sono definite all'interno della sezion
 
         'sender' => env('NETFUN_SENDER', 'SaluteOra'),
         'api_url' => env('NETFUN_API_URL', 'https://v2.smsviainternet.it/api/rest/v1/sms-batch.json'),
-        
+
         // Solo configurazioni veramente specifiche per Netfun
         'circuit_breaker' => [
             'threshold' => env('NETFUN_CIRCUIT_BREAKER_THRESHOLD', 5),
@@ -9784,8 +9784,8 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## Collegamenti
 
-- [Configurazione Netfun](./NETFUN_CONFIG_REQUIREMENTS.md)
-- [Configurazione Netfun](../../netfun_config_requirements.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
 - [Provider SMS Supportati](./notifications/SMS_PROVIDER_CONFIGURATION.md)
 
 ---
@@ -9796,7 +9796,7 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## sms_driver_enum_translations
 
-*Consolidated from: `sms_driver_enum_translations.md`*
+*Consolidated from: `sms-driver-enum-translations-2.md`*
 
 
 ## Panoramica
@@ -9809,7 +9809,7 @@ Il `SmsDriverEnum` utilizza il `TransTrait` per gestire automaticamente le tradu
 enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 {
     use TransTrait;
-    
+
     case SMSFACTOR = 'smsfactor';
     case TWILIO = 'twilio';
     case NEXMO = 'nexmo';
@@ -9995,7 +9995,7 @@ php -l laravel/Modules/Notify/lang/de/sms_driver_enum.php
 
 ## sms_driver_selection_analysis
 
-*Consolidated from: `sms_driver_selection_analysis.md`*
+*Consolidated from: `sms-driver-selection-analysis-2.md`*
 
 
 ## Contesto Attuale
@@ -10024,7 +10024,7 @@ class SmsData extends Data
     public function getAction(): SendSmsActionInterface
     {
         $driver = Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -10100,7 +10100,7 @@ class SmsDriverService
     public function getAction(string $driver = null): SendSmsActionInterface
     {
         $driver = $driver ?? Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -10118,13 +10118,13 @@ Questa soluzione:
 - Mantiene la separazione delle responsabilità
 - Centralizza la logica di selezione
 - È più facile da testare e mantenere
-- Non viola i principi SOLID 
+- Non viola i principi SOLID
 
 ---
 
 ## sms_driver_selection_specific_analysis
 
-*Consolidated from: `sms_driver_selection_specific_analysis.md`*
+*Consolidated from: `sms-driver-selection-specific-analysis-2.md`*
 
 
 ## Contesto Specifico
@@ -10207,7 +10207,7 @@ class SmsService
         }
 
         $driver = Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -10226,13 +10226,13 @@ Questa soluzione:
 - Centralizza sia la validazione che la selezione del driver
 - È più facile da testare e mantenere
 - Non viola i principi SOLID
-- Mantiene `SmsData` focalizzato sulla sua responsabilità primaria 
+- Mantiene `SmsData` focalizzato sulla sua responsabilità primaria
 
 ---
 
 ## sms_factor_data_implementation
 
-*Consolidated from: `sms_factor_data_implementation.md`*
+*Consolidated from: `sms-factor-data-implementation-2.md`*
 
 
 ## Overview
@@ -10297,7 +10297,7 @@ private SmsFactorData $smsFactorData;
 public function __construct()
 {
     $this->smsFactorData = SmsFactorData::make();
-    
+
     if (!$this->smsFactorData->token) {
         throw new Exception('Token SMSFactor non configurato in sms.php');
     }
@@ -10308,7 +10308,7 @@ public function __construct()
 
 **Files Created/Updated**:
 - `/Modules/Notify/project_docs/sms/drivers/smsfactor/data-class.md`: Comprehensive documentation for `SmsFactorData`
-- `/Modules/Notify/project_docs/sms_implementation.md`: Updated to include data class information
+- `/Modules/Notify/docs/sms-implementation-2.md`: Updated to include data class information
 
 **Documentation Includes**:
 - Complete class structure and properties
@@ -10411,7 +10411,7 @@ $this->assertEquals('Bearer test_token', $headers['Authorization']);
 - `/Modules/Notify/app/Datas/SMS/AgiletelecomData.php`: Similar implementation for Agiletelecom
 - `/Modules/Notify/app/Actions/SMS/SendSmsFactorSMSAction.php`: Refactored action class
 - `/Modules/Notify/config/sms.php`: SMS configuration file
-- `/Modules/Notify/project_docs/sms_implementation.md`: General SMS implementation documentation
+- `/Modules/Notify/docs/sms-implementation-2.md`: General SMS implementation documentation
 
 ## Conclusion
 
@@ -10421,7 +10421,7 @@ The implementation of `SmsFactorData` and the refactoring of `SendSmsFactorSMSAc
 
 ## sms_global_vs_specific_params
 
-*Consolidated from: `sms_global_vs_specific_params.md`*
+*Consolidated from: `sms-global-vs-specific-params-2.md`*
 
 
 ## Introduzione
@@ -10445,7 +10445,7 @@ return [
     'retry' => [...],
     'rate_limit' => [...],
     'circuit_breaker' => [...],
-    
+
     // Parametri specifici per provider (nella sezione 'drivers')
     'drivers' => [
         'provider1' => [
@@ -10595,10 +10595,10 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## Riferimenti
 
-- [Struttura Standardizzata della Configurazione SMS](./STANDARDIZED_SMS_CONFIG_STRUCTURE.md)
-- [Configurazione Netfun](./NETFUN_CONFIG_REQUIREMENTS.md)
-- [Struttura Standardizzata della Configurazione SMS](../../standardized_sms_config_structure.md)
-- [Configurazione Netfun](../../netfun_config_requirements.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
+- [Struttura Standardizzata della Configurazione SMS](../../standardized-sms-config-structure-2.md)
+- [Configurazione Netfun](../../netfun-config-requirements-2.md)
 - [Laravel Configuration Best Practices](https://laravel.com/docs/configuration)
 
 ---
@@ -10609,7 +10609,7 @@ Prima di modificare la configurazione SMS, verificare che:
 
 ## sms_implementation
 
-*Consolidated from: `sms_implementation.md`*
+*Consolidated from: `sms-implementation-2.md`*
 
 
 ## Panoramica
@@ -10638,7 +10638,7 @@ Queste classi implementano il pattern singleton e forniscono metodi helper per l
 // config/sms.php
 return [
     'default' => env('SMS_DRIVER', 'smsfactor'),
-    
+
     'drivers' => [
         'smsfactor' => [
             'token' => env('SMSFACTOR_TOKEN'),
@@ -10750,7 +10750,7 @@ class SmsChannel
     public function send($notifiable, Notification $notification)
     {
         $message = $notification->toSms($notifiable);
-        
+
         return $this->sms->send(
             $notifiable->phone_number,
             $message
@@ -10902,7 +10902,7 @@ class SmsIntegrationTest extends TestCase
             'name' => 'Test',
             'content' => 'Hello {{name}}!'
         ]);
-        
+
         $result = $template->render(['name' => 'John']);
         $this->assertEquals('Hello John!', $result);
     }
@@ -10979,20 +10979,20 @@ SMSFACTOR_SENDER=YourApp
 - [Documentazione SMSFactor](https://www.smsfactor.com)
 - [Documentazione Twilio](https://www.twilio.com/docs)
 - [Documentazione Nexmo](https://developer.nexmo.com)
-- [Documentazione Plivo](https://www.plivo.com/docs) 
+- [Documentazione Plivo](https://www.plivo.com/docs)
 
 ---
 
 ## sms_netfun_channel
 
-*Consolidated from: `sms_netfun_channel.md`*
+*Consolidated from: `sms-netfun-channel-2.md`*
 
 
 ## Introduzione
 Questa guida spiega come integrare il provider Netfun come canale custom per l'invio di SMS in Laravel, seguendo le best practice del framework e sfruttando il pacchetto [`spatie/laravel-queueable-action`](https://github.com/spatie/laravel-queueable-action) per la gestione asincrona.
 
-> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](./NETFUN_CONFIG_REQUIREMENTS.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
-> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun_config_requirements.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
+> **IMPORTANTE**: Prima di procedere, assicurati che la [configurazione richiesta per Netfun](../../netfun-config-requirements-2.md) sia stata completata correttamente nel file `config/sms.php` del modulo Notify.
 
 ---
 
@@ -11086,8 +11086,8 @@ $response = Http::post($endpoint, $payload);
 
 ### 1.2. Configurazione
 
-**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](./NETFUN_AUTHENTICATION_METHODS.md).
-**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun_authentication_methods.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
+**IMPORTANTE**: Il modulo Notify attualmente utilizza l'autenticazione username/password per Netfun, non l'autenticazione API key descritta qui. Per dettagli sui metodi di autenticazione supportati, consultare la [documentazione sui metodi di autenticazione Netfun](../../netfun-authentication-methods-2.md).
 
 Configurazione con API key in `config/sms.php` (documentata ma non implementata nel modulo):
 
@@ -11353,7 +11353,7 @@ Notification::assertSentTo($user, OrderShipped::class);
 - [Netfun SMS API](https://www.netfunitalia.it/)
 - [spatie/laravel-queueable-action](https://github.com/spatie/laravel-queueable-action)
 - [Laravel Notifications](https://laravel.com/docs/notifications)
-- [Laravel Notifications](https://laravel.com/docs/notifications) 
+- [Laravel Notifications](https://laravel.com/docs/notifications)
 
 ---
 
@@ -11408,7 +11408,7 @@ $payload = [
 - Documentare ogni DTO e aggiornarlo in caso di modifiche API
 
 ---
---- 
+---
 
 # Canale SMS Netfun
 
@@ -11522,7 +11522,7 @@ class NetfunSMSTest extends TestCase
 ```
 
 ---
---- 
+---
 
 ---
 
@@ -11553,7 +11553,7 @@ return [
         'decay_minutes' => env('SMS_RATE_LIMIT_DECAY_MINUTES', 1),
     ],
 
-    
+
     // Configurazione specifiche dei provider
     'drivers' => [
         'netfun' => [
@@ -11590,7 +11590,7 @@ public function __construct()
         throw new Exception('API Key Netfun non configurata in sms.php');
     }
 
-    
+
     // Parametri generici a livello di root
     $this->defaultSender = config('sms.from');
     $this->timeout = config('sms.timeout', 30);
@@ -11652,7 +11652,7 @@ TWILIO_AUTH_TOKEN=your_auth_token_here
 
 ## sms_provider_configuration_best_practices
 
-*Consolidated from: `sms_provider_configuration_best_practices.md`*
+*Consolidated from: `sms-provider-configuration-best-practices-2.md`*
 
 
 ## Struttura Corretta della Configurazione
@@ -11668,20 +11668,20 @@ return [
     // Driver predefinito
     'default' => env('SMS_DRIVER', 'netfun'),
 
-    
+
     // Configurazioni generiche applicabili a tutti i driver
     'from' => env('SMS_FROM'),
     'timeout' => (int) env('SMS_TIMEOUT', 30),
     'debug' => (bool) env('SMS_DEBUG', false),
 
-    
+
     // Configurazione per retry e circuit breaker
     'retry' => [
         'attempts' => (int) env('SMS_RETRY_ATTEMPTS', 3),
         'delay' => (int) env('SMS_RETRY_DELAY', 60),
     ],
 
-    
+
     // Configurazione per rate limiting
     'rate_limit' => [
         'enabled' => (bool) env('SMS_RATE_LIMIT_ENABLED', true),
@@ -11689,7 +11689,7 @@ return [
         'decay_minutes' => (int) env('SMS_RATE_LIMIT_DECAY_MINUTES', 1),
     ],
 
-    
+
     // Configurazioni specifiche per driver
     'drivers' => [
         'netfun' => [
@@ -11700,7 +11700,7 @@ return [
             'api_url' => env('NETFUN_API_URL', 'https://v2.smsviainternet.it/api/rest/v1/sms-batch.json'),
         ],
 
-        
+
         'twilio' => [
             // Solo parametri specifici per Twilio
             'account_sid' => env('TWILIO_ACCOUNT_SID'),
@@ -11708,7 +11708,7 @@ return [
             'from' => env('TWILIO_FROM'),
         ],
 
-        
+
         // Altri provider...
     ],
 ];
@@ -11724,7 +11724,7 @@ return [
 
 - **Configurazione Generica** (sezioni separate):
   - Sezione `retry` per tentativi di ripetizione
-  - Sezione `retry` per tentativi di ripetizione 
+  - Sezione `retry` per tentativi di ripetizione
   - Sezione `rate_limit` per limitazione delle richieste
   - Sezione `timeout` per timeout globale
   - Sezione `debug` per flag di debug
@@ -11774,20 +11774,20 @@ $token = config('services.netfun.token');
 
 ## Documentazione Correlata
 
-- [SMS Provider Architecture](./SMS_PROVIDER_ARCHITECTURE.md)
-- [SMS Implementation](./SMS_IMPLEMENTATION.md)
-- [SMS Best Practices](./SMS_BEST_PRACTICES.md)
-- [Netfun Authentication Methods](./NETFUN_AUTHENTICATION_METHODS.md)
-- [SMS Provider Architecture](../../sms_provider_architecture.md)
-- [SMS Implementation](../../sms_implementation.md)
-- [SMS Best Practices](../../sms_best_practices.md)
-- [Netfun Authentication Methods](../../netfun_authentication_methods.md)
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
+- [SMS Provider Architecture](../../sms-provider-architecture-2.md)
+- [SMS Implementation](../../sms-implementation-2.md)
+- [SMS Best Practices](../../sms-best-practices-2.md)
+- [Netfun Authentication Methods](../../netfun-authentication-methods-2.md)
 
 ---
 
 ## sms_troubleshooting
 
-*Consolidated from: `sms_troubleshooting.md`*
+*Consolidated from: `sms-troubleshooting-2.md`*
 
 
 ## Errori Comuni e Soluzioni
@@ -11986,7 +11986,7 @@ Log::debug('SMS Debug', [
 ### 3. Monitoraggio
 - Check periodici
 - Alert system
-- Report mensili 
+- Report mensili
 
 ---
 
@@ -12005,7 +12005,7 @@ Il `SmsDriverEnum` utilizza il `TransTrait` per gestire automaticamente le tradu
 enum SmsDriverEnum: string implements HasLabel, HasIcon, HasColor
 {
     use TransTrait;
-    
+
     case SMSFACTOR = 'smsfactor';
     case TWILIO = 'twilio';
     case NEXMO = 'nexmo';
@@ -12272,7 +12272,7 @@ class SmsService
         }
 
         $driver = Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -12291,7 +12291,7 @@ Questa soluzione:
 - Centralizza sia la validazione che la selezione del driver
 - È più facile da testare e mantenere
 - Non viola i principi SOLID
-- Mantiene `SmsData` focalizzato sulla sua responsabilità primaria 
+- Mantiene `SmsData` focalizzato sulla sua responsabilità primaria
 
 ---
 
@@ -12326,7 +12326,7 @@ class SmsData extends Data
     public function getAction(): SendSmsActionInterface
     {
         $driver = Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -12402,7 +12402,7 @@ class SmsDriverService
     public function getAction(string $driver = null): SendSmsActionInterface
     {
         $driver = $driver ?? Config::get('sms.default', 'smsfactor');
-        
+
         return match ($driver) {
             'smsfactor' => app(SendSmsFactorSMSAction::class),
             'twilio' => app(SendTwilioSMSAction::class),
@@ -12420,7 +12420,7 @@ Questa soluzione:
 - Mantiene la separazione delle responsabilità
 - Centralizza la logica di selezione
 - È più facile da testare e mantenere
-- Non viola i principi SOLID 
+- Non viola i principi SOLID
 
 ---
 

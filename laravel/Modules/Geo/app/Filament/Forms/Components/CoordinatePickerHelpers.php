@@ -5,19 +5,26 @@ declare(strict_types=1);
 namespace Modules\Geo\Filament\Forms\Components;
 
 use Illuminate\Support\Facades\Http;
+use Modules\Geo\Filament\Forms\Components\Traits\HasCoordinatePicker;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 
 /**
- * Typed UI helpers for {@see XotBaseCoordinateField}.
+ * Single source for Nominatim search/reverse + coordinate normalize/extract.
  *
- * Extracted from the field trait so PHPStan L10 sees array generics on a
- * concrete coordinate-picker helper without turning UI behavior into an
- * application action.
+ * Used by {@see XotBaseCoordinateField} and {@see HasCoordinatePicker}
+ * (thin #[Exposed] wrappers). Concrete class keeps array generics for PHPStan L10;
+ * large trait bodies lose iterable value types.
+ *
+ * Nominatim is queried server-side (never from the browser) to respect its
+ * rate-limiting and User-Agent policies. These are UI helpers for the field,
+ * deliberately not an application action.
+ *
+ * @see Modules/Geo/docs/geo-sync-marker-repair.md
  */
 final class CoordinatePickerHelpers
 {
     /**
-     * @param array{latitude?: float|int|string, lat?: float|int|string, longitude?: float|int|string, lng?: float|int|string} $center
+     * @param  array{latitude?: float|int|string, lat?: float|int|string, longitude?: float|int|string, lng?: float|int|string}  $center
      */
     public static function resolveCenterLatitude(array $center, float $default): float
     {
@@ -27,7 +34,7 @@ final class CoordinatePickerHelpers
     }
 
     /**
-     * @param array{latitude?: float|int|string, lat?: float|int|string, longitude?: float|int|string, lng?: float|int|string} $center
+     * @param  array{latitude?: float|int|string, lat?: float|int|string, longitude?: float|int|string, lng?: float|int|string}  $center
      */
     public static function resolveCenterLongitude(array $center, float $default): float
     {
@@ -91,6 +98,8 @@ final class CoordinatePickerHelpers
 
     /**
      * @return array<string, mixed>|null
+     *
+     * @see Modules/Geo/docs/adr/0002-geocoding-preferred-provider-with-fallback.md
      */
     public static function reverseGeocode(float $latitude, float $longitude): ?array
     {
@@ -110,20 +119,26 @@ final class CoordinatePickerHelpers
                 return null;
             }
 
-            $data = $response->json();
-            if (! \is_array($data)) {
+            $json = $response->json();
+            if (! \is_array($json)) {
                 return null;
             }
 
+            /** @var array<string, mixed> $data */
+            $data = $json;
+
+            $rawAddress = $data['address'] ?? [];
             /** @var array<string, mixed> $address */
-            $address = $data['address'] ?? [];
-            if (! \is_array($address)) {
-                $address = [];
-            }
+            $address = \is_array($rawAddress) ? $rawAddress : [];
+
+            /** @var list<mixed>|null $boundingBox */
+            $boundingBox = isset($data['boundingbox']) && \is_array($data['boundingbox'])
+                ? array_values($data['boundingbox'])
+                : null;
 
             return [
                 'display_name' => \is_string($data['display_name'] ?? null) ? $data['display_name'] : '',
-                'address' => \is_string($data['display_name'] ?? null) ? $data['display_name'] : '',
+                'address' => $address,
                 'provider' => 'nominatim',
                 'place_id' => $data['place_id'] ?? null,
                 'osm_type' => $data['osm_type'] ?? null,
@@ -132,7 +147,7 @@ final class CoordinatePickerHelpers
                 'importance' => is_numeric($data['importance'] ?? null) ? (float) $data['importance'] : null,
                 'type' => $data['type'] ?? null,
                 'class' => $data['category'] ?? $data['class'] ?? null,
-                'boundingbox' => isset($data['boundingbox']) && \is_array($data['boundingbox']) ? $data['boundingbox'] : null,
+                'boundingbox' => $boundingBox,
                 'street' => self::firstString($address, ['road', 'pedestrian', 'footway', 'path', 'residential', 'highway']),
                 'street_number' => self::firstString($address, ['house_number', 'street_number']),
                 'zip' => self::firstString($address, ['postcode']),
@@ -161,14 +176,14 @@ final class CoordinatePickerHelpers
     }
 
     /**
-     * @param array<string, mixed> $data
-     *
+     * @param  array<string, mixed>  $data
      * @return array<string, mixed>
      */
     public static function extractCoordinates(array $data, string $field = 'coordinates', string $latColumn = 'latitude', string $lngColumn = 'longitude'): array
     {
         $coordinates = $data[$field] ?? null;
         if (\is_array($coordinates)) {
+            /** @var array<string, mixed> $coordinates */
             $data[$latColumn] = self::normalizeCoordinate($coordinates['latitude'] ?? null);
             $data[$lngColumn] = self::normalizeCoordinate($coordinates['longitude'] ?? null);
         }
@@ -178,7 +193,7 @@ final class CoordinatePickerHelpers
 
     public static function normalizeCoordinate(mixed $value): ?float
     {
-        if (null === $value || '' === $value) {
+        if ($value === null || $value === '') {
             return null;
         }
 
@@ -186,8 +201,32 @@ final class CoordinatePickerHelpers
     }
 
     /**
-     * @param array<string, mixed> $data
-     * @param list<string>         $keys
+     * Validates the configuration boundary before the view is normalized.
+     *
+     * Lives here (not on the trait): PHPStan L10 drops iterable value types on
+     * private trait methods when analysed in class context.
+     *
+     * @param  array<string, mixed>  $view
+     * @return array{lat: float|int|string, lng: float|int|string, zoom: float|int|string}|null
+     *
+     * @see Modules/Geo/docs/coordinate-picker-purpose.md
+     */
+    public static function mapDefaultViewInput(array $view): ?array
+    {
+        $lat = $view['lat'] ?? null;
+        $lng = $view['lng'] ?? null;
+        $zoom = $view['zoom'] ?? null;
+
+        if (! is_numeric($lat) || ! is_numeric($lng) || ! is_numeric($zoom)) {
+            return null;
+        }
+
+        return ['lat' => $lat, 'lng' => $lng, 'zoom' => $zoom];
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @param  list<string>  $keys
      */
     private static function firstString(array $data, array $keys): string
     {
@@ -197,7 +236,7 @@ final class CoordinatePickerHelpers
             }
 
             $value = $data[$key] ?? null;
-            if (\is_string($value) && '' !== trim($value)) {
+            if (\is_string($value) && trim($value) !== '') {
                 return $value;
             }
         }

@@ -3,19 +3,38 @@ title: "CHANGELOG"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-10-25
+updated: 2026-09-26
 qmd: "CHANGELOG"
 issues: []
 discussions: []
 ---
+
+# Changelog
+
+All notable changes to `:package_name` will be documented in this file.
+
+## 1.0.0 - 202X-XX-XX
+
+- initial release
+
+---
+
+title: "CHANGELOG"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-09-26
+qmd: "CHANGELOG"
+issues: []
+discussions: []
+## Contenuto assorbito da `CHANGELOG.MD`
+
 # Changelog - Modulo Xot
 
 Tutte le modifiche significative al modulo Xot sono documentate in questo file.
 
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 e questo progetto aderisce a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-All notable changes to `:package_name` will be documented in this file.
 
 ## [Unreleased]
 
@@ -113,22 +132,6 @@ All notable changes to `:package_name` will be documented in this file.
 
 ---
 
-## [2025-06-04] - Sessione Fix Critica
-
-### Fixed
-- **HasXotTable.php**: Risolti if duplicati (3x) e array malformati da merge conflict
-- **XotBaseChartWidget.php**: Rimossi metodi duplicati e chiusure classe multiple
-  - Causa: conflitto Git risolto automaticamente con residui
-- **Script git conflicts v6.sh**: Corretti 3 bug critici (P0+P1)
-  - Cleanup file temporanei (P0), ottimizzazione `stat` (P1), cattura exit code robusta (P1)
-  - Versione: 6.0 -> 6.1
-
-### Added
-- Pattern identificato: "Triplice Mostro del Merge"
-- Analisi critica degli script bash con dialettica interna
-
----
-
 ## Pattern di Versioning
 
 ### Major (x.0.0)
@@ -152,9 +155,9 @@ All notable changes to `:package_name` will be documented in this file.
 
 ### Documenti Correlati
 - [README.md](./docs/README.md) - Entry point
-- [File Locking Pattern](../../../docs/wiki/rules/file-lock-workflow.md) - Regola di coordinamento
-- [Architecture Rules](./docs/wiki/architecture/laraxot-architecture-rules.md) - Regole base
-- [Merge Conflict Resolution](./docs/git-conflict-resolution.md) - Latest fix
+- [File Locking Pattern](./docs/file-locking-pattern.md) - Nuova regola
+- [Architecture Rules](./docs/laraxot-architecture-rules.md) - Regole base
+- [Merge Conflict Resolution](./docs/merge-conflict-resolution-2025-11-04.md) - Latest fix
 
 ### Repository
 - **Branch:** develop
@@ -167,3 +170,4 @@ All notable changes to `:package_name` will be documented in this file.
 **Maintained by:** Team Laraxot PTVX
 **Format:** [Keep a Changelog](https://keepachangelog.com/)
 **Versioning:** [Semantic Versioning](https://semver.org/)
+

@@ -9,10 +9,11 @@ use Illuminate\Notifications\Notification as IlluminateNotification;
 use Illuminate\Support\Facades\Notification;
 use InvalidArgumentException;
 use Modules\Notify\Actions\SendNotificationToRecipientAction;
+use Modules\Notify\Tests\TestCase;
 use Modules\Xot\Tests\XotBasePest;
 use PHPUnit\Framework\Assert;
 
-uses(\Modules\Notify\Tests\TestCase::class);
+uses(TestCase::class);
 function makeDummyNotificationForRecipient(): IlluminateNotification
 {
     return new class extends IlluminateNotification
@@ -41,7 +42,7 @@ test('send notification to recipient returns true and routes mail', function () 
             return ($notifiable->routes['mail'] ?? null) === 'user@example.test';
         }
     );
-});
+})->group('NOTIFY-RECIPIENT-INV-2', 'NOTIFY-RECIPIENT-INV-3');
 
 test('send notification to recipient throws for invalid email', function () {
     XotBasePest::assertThrows(
@@ -51,4 +52,4 @@ test('send notification to recipient throws for invalid email', function () {
         ),
         InvalidArgumentException::class,
     );
-});
+})->group('NOTIFY-RECIPIENT-INV-1');

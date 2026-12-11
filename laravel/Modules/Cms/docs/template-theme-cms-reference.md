@@ -7,7 +7,6 @@ updated: 2026-09-26
 qmd: "template theme cms reference"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Template, Theme, CMS - Runtime Reference
@@ -26,7 +25,7 @@ HTTP GET /it/...
   -> Page::getBlocksBySlug(slug, side)
   -> SushiToJsons reads tenant JSON pages
   -> HasBlocks::compile() + BlockData
-  -> optional ResolveBlockQueryAction (data.query)
+  -> optional GetBlockQueryAction (data.query)
   -> @include($block->view, $block->data)
   -> pub_theme::components.blocks.*
 ```
@@ -35,13 +34,13 @@ HTTP GET /it/...
 
 | Layer | File | Role |
 |------|------|------|
-| Folio | `app/Providers/FolioServiceProvider.php` | Registers pages path for active theme |
+| Folio | `Modules/Cms/app/Providers/FolioVoltServiceProvider.php` | Registers pages paths for the active theme and enabled modules |
 | Theme | `Themes/Meetup/resources/views/pages/*.blade.php` | Route-entry templates with Volt + x-page |
 | CMS | `Modules/Cms/app/View/Components/Page.php` | Core page renderer |
 | CMS | `Modules/Cms/app/Models/Page.php` | Page model with JSON-backed content |
 | CMS | `Modules/Cms/app/Models/Traits/HasBlocks.php` | Block compile and conversion to BlockData |
 | CMS | `Modules/Cms/app/Datas/BlockData.php` | View validation + dynamic query hydration |
-| CMS | `Modules/Cms/app/Actions/ResolveBlockQueryAction.php` | Query execution for block data |
+| CMS | `Modules/Cms/app/Actions/GetBlockQueryAction.php` | Query execution for block data |
 | Namespace | `Modules/Cms/app/Providers/CmsServiceProvider.php` | Registers `pub_theme` namespace |
 | Theme Provider | `Themes/Meetup/app/Providers/ThemeServiceProvider.php` | Additional theme views/translations registration |
 

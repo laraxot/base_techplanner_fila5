@@ -6,12 +6,14 @@ namespace Modules\Xot\Tests\Feature\Filament\Widgets;
 
 use Filament\Facades\Filament;
 use Filament\Schemas\Components\Section;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Mockery;
 use Mockery\MockInterface;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Widgets\EnvWidget;
-use Tests\TestCase;
+use Modules\Xot\Tests\TestCase;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 uses(TestCase::class);
 
@@ -44,16 +46,49 @@ function envWidgetLoginAs(bool $isSuperAdmin): void
 }
 
 beforeEach(function (): void {
-    $this->envPath = base_path('.env');
+    // Un file di ambiente **usa e getta**, non quello della macchina.
+    //
+    // Qui c'era `base_path('.env')`: questi test scrivevano sul file vero e lo
+    // ripristinavano in `afterEach`. Basta un'asserzione che interrompe la
+    // corsa prima del ripristino e la configurazione di chi sviluppa resta
+    // alterata — e in un container senza `.env`, come questo, tutti e undici
+    // morivano qui dentro, prima di provare qualunque cosa:
+    //
+    //     FileNotFoundException: File does not exist at path .../laravel/.env
+    //
+    // `EnvData::envFilePath()` legge `xot.env_file` e ripiega su
+    // `base_path('.env')`: in produzione non cambia niente, qui manda la
+    // scrittura in `storage/framework/testing/` (base_quaeris_fila5#244).
+    $dir = storage_path('framework/testing');
+    File::ensureDirectoryExists($dir);
+
+    $this->envPath = $dir.'/env-widget-'.uniqid('', true);
+
+    // Contenuto di partenza: `.env.example`, cioe' il file di riferimento del
+    // progetto, piu' le variabili che questi test modificano — una riga per
+    // ciascuna, perche' il percorso «la riga esiste e viene riscritta» e quello
+    // «la riga non esiste e viene aggiunta» sono due rami diversi di
+    // `EnvData::updateVar()`.
+    File::put($this->envPath, File::get(base_path('.env.example'))."\n".implode("\n", [
+        'TELEGRAM_BOT_TOKEN=',
+        'MAIL_HOST=mailpit',
+        'MAIL_FROM_ADDRESS="noreply@localhost"',
+        'MAIL_FROM_NAME="Quaeris"',
+    ])."\n");
+
+    config(['xot.env_file' => $this->envPath]);
+
     $this->originalEnvContent = File::get($this->envPath);
     envWidgetLoginAs(true);
 });
 
 afterEach(function (): void {
-    File::put($this->envPath, $this->originalEnvContent);
+    if (is_string($this->envPath) && File::exists($this->envPath)) {
+        File::delete($this->envPath);
+    }
 });
 
-it('persists a changed field to the real .env file when the form is submitted', function (): void {
+it('persists a changed field to the env file when the form is submitted', function (): void {
     $marker = 'pest-test-'.uniqid('', true);
 
     $widget = new EnvWidget;
@@ -100,7 +135,7 @@ it('mounts with the mail and sms fields pre-filled from the current .env, not em
     expect($data)->toHaveKeys(['mail_mailer', 'mail_host', 'mail_port', 'mail_encryption', 'mail_username', 'mail_password', 'mail_from_address', 'mail_from_name', 'sms_driver', 'netfun_token']);
 });
 
-it('persists mail_from_address and mail_from_name to the real .env file when changed', function (): void {
+it('persists mail_from_address and mail_from_name to the env file when changed', function (): void {
     $marker = uniqid('', true);
 
     $widget = new EnvWidget;
@@ -161,14 +196,14 @@ it('does not drop a field that is selected but missing from the GROUPS map', fun
     expect($schema[0])->toBeInstanceOf(Section::class);
 });
 
-it('refuses to write .env for a user who is not super-admin', function (): void {
+it('refuses to write the env file for a user who is not super-admin', function (): void {
     envWidgetLoginAs(false);
 
     $widget = new EnvWidget;
     $widget->mount();
     $widget->data['telegram_bot_token'] = 'pest-test-'.uniqid('', true);
 
-    expect(fn () => $widget->submit())->toThrow(\Symfony\Component\HttpKernel\Exception\HttpException::class);
+    expect(fn () => $widget->submit())->toThrow(HttpException::class);
     expect(File::get($this->envPath))->toBe($this->originalEnvContent);
 });
 
@@ -195,4 +230,25 @@ it('resolves field labels and section headings from the translation file, not fr
     expect(trans('xot::env.fields.mail_mailer.label'))->toBe('Driver mail');
     expect(trans('xot::env.fields.netfun_token.label'))->toBe('Netfun token');
     expect(trans('xot::env.sections.Mail.heading'))->toBe('Mail');
+});
+
+/*
+ * module_<nome progetto>_fila5#47. Scrivere nel .env non basta: con la configurazione
+ * in cache (`php artisan config:cache`, la norma in produzione) Laravel legge
+ * i valori da bootstrap/cache/config.php e il .env nuovo viene ignorato.
+ * Senza la pulizia, l'utente cambiava MAIL_HOST dal pannello, non succedeva
+ * niente, e concludeva che la pagina non funziona — proprio il caso per cui
+ * questa pagina esiste, dato che non c'e' accesso SSH al server.
+ */
+it('clears the config cache after writing, otherwise a cached config keeps the old value', function (): void {
+    // La verifica passa dallo spy e non dalla facade: Artisan::shouldHaveReceived()
+    // funziona a runtime (la facade la inoltra allo spy), ma per PHPStan non esiste.
+    $artisan = Artisan::spy();
+
+    $widget = new EnvWidget;
+    $widget->mount();
+    $widget->data['mail_host'] = 'pest-test-'.uniqid('', true);
+    $widget->submit();
+
+    $artisan->shouldHaveReceived('call')->with('config:clear')->once();
 });

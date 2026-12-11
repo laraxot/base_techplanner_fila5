@@ -3,18 +3,18 @@ title: "gemini split index"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
+updated: 2026-11-23
 qmd: "gemini split index"
 issues: []
 discussions: []
-status: draft
 ---
 
-# GEMINI.md Split Index
+# gemini-2.md Split Index
 
-> Documentazione GEMINI.md spezzata in file più piccoli.
+> Documentazione gemini-2.md spezzata in file più piccoli.
 
-## 📚 File da GEMINI.md
+## 📚 File da gemini-2.md
 
 | File | Contenuto |
 |------|-----------|
@@ -26,6 +26,6 @@ status: draft
 
 ## 🔗 Collegamento
 
-- [GEMINI.md originale](../../GEMINI.md)
-- [GEMINI.md originale](../GEMINI.md)
+- [GEMINI.md originale](../../gemini.md)
+- [GEMINI.md originale](../../gemini.md)
 - [Index principale](./index.md)

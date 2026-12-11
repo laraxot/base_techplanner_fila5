@@ -3,11 +3,10 @@ title: "email templates update"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "email templates update"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Email Templates Update Guide
@@ -95,10 +94,7 @@ I modelli base si trovano in:
 
 ## Documentazione Correlata
 
-- [Email Templates Structure](./EMAIL_TEMPLATES_STRUCTURE.md)
-- [Responsive Email Design](./RESPONSIVE_EMAIL_TEMPLATES.md)
-- [Email HTML Best Practices](../EMAIL_HTML_BEST_PRACTICES.md)
-- [Email Templates Implementation](../EMAIL_TEMPLATES.md)
-- [Responsive Email Design](../responsive_email_templates.md)
+- [Email Templates Structure](./email_templates_structure.md)
+- [Responsive Email Design](./responsive_email_templates.md)
 - [Email HTML Best Practices](../email_html_best_practices.md)
 - [Email Templates Implementation](../email_templates.md)

@@ -359,10 +359,8 @@ return [
             'description' => '',
         ],
         'value' => [
-            'label' => 'value',
-            'placeholder' => 'value',
             'helper_text' => '',
-            'description' => 'value',
+            'label' => 'value',
         ],
     ],
     'actions' => [
@@ -415,6 +413,18 @@ return [
             'label' => 'Riprova Falliti',
             'icon' => 'heroicon-o-arrow-path',
             'tooltip' => 'Riprova tutti i job falliti',
+        ],
+        'applyFilters' => [
+            'label' => 'applyFilters',
+        ],
+        'resetFilters' => [
+            'label' => 'resetFilters',
+        ],
+        'profile' => [
+            'label' => 'profile',
+        ],
+        'logout' => [
+            'label' => 'logout',
         ],
     ],
     'messages' => [

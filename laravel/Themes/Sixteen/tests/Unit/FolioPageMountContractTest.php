@@ -2,6 +2,23 @@
 
 declare(strict_types=1);
 
+/** @return list<string> */
+function folioBladePaths(string $themeRoot): array
+{
+    $paths = [];
+    $iterator = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($themeRoot.'/resources/views/pages', FilesystemIterator::SKIP_DOTS)
+    );
+
+    foreach ($iterator as $file) {
+        if ($file->isFile() && $file->getExtension() === 'php' && str_ends_with($file->getFilename(), '.blade.php')) {
+            $paths[] = $file->getPathname();
+        }
+    }
+
+    return $paths;
+}
+
 /**
  * Contratto pagine Folio dinamiche: mount() con params route, no request()->route() in @php.
  */
@@ -21,7 +38,7 @@ test('container0 slug0 pages usano Volt Component mount non request route', func
         expect($html)->not->toContain('request()->route("container0"');
         expect($html)->not->toMatch('/@php\s+\$container0\s*=/');
     }
-});
+})->group('SIXTEEN-FOLIO-INV-2');
 
 test('Sixteen usa app come unica shell pubblica e non mantiene il layout design-comuni', function (): void {
     $themeRoot = dirname(__DIR__, 2);
@@ -48,7 +65,7 @@ test('folio pages con Component richiedono @volt statico uguale a name()', funct
         expect($html)->toContain($voltDirective);
         expect($html)->toContain('@endvolt');
     }
-});
+})->group('SIXTEEN-FOLIO-INV-1');
 
 test('container0 index usa mount lineare filament way senza logica dominio', function (): void {
     $path = dirname(__DIR__, 2).'/resources/views/pages/[container0]/index.blade.php';
@@ -78,7 +95,7 @@ test('container0 index usa mount lineare filament way senza logica dominio', fun
     expect($html)->toContain('ResolveContainer0IndexAction');
     expect($html)->not->toContain('foIndexAliases');
     expect($html)->not->toContain('Auth::check');
-});
+})->group('SIXTEEN-FOLIO-INV-4');
 
 test('le pagine CMS container0 non hanno route Folio esplicite concorrenti', function (): void {
     $themeRoot = dirname(__DIR__, 2);
@@ -90,7 +107,7 @@ test('le pagine CMS container0 non hanno route Folio esplicite concorrenti', fun
 
 test('folio pages con Component vietano props extends section e php slug hack', function (): void {
     $themeRoot = dirname(__DIR__, 2);
-    foreach (glob($themeRoot.'/resources/views/pages/**/*.blade.php') ?: [] as $path) {
+    foreach (folioBladePaths($themeRoot) as $path) {
         if (str_contains($path, '.old')) {
             continue;
         }
@@ -100,7 +117,7 @@ test('folio pages con Component vietano props extends section e php slug hack', 
         }
         expect($html)->not->toContain('@props(');
         expect($html)->not->toContain("@extends('layouts.app')");
-        expect($html)->not->toContain("@extends(\"layouts.app\")");
+        expect($html)->not->toContain('@extends("layouts.app")');
         expect($html)->not->toContain("@section('content')");
         expect($html)->not->toMatch('/@php\s+\$pageSlug\s*=/');
     }
@@ -108,7 +125,7 @@ test('folio pages con Component vietano props extends section e php slug hack', 
 
 test('folio pages non usano @volt con variabile dinamica', function (): void {
     $themeRoot = dirname(__DIR__, 2);
-    foreach (glob($themeRoot.'/resources/views/pages/**/*.blade.php') ?: [] as $path) {
+    foreach (folioBladePaths($themeRoot) as $path) {
         $html = (string) file_get_contents($path);
         if (! str_contains($html, 'extends Component')) {
             continue;
@@ -116,4 +133,4 @@ test('folio pages non usano @volt con variabile dinamica', function (): void {
         expect($html)->not->toContain('@volt($');
         expect($html)->not->toContain("@volt('folio.");
     }
-});
+})->group('SIXTEEN-FOLIO-INV-1');

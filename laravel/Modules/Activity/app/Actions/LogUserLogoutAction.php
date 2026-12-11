@@ -14,13 +14,17 @@ use Spatie\QueueableAction\QueueableAction;
  * Log User Logout Action
  *
  * Logs when a user logs out using Queueable Actions
+ *
+ * @see docs/contracts/log-user-logout-action.md
+ *
+ * @contract docs/contracts/log-user-logout-action.md
  */
 class LogUserLogoutAction
 {
     use QueueableAction;
 
     public function __construct(
-        public ?UserContract $user = null
+        public ?UserContract $user = null,
     ) {}
 
     public function execute(?UserContract $user = null): Activity
@@ -34,7 +38,7 @@ class LogUserLogoutAction
             type: 'logout',
             user: $user,
             subject: $user,
-            description: 'User logged out'
+            description: 'User logged out',
         );
 
         return $action->execute();

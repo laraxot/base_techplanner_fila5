@@ -7,10 +7,15 @@ updated: 2026-09-26
 qmd: "claude theme dev"
 issues: []
 discussions: []
-status: draft
 ---
 
 # CLAUDE Theme Development
+
+> **Obsoleto: `npm run copy` non esiste piu' (2026-11-11).** Gli asset dei temi
+> arrivano nella document root con un symlink, non con una copia. Per il
+> procedimento valido vedi
+> [Xot/docs/theme-assets-workflow.md](/laravel/Modules/Xot/docs/theme-assets-workflow.md).
+> Le istruzioni di copia qui sotto sono lasciate come documentazione storica.
 
 Guida allo sviluppo del tema Meetup.
 
@@ -29,6 +34,15 @@ Il Meetup theme è una **VERSIONE MIGLIORATA** di laravelpizza.com usando Tailwi
 Il tema deve far dire "WOW!" ai visitatori.
 
 ---
+
+title: "claude theme dev"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-09-26
+qmd: "claude theme dev"
+issues: []
+discussions: []
 ## Setup & Build
 
 ```bash
@@ -39,7 +53,7 @@ npm run dev
 
 # Production build
 npm run build
-npm run copy    # MUST run after build to copy to public_html
+# niente npm run copy: public_html/themes/<Tema> è un symlink a ../../laravel/Themes/<Tema>/public
 ```
 
 ---
@@ -86,6 +100,5 @@ ForecastController@index   ← FORBIDDEN!
 ## 🔗 Link
 
 - [Indice CLAUDE](./claude-split-index.md)
-- [CLAUDE.md originale](../../CLAUDE.md)
-- [CLAUDE.md originale](../CLAUDE.md)
+- [CLAUDE.md originale](../../../Geo/docs/root-md-files/claude.md)
 - [Index principale](./index.md)

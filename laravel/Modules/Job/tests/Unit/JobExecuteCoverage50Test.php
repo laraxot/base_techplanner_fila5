@@ -11,8 +11,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Testing\PendingCommand;
 use Illuminate\Translation\PotentiallyTranslatedString;
 use Mockery;
-use Mockery\Expectation;
-use Mockery\LegacyMockInterface;
 use Mockery\MockInterface;
 use Modules\Job\Actions\Command\GetCommandsAction;
 use Modules\Job\Actions\DummyAction;
@@ -51,18 +49,9 @@ use Modules\Job\Observers\ScheduleObserver;
 use Modules\Job\Rules\Corn;
 use Modules\Job\Tests\TestCase;
 use Modules\Job\Traits\FormatSeconds;
-use Modules\User\Models\Team;
 use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Tests\XotBaseTestCase;
+use Modules\Xot\Filament\Resources\XotBaseResource;
 use PHPUnit\Framework\Assert;
-
-/**
- * Real Expectation for one method (shouldReceive() returns a CompositeExpectation, see XotBaseTestCase).
- */
-function expectMethod(LegacyMockInterface|MockInterface $mock, string $method): Expectation
-{
-    return XotBaseTestCase::singleExpectation($mock, $method);
-}
 
 use function Safe\ob_get_clean;
 use function Safe\ob_start;
@@ -89,11 +78,11 @@ function jobUser(bool $superAdmin = false): UserContract
     /** @var MockInterface&UserContract $user */
     $user = Mockery::mock(UserContract::class);
     $user->shouldIgnoreMissing();
-    expectMethod($user, 'hasRole')->with('super-admin')->andReturn($superAdmin);
-    expectMethod($user, 'can')->andReturn(true);
-    expectMethod($user, 'belongsToTeam')->andReturn(true);
-    expectMethod($user, 'ownsTeam')->andReturn(true);
-    expectMethod($user, 'hasPermissionTo')->andReturn(true);
+    TestCase::singleExpectation($user, 'hasRole')->with('super-admin')->andReturn($superAdmin);
+    TestCase::singleExpectation($user, 'can')->andReturn(true);
+    TestCase::singleExpectation($user, 'belongsToTeam')->andReturn(true);
+    TestCase::singleExpectation($user, 'ownsTeam')->andReturn(true);
+    TestCase::singleExpectation($user, 'hasPermissionTo')->andReturn(true);
     $user->id = '1';
 
     return $user;
@@ -113,8 +102,15 @@ describe('Job execute coverage — Filament resources', function (): void {
         ];
 
         foreach ($classi as $classe) {
-            $schema = $classe::getFormSchemaOld();
-            Assert::assertIsArray($schema);
+            // getFormSchemaOld() e' un metodo di istanza su XotBaseResource:
+            // chiamarlo staticamente solleva "Non-static method ... cannot be
+            // called statically". Si istanza la Resource, come fanno gli altri
+            // test del modulo (es. Modules/Cms PageResourceTest).
+            /** @var class-string<XotBaseResource> $classe */
+            // La chiamata stessa e' il coverage dello schema: il tipo di
+            // ritorno (array) rende ogni assert sul valore una tautologia per
+            // PHPStan level max.
+            (new $classe)->getFormSchemaOld();
             Assert::assertNotEmpty($classe::getPages());
             Assert::assertTrue(class_exists($classe::getModel()));
         }
@@ -306,31 +302,30 @@ describe('Job execute coverage — actions enums commands livewire', function ()
         Assert::assertSame('results', (new Result)->getTable());
     });
 
-    test('policy CRUD con Team e hasPermissionTo', function (): void {
+    test('policy Job/FailedJob/JobBatch deny-default; Schedule/TaskComment con permessi', function (): void {
         $user = jobUser(false);
-        $team = new Team;
+        $job = new Job;
+        $failedModel = new FailedJob;
+        $batchModel = new JobBatch;
 
         $failed = new FailedJobPolicy;
         Assert::assertFalse($failed->viewAny($user));
-        Assert::assertTrue($failed->view($user, $team));
-        Assert::assertTrue($failed->create($user));
-        Assert::assertFalse($failed->update($user));
-        Assert::assertTrue($failed->addTeamMember($user, $team));
-        Assert::assertTrue($failed->updateTeamMember($user, $team));
-        Assert::assertTrue($failed->removeTeamMember($user, $team));
-        Assert::assertTrue($failed->delete($user, $team));
+        Assert::assertFalse($failed->view($user, $failedModel));
+        Assert::assertFalse($failed->create($user));
+        Assert::assertFalse($failed->update($user, $failedModel));
+        Assert::assertFalse($failed->delete($user, $failedModel));
 
         $jobPolicy = new JobPolicy;
         Assert::assertFalse($jobPolicy->viewAny($user));
-        Assert::assertTrue($jobPolicy->view($user, $team));
-        Assert::assertTrue($jobPolicy->create($user));
-        Assert::assertFalse($jobPolicy->update($user));
-        Assert::assertTrue($jobPolicy->delete($user, $team));
+        Assert::assertFalse($jobPolicy->view($user, $job));
+        Assert::assertFalse($jobPolicy->create($user));
+        Assert::assertFalse($jobPolicy->update($user, $job));
+        Assert::assertFalse($jobPolicy->delete($user, $job));
 
         $batch = new JobBatchPolicy;
         Assert::assertFalse($batch->viewAny($user));
-        Assert::assertTrue($batch->create($user));
-        Assert::assertFalse($batch->update($user));
+        Assert::assertFalse($batch->create($user));
+        Assert::assertFalse($batch->update($user, $batchModel));
 
         $schedule = new Schedule;
         $schedulePolicy = new SchedulePolicy;

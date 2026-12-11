@@ -16,7 +16,6 @@ related:
   - "./actions-path-convention.md"
   - "./actions-path-convention-convenzione-percorsi.md"
   - "./actions-path-convention.md"
-status: draft
 ---
 
 # Widget Translation Rules - Quaeris Project
@@ -134,13 +133,13 @@ class EditUserWidget extends XotBaseWidget
     <h2 class="text-xl font-semibold mb-4">
         {{ __('user::widgets.edit_user.title') }}
     </h2>
-    
+
     <p class="text-gray-600 mb-6">
         {{ __('user::widgets.edit_user.description') }}
     </p>
-    
+
     {{ $this->form }}
-    
+
     <div class="mt-6 flex justify-end space-x-3">
         <button type="button" class="btn-secondary">
             {{ __('user::widgets.edit_user.actions.cancel.label') }}
@@ -207,7 +206,7 @@ protected static string $view = 'user::widgets.edit-user';
 - [User Module Widget Structure](widgets-structure-user.md)
 - [EditUserWidget Documentation](widgets/edit-user-widget.md)
 - [Widget Translation Guidelines](widgets/translation-guidelines.md)
-- [Filament Widget Conventions](../modules/xot/docs/filament-widgets.md)
+- [Filament Widget Conventions](best-practices/filament-widgets.md)
 
 ## Memory Integration
 

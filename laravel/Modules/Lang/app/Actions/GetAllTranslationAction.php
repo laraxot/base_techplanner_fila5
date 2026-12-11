@@ -5,11 +5,19 @@ declare(strict_types=1);
 namespace Modules\Lang\Actions;
 
 use Illuminate\Support\Str;
+use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\glob;
 
-use Spatie\QueueableAction\QueueableAction;
-
+/**
+ * Elenca i file di traduzione di tutti i moduli (`Modules/<Modulo>/lang/<locale>/*.php`) per la lingua corrente,
+ * ciascuno con chiave `modulo::file`. Corpo identico a GetAllModuleTranslationAction: il contratto spiega perche'.
+ *
+ * @see Modules/Lang/docs/translation-files.md
+ * @see docs/contracts/get-all-translation-action.md
+ *
+ * @contract docs/contracts/get-all-translation-action.md
+ */
 class GetAllTranslationAction
 {
     use QueueableAction;

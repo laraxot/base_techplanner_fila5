@@ -3,28 +3,40 @@
 declare(strict_types=1);
 
 return [
-    'fields' => [
-        'id' => ['label' => 'id'],
-        'created_at' => ['label' => 'created_at'],
-        'updated_at' => ['label' => 'updated_at'],
-        'user_id' => ['label' => 'user_id'],
-        'ip_address' => ['label' => 'ip_address'],
-        'last_activity' => ['label' => 'last_activity'],
-        'user_agent' => ['label' => 'user_agent'],
-    ],
     'actions' => [
-        'create' => ['label' => 'create', 'icon' => 'create', 'tooltip' => 'create'],
-        'layout' => ['label' => 'layout', 'icon' => 'layout', 'tooltip' => 'layout'],
-        'delete' => ['label' => 'delete', 'icon' => 'delete', 'tooltip' => 'delete'],
+        'create' => [
+            'icon' => 'create',
+            'label' => 'create',
+        ],
+        'layout' => [
+            'icon' => 'layout',
+            'label' => 'layout',
+        ],
+        'delete' => [
+            'icon' => 'delete',
+            'label' => 'delete',
+        ],
         'view' => [
-            'label' => 'view',
             'icon' => 'view',
-            'tooltip' => 'view',
+            'label' => 'view',
         ],
         'edit' => [
-            'label' => 'edit',
             'icon' => 'edit',
-            'tooltip' => 'edit',
+            'label' => 'edit',
+        ],
+    ],
+    'fields' => [
+        'user_id' => [
+            'label' => 'Utente',
+        ],
+        'ip_address' => [
+            'label' => 'Indirizzo IP',
+        ],
+        'last_activity' => [
+            'label' => 'Ultima attività',
+        ],
+        'user_agent' => [
+            'label' => 'User agent',
         ],
     ],
 ];

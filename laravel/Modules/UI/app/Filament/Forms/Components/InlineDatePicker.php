@@ -36,11 +36,6 @@ class InlineDatePicker extends XotBaseDatePicker
     protected array|\Closure|null $enabledDates = null;
 
     /**
-     * Vista Blade per il rendering.
-     */
-    protected string $view = 'ui::filament.forms.components.inline-date-picker';
-
-    /**
      * Setup iniziale del componente.
      */
     protected function setUp(): void

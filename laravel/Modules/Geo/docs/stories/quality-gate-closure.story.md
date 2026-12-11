@@ -3,10 +3,11 @@ title: "quality gate closure 2026 09 04.story"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "quality gate closure 2026 09 04.story"
 issues: []
 discussions: []
+date_originale_nome_file: 2026-09-04
 ---
 
 # Story: Quality-gate closure — Modules/Geo (2026-09-04)
@@ -30,6 +31,12 @@ story copre il resto del gate: phpmd, phpinsights (verificato non disponibile), 
   concorrente (centinaia di file) — causa dei fallimenti pest documentati sotto. Non toccato.
 - `Modules/Geo` stesso portava già drift di una sessione concorrente ("riduzione mixed", vedi
   `docs/coverage.md`) su 7 file mai toccati da questa sessione — non aggiunti a git, vedi sotto.
+
+### Follow-up docs markers 2026-11-23
+
+- Sweep `Modules/Geo/docs/**/*.md`: **56** file con conflitti annidati ripuliti; grep `.md` → **0**.
+- Dominio invariato: geocoding/mappe (AddressInput, Leaflet, driver `geo.driver`) — nessuna nuova architettura.
+- Residuo atteso: script sotto `docs/git/**` e simili che *cercano* i marker (non conflitti commessi).
 
 ## Cosa e' stato trovato
 - `php -l` su 545 file `.php` del modulo: nessun errore di sintassi.

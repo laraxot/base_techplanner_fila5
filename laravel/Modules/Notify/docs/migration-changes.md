@@ -3,11 +3,10 @@ title: "migration changes"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "migration changes"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Modifiche alla Migrazione Mail Templates
@@ -101,7 +100,7 @@ status: draft
 
 ## Collegamenti Correlati
 
-- [Regole Migrazioni](./migration_rules.md)
-- [Documentazione Template](./email_templates.md)
+- [Regole Migrazioni](./migration-rules-2.md)
+- [Documentazione Template](./email-templates-2.md)
 - [Best Practices Database](../../../../docs/best-practices/database.md)
-- [Proposta Slug Template](./email_template_slug_proposal.md) 
+- [Proposta Slug Template](./email-template-slug-proposal-2.md) 

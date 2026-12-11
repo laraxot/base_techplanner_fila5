@@ -11,6 +11,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Get activities for a given subject model.
+ *
+ * @see docs/contracts/get-model-activities-action.md
+ *
+ * @contract docs/contracts/get-model-activities-action.md
  */
 class GetModelActivitiesAction
 {
@@ -26,8 +30,7 @@ class GetModelActivitiesAction
             ->where('subject_type', $model::class)
             ->where('subject_id', $model->getKey())
             ->latest()
-            ->limit($limit)
-            ;
+            ->limit($limit);
 
         return Activity::typedGet($query);
     }

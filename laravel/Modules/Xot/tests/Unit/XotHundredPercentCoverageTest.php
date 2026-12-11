@@ -16,6 +16,7 @@ use Modules\Xot\Enums\GenderEnum;
 use Modules\Xot\Enums\PdfEngineEnum;
 use Modules\Xot\Enums\YesNoEnum;
 use Modules\Xot\Helpers\XotSeedHelper;
+use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SecurityMiddleware;
 use Modules\Xot\Models\Cache as CacheModel;
 use Modules\Xot\Tests\ModuleRemainingCoverage;
@@ -159,7 +160,6 @@ PHP);
             Assert::assertFalse($xot->iAmSuperAdmin());
         } catch (\Throwable) {
         }
-
     });
 
     test('MetatagData rami brand colors social og twitter favicon', function (): void {
@@ -196,6 +196,16 @@ PHP);
             $empty->getBrandLogoBase64();
         } catch (\Throwable) {
         }
+
+        // Il logo finto va rimosso.
+        //
+        // Dev'essere sotto `public_path()` perche' e' li' che
+        // `MetatagData::getBrandLogo()` lo cerca, e `public_html/` e' la
+        // document root: un file scritto qui resta **servito sul web**, e
+        // questo test ne lasciava uno da 8 byte a ogni corsa, dentro il
+        // repository. Non e' il posto di un residuo di prova
+        // (base_quaeris_fila5#244).
+        File::deleteDirectory(dirname($logoPath));
     });
 
     test('SecurityMiddleware rami privati rate limit input CSRF suspicious', function (): void {
@@ -242,8 +252,6 @@ PHP);
             'checkEndpointRateLimit' => ['/dashboard', '203.0.113.10'],
             'getRateLimitForEndpoint' => ['/auth/login'],
             'addSecurityHeaders' => [response('h', 200)],
-            'buildCSP' => [],
-            'buildPermissionsPolicy' => [],
             'logSecurityEvents' => [$ok, response('l', 200)],
             'isSuspiciousRequest' => [$bad],
             'validateInputs' => [$deep],
@@ -257,7 +265,8 @@ PHP);
             } catch (\Throwable) {
             }
         }
-        Assert::assertNotEmpty(xot100Invoke($mw, 'buildCSP'));
+        // CSP e Permissions-Policy stanno in SecurityHeadersMiddleware (module_quaeris_fila5#76).
+        Assert::assertNotEmpty(SecurityHeadersMiddleware::contentSecurityPolicy());
         Assert::assertIsInt(xot100Invoke($mw, 'getArrayDepth', ['a' => ['b' => 1]]));
     });
 

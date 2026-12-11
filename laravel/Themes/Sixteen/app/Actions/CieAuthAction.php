@@ -5,12 +5,21 @@ declare(strict_types=1);
 namespace Themes\Sixteen\Actions;
 
 use Exception;
+use Firebase\JWT\JWK;
+use Firebase\JWT\JWT;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Flusso OIDC CIE: URL di autorizzazione, scambio del code, verifica firma/nonce/aud/iss/exp dell'id_token.
+ *
+ * @see docs/contracts/cie-auth-action.md
+ *
+ * @contract docs/contracts/cie-auth-action.md
+ */
 class CieAuthAction
 {
     use QueueableAction;
@@ -28,7 +37,11 @@ class CieAuthAction
         $this->baseUrl = config('cie.base_url', 'https://preprod.idserver.servizicie.interno.gov.it/idp');
         $this->clientId = config('cie.client_id');
         $this->clientSecret = config('cie.client_secret');
-        $this->redirectUri = route('cie.callback');
+        // config/cie.php non chiama piu' route() (rompeva il boot): l'URL di callback si risolve qui.
+        $configuredCallback = config('cie.redirect_uris.callback');
+        $this->redirectUri = is_string($configuredCallback) && $configuredCallback !== ''
+            ? $configuredCallback
+            : route('cie.callback');
     }
 
     public function execute(): void {}
@@ -101,7 +114,8 @@ class CieAuthAction
         $userAttributes = array_merge($userData, $idTokenClaims);
 
         Log::info('CIE authentication successful', [
-            'user_attributes' => $userAttributes,
+            // solo i nomi: i valori (codice fiscale, email, ...) sono dati personali e non vanno nei log
+            'attribute_names' => array_keys($userAttributes),
             'auth_method' => Session::get('cie.auth_method', 'web'),
         ]);
 
@@ -151,8 +165,10 @@ class CieAuthAction
 
     public function getLogoutUrl(?string $returnUrl = null): string
     {
+        $configuredLogout = config('cie.redirect_uris.logout');
+        $defaultLogoutUrl = is_string($configuredLogout) && $configuredLogout !== '' ? $configuredLogout : route('home');
         $params = [
-            'post_logout_redirect_uri' => $returnUrl ? $returnUrl : route('home'),
+            'post_logout_redirect_uri' => $returnUrl ? $returnUrl : $defaultLogoutUrl,
             'client_id' => $this->clientId,
         ];
 
@@ -241,13 +257,29 @@ class CieAuthAction
 
     protected function validateIdToken(string $idToken): array
     {
-        $parts = explode('.', $idToken);
-
-        if (count($parts) !== 3) {
-            throw new Exception('Invalid JWT format');
+        $jwksUri = config('cie.certificates.jwks_uri');
+        if (! is_string($jwksUri) || $jwksUri === '') {
+            throw new Exception('JWT signature verification unavailable');
         }
 
-        $payload = json_decode(base64_decode($parts[1]), true);
+        $headerPart = explode('.', $idToken)[0] ?? '';
+        $headerPart .= str_repeat('=', (4 - strlen($headerPart) % 4) % 4);
+        $header = json_decode(base64_decode(strtr($headerPart, '-_', '+/'), true) ?: '', true);
+        $algorithms = config('cie.token.algorithms', []);
+        if (! is_array($header) || ! is_array($algorithms) || ! in_array($header['alg'] ?? null, $algorithms, true)) {
+            throw new Exception('JWT signature verification failed');
+        }
+
+        $jwks = Http::acceptJson()->get($jwksUri);
+        if (! $jwks->successful() || ! is_array($keySet = $jwks->json())) {
+            throw new Exception('JWT signature verification failed');
+        }
+
+        try {
+            $payload = (array) JWT::decode($idToken, JWK::parseKeySet($keySet));
+        } catch (Exception $exception) {
+            throw new Exception('JWT signature verification failed', previous: $exception);
+        }
 
         if (! isset($payload['nonce']) || $payload['nonce'] !== Session::get('cie.nonce')) {
             throw new Exception('Nonce verification failed');

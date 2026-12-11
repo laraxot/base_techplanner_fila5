@@ -4,6 +4,15 @@ declare(strict_types=1);
 
 return [
     'fields' => [
+        'name' => [
+            'label' => 'Nome visualizzato',
+            'helper_text' => 'Il nome mostrato nel sito e nei pannelli.',
+            'placeholder' => 'Inserisci il nome visualizzato',
+            'description' => 'Nome visualizzato',
+        ],
+        'created_at' => [
+            'label' => 'Creato il',
+        ],
         'first_name' => [
             'label' => 'Nome',
             'placeholder' => 'Mario',
@@ -38,34 +47,34 @@ return [
             'label' => 'Ricordami',
             'description' => 'Mantieni la sessione attiva su questo dispositivo',
             'helper_text' => 'Sessione prolungata su dispositivo attendibile',
-            'placeholder' => 'remember',
-        ],
-        'state' => [
-            'description' => 'state',
-            'label' => 'state',
-            'placeholder' => 'state',
-            'helper_text' => 'state',
-        ],
-        'type' => [
-            'label' => 'type',
-            'placeholder' => 'type',
-            'helper_text' => 'type',
-            'description' => 'type',
-        ],
-        'created_at' => [
-            'label' => 'created_at',
-        ],
-        'name' => [
-            'label' => 'name',
-            'placeholder' => 'name',
-            'helper_text' => 'name',
-            'description' => 'name',
+            'placeholder' => '',
         ],
         'token' => [
-            'description' => 'token',
-            'helper_text' => 'token',
-            'label' => 'token',
-            'placeholder' => 'token',
+            'label' => 'Token',
+            'description' => 'Token di sicurezza',
+            'helper_text' => 'Token usato per la verifica o il reset',
+            'placeholder' => 'Incolla il token',
+        ],
+        'state' => [
+            'description' => 'Stato corrente',
+            'label' => 'Stato',
+            'placeholder' => 'Seleziona lo stato',
+            'helper_text' => 'Stato del record',
+        ],
+        'type' => [
+            'label' => 'Tipo',
+            'placeholder' => 'Seleziona il tipo',
+            'helper_text' => 'Tipo di utente o record',
+            'description' => 'Tipo',
+        ],
+        'roles' => [
+            'label' => 'Ruoli',
+        ],
+        'is_active' => [
+            'label' => 'Attivo',
+        ],
+        'updated_at' => [
+            'label' => 'Aggiornato il',
         ],
     ],
     'actions' => [
@@ -82,12 +91,12 @@ return [
     ],
     'sections' => [
         'empty' => [
-            'heading' => 'empty',
-            'label' => 'empty',
+            'heading' => '',
+            'label' => '',
         ],
         'worker' => [
-            'label' => 'worker',
-            'heading' => 'worker',
+            'label' => 'Lavoratore',
+            'heading' => 'Lavoratore',
         ],
     ],
 ];

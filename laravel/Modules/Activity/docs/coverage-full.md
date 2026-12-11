@@ -1,13 +1,12 @@
 ---
 title: "coverage full"
+qmd: "activity coverage full md"
 type: note
-status: draft
-updated: 2026-10-07
-tags: [docs, activity]
-qmd: "coverage full activity"
+tags: [documentation]
 ---
 
-> Conflict cleanup note: 2026-04-28
+
+> Conflict cleanup note — 2026-04-28
 >
 > - Error found: unresolved Git conflict markers around the coverage section between `Notify/*` and `Tenant/*`.
 > - Resolution applied: kept the additional `Quaeris/*` and `healthcare_app/*` coverage rows because they extend the report, then removed the raw merge markers (`<<<<<<<`, `=======`, `>>>>>>>`).
@@ -1866,7 +1865,7 @@ Quaeris/app/Actions/Contact/CreateContactFromArrayAction [90m..............[39
   Tenant/app/Actions/Config/GetTenantConfigNamesAction [90m..................[39m [31m0.0%[39m  
   Tenant/app/Actions/Config/GetTenantConfigPathAction [90m...................[39m [31m0.0%[39m  
   Tenant/app/Actions/Config/GetTenantFilePathAction [90m.....................[39m [31m0.0%[39m  
-  Tenant/app/Actions/Config/ResolveTenantConfigValueAction [90m..............[39m [31m0.0%[39m  
+  Tenant/app/Actions/Config/GetTenantConfigValueAction [90m..............[39m [31m0.0%[39m  
   Tenant/app/Actions/Config/SaveTenantConfigAction [90m......................[39m [31m0.0%[39m  
   Tenant/app/Actions/Domains/GetDomainsArrayAction [90m......................[39m [31m0.0%[39m  
   Tenant/app/Actions/GetTenantNameAction [90m................................[39m [31m0.0%[39m  

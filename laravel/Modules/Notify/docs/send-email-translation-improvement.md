@@ -3,11 +3,10 @@ title: "send email translation improvement"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "send email translation improvement"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Miglioramento File Traduzione send_email.php
@@ -291,15 +290,15 @@ php -l Modules/Notify/lang/it/send_email.php
 
 ### Documentazione Correlata
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Best Practice Filament](../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
 - `laravel/Modules/Notify/lang/it/send_email.php` - File principale migliorato
-- `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
-- `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
 
 ## 📝 Note di Implementazione
 
@@ -318,6 +317,15 @@ php -l Modules/Notify/lang/it/send_email.php
 4. **Deployment**: Deploy in ambiente di sviluppo per testing
 
 ---
+
+title: "send email translation improvement"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-09-26
+qmd: "send email translation improvement"
+issues: []
+discussions: []
 **Ultimo aggiornamento**: Gennaio 2025
 **Autore**: Sistema di miglioramento automatico
 # Miglioramento File Traduzione send_email.php
@@ -574,17 +582,17 @@ php -l Modules/Notify/lang/it/send_email.php
 
 ### Documentazione Correlata
 - [Regole Traduzioni Laraxot](../../../../docs/translation-standards.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)
+- [Best Practice Filament](../../Xot/docs/consolidated/filament-best-practices-2.md)
 - [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
-- [Best Practice Filament](../../../../docs/project/FILAMENT-BEST-PRACTICES.md)
-- [Best Practice Filament](../../../../docs/FILAMENT-BEST-PRACTICES.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
+- [Best Practice Filament](../../Xot/docs/consolidated/filament-best-practices-2.md)
+- [Best Practice Filament](../../Xot/docs/consolidated/filament-best-practices-2.md)- [Regole Traduzioni Laraxot](../../../../docs/project/translation-standards.md)
 - [Struttura Modulo Notify](./README.md)
 
 ### File Modificati
 - `laravel/Modules/Notify/lang/it/send_email.php` - File principale migliorato
-- `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
-- `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione
-- `laravel/Modules/Notify/docs/send_email_translation_improvement.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send_email_translation_improvement.md` - Questa documentazione
+- `laravel/Modules/Notify/project_docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione
+- `laravel/Modules/Notify/docs/send-email-translation-improvement-2.md` - Questa documentazione- `laravel/Modules/Notify/project_docs/send-email-translation-improvement-2.md` - Questa documentazione
 
 ## 📝 Note di Implementazione
 

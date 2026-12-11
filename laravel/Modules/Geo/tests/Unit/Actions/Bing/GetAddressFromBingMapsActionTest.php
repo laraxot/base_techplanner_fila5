@@ -26,23 +26,36 @@ it('throws exception when api key is not configured', function (): void {
 it('throws exception for invalid latitude range', function (): void {
     config(['services.bing.maps_api_key' => 'test_key']);
 
-    $action = new GetAddressFromBingMapsAction;
+    Http::fake();
     try {
-        $action->execute(91.0, 9.1900);
+        (new GetAddressFromBingMapsAction)->execute(91.0, 9.1900);
         Assert::fail('Expected InvalidLocationException was not thrown');
-    } catch (InvalidLocationException) {
+    } catch (InvalidLocationException $exception) {
+        // Il `catch` era vuoto, quindi il test non registrava nessuna
+        // asserzione e PHPUnit lo segnalava come «risky»: passava per il solo
+        // fatto di non essere arrivato all'`Assert::fail`. Il messaggio
+        // dell'eccezione e' l'unica cosa che l'operatore legge, e deve dire
+        // **quale** coordinata e' sbagliata (base_quaeris_fila5#241).
+        Assert::assertStringContainsString('91', $exception->getMessage());
     }
+    // Coordinate fuori range: nessuna chiamata a Bing.
+    Http::assertNothingSent();
 });
 
 it('throws exception for invalid longitude range', function (): void {
     config(['services.bing.maps_api_key' => 'test_key']);
 
+    Http::fake();
     $action = new GetAddressFromBingMapsAction;
     try {
         $action->execute(45.0, 181.0);
         Assert::fail('Expected InvalidLocationException was not thrown');
-    } catch (InvalidLocationException) {
+    } catch (InvalidLocationException $exception) {
+        // Vedi il test gemello: un `catch` vuoto non asserisce niente.
+        Assert::assertStringContainsString('181', $exception->getMessage());
     }
+    // Coordinate fuori range: nessuna chiamata a Bing.
+    Http::assertNothingSent();
 });
 
 it('throws exception when api response is not successful', function (): void {
@@ -73,7 +86,7 @@ it('throws exception when api response is not valid json', function (): void {
         $action->execute(45.4642, 9.1900);
         Assert::fail('Expected InvalidLocationException was not thrown');
     } catch (InvalidLocationException $exception) {
-        Assert::assertSame('Risposta JSON non valida', $exception->getMessage());
+        Assert::assertSame('Risposta JSON non valida da Bing Maps', $exception->getMessage());
     }
 });
 
@@ -115,7 +128,7 @@ it('throws exception when point is missing in response', function (): void {
         $action->execute(45.4642, 9.1900);
         Assert::fail('Expected InvalidLocationException was not thrown');
     } catch (InvalidLocationException $exception) {
-        Assert::assertSame('Point mancante', $exception->getMessage());
+        Assert::assertSame('Point mancante nella risposta', $exception->getMessage());
     }
 });
 
@@ -138,7 +151,7 @@ it('throws exception when coordinates are missing in response', function (): voi
         $action->execute(45.4642, 9.1900);
         Assert::fail('Expected InvalidLocationException was not thrown');
     } catch (InvalidLocationException $exception) {
-        Assert::assertSame('Coordinate mancanti', $exception->getMessage());
+        Assert::assertSame('Coordinate mancanti nella risposta', $exception->getMessage());
     }
 });
 
@@ -160,7 +173,7 @@ it('throws exception when address is missing in response', function (): void {
         $action->execute(45.4642, 9.1900);
         Assert::fail('Expected InvalidLocationException was not thrown');
     } catch (InvalidLocationException $exception) {
-        Assert::assertSame('Indirizzo mancante', $exception->getMessage());
+        Assert::assertSame('Indirizzo mancante nella risposta', $exception->getMessage());
     }
 });
 

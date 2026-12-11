@@ -18,6 +18,7 @@ use Filament\Actions\ReplicateAction;
 use Filament\Actions\ViewAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
+use Filament\Resources\Resource;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\ColumnGroup;
 use Filament\Tables\Columns\Layout\Component as LayoutComponent;
@@ -45,6 +46,7 @@ use Modules\Xot\Actions\Filament\PlainTextFromFilamentValueAction;
 use Modules\Xot\Actions\GetTransKeyAction;
 use Modules\Xot\Actions\Model\ModelHasColumnAction;
 use Modules\Xot\Filament\Links\RecordAnchor;
+use ReflectionMethod;
 use RuntimeException;
 use Webmozart\Assert\Assert;
 
@@ -101,9 +103,16 @@ trait HasXotTable
 
         // dddx(method_exists($resource, 'canAttach'));
 
-        $actions = [
-            CreateAction::make(),
-        ];
+        $actions = [];
+        // Niente "Nuovo" se la risorsa non ha la pagina `create` (es. moderazione commenti):
+        // il pulsante portava a una rotta inesistente.
+        $createPageResource = $this->resolveCreatePageResource();
+        if ($createPageResource === null || array_key_exists('create', $createPageResource::getPages())) {
+            // Rispetta canCreate() della risorsa (es. registri in sola lettura): prima il pulsante compariva
+            // sempre e portava a una pagina 403.
+            $actions[] = CreateAction::make()
+                ->visible(static fn (): bool => $createPageResource === null || $createPageResource::canCreate());
+        }
 
         if ($this->shouldShowAssociateAction()) {
             $actions[] = AssociateAction::make()
@@ -294,6 +303,20 @@ trait HasXotTable
     }
 
     /**
+     * Restituisce questo oggetto come `object` generico.
+     *
+     * I check di duck-typing del trait (getResource/getRelationship/getModel/
+     * tableSearch) dipendono dall'host reale a runtime: pagine ListRecords,
+     * RelationManager, XotBaseResourceTable, widget. Senza questo confine di
+     * tipo PHPStan valuta `method_exists($this, ...)` su ogni classe concreta
+     * che usa il trait e segnala i check come sempre veri o sempre falsi.
+     */
+    private function xotTableHostAsObject(): object
+    {
+        return $this;
+    }
+
+    /**
      * Get table filters.
      *
      * CRITICO: Deve essere public perché viene chiamato da Filament/Livewire dall'esterno.
@@ -335,18 +358,24 @@ trait HasXotTable
         // giustificazione trovata per la versione ristretta (nessuna story
         // la documenta); il controllo ampio e' quello verificato corretto
         // per il resto di questa sessione.
-        if (method_exists($this, 'getResource')) {
-            $resourceClass = $this->getResource();
+        // L'host del trait e' ignoto a compile-time (pagine, RelationManager,
+        // XotBaseResourceTable, widget): il check gira sull'oggetto generico
+        // perche' PHPStan non possa provarne l'esito su ogni classe concreta.
+        $tableHost = $this->xotTableHostAsObject();
+        if (method_exists($tableHost, 'getResource')) {
+            $resourceClass = $tableHost->getResource();
             Assert::string($resourceClass);
             $resource = app($resourceClass);
         }
         Assert::object($resource);
 
+        // Le tabelle con record array (`->records()`, es. riepiloghi nei widget) non hanno un modello da
+        // autorizzare: con `Model $record` la closure lanciava TypeError e la pagina andava in 500.
         if (method_exists($resource, 'canView')) {
             $actions['view'] = self::withRecordReturnTo(
                 ViewAction::make()
                     ->iconButton()
-                    ->visible(static fn (Model $record): bool => (bool) $resource->canView($record)),
+                    ->visible(static fn (mixed $record): bool => $record instanceof Model && (bool) $resource->canView($record)),
                 isAnchor: true,
             );
         }
@@ -355,7 +384,7 @@ trait HasXotTable
             $actions['edit'] = self::withRecordReturnTo(
                 EditAction::make()
                     ->iconButton()
-                    ->visible(static fn (Model $record): bool => (bool) $resource->canEdit($record)),
+                    ->visible(static fn (mixed $record): bool => $record instanceof Model && (bool) $resource->canEdit($record)),
                 isAnchor: ! isset($actions['view']),
             );
         }
@@ -363,7 +392,7 @@ trait HasXotTable
         if (method_exists($resource, 'canDelete')) {
             $actions['delete'] = DeleteAction::make()
                 ->iconButton()
-                ->visible(static fn (Model $record): bool => (bool) $resource->canDelete($record));
+                ->visible(static fn (mixed $record): bool => $record instanceof Model && (bool) $resource->canDelete($record));
         }
 
         if ($this->shouldShowReplicateAction()) {
@@ -373,8 +402,9 @@ trait HasXotTable
 
         // Check if class has the getRelationship method
         // Note: In some contexts (ListRecords), getRelationship() may not exist
-        if ($this->shouldShowDetachAction() && method_exists($this, 'getRelationship')) {
-            $relationship = $this->getRelationship();
+        $tableHost = $this->xotTableHostAsObject();
+        if ($this->shouldShowDetachAction() && method_exists($tableHost, 'getRelationship')) {
+            $relationship = $tableHost->getRelationship();
 
             if ($relationship instanceof BelongsToMany) {
                 $actions['detach'] = DetachAction::make()
@@ -480,8 +510,9 @@ trait HasXotTable
         // Su pagine "related records" / relation manager, getModel() risale al
         // model della Resource proprietaria (es. SurveyPdf), non al model della
         // relazione mostrata in tabella (es. Contact): va usato getRelationship().
-        if (method_exists($this, 'getRelationship')) {
-            $relationship = $this->getRelationship();
+        $tableHost = $this->xotTableHostAsObject();
+        if (method_exists($tableHost, 'getRelationship')) {
+            $relationship = $tableHost->getRelationship();
             Assert::isInstanceOfAny($relationship, [Relation::class, Builder::class]);
             $related = $relationship instanceof Builder ? $relationship->getModel() : $relationship->getRelated();
             if ($related instanceof Model) {
@@ -492,8 +523,8 @@ trait HasXotTable
             }
         }
 
-        if (method_exists($this, 'getModel')) {
-            $model = $this->getModel();
+        if (method_exists($tableHost, 'getModel')) {
+            $model = $tableHost->getModel();
             Assert::string($model);
             if (! is_a($model, Model::class, true)) {
                 throw new RuntimeException('Invalid model class '.$model);
@@ -512,11 +543,12 @@ trait HasXotTable
      */
     public function getTableSearch(): ?string
     {
-        if (! property_exists($this, 'tableSearch')) {
+        $tableHost = $this->xotTableHostAsObject();
+        if (! property_exists($tableHost, 'tableSearch')) {
             return null;
         }
 
-        $tableSearch = $this->tableSearch;
+        $tableSearch = $tableHost->tableSearch;
 
         if (! filled($tableSearch)) {
             return null;
@@ -584,14 +616,40 @@ trait HasXotTable
         return false;
     }
 
+    /**
+     * La Resource le cui pagine dicono se il pulsante "Nuovo" porta da qualche parte.
+     *
+     * Vale per le pagine ListRecords e per le classi Table con `getResource()` statico
+     * (XotBaseResourceTable). I RelationManager restano fuori di proposito: il loro
+     * `getResource()` d'istanza restituisce la Resource dell'owner, le cui pagine non dicono
+     * nulla sulla creazione di un record della relazione. `null` = nessuna Resource da
+     * interrogare, quindi "Nuovo" resta visibile.
+     *
+     * @return class-string<resource>|null
+     */
+    private function resolveCreatePageResource(): ?string
+    {
+        $resourceClass = null;
+        if ($this instanceof ListRecords) {
+            $resourceClass = $this->getResource();
+        } else {
+            $tableHost = $this->xotTableHostAsObject();
+            if (method_exists($tableHost, 'getResource') && (new ReflectionMethod($tableHost, 'getResource'))->isStatic()) {
+                $resourceClass = $tableHost->getResource();
+            }
+        }
+
+        return is_string($resourceClass) && is_a($resourceClass, Resource::class, true) ? $resourceClass : null;
+    }
+
     protected function shouldShowAttachAction(): bool
     {
-        return method_exists($this, 'getRelationship');
+        return method_exists($this->xotTableHostAsObject(), 'getRelationship');
     }
 
     protected function shouldShowDetachAction(): bool
     {
-        return method_exists($this, 'getRelationship');
+        return method_exists($this->xotTableHostAsObject(), 'getRelationship');
     }
 
     protected function shouldShowReplicateAction(): bool

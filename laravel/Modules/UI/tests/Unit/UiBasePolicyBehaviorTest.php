@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\UI\Tests\Unit;
 
-use Mockery;
 use Mockery\MockInterface;
 use Modules\UI\Tests\Fixtures\UiBasePolicyBehaviorConcretePolicy;
 use Modules\UI\Tests\TestCase;
@@ -20,7 +19,7 @@ uses(TestCase::class)->group('no-ui-db');
 function uiBehaviorUser(array $roles = []): UserContract
 {
     /** @var MockInterface&UserContract $user */
-    $user = Mockery::mock(UserContract::class);
+    $user = \Mockery::mock(UserContract::class);
     TestCase::expectMethod($user, 'hasRole')
         ->andReturnUsing(static function (array|string $richiesti) use ($roles): bool {
             /** @var list<string> $normalizzati */
@@ -33,7 +32,7 @@ function uiBehaviorUser(array $roles = []): UserContract
 }
 
 afterEach(function (): void {
-    Mockery::close();
+    \Mockery::close();
 });
 
 test('UiBasePolicy before concede super-admin e ritorna null altrimenti', function (): void {

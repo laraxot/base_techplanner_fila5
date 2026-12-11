@@ -16,8 +16,15 @@ use Spatie\QueueableAction\QueueableAction;
 /**
  * Client HTTP Google Maps (geocoding, distance matrix, elevation).
  *
- * Sostituisce GoogleMapsService + BaseGeoService.
+ * Sostituisce `GoogleMapsService` e sostituiva `BaseGeoService`, cancellata il 2026-12-03
+ * (#247) perche' era `abstract` con soli membri protected e nessuna sottoclasse, cioe' codice
+ * irraggiungibile. `GoogleMapsService` c'e' ancora: ha quattro metodi pubblici e questa Action
+ * non li copre tutti.
  * Usa FetchGoogleMapsElevationAction / GetAddressFromGoogleMapsAction / GoogleMapsHttpAction.
+ *
+ * @see docs/contracts/google-maps-http-action.md
+ *
+ * @contract docs/contracts/google-maps-http-action.md
  */
 class GoogleMapsHttpAction
 {

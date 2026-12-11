@@ -49,6 +49,7 @@ return [
         ],
         'request_another' => [
             'label' => 'click here to request another',
+            'sending' => 'sending…',
         ],
     ],
     'password_confirm' => [
@@ -59,6 +60,9 @@ return [
     'password_email' => [
         'send_link' => [
             'description' => 'Send password reset link',
+        ],
+        'send_failed' => [
+            'text' => 'We could not send the email. Please try again in a few minutes.',
         ],
     ],
 ];

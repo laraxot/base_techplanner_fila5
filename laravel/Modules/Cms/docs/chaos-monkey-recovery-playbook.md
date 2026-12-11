@@ -7,7 +7,6 @@ updated: 2026-09-26
 qmd: "chaos monkey recovery playbook"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Chaos Monkey Recovery Playbook (CMS)
@@ -21,7 +20,7 @@ Restore frontoffice rendering quickly when random failures hit template/theme/CM
 - Routing: Folio pages in active theme
 - Rendering: `<x-page>` component (`Modules\\Cms\\View\\Components\\Page`)
 - Content source: tenant JSON files via `SushiToJsons`
-- Block hydration: `BlockData` + `ResolveBlockQueryAction`
+- Block hydration: `BlockData` + `GetBlockQueryAction`
 - Theme namespace: `pub_theme::`
 
 ## Fast Triage (3 minutes)

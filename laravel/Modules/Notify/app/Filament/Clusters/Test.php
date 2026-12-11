@@ -11,10 +11,11 @@ use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
  * Cluster di test per il modulo Notify.
  *
  * ⚠️ IMPORTANTE: Estende XotBaseCluster, MAI Filament\Clusters\Cluster direttamente!
+ *
+ * @see ../../../../Xot/docs/concepts/filament-cluster-architecture.md
  */
 class Test extends XotBaseCluster
 {
     use SuperAdminOnlyTrait;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-squares-2x2';
 }

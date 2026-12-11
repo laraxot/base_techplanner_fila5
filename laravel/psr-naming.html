@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+
+    <title>PSR Naming Conventions - PHP-FIG</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!-- Place favicon.ico in the root directory -->
+
+    <link rel="me" href="https://phpc.social/@phpfig">
+    <link rel="stylesheet" href="/css/all.css?BGPQK5YPXHQD2XFJ5JN6PAC7GFWLIGXGKRYT55TQNNNEBY5XPHFA====">
+    <link rel="stylesheet" href="/css/hljs_default.css?BGPQK5YPXHQD2XFJ5JN6PAC7GFWLIGXGKRYT55TQNNNEBY5XPHFA====">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700,700i|Oswald|Source+Code+Pro">
+
+    <link rel="preconnect" href="https://ajax.googleapis.com" pr="1.0" />
+    <link rel="preconnect" href="https://ssl.google-analytics.com" pr="0.8" />
+
+    <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="PHP-FIG Blog Feed" />
+
+    <meta name="og:title" content="PSR Naming Conventions - PHP-FIG" />
+
+    <meta name="fediverse:creator" content="@phpfig@phpc.social" />
+
+    <meta name="twitter:title" content="PSR Naming Conventions - PHP-FIG" />
+    <meta name="twitter:site" content="@phpfig" />
+    <meta name="twitter:creator" content="@phpfig" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="https://www.php-fig.org/img/social-banner.png" />
+    <meta property="og:image" content="https://www.php-fig.org/img/social-banner.png" />
+
+    <meta property="og:type"  content="website" />
+
+    <meta name="description" content="We're a group of established PHP projects whose goal is to talk about commonalities between our projects and find ways we can work better together.">
+    <meta name="twitter:description" content="We&#039;re a group of established PHP projects whose goal is to talk about commonalities between our projects and find ways we can work better together." />
+    <meta name="og:description" content="We&#039;re a group of established PHP projects whose goal is to talk about commonalities between our projects and find ways we can work better together." />
+
+</head>
+<body>
+
+<header class="site_header">
+    <div class="center">
+        <a class="site_logo" href="/">
+            <span class="site_logo__short_name">PHP-FIG</span>
+            <span class="site_logo__long_name">The PHP Framework Interop Group</span>
+        </a>
+        <nav class="site_menu">
+            <label class="site_menu__dropdown_button" for="site_menu__dropdown_checkbox">Menu</label>
+            <input class="site_menu__dropdown_checkbox" id="site_menu__dropdown_checkbox" type="checkbox">
+            <ul class="site_menu__list">
+                <li class="site_menu__item">
+                    <a class="site_menu__link " href="/">Home</a>
+                </li>
+                <li class="site_menu__item">
+                    <a class="site_menu__link " href="/blog">Blog</a>
+                </li>
+                <li class="site_menu__item">
+                    <a class="site_menu__link " href="/psr">PSRs</a>
+                </li>
+                <li class="site_menu__item">
+                    <a class="site_menu__link " href="/per">PERs</a>
+                </li>
+                <li class="site_menu__item">
+                    <a class="site_menu__link " href="/personnel">Personnel</a>
+                </li>
+                <li class="site_menu__item">
+                    <a class="site_menu__link site_menu__link--active" href="/bylaws">Bylaws</a>
+                </li>
+                <li class="site_menu__item">
+                    <a class="site_menu__link " href="/faqs">FAQs</a>
+                </li>
+                <li class="site_menu__item">
+                    <a class="site_menu__link " href="/get-involved">Get Involved</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="page_content">
+    <div class="page_banner">
+    <div class="center">
+        <h1 class="page_banner__title">
+                        PSR Naming Conventions
+                    </h1>
+    </div>
+</div>
+
+<div class="center">
+    <div class="page_content__padding">
+                    <div class="columns">
+    <div class="columns__column columns__column--8">
+        <div class="markdown">
+                                            <h1>Naming conventions for code released by PHP FIG<a id="naming-conventions-for-code-released-by-php-fig" href="#naming-conventions-for-code-released-by-php-fig" class="heading-permalink" aria-hidden="true" tabindex="-1" title="Permalink">¶</a></h1>
+<ol>
+<li>Interfaces MUST be suffixed by <code>Interface</code>: e.g. <code>Psr\Foo\BarInterface</code>.</li>
+<li>Abstract classes MUST be prefixed by <code>Abstract</code>: e.g. <code>Psr\Foo\AbstractBar</code>.</li>
+<li>Traits MUST be suffixed by <code>Trait</code>: e.g. <code>Psr\Foo\BarTrait</code>.</li>
+<li>PSR-1, 4, and 12 MUST be followed.</li>
+<li>For code released as part of a PSR, the vendor namespace MUST be <code>Psr</code> and the Composer package name MUST be <code>psr/&lt;package&gt;</code> (e.g., <code>psr/log</code>).</li>
+<li>For code released as part of a PER or any other Auxiliary Resources, the vendor namespace MUST be <code>Fig</code> and the Composer package name MUST be <code>fig/&lt;package&gt;</code> (e.g., <code>fig/cache-util</code>).</li>
+<li>There MUST be a package/second-level namespace in relation with the PSR or PER that  covers the code.</li>
+<li>Implementations of a given PSR or PER SHOULD declare a <code>provides</code> key in their <code>composer.json</code> file in the form <code>psr/&lt;package&gt;-implementation</code> with a version number that matches the PSR being implemented.  For example, <code>&quot;psr/&lt;package&gt;-implementation&quot;: &quot;1.0.0&quot;</code>.</li>
+</ol>
+
+                    </div>
+    </div>
+    <div class="columns__column columns__column--4 columns__column--padding_left">
+        <nav class="sidebar">
+            <h2 class="sidebar__title">Bylaws index:</h2>
+            <ul class="sidebar__list">
+                            <li class="sidebar__item">
+                    <a class="sidebar__link " href="/bylaws/mission-and-structure">Mission and Structure</a>
+                </li>
+                            <li class="sidebar__item">
+                    <a class="sidebar__link " href="/bylaws/psr-workflow">PSR Workflow</a>
+                </li>
+                            <li class="sidebar__item">
+                    <a class="sidebar__link " href="/bylaws/per-workflow">PER Workflow</a>
+                </li>
+                            <li class="sidebar__item">
+                    <a class="sidebar__link " href="/bylaws/voting-protocol">Voting Protocol</a>
+                </li>
+                            <li class="sidebar__item">
+                    <a class="sidebar__link " href="/bylaws/elections-and-vacancies">Elections and Vacancies</a>
+                </li>
+                            <li class="sidebar__item">
+                    <a class="sidebar__link " href="/bylaws/licensing-policies">Licensing Policies</a>
+                </li>
+                            <li class="sidebar__item">
+                    <a class="sidebar__link " href="/bylaws/psr-amendments">PSR Amendments</a>
+                </li>
+                            <li class="sidebar__item">
+                    <a class="sidebar__link " href="/bylaws/psr-evolution">PSR Evolution</a>
+                </li>
+                            <li class="sidebar__item">
+                    <a class="sidebar__link sidebar__link--active" href="/bylaws/psr-naming-conventions">PSR Naming Conventions</a>
+                </li>
+                            <li class="sidebar__item">
+                    <a class="sidebar__link " href="/bylaws/funding">Funding</a>
+                </li>
+                            <li class="sidebar__item">
+                    <a class="sidebar__link " href="/bylaws/fig-3-transition">FIG 3.0 Transition</a>
+                </li>
+                        </ul>
+        </nav>
+    </div>
+</div>
+
+            </div>
+</div>
+</div>
+
+<div class="site_footer_links">
+    <div class="center">
+        <div class="site_footer_links__content">
+            <ul class="site_footer_links__list">
+                <li class="site_footer_links__item site_footer_links__item--mastodon">
+                    <a class="site_footer_links__link" href="https://phpc.social/@phpfig">Follow us on Mastodon</a>
+                </li>
+                <li class="site_footer_links__item site_footer_links__item--bluesky">
+                    <a class="site_footer_links__link" href="https://bsky.app/profile/php-fig.org">Follow us on Bluesky</a>
+                </li>
+                <li class="site_footer_links__item site_footer_links__item--discord">
+                    <a class="site_footer_links__link" href="https://discord.gg/php-fig">Discuss on Discord</a>
+                </li>
+                <li class="site_footer_links__item site_footer_links__item--github">
+                    <a class="site_footer_links__link" href="https://github.com/php-fig">Contribute via GitHub</a>
+                </li>
+                <li class="site_footer_links__item site_footer_links__item--mailing_list">
+                    <a class="site_footer_links__link" href="https://groups.google.com/forum/?fromgroups#!forum/php-fig">Join our mailing list</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<footer class="site_footer">
+    <div class="center">
+        <span class="site_footer__section">&copy; <script type="text/javascript">document.write(new Date().getFullYear());</script> PHP Framework Interop Group.</span>
+        <span class="site_footer__section">Site design by <a class="site_footer__link" href="https://twitter.com/reinink" target="_blank">Jonathan Reinink</a>.</span>
+        <span class="site_footer__section platform_sh_widget">Hosting sponsored by the <a title="platform.sh" href="https://platform.sh/?utm_campaign=sponsored_sites&utm_source=php_fig" target="_blank"><img class="platformsh-logo" src="/img/platform-sh-logo.png" alt="platform.sh logo" style="padding: 0 3px 0 3px;height: 1.1em; vertical-align: text-bottom;"/></a> <a class="site_footer__link" href="https://platform.sh/?utm_campaign=sponsored_sites&utm_source=php_fig" target="_blank">PHP PaaS</a></span>
+    </div>
+</footer>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+<script src="/js/main.js"></script>
+<script type="text/javascript">
+    var _gaq = _gaq || [];_gaq.push(['_setAccount','UA-1997599-8']);_gaq.push(['_setDomainName','php-fig.org']);_gaq.push(['_trackPageview']);
+    (function(){var ga=document.createElement('script');ga.type='text/javascript';ga.async=true;ga.src='https://ssl.google-analytics.com/ga.js';var s=document.getElementsByTagName('script')[0];s.parentNode.insertBefore(ga,s);})();
+</script>
+
+</body>
+</html>

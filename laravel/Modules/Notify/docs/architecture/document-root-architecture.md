@@ -3,6 +3,7 @@ title: "Document Root Architecture"
 type: concept
 tags: [document, root, architecture]
 created: 2026-07-14
+updated: 2026-11-23
 updated: 2026-07-14
 qmd: "document-root-architecture document root architecture"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
@@ -16,7 +17,6 @@ related:
   - "./queueable-action-pattern.md"
   - "./sms-config-structure.md"
   - "./standardized-sms-config-structure.md"
-status: draft
 ---
 
 # Document Root Architecture
@@ -196,4 +196,4 @@ However, instead of moving, the project now uses the **custom Application class*
 
 - Laravel Documentation: [Directory Structure](https://laravel.com/docs/structure)
 - Laraxot Installation: `laravel/Modules/Xot/docs/install/install-from-zero.md`
-- UI Module: `laravel/Modules/UI/docs/public-resources-management.md`
+- UI Module: `laravel/Modules/UI/docs/archive/public-resources-management-2.md`

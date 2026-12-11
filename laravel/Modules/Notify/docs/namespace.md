@@ -7,8 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
-status: draft
+updated: 2026-11-23
 ---
 
 # Regole Namespace PSR-4 per il Modulo Notify
@@ -38,7 +37,7 @@ namespace Modules\Notify\Console\Commands;
   - Namespace: `Modules\Notify\Console\Commands`
 
 ## Collegamenti e Regole Generali
-- Questa regola è valida per tutti i moduli: vedi [Xot Namespace Rules](../../xot/docs/namespace_rules.md)
+- Questa regola è valida per tutti i moduli: vedi [Xot Namespace Rules](../../xot/docs/namespace-rules-2.md)
 - Collegamento alla documentazione generale: [Regole Namespace Moduli - Root Docs](../../../../docs/namespace-moduli.md)
 
 ---

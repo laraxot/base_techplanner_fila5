@@ -6,7 +6,7 @@ namespace Modules\Notify\Factories;
 
 use Exception;
 use Illuminate\Support\Facades\Config;
-use Modules\Notify\Contracts\WhatsAppProviderActionInterface;
+use Modules\Notify\Contracts\WhatsAppProviderActionContract;
 use Webmozart\Assert\Assert;
 
 use function Safe\preg_replace;
@@ -16,6 +16,8 @@ use function Safe\preg_replace;
  *
  * Questa factory centralizza la logica di selezione del driver WhatsApp
  * e la creazione dell'azione corrispondente, seguendo il pattern Factory.
+ *
+ * @see Modules/Xot/docs/adr/0046-contracts-suffix-contract-not-interface.md
  */
 final class WhatsAppActionFactory
 {
@@ -24,11 +26,11 @@ final class WhatsAppActionFactory
      * Utilizza una formula per calcolare il nome della classe dell'azione.
      *
      * @param  string|null  $driver  Driver WhatsApp da utilizzare (se null, viene utilizzato quello predefinito)
-     * @return WhatsAppProviderActionInterface Azione WhatsApp corrispondente al driver
+     * @return WhatsAppProviderActionContract Azione WhatsApp corrispondente al driver
      *
      * @throws Exception Se il driver specificato non è supportato o la classe non esiste
      */
-    public function create(?string $driver = null): WhatsAppProviderActionInterface
+    public function create(?string $driver = null): WhatsAppProviderActionContract
     {
         $driver ??= Config::get('whatsapp.default', 'twilio');
         Assert::string($driver, 'Driver must be a string');
@@ -51,14 +53,14 @@ final class WhatsAppActionFactory
         }
 
         // Verifica se la classe implementa l'interfaccia richiesta
-        if (! is_subclass_of($className, WhatsAppProviderActionInterface::class)) {
-            throw new Exception("Class {$className} does not implement WhatsAppProviderActionInterface.");
+        if (! is_subclass_of($className, WhatsAppProviderActionContract::class)) {
+            throw new Exception("Class {$className} does not implement WhatsAppProviderActionContract.");
         }
 
         $instance = app($className);
-        Assert::isInstanceOf($instance, WhatsAppProviderActionInterface::class);
+        Assert::isInstanceOf($instance, WhatsAppProviderActionContract::class);
 
-        /** @var WhatsAppProviderActionInterface $instance */
+        /** @var WhatsAppProviderActionContract $instance */
         return $instance;
     }
 }

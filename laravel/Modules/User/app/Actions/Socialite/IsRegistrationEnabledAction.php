@@ -9,6 +9,11 @@ namespace Modules\User\Actions\Socialite;
 
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/is-registration-enabled-action.md
+ *
+ * @contract docs/contracts/is-registration-enabled-action.md
+ */
 class IsRegistrationEnabledAction
 {
     use QueueableAction;
@@ -18,6 +23,9 @@ class IsRegistrationEnabledAction
      */
     public function execute(): bool
     {
-        return (bool) config('socialite.registration', true);
+        // Chiave assente o valorizzata a null (es. env non impostata): vale il default, registrazione attiva.
+        $registration = config('socialite.registration');
+
+        return $registration === null ? true : (bool) $registration;
     }
 }

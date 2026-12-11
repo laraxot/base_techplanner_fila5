@@ -67,6 +67,9 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'batch_uuid' => [
+            'label' => 'batch_uuid',
+        ],
     ],
     'actions' => [
         'create' => [
@@ -77,7 +80,12 @@ return [
         ],
         'delete' => [
             'label' => 'Elimina Activities',
-            'tooltip' => 'delete',
+        ],
+        'view' => [
+            'label' => 'view',
+        ],
+        'layout' => [
+            'label' => 'layout',
         ],
     ],
 ];

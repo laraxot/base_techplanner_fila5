@@ -5,11 +5,16 @@ declare(strict_types=1);
 return [
     'fields' => [
         'blocks' => [
-            'label' => 'blocks',
-            'placeholder' => 'blocks',
-            'helper_text' => 'blocks',
-            'description' => 'blocks',
             'tooltip' => '',
+        ],
+        'content_blocks' => [
+            'label' => 'Content blocks',
+        ],
+        'sidebar_blocks' => [
+            'label' => 'Sidebar blocks',
+        ],
+        'footer_blocks' => [
+            'label' => 'Footer blocks',
         ],
     ],
     'navigation' => [
@@ -21,8 +26,6 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
-    'actions' => [
-    ],
     'messages' => [
         'block_unavailable' => [
             'title' => 'Block unavailable',

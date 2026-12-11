@@ -3,12 +3,12 @@ title: "📚 DOCUMENTATION STATUS - Ottobre 2025"
 type: concept
 tags: [documentation, status]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "documentation-status 📚 documentation status - ottobre 2025"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
-  - "./2025-excellence-achievement.md"
+  - "./excellence-achievement.md"
   - "./agid-implementation-guide.md"
   - "./architecture.md"
   - "./complete-refactoring-analysis.md"
@@ -412,7 +412,6 @@ consolidamento seguendo le roadmap definite. Focus attuale: completamento docume
 ## 🔗 COLLEGAMENTI UTILI
 
 ### Roadmap Principali
-- [Master Roadmap](../laravel/master-roadmap.md)
 - [Master Roadmap](../master-roadmap.md)
 - [Roadmap Status Summary](../roadmap-status-summary.md)
 - [Roadmap Technical](./roadmaps/roadmap-technical.md)

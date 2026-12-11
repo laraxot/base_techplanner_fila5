@@ -15,6 +15,94 @@ audit-coverage/
 *.cache
 cache/
 # --- Cache & temporary ---
+# Deduplicated .gitignore - generated from original
+
+._*
+agentdb.rvf
+.agents/
+archive/
+audit-coverage/
+.agents/
+# LARAXOT MODULE: NOTIFY — .gitignore
+# Unione bonificata dei due lati del merge (HEAD + laraxot/dev), dedup e gruppi.
+# Regole: una sezione per tema, nessun marker di conflitto.
+
+# --- File di sistema ---
+._*
+.DS_Store
+.DS_Store?
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+*:Zone.Identifier
+
+# --- Editor / IDE ---
+/.idea
+.vscode/
+.windsurf/
+*.swp
+*.swo
+*.stackdump
+
+# --- Agenti / tool locali ---
+.agents/
+.claude/
+.claude-audit/
+.codex/
+.cursor/
+.opencode/
+.qwen/
+.devcontainer/
+/.vagrant
+notify.code-workspace
+
+# --- Ambiente ---
+.env
+.env.*
+!.env.example
+Homestead.json
+Homestead.yaml
+config/development.php
+config/local.php
+
+# --- Dipendenze / build ---
+/build/
+/dist/
+/node_modules/
+/vendor/
+package-lock.json
+yarn.lock
+composer.lock
+*.phar
+
+# --- Cache / temporanei ---
+*.cache
+cache/
+*.tmp
+v8-compile-cache-*
+lerna-debug.log*
+npm-debug.log*
+yarn-error.log*
+error_log
+agentdb.rvf
+notify_test_data.json
+notification_test_data.json
+
+# --- Log ---
+*.log
+
+# --- Backup / file morti ---
+*.backup
+*.backup.*
+*.bak
+*.bakcup
+/build/
+*.cache
+cache/
+.claude/
+.claude-audit/
+.codex/
 composer.lock
 config/development.php
 config/local.php
@@ -60,18 +148,187 @@ lerna-debug.log*
 *.new
 /node_modules/
 notification_test_data.json
+.devcontainer/
+/dist/
+_docs/
+.docs-archive/
+docs/_archive/
+docs/**/_archive/
+docs/**/archive/
+docs/archive/
+docs/**/archived/
+docs/archived/
+docs/**/archivio/
+docs/archivio/
+docs/**/*backup*/
+docs/**/backup/
+docs/backup/
+docs/**/backups/
+docs/backups/
+docs/cache/
+docs/graphify
+docs/**/historical/
+docs/historical/
+docs/phpstan/
+!docs/**/phpstan*.md
+!docs/**/phpstan*.story.md
+docs/project/visual-comparison/
+docs/screenshots/
+docs/visual-comparison/
+docs/**/wiki-archive/
+.DS_Store
+.DS_Store?
+ehthumbs.db
+.env
+.env.*
+!.env.example
+error_log
+.git-blame-ignore-revs
+/.github/agents/
+/.github/issue_content/
+/.github/ISSUE_CONTENT/
+/.github/skills/
+.git.polluted*
+.git-rewrite/
+graphify-out/
+Homestead.json
+Homestead.yaml
+/.idea
+lang/lang/
+/laravel/
+legacy/
+lerna-debug.log*
+*.lock
+*.log
+*.new
+/node_modules/
+notification_test_data.json
+notify.code-workspace
+notify_test_data.json
 npm-debug.log*
 *.old
 *.old*
 *.old1
 *.old2
 # --- Old directories (legacy cleanup) ---
+.opencode/
 *.orig
 package-lock.json
 *.phar
 .php-cs-fixer.cache
+.php-cs-fixer.dist.php
+.php-cs-fixer.php
 phpinsights.php
 .phpintel
+*.orig
+*.rej
+*.new
+database/Factories_old/
+database/Migrations_old/
+database/Seeders_old/
+database_old/
+resources/views/Components_old/
+
+# --- Archivi / scratch locali ---
+archive/
+audit-coverage/
+legacy/
+database/Factories_old/
+database/Migrations_old/
+database_old/
+database/Seeders_old/
+# --- Dependencies & packages ---
+# --- Development tools / quality configs (forbidden at module root) ---
+_docs/
+docs/archive/
+docs/cache/
+docs/phpstan/
+docs/screenshots/
+docs/graphify
+docs/project/visual-comparison/
+docs/visual-comparison/
+# --- End of NOTIFY .gitignore ---
+# --- Environment & configuration ---
+*.fila2
+.git-blame-ignore-revs
+.git-rewrite/
+# --- Git specific ---
+# Grouped, deduped. See docs/wiki/rules/module-theme-root-cleanup.md
+# --- IDE / dev folders (personal, never commit) ---
+*.jar
+lang/lang/
+# LARAXOT MODULE: NOTIFY — .gitignore (organized)
+legacy/
+# --- Log files ---
+# --- Module specific ---
+*.new
+.docs-archive/
+docs/_archive/
+docs/**/_archive/
+docs/**/archive/
+docs/**/archived/
+docs/archived/
+docs/**/archivio/
+docs/archivio/
+docs/**/*backup*/
+docs/**/backup/
+docs/backup/
+docs/**/backups/
+docs/backups/
+docs/graphify
+docs/**/historical/
+docs/historical/
+!docs/**/phpstan*.md
+!docs/**/phpstan*.story.md
+docs/project/visual-comparison/
+docs/screenshots/
+docs/visual-comparison/
+docs/**/wiki-archive/
+/.github/agents/
+/.github/issue_content/
+/.github/ISSUE_CONTENT/
+/.github/skills/
+.git.polluted*
+graphify-out/
+/laravel/
+*.old
+*.old*
+*.old1
+*.old2
+# --- Old directories (legacy cleanup) ---
+*.orig
+.php-cs-fixer.cache
+.php-cs-fixer.dist.php
+.php-cs-fixer.php
+phpinsights.php
+.phpintel
+*.rej
+resources/views/Components_old/
+
+# --- Archivi / scratch locali ---
+
+# --- Coverage / risultati test ---
+tests/AuditCoverage/
+tests/coverage-*.*
+tests/graphify-out/
+test-results/
+test-results/
+test_notifications.sql
+
+# --- Storage runtime ---
+storage/notifications/
+storage/queue/
+
+# --- Qualita' / tooling (mai al root del modulo) ---
+.php-cs-fixer.cache
+.php-cs-fixer.php
+.php-cs-fixer.dist.php
+.phpintel
+.phpstorm.meta.php
+.phpunit.result.cache
+phpinsights.php
+.phpstorm.meta.php
+.phpunit.result.cache
 phpmd*
 phpmd.ruleset.xml
 phpmd.ruleset.xml.bak
@@ -85,6 +342,11 @@ rector.php
 *.rej
 resources/views/Components_old/
 # --- Second brain: docs/archive never tracked ---
+.qwen/
+rector.php
+*.rej
+resources/lang
+resources/views/Components_old/
 .Spotlight-V100
 *.stackdump
 storage/notifications/
@@ -94,6 +356,14 @@ storage/queue/
 # --- System files ---
 test_notifications.sql
 tests/AuditCoverage/
+test_notifications.sql
+test-results/
+tests/AuditCoverage/
+/tests/coverage/
+tests/coverage-*.*
+/tests/*coverage*.xml
+/tests/coverage.xml/
+tests/graphify-out/
 Thumbs.db
 *.tmp
 .Trashes
@@ -114,5 +384,138 @@ notify.code-workspace
 
 # module-root-hygiene (story module-root-hygiene)
 /.github/skills/
+/.github/ISSUE_CONTENT/
+/.github/agents/
 docs/graphify
 resources/lang
+.github/issue_content/
+# BMAD stories/docs named phpstan-* must remain trackable
+!docs/**/phpstan*.md
+!docs/**/phpstan*.story.md
+.phpstorm.meta.php
+.phpunit.result.cache
+# ...ma le story/doc phpstan del modulo restano tracciabili
+!docs/**/phpstan*.md
+!docs/**/phpstan*.story.md
+phpunit.xml
+phpunit.xml.dist
+rector.php
+
+# --- Git ---
+.git-blame-ignore-revs
+.git-rewrite/
+.git.polluted*
+*.lock
+
+# --- GitHub ---
+/.github/agents/
+/.github/ISSUE_CONTENT/
+/.github/issue_content/
+/.github/skills/
+
+# --- Laraxot / guardia repo annidati ---
+/laravel/
+/tests/coverage/
+/tests/coverage.xml/
+/tests/*coverage*.xml
+lang/lang/
+resources/lang
+
+# Tooling/configurazione locale (module-theme-root-hygiene)
+.agents/
+.codex/
+.opencode/
+.qwen/
+.php-cs-fixer.php
+.php-cs-fixer.dist.php
+.github/ISSUE_CONTENT/
+.github/agents/
+
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
+tests/coverage-*.*
+docs/screenshots/
+
+# --- Output generati ---
+graphify-out/
+
+# Niente cartelle di backup/archivio in docs: lo storico e' git (ADR Xot 0041)
+tests/coverage-*.*
+docs/screenshots/
+.github/ISSUE_CONTENT/
+
+# graphify lanciato su tests/ scrive tests/graphify-out/: output rigenerabile, mai committare
+tests/graphify-out/
+# --- Output generati ---
+graphify-out/
+docs/archivio/
+docs/**/archivio/
+
+# Niente cartelle di backup/archivio in docs: lo storico e' git (ADR Xot 0041)
+docs/**/archive/
+docs/**/_archive/
+docs/**/archived/
+docs/**/*backup*/
+docs/**/wiki-archive/
+docs/**/historical/
+
+# No docs archive folders — restore via Git only (Xot ADR 0041)
+docs/archivio/
+docs/**/archivio/
+docs/archive/
+docs/**/archive/
+docs/_archive/
+docs/**/_archive/
+docs/archived/
+docs/**/archived/
+docs/historical/
+docs/**/historical/
+docs/backup/
+docs/**/backup/
+docs/backups/
+docs/**/backups/
+docs/**/*backup*/
+docs/**/wiki-archive/
+.docs-archive/
+
+# Indice vettoriale locale (non versionare)
+ruvector.db
+.docs-archive/
+phpunit.xml
+phpunit.xml.dist
+# --- Project scratch ---
+rector.php
+# --- Second brain: docs/archive never tracked ---
+resources/lang
+# --- System files ---
+/tests/coverage/
+/tests/*coverage*.xml
+/tests/coverage.xml/
+# graphify-out: generated AST/knowledge graph — never commit (no git-lfs; rebuild with graphify update)
+
+# module-root-hygiene (story module-root-hygiene)
+.github/issue_content/
+# ...ma le story/doc phpstan del modulo restano tracciabili
+
+# --- Git ---
+
+# --- GitHub ---
+
+# --- Laraxot / guardia repo annidati ---
+
+# Tooling/configurazione locale (module-theme-root-hygiene)
+.github/ISSUE_CONTENT/
+.github/agents/
+
+tests/graphify-out/
+docs/project/visual-comparison/
+docs/visual-comparison/
+ruvector.db
+node_modules/
+vendor/
+.github/discussions-queue/
+
+# Never commit the Test SMTP screenshot: it previously leaked real Mailtrap
+# credentials (laraxot/base_quaeris_fila5#284).
+**/test-smtp-page.jpg

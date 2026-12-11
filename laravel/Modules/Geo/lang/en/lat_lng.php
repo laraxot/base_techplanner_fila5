@@ -4,53 +4,55 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Coordinate GPS',
-        'group' => 'Gestione Territorio',
+        'label' => 'GPS coordinates',
+        'group' => 'Territory Management',
         'icon' => 'heroicon-o-map-pin',
         'sort' => '30',
     ],
     'fields' => [
         'latitude' => [
-            'label' => 'Latitudine',
+            'label' => 'Latitude',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'longitude' => [
-            'label' => 'Longitudine',
+            'label' => 'Longitude',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
     ],
     'actions' => [
-        'select_position' => 'Seleziona Posizione',
-        'update_coordinates' => 'Aggiorna Coordinate',
+        'select_position' => 'Select Position',
+        'update_coordinates' => 'Update coordinates',
     ],
     'messages' => [
-        'coordinates_updated' => 'Coordinate aggiornate con successo',
-        'invalid_coordinates' => 'Coordinate non valide',
+        'coordinates_updated' => 'Coordinates updated successfully',
+        'invalid_coordinates' => 'Invalid coordinates',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'title' => 'Device location',
+    'label' => 'Device location',
+    'plural_label' => 'Device locations',
     'widget' => [
         'locating' => [
             'label' => 'Getting your location...',
         ],
         'heading' => [
-            'title' => 'Lat-lng',
+            'title' => 'Your position',
         ],
         'latitude' => [
-            'label' => 'lat',
+            'label' => 'Latitude',
         ],
         'longitude' => [
-            'label' => 'lng',
+            'label' => 'Longitude',
         ],
-        'error_code' => [
-            'label' => 'Error code',
-        ],
-        'error_message' => [
-            'label' => 'Error message',
+        'errors' => [
+            'insecure' => 'The device location can only be read over a secure connection (HTTPS). Open the panel with an https:// address to use this page.',
+            'unsupported' => 'This browser cannot read the device location.',
+            'denied' => 'Permission denied: allow location access in the browser settings and reload the page.',
+            'unavailable' => 'Location unavailable: check that location services are turned on.',
+            'timeout' => 'The device did not answer in time. Reload the page to try again.',
         ],
     ],
 ];

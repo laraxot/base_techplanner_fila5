@@ -3,11 +3,10 @@ title: "mail template slug implementation"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "mail template slug implementation"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Implementazione del Campo Slug in MailTemplate

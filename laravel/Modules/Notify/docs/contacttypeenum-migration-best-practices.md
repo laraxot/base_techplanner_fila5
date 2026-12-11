@@ -3,11 +3,11 @@ title: "contacttypeenum migration best practices"
 type: note
 tags: [documentation]
 created: 2026-09-26
+updated: 2026-11-23
 updated: 2026-09-26
 qmd: "contacttypeenum migration best practices"
 issues: []
 discussions: []
-status: draft
 ---
 
 # ContactTypeEnum Migration Best Practices
@@ -469,7 +469,7 @@ class ContactRequest extends FormRequest
 ## Riferimenti
 
 - [AddressItemEnum Pattern](../geo/docs/addressitemenum-migration-pattern.md)
-- [XotBaseMigration Documentation](../../xot/docs/migration-patterns.md)
+- [XotBaseMigration Documentation](../../Lang/docs/migration-patterns-2.md)
 - [Filament Integration](../../../docs/filament-integration.md)
 - [Laravel Migration Best Practices](https://laravel.com/docs/migrations)
 

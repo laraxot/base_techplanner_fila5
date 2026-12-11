@@ -3,11 +3,10 @@ title: "translation file correction"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "translation file correction"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Guida alla Correzione dei File di Traduzione
@@ -171,11 +170,11 @@ return [
 
 ## Riferimenti
 
-- [Regole di Naming per i File di Traduzione](./translation_file_naming_rules.md)
-- [Guida alla Struttura dei File di Traduzione](./translation_file_structure_guide.md)
+- [Regole di Naming per i File di Traduzione](./translation-file-naming-rules-2.md)
+- [Guida alla Struttura dei File di Traduzione](./translation-file-structure-guide-2.md)
 - [Regole di Naming per i File di Traduzione](./translation-file-naming-rules.md)
 - [Guida alla Struttura dei File di Traduzione](./translation-file-structure-guide.md)
-- [Progresso della Standardizzazione](./translation_standards_progress.md)
+- [Progresso della Standardizzazione](./translation-standards-progress-2.md)
 # Guida alla Correzione dei File di Traduzione
 
 ## Procedura Sistematica per la Standardizzazione
@@ -325,8 +324,8 @@ declare(strict_types=1);
 
 ## Riferimenti
 
-- [Regole di Naming per i File di Traduzione](./translation_file_naming_rules.md)
-- [Guida alla Struttura dei File di Traduzione](./translation_file_structure_guide.md)
+- [Regole di Naming per i File di Traduzione](./translation-file-naming-rules-2.md)
+- [Guida alla Struttura dei File di Traduzione](./translation-file-structure-guide-2.md)
 - [Regole di Naming per i File di Traduzione](./translation-file-naming-rules.md)
 - [Guida alla Struttura dei File di Traduzione](./translation-file-structure-guide.md)
-- [Progresso della Standardizzazione](./translation_standards_progress.md)
+- [Progresso della Standardizzazione](./translation-standards-progress-2.md)

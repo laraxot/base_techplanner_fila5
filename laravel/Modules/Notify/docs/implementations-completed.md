@@ -3,28 +3,22 @@ title: "✅ FIXCITY - IMPLEMENTAZIONI COMPLETATE"
 type: concept
 tags: [implementations, completed]
 created: 2026-07-14
-updated: 2026-07-14
-qmd: "implementations-completed ✅ ptv - implementazioni completate"
+updated: 2026-11-23
+qmd: "implementations-completed ✅ fixcity - implementazioni completate"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
-  - "./00-index.md"
+  - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion.md"
+  - "./absolute-completion-100.md"
+  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
   - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./action-plan-immediate.md"
-  - "./00-index-documentation.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion-completamento-assoluto.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
   - "./action-plan-immediate.md"
-status: draft
 ---
 
 # ✅ FIXCITY - IMPLEMENTAZIONI COMPLETATE
@@ -75,11 +69,11 @@ Analizzato lo scopo del progetto, identificate le features mancanti e implementa
 8. ✅ **documentation-index.md**
 9. ✅ **quick-start.md**
 10. ✅ **project-completion-status.md**
-11. ✅ **excellence-2025.md**
+11. ✅ **excellence-year-note-snake.md**
 12. ✅ **final-summary.md**
 
 ### 📖 Guide Complete (3 - da sessione precedente)
-13. ✅ **Fixcity/docs/API.md**
+13. ✅ **Fixcity/docs/api-2.md**
 14. ✅ **Fixcity/docs/USER_GUIDE.md**
 15. ✅ **Fixcity/docs/ADMIN_GUIDE.md**
 
@@ -89,7 +83,7 @@ Analizzato lo scopo del progetto, identificate le features mancanti e implementa
 
 ### 🗺️ Roadmap (3 - da sessione precedente)
 18. ✅ **roadmap-status-summary.md**
-19. ✅ **Fixcity/ROADMAP_2025.md**
+19. ✅ **../../User/docs/roadmap-3.md**
 20. ✅ **User/roadmap.md**
 
 ---
@@ -405,7 +399,7 @@ Modules/Fixcity/
 │       ├── TicketResource.php               ✅ NEW
 │       └── TicketCollection.php             ✅ NEW
 └── docs/
-    ├── API.md                               ✅ EXISTING
+    ├── api-2.md                               ✅ EXISTING
     ├── USER_GUIDE.md                        ✅ EXISTING
     └── ADMIN_GUIDE.md                       ✅ EXISTING
 ```
@@ -417,7 +411,7 @@ Modules/Fixcity/
 ├── implementations-completed.md             ✅ NEW (questo file)
 ├── documentation-index.md                   ✅ EXISTING
 ├── quick-start.md                           ✅ EXISTING
-├── excellence-2025.md                       ✅ EXISTING
+├── excellence-year-note-snake.md                       ✅ EXISTING
 └── final-summary.md                         ✅ EXISTING
 ```
 

@@ -7,11 +7,17 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 status: draft
 ---
 
 # Documentation System Update - Complete
+
+> **Obsoleto: `npm run copy` non esiste piu' (2026-11-11).** Gli asset dei temi
+> arrivano nella document root con un symlink, non con una copia. Per il
+> procedimento valido vedi
+> [Xot/docs/theme-assets-workflow.md](/laravel/Modules/Xot/docs/theme-assets-workflow.md).
+> Le istruzioni di copia qui sotto sono lasciate come documentazione storica.
 
 **Date:** 2026-04-01  
 **Status:** ✅ **COMPLETE**  
@@ -64,7 +70,7 @@ Notify Fila5 Documentation (7,299 files)
 <nome progetto> Fila5 Documentation (7,299 files)
 │
 ├── 📄 Master Index
-│   └── docs/MODULE_DOCS_INDEX.md (THIS FILE)
+│   └── ../../../module-docs-index-2.md (THIS FILE)
 │
 ├── 📁 BMad Output (9 files)
 │   ├── _bmad-output/index.md
@@ -187,7 +193,7 @@ Notify Fila5 Documentation (7,299 files)
 
 | File | Purpose | Lines |
 |------|---------|-------|
-| `docs/MODULE_DOCS_INDEX.md` | Master documentation index | 400+ |
+| `../../../module-docs-index-2.md` | Master documentation index | 400+ |
 | `Themes/Sixteen/docs/layout-architecture-map.md` | Layout navigation map | 350+ |
 | `Themes/Sixteen/docs/layout-fix-complete-bmad.md` | Layout fix summary | 400+ |
 | `Themes/Sixteen/docs/VITE_MANIFEST_FIX_COMPLETE.md` | Vite build fix | 300+ |
@@ -224,13 +230,15 @@ export default defineConfig({
 **Why This is Correct:**
 
 1. **Build Target:** `./public` (local theme public folder)
-2. **Copy Step:** `npm run copy` copies to `../../public_html/themes/Sixteen/`
+2. niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+2. **Nessuna copia:** `public_html/themes/Sixteen` e' un symlink a `laravel/Themes/Sixteen/public` (`npm run copy` obsoleto)
 3. **Manifest Location:** Both locations have manifest.json after build
 4. **Laravel Vite:** Reads from `public_html/themes/Sixteen/manifest.json`
 
 **Build Flow:**
 ```
-resources/ → Vite Build → public/ → npm run copy → public_html/themes/Sixteen/
+niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+resources/ → Vite Build → public/ ← symlink ← public_html/themes/Sixteen
 ```
 
 ---
@@ -396,8 +404,8 @@ Start at theme index:
 
 ### Finding Documentation
 
-1. **Start Here:** [docs/MODULE_DOCS_INDEX.md](docs/MODULE_DOCS_INDEX.md)
-1. **Start Here:** [docs/MODULE_DOCS_INDEX.md](../../../MODULE_DOCS_INDEX.md)
+1. **Start Here:** [../../../module-docs-index-2.md](../../../module-docs-index-2.md)
+1. **Start Here:** [../../../module-docs-index-2.md](../../../module-docs-index-3.md)
 2. **Navigate to:** Module or theme category
 3. **Use Search:** Ctrl+F for keywords
 4. **Follow Links:** Cross-references guide you
@@ -421,8 +429,8 @@ Start at theme index:
 
 ## 📋 Related Documents
 
-- [Master Index](docs/MODULE_DOCS_INDEX.md) - Central navigation
-- [Master Index](../../../MODULE_DOCS_INDEX.md) - Central navigation
+- [Master Index](../../../module-docs-index-2.md) - Central navigation
+- [Master Index](../../../module-docs-index-3.md) - Central navigation
 - [BMad Workflow](_bmad-output/BMAD-WORKFLOW-COMPLETE.md) - BMad summary
 - [Layout Architecture](Themes/Sixteen/docs/layout-architecture.md) - Theme layouts
 - [Vite Manifest Fix](Themes/Sixteen/docs/VITE_MANIFEST_FIX_COMPLETE.md) - Build fix

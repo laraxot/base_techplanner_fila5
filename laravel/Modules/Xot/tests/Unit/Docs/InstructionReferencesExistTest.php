@@ -7,6 +7,7 @@ namespace Modules\Xot\Tests\Unit\Docs;
 use Modules\Xot\Tests\TestCase;
 
 use function Safe\file_get_contents;
+use function Safe\preg_match;
 use function Safe\preg_match_all;
 
 uses(TestCase::class);
@@ -16,7 +17,7 @@ uses(TestCase::class);
  *
  * I `CLAUDE.md` sono istruzioni caricate a ogni sessione: un riferimento a un file che non
  * c'e' non produce nessun errore, non compare in nessun log, e chi lo segue conclude che
- * la regola non esiste. Trovato cosi' il 2026-09-08: `.claude/CLAUDE.md` chiudeva la
+ * la regola non esiste. Trovato cosi' il 2026-09-08: `../../../../Geo/docs/root-md-files/claude.md` chiudeva la
  * sezione «BMAD obbligatorio» con «Memoria collegata: feedback_bmad_mandatory.md», e quel
  * file non era mai stato scritto.
  *
@@ -26,8 +27,8 @@ uses(TestCase::class);
  */
 test('ogni file citato nei CLAUDE.md esiste nel repo', function (): void {
     $roots = [
-        base_path('../CLAUDE.md'),
-        base_path('../.claude/CLAUDE.md'),
+        base_path('../../../../Geo/docs/root-md-files/claude.md'),
+        base_path('../../../../Geo/docs/root-md-files/claude.md'),
         base_path('CLAUDE.md'),
     ];
 
@@ -45,6 +46,11 @@ test('ogni file citato nei CLAUDE.md esiste nel repo', function (): void {
 
         foreach ($matches[1] as $reference) {
             // `-1.md`, `appunti-continuous-integration-tools.md`, `-3.md` nelle istruzioni sono l'ESEMPIO di cosa e' vietato nei nomi dei file (regola dell'utente 2026-10-15), non file.
+            // docs/wiki/{rules,memories,skills,commands} puntano a bashscripts/, fuori da git (Insidie in CLAUDE.md): esistono
+            // solo dove bashscripts/ c'e'. Gli altri riferimenti devono esistere ovunque.
+            if (preg_match('#(^|/)docs/wiki/(rules|memories|skills|commands)/#', $reference) === 1 && ! is_dir(base_path('../bashscripts'))) {
+                continue;
+            }
             if (str_starts_with($reference, '-') || referenceExistsInRepo($reference)) {
                 continue;
             }

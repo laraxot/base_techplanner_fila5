@@ -3,20 +3,53 @@
 declare(strict_types=1);
 
 return [
-    'fields' => [
-        'id' => ['label' => 'id'],
-        'name' => ['label' => 'name'],
-        'code' => ['label' => 'code'],
-        'type' => ['label' => 'type'],
-        'category' => ['label' => 'category'],
-        'is_active' => ['label' => 'is_active'],
-        'version' => ['label' => 'version'],
-        'created_at' => ['label' => 'created_at'],
-        'updated_at' => ['label' => 'updated_at'],
-    ],
     'actions' => [
-        'create' => ['label' => 'create', 'icon' => 'create', 'tooltip' => 'create'],
-        'layout' => ['label' => 'layout', 'icon' => 'layout', 'tooltip' => 'layout'],
-        'delete' => ['label' => 'delete', 'icon' => 'delete', 'tooltip' => 'delete'],
+        'create' => [
+            'icon' => 'create',
+            'label' => 'create',
+        ],
+        'layout' => [
+            'icon' => 'layout',
+            'label' => 'layout',
+        ],
+        'delete' => [
+            'icon' => 'delete',
+            'label' => 'delete',
+        ],
+        'view' => [
+            'label' => 'view',
+        ],
+        'edit' => [
+            'label' => 'edit',
+        ],
+    ],
+    'fields' => [
+        'name' => [
+            'label' => 'Nome',
+        ],
+        'code' => [
+            'label' => 'Codice',
+        ],
+        'type' => [
+            'label' => 'Tipo',
+        ],
+        'category' => [
+            'label' => 'Categoria',
+        ],
+        'is_active' => [
+            'label' => 'Attivo',
+        ],
+        'version' => [
+            'label' => 'Versione',
+        ],
+        'created_at' => [
+            'label' => 'Creato il',
+        ],
+        'updated_at' => [
+            'label' => 'Modificato il',
+        ],
+        'id' => [
+            'label' => 'ID',
+        ],
     ],
 ];

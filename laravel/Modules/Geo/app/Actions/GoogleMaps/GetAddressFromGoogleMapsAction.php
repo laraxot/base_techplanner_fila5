@@ -18,6 +18,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Gestisce le richieste e l'elaborazione delle risposte dell'API di geocodifica di Google Maps.
+ *
+ * @see docs/contracts/get-address-from-google-maps-action.md
+ *
+ * @contract docs/contracts/get-address-from-google-maps-action.md
  */
 final class GetAddressFromGoogleMapsAction
 {
@@ -64,7 +68,7 @@ final class GetAddressFromGoogleMapsAction
 
         /** @var Response $response */
         if (! $response->successful()) {
-            throw GoogleMapsApiException::requestFailed((string) $response->status());
+            throw GoogleMapsApiException::requestFailed('Richiesta a Google Maps fallita: HTTP '.$response->status());
         }
 
         return $response;
@@ -75,7 +79,7 @@ final class GetAddressFromGoogleMapsAction
         /** @var GoogleMapResponseData $responseData */
         $responseData = GoogleMapResponseData::from($response->json());
 
-        if (0 === $responseData->results->count()) {
+        if ($responseData->results->count() === 0) {
             throw GoogleMapsApiException::noResultsFound();
         }
 
@@ -115,8 +119,8 @@ final class GetAddressFromGoogleMapsAction
     }
 
     /**
-     * @param DataCollection<int, GoogleMapAddressComponentData> $components
-     * @param array<string>                                      $types
+     * @param  DataCollection<int, GoogleMapAddressComponentData>  $components
+     * @param  array<string>  $types
      */
     private function getComponent(DataCollection $components, array $types, bool $short = false): ?string
     {

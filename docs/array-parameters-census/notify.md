@@ -538,11 +538,11 @@ function broadcast(string|Notification $notification, array $recipients)
 
 ---
 
-## `Modules/Notify/app/Contracts/NotificationDispatcherInterface.php`
+## `Modules/Notify/app/Contracts/NotificationDispatcherContract.php`
 
 Namespace: `Modules\Notify\Contracts`
 
-### `public function broadcast(...)` — interface `NotificationDispatcherInterface` (linea 29)
+### `public function broadcast(...)` — interface `NotificationDispatcherContract` (linea 29)
 
 ```php
 function broadcast(string|Notification $notification, array $recipients)

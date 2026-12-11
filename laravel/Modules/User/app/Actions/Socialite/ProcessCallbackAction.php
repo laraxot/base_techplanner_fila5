@@ -13,6 +13,11 @@ use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Datas\XotData;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/process-callback-action.md
+ *
+ * @contract docs/contracts/process-callback-action.md
+ */
 final class ProcessCallbackAction
 {
     use QueueableAction;
@@ -28,7 +33,7 @@ final class ProcessCallbackAction
         if ($oauthUser === null) {
             return app(RedirectToLoginAction::class)->execute('auth.login-failed');
         }
-        if (! app(IsUserAllowedAction::class)->execute($oauthUser)) {
+        if (! app(IsUserAllowedAction::class)->execute($oauthUser, $provider)) {
             UserNotAllowed::dispatch($oauthUser);
 
             return app(RedirectToLoginAction::class)->execute('auth.user-not-allowed');

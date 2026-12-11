@@ -14,8 +14,6 @@ use PHPUnit\Framework\Assert;
 use function Safe\file_put_contents;
 use function Safe\unlink;
 
-uses(TestCase::class);
-
 it('gets localized markdown path if it exists', function (): void {
     App::setLocale('it');
 
@@ -25,7 +23,7 @@ it('gets localized markdown path if it exists', function (): void {
 
     /** @var TestCase $this */
     $this->mockService(GetTenantFilePathAction::class, static function (MockInterface $mock) use ($tempFile): void {
-        TestCase::expectMockery($mock, 'execute')
+        $mock->shouldReceive('execute')
             ->andReturnUsing(static function (string $path) use ($tempFile): string {
                 return $path === 'lang/it/test.md' ? $tempFile : '/non/existent/path.md';
             });
@@ -36,7 +34,7 @@ it('gets localized markdown path if it exists', function (): void {
     Assert::assertSame($tempFile, $result);
 
     unlink($tempFile);
-});
+})->group('TENANT-MD-INV-1');
 
 it('gets fallback markdown path if localized does not exist', function (): void {
     App::setLocale('it');
@@ -47,7 +45,7 @@ it('gets fallback markdown path if localized does not exist', function (): void 
 
     /** @var TestCase $this */
     $this->mockService(GetTenantFilePathAction::class, static function (MockInterface $mock) use ($tempFile): void {
-        TestCase::expectMockery($mock, 'execute')
+        $mock->shouldReceive('execute')
             ->andReturnUsing(static function (string $path) use ($tempFile): string {
                 return $path === 'fallback.md' ? $tempFile : '/non/existent/path.md';
             });
@@ -58,7 +56,7 @@ it('gets fallback markdown path if localized does not exist', function (): void 
     Assert::assertSame($tempFile, $result);
 
     unlink($tempFile);
-});
+})->group('TENANT-MD-INV-2');
 
 it('returns hash if no path exists', function (): void {
     /** @var TestCase $this */
@@ -69,4 +67,4 @@ it('returns hash if no path exists', function (): void {
     $result = app(GetLocalizedMarkdownPathAction::class)->execute('none.md');
 
     Assert::assertSame('#', $result);
-});
+})->group('TENANT-MD-INV-3');

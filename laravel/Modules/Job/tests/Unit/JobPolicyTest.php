@@ -6,6 +6,9 @@ namespace Modules\Job\Tests\Unit;
 
 use Mockery;
 use Mockery\MockInterface;
+use Modules\Job\Models\FailedJob;
+use Modules\Job\Models\Job;
+use Modules\Job\Models\JobBatch;
 use Modules\Job\Models\Policies\FailedImportRowPolicy;
 use Modules\Job\Models\Policies\FailedJobPolicy;
 use Modules\Job\Models\Policies\ImportPolicy;
@@ -20,7 +23,6 @@ use Modules\Job\Models\ScheduleHistory;
 use Modules\Job\Models\Task;
 use Modules\Job\Models\TaskComment;
 use Modules\Job\Tests\TestCase;
-use Modules\User\Models\Team;
 use Modules\Xot\Contracts\UserContract;
 use PHPUnit\Framework\Assert;
 
@@ -35,17 +37,17 @@ function jobFakeUser(array $permissions = [], bool $ownsTeam = false, bool $belo
 {
     /** @var MockInterface&UserContract $user */
     $user = Mockery::mock(UserContract::class);
-    expectMethod($user, 'hasPermissionTo')
+    TestCase::singleExpectation($user, 'hasPermissionTo')
         ->andReturnUsing(static fn (string $permission): bool => in_array($permission, $permissions, true));
-    expectMethod($user, 'hasRole')
+    TestCase::singleExpectation($user, 'hasRole')
         ->andReturnUsing(static function (array|string $richiesti) use ($roles): bool {
             /** @var list<string> $normalizzati */
             $normalizzati = is_array($richiesti) ? $richiesti : [$richiesti];
 
             return array_intersect($normalizzati, $roles) !== [];
         });
-    expectMethod($user, 'ownsTeam')->andReturn($ownsTeam);
-    expectMethod($user, 'belongsToTeam')->andReturn($belongsToTeam);
+    TestCase::singleExpectation($user, 'ownsTeam')->andReturn($ownsTeam);
+    TestCase::singleExpectation($user, 'belongsToTeam')->andReturn($belongsToTeam);
 
     return $user;
 }
@@ -85,21 +87,28 @@ test('TaskCommentPolicy espone CRUD', function (): void {
     Assert::assertTrue($policy->update(jobFakeUser(['task_comment.update']), $comment));
 });
 
-test('JobPolicy delega su Team', function (): void {
+test('JobPolicy deny-default su jobs', function (): void {
     $policy = new JobPolicy;
-    $team = new Team;
+    $job = new Job;
 
     Assert::assertFalse($policy->viewAny(jobFakeUser()));
-    Assert::assertTrue($policy->view(jobFakeUser(belongsToTeam: true), $team));
-    Assert::assertTrue($policy->create(jobFakeUser()));
-    Assert::assertTrue($policy->delete(jobFakeUser(ownsTeam: true), $team));
+    Assert::assertFalse($policy->create(jobFakeUser()));
+    Assert::assertFalse($policy->view(jobFakeUser(), $job));
+    Assert::assertFalse($policy->delete(jobFakeUser(), $job));
+    Assert::assertTrue($policy->before(jobFakeUser(roles: ['super-admin']), 'create'));
 });
 
-test('FailedJobPolicy e JobBatchPolicy espongono metodi team', function (): void {
-    foreach ([new FailedJobPolicy, new JobBatchPolicy] as $policy) {
-        $team = new Team;
+test('FailedJobPolicy e JobBatchPolicy deny-default', function (): void {
+    $failed = new FailedJob;
+    $batch = new JobBatch;
+    foreach ([
+        [new FailedJobPolicy, $failed],
+        [new JobBatchPolicy, $batch],
+    ] as [$policy, $model]) {
         Assert::assertFalse($policy->viewAny(jobFakeUser()));
-        Assert::assertTrue($policy->addTeamMember(jobFakeUser(ownsTeam: true), $team));
+        Assert::assertFalse($policy->create(jobFakeUser()));
+        Assert::assertFalse($policy->view(jobFakeUser(), $model));
+        Assert::assertTrue($policy->before(jobFakeUser(roles: ['job::admin']), 'create'));
     }
 });
 

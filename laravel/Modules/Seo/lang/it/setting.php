@@ -11,6 +11,13 @@ return [
     ],
     'title' => 'Impostazioni',
     'fields' => [
+        'indexnow_key' => [
+            'label' => 'Chiave IndexNow',
+            'placeholder' => '',
+            'helper_text' => 'Chiave pubblica (8-128 lettere, cifre o trattini) servita in /{chiave}.txt: Bing, Yandex, Seznam e Naver ricevono subito le pagine nuove della sitemap (php artisan seo:indexnow, a ogni deploy). Vuota = IndexNow spento.',
+            'tooltip' => '',
+            'description' => '',
+        ],
         'path_aliases' => [
             'label' => 'Pagine doppie (alias)',
             'placeholder' => '',
@@ -51,6 +58,39 @@ return [
             'label' => 'Esci',
             'icon' => 'heroicon-o-arrow-left-on-rectangle',
             'tooltip' => 'Esci',
+        ],
+        'add' => [
+            'label' => 'add',
+        ],
+        'addBetween' => [
+            'label' => 'addBetween',
+        ],
+        'clone' => [
+            'label' => 'clone',
+        ],
+        'collapse' => [
+            'label' => 'collapse',
+        ],
+        'collapseAll' => [
+            'label' => 'collapseAll',
+        ],
+        'delete' => [
+            'label' => 'delete',
+        ],
+        'expand' => [
+            'label' => 'expand',
+        ],
+        'expandAll' => [
+            'label' => 'expandAll',
+        ],
+        'moveDown' => [
+            'label' => 'moveDown',
+        ],
+        'moveUp' => [
+            'label' => 'moveUp',
+        ],
+        'reorder' => [
+            'label' => 'reorder',
         ],
     ],
 ];

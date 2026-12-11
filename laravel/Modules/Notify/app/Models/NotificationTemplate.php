@@ -5,17 +5,25 @@ declare(strict_types=1);
 namespace Modules\Notify\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
 use Modules\Media\Models\Media;
 use Modules\Notify\Actions\RenderNotificationTemplateStringAction;
 use Modules\Notify\Enums\NotificationTypeEnum;
 use Modules\Notify\Models\Traits\NotificationTemplateMutators;
 use Modules\Xot\Contracts\ProfileContract;
+use Modules\Xot\Models\Traits\HasCommonScopes;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
 use Spatie\Translatable\HasTranslations;
 
 /**
  * Class NotificationTemplate.
+ *
+ * Gli scope comuni (active/inactive/...) arrivano da HasCommonScopes: niente copia inline.
+ *
+ * @see Modules/Notify/docs/contracts/render-notification-template-string-action.md
+ * @see Modules/Notify/docs/analisi-metodi-duplicati-master.md
  *
  * @property string|null $name
  * @property string|null $code
@@ -46,15 +54,22 @@ use Spatie\Translatable\HasTranslations;
  * @method static Builder<static>|NotificationTemplate newModelQuery()
  * @method static Builder<static>|NotificationTemplate newQuery()
  * @method static Builder<static>|NotificationTemplate query()
+ * @method static Builder<static>|NotificationTemplate where(string $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')
+ * @method static NotificationTemplate|null first()
+ * @method static Collection<int, NotificationTemplate> get(array<int, string>|string $columns = ['*'])
+ * @method static NotificationTemplate firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  * @method static Builder<static>|NotificationTemplate whereJsonContainsLocale(string $column, string $locale, ?mixed $value, string $operand = '=')
  * @method static Builder<static>|NotificationTemplate whereJsonContainsLocales(string $column, array<int, string> $locales, ?mixed $value, string $operand = '=')
  * @method static Builder<static>|NotificationTemplate whereLocale(string $column, string $locale)
  * @method static Builder<static>|NotificationTemplate whereLocales(string $column, array<int, string> $locales)
  *
- * @mixin \Illuminate\Database\Eloquent\Model
+ * @mixin Model
  */
 class NotificationTemplate extends BaseModel implements HasMedia
 {
+    /** @use HasCommonScopes<static> */
+    use HasCommonScopes;
+
     use HasTranslations;
     use NotificationTemplateMutators;
 

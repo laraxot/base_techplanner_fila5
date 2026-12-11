@@ -9,9 +9,10 @@ use Modules\Notify\Actions\Push\SendPushToDeviceAction;
 use Modules\Notify\Actions\Push\SendPushToDevicesAction;
 use Modules\Notify\Actions\Push\SendPushToTopicAction;
 use Modules\Notify\Datas\PushNotificationData;
+use Modules\Notify\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
-uses(\Modules\Notify\Tests\TestCase::class);
+uses(TestCase::class);
 beforeEach(function (): void {
     config(['notify.fcm.server_key' => 'test-key']);
     // Nessuna richiesta reale; ogni test registra il proprio stub FCM (un fake '*' qui vincerebbe su quelli)
@@ -36,7 +37,7 @@ describe('Push delivery actions (device, batch, topic)', function (): void {
 
         Assert::assertSame(['fcm', 'apns', 'webpush'], array_keys($results));
         Assert::assertTrue($results['fcm']['success']);
-    });
+    })->group('NOTIFY-PUSHDEV-INV-1');
 
     it('sends push notification to multiple devices grouped by platform', function (): void {
         Http::fake([
@@ -92,7 +93,7 @@ describe('Push delivery actions (device, batch, topic)', function (): void {
         $results = app(SendPushToDeviceAction::class)->execute($fcmToken, $pushData);
 
         Assert::assertFalse($results['fcm']['success']);
-    });
+    })->group('NOTIFY-PUSHPLAT-INV-3');
 
     it('passes custom data payload to FCM', function (): void {
         Http::fake([

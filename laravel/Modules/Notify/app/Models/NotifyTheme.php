@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Models;
 
-use Eloquent;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -19,6 +18,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
 /**
  * Modules\Notify\Models\NotifyTheme.
  *
+ * @see Modules/Notify/docs/contracts/notify-theme-get.md
+ *
  * @method static NotifyThemeFactory factory($count = null, $state = [])
  *
  * @property-read ProfileContract|null $creator
@@ -31,6 +32,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * @method static Builder<static>|NotifyTheme newModelQuery()
  * @method static Builder<static>|NotifyTheme newQuery()
  * @method static Builder<static>|NotifyTheme query()
+ * @method static Builder<static>|NotifyTheme where(string $column, mixed $operator = null, mixed $value = null, string $boolean = 'and')
+ * @method static NotifyTheme firstOrCreate(array<string, mixed> $attributes = [], array<string, mixed> $values = [])
  *
  * @property string $id
  * @property string|null $lang
@@ -76,7 +79,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * @method static Builder<static>|NotifyTheme whereUpdatedBy($value)
  * @method static Builder<static>|NotifyTheme whereViewParams($value)
  *
- * @mixin \Illuminate\Database\Eloquent\Model
+ * @mixin Model
  */
 class NotifyTheme extends BaseModel
 {

@@ -358,6 +358,12 @@
   position: absolute;
 }
 
+/* Mentre la mappa mostra un messaggio sulla posizione (Geo ADR 0006), la legenda decorativa (aria-hidden) gli starebbe
+   sopra e lo coprirebbe: si toglie finche' il messaggio c'e'. */
+.fc-map-shell:has(.map-control-status:not(:empty)) .fc-map-shell__legend {
+  display: none;
+}
+
 .fc-map-shell__dot {
   background: var(--fc-green);
   border-radius: 50%;

@@ -7,10 +7,14 @@ namespace Modules\Media\Actions\Diagnostic\Aws;
 use Aws\Exception\AwsException;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/test-s3-connection-action.md
+ *
+ * @contract docs/contracts/test-s3-connection-action.md
+ */
 class TestS3ConnectionAction
 {
     use QueueableAction;
-
 
     /**
      * @return array<string, mixed>
@@ -39,7 +43,7 @@ class TestS3ConnectionAction
                 'message' => $errorCode,
                 'details' => [
                     'Error' => $exception->getMessage(),
-                    'Solution' => app(ResolveAwsS3ErrorSolutionAction::class)->execute($errorCode),
+                    'Solution' => app(GetAwsS3ErrorSolutionAction::class)->execute($errorCode),
                 ],
             ];
         }

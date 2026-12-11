@@ -10,8 +10,11 @@ use Filament\Facades\Filament;
 use Filament\Panel;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema as FilamentSchema;
 use Filament\Widgets\Widget;
 use Illuminate\Console\Command;
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Database\DatabaseManager;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -20,6 +23,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Mockery\CompositeExpectation;
+use Mockery\Expectation;
 use Modules\User\Filament\Resources\UserResource\Pages\CreateUser;
 use Modules\User\Filament\Resources\UserResource\Pages\ListUsers;
 use Modules\User\Filament\Widgets\LoginWidget;
@@ -45,6 +50,8 @@ use function Safe\json_encode;
  * Migrations must be run ONCE externally: php artisan migrate --env=testing
  * DatabaseTransactions handles rollback between tests.
  *
+ * @see Modules/User/docs/sync-marker-repair-php-lang-tests.md perche' `$connectionsToTransact` non elenca connessioni di progetto
+ *
  * @property User|null $user
  * @property User|null $owner
  * @property User|null $member
@@ -64,7 +71,64 @@ use function Safe\json_encode;
  */
 abstract class TestCase extends XotBaseTestCase
 {
-    use DatabaseTransactions;
+    use DatabaseTransactions {
+        beginDatabaseTransaction as openDatabaseTransactions;
+    }
+
+    /**
+     * Le migration girano una volta per processo, come in `Tests\TestCase`.
+     */
+    public static bool $userSchemaMigrated = false;
+
+    /**
+     * Mockery 1.6 returns a CompositeExpectation from shouldReceive()/allows(), which forwards
+     * once()/with()/andReturn() via __call and so is opaque to PHPStan. The composite holds no
+     * public accessor, so its single Expectation is read once here to keep chained calls typed.
+     *
+     * Sta qui e non in tests/Helpers.php: Pest carica `Pest.php`/`Helpers.php` solo dal
+     * `--test-directory` della run (laravel/tests), quindi in una run scoped sul modulo le
+     * funzioni globali dichiarate li' non esistono. Stessa scelta di Modules\Activity\Tests\TestCase.
+     */
+    public static function mockeryExpect(object $expectation): Expectation
+    {
+        if ($expectation instanceof CompositeExpectation) {
+            $expectations = (fn (): array => $this->_expectations)->call($expectation);
+            \assert(count($expectations) === 1, 'mockeryExpect() supports a single expected method');
+            $expectation = reset($expectations);
+        }
+
+        \assert($expectation instanceof Expectation);
+
+        return $expectation;
+    }
+
+    /**
+     * Su MariaDB (CI e sviluppo) lo schema del database `*_test` non viene costruito da
+     * `xot:build-test-sqlite`, che popola solo lo SQLite condiviso: senza questo passo i test
+     * che girano prima del primo `Tests\TestCase` (che lancia `migrate`) muoiono con
+     * "Table 'fixcity_user_test.users' doesn't exist". `migrate` e' additivo (mai `fresh`)
+     * e la `TestDatabaseGuard` garantisce che ogni connessione punti a un database `_test`.
+     * Va fatto prima di aprire le transazioni: in MySQL ogni DDL fa commit implicito.
+     *
+     * Nessun tipo di ritorno nativo: il metodo del trait non lo dichiara.
+     *
+     * @see Modules/User/docs/sync-marker-repair-php-lang-tests.md
+     *
+     * @return void
+     */
+    public function beginDatabaseTransaction()
+    {
+        if (! static::$userSchemaMigrated) {
+            static::$userSchemaMigrated = true;
+
+            if (config('database.default') !== 'sqlite') {
+                $this->app?->make(Kernel::class)
+                    ->call('migrate', ['--force' => true]);
+            }
+        }
+
+        $this->openDatabaseTransactions();
+    }
 
     protected function setUp(): void
     {
@@ -120,8 +184,21 @@ abstract class TestCase extends XotBaseTestCase
     /** @var Collection<int, User>|null */
     public static ?Collection $users = null;
 
-    /** @var list<string> */
-    protected $connectionsToTransact = ['mysql', 'user'];
+    /**
+     * Come `Tests\TestCase`: anche `mariadb` (default in CI) va in transazione, altrimenti le
+     * righe scritte dai test restano nel DB `_test`.
+     *
+     * Qui NON si elencano connessioni di progetto. `fixcity` era in questo elenco: e' il nome
+     * del modulo-progetto di `base_fixcity_fila5`, da cui questa TestCase e' stata copiata, e in
+     * `base_quaeris_fila5` non esiste nessuna connessione con quel nome. Effetto misurato:
+     * `InvalidArgumentException: Database connection [fixcity] not configured.` in `setUp()`,
+     * cioe' OGNI test del modulo User rosso prima di eseguire una sola asserzione.
+     * Il modulo User e' condiviso fra i progetti: la connessione del Profile la aggiunge il
+     * progetto, non il modulo. `connectionsToTransact()` scarta comunque i nomi non configurati.
+     *
+     * @var list<string>
+     */
+    protected $connectionsToTransact = ['mysql', 'mariadb', 'user'];
 
     public function setupFilamentAdminPanel(): void
     {
@@ -539,7 +616,19 @@ abstract class TestCase extends XotBaseTestCase
      */
     public static function filamentSectionChildComponents(Section $section): array
     {
-        return array_values($section->getChildComponents());
+        // getChildComponents() costruisce lo schema figlio e richiede il container con il componente
+        // Livewire (Filament 5): fuori da una pagina si leggono i componenti dichiarati nella Section.
+        $declared = $section->getDefaultChildComponents();
+        if ($declared instanceof FilamentSchema) {
+            return [];
+        }
+
+        return array_values(array_filter(
+            $declared,
+            static fn (mixed $component): bool => $component instanceof Component
+                || $component instanceof Action
+                || $component instanceof ActionGroup,
+        ));
     }
 
     public static function teamUsesSoftDeletes(): bool
@@ -571,5 +660,52 @@ abstract class TestCase extends XotBaseTestCase
         $invitation->save();
 
         return $invitation->fresh() ?? $invitation;
+    }
+
+    /**
+     * Una transazione di test per ogni ISTANZA di connessione, non per ogni nome.
+     *
+     * `TenantServiceProvider::aliasModuleConnectionsToDefault()` risolve le connessioni di modulo senza database proprio (`fixcity`,
+     * `comment`, `media`, `blog`) sulla stessa istanza `Connection` della default. Con i cinque nomi il trait apriva quattro livelli
+     * sulla stessa connessione: un'Action con `transaction()` committava al livello 4, mai a 1, e il DatabaseTransactionsManager di test
+     * non eseguiva piu' i callback "dopo il commit" (observer `ShouldHandleEventsAfterCommit`, eventi `ShouldDispatchAfterCommit`).
+     * Effetto in CI su MariaDB: nessuna notifica di approvazione, scarto o chiusura (TicketLifecycleNotificationTest, area personale).
+     * Lo skip del manager conta i nomi restituiti qui, quindi ogni nome deve corrispondere a una sola transazione aperta.
+     *
+     * I nomi senza configurazione si saltano: la lista e' condivisa tra i progetti del monorepo e `fixcity` esiste solo
+     * dove il modulo Fixcity e' attivo; altrove `connection('fixcity')` lanciava «not configured» e nessun test partiva.
+     *
+     * @return list<string>
+     */
+    protected function connectionsToTransact()
+    {
+        $database = $this->app?->make('db');
+        if (! $database instanceof DatabaseManager) {
+            return $this->connectionsToTransact;
+        }
+
+        /** @var array<string, mixed> $configured */
+        $configured = config('database.connections', []);
+
+        $names = [];
+        $seen = [];
+        foreach ($this->connectionsToTransact as $name) {
+            // Un nome non configurato fa lanciare `DatabaseManager::connection()`, e la
+            // DatabaseTransactions lo invoca dentro `setUp()`: l'intero file di test muore
+            // prima della prima asserzione. Un progetto che non monta un modulo e' uno
+            // scenario legittimo, non un errore: la connessione mancante si salta.
+            if (! \array_key_exists($name, $configured)) {
+                continue;
+            }
+
+            $id = spl_object_id($database->connection($name));
+            if (isset($seen[$id])) {
+                continue;
+            }
+            $seen[$id] = true;
+            $names[] = $name;
+        }
+
+        return $names;
     }
 }

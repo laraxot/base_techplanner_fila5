@@ -1,12 +1,19 @@
 ---
 title: "Activity Module Test Coverage"
+qmd: "activity coverage md"
 type: note
-status: draft
-updated: 2026-10-08
-tags: [docs, activity]
-qmd: "activity module test coverage activity"
+tags: [documentation]
 ---
+
 # Activity Module Test Coverage
+
+## 2026-12-04: viewAny di StoredEvent e Snapshot
+
+- `ActivityModuleAdminBypassTest` (16 casi): 2 rossi prima (il permesso non bastava), tutti verdi dopo.
+- Suite del modulo: 529 passati, 11 falliti, 21 saltati. Gli 11 falliti sono gli stessi senza la modifica
+  (`BaseModelBusinessLogic*`, `Security\AccessControlTest`, `Bootstrap\PestExtendBootstrapTest`): non corretti qui.
+- Percentuale di copertura non calcolata in questo giro: il rapporto non esce con test falliti.
+- PHPStan level max 0 errori; PHP Insights 88.6 / 91.5 / 70.5 / 89.1.
 
 ## Coverage Results
 

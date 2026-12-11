@@ -9,8 +9,7 @@ namespace Modules\User\Filament\Pages;
 
 use Filament\Widgets\Widget;
 use Filament\Widgets\WidgetConfiguration;
-use Modules\User\Filament\Widgets\RecentLoginsWidget;
-use Modules\User\Filament\Widgets\UsersChartWidget;
+use Modules\User\Filament\Widgets;
 use Modules\Xot\Filament\Pages\XotBaseDashboard;
 
 class Dashboard extends XotBaseDashboard
@@ -19,17 +18,16 @@ class Dashboard extends XotBaseDashboard
     // protected static ?string $title = 'Finance dashboard';
     // protected static ?int $navigationSort = 15;
 
-    // protected static string $view = 'user::filament.pages.dashboard';
-
     /**
      * @return array<class-string<Widget>|WidgetConfiguration>
      */
     public function getWidgets(): array
     {
         return [
-            UsersChartWidget::make(['chart_id' => 'bb']),
+            Widgets\UsersChartWidget::make(['chart_id' => 'bb']),
             // Widgets\UsersChartWidget::make(['chart_id' => 'aa']),
-            RecentLoginsWidget::class,
+            Widgets\Pulse\LoginWidget::class,
+            Widgets\RecentLoginsWidget::class,
         ];
     }
 }

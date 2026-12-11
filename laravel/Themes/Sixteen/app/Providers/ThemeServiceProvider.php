@@ -15,7 +15,7 @@ use Themes\Sixteen\Actions\SpidAuthAction;
 use Themes\Sixteen\Adapters\ThemeAdapter;
 use Themes\Sixteen\Console\Commands\SixteenInstallCommand;
 use Themes\Sixteen\Console\Commands\SixteenPublishCommand;
-use Themes\Sixteen\Contracts\MenuFilterInterface;
+use Themes\Sixteen\Contracts\MenuFilterContract;
 use Themes\Sixteen\Filters\ActiveMenuFilter;
 use Themes\Sixteen\Filters\GateMenuFilter;
 use Themes\Sixteen\Filters\HrefMenuFilter;
@@ -154,7 +154,7 @@ class ThemeServiceProvider extends XotBaseThemeServiceProvider
         ], 'sixteen.menu.filters');
 
         // Register the interface binding for extension
-        $this->app->bind(MenuFilterInterface::class, HrefMenuFilter::class);
+        $this->app->bind(MenuFilterContract::class, HrefMenuFilter::class);
     }
 
     /**
@@ -258,13 +258,7 @@ class ThemeServiceProvider extends XotBaseThemeServiceProvider
     }
 
     /**
-     * Registra le rotte SPID/CIE solo se l'identità digitale è abilitata.
-     *
-     * Il callback SPID non verifica firma, Issuer, Audience e scadenza della
-     * SAMLResponse (SpidAuthAction::validateSamlResponse): con le rotte attive
-     * chiunque può costruire una risposta e autenticarsi con un codice fiscale
-     * arbitrario. Le rotte restano spente finché la validazione non è completa
-     * e `SIXTEEN_SPID_ENABLED=true` non viene impostato di proposito.
+     * Register authentication routes
      */
     protected function registerAuthRoutes(): void
     {

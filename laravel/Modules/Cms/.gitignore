@@ -143,3 +143,10 @@ test-results/
 cms.code-workspace
 ruvector.db
 .windsurfrules
+tests/coverage-*.*
+docs/screenshots/
+tests/graphify-out/
+docs/project/visual-comparison/
+docs/visual-comparison/
+node_modules/
+vendor/

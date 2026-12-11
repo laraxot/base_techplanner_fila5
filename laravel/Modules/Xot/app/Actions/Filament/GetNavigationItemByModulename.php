@@ -22,6 +22,10 @@ use function Safe\json_encode;
 /**
  * Classe per gestire gli elementi di navigazione per i moduli.
  * Ottimizzata per ridurre memory usage.
+ *
+ * @see docs/contracts/get-navigation-item-by-modulename.md
+ *
+ * @contract docs/contracts/get-navigation-item-by-modulename.md
  */
 class GetNavigationItemByModulename
 {
@@ -29,84 +33,78 @@ class GetNavigationItemByModulename
 
     /**
      * Ottiene gli elementi di navigazione per i moduli.
-     *
-     * @return NavigationItem
      */
     public function execute(string $module): NavigationItem
     {
+        $module_low = Str::lower($module);
+        Assert::stringNotEmpty($module_low, 'Il nome del modulo convertito in minuscolo non può essere vuoto');
 
+        // Tolleranza: durante comandi CLI alcuni moduli possono non avere ancora struttura completa
+        $configPath = app(GetModulePathByGeneratorAction::class)->execute($module, 'config');
+        $configFilePath = $configPath.'/config.php';
 
-            $module_low = Str::lower($module);
-            Assert::stringNotEmpty($module_low, 'Il nome del modulo convertito in minuscolo non può essere vuoto');
+        // Verifichiamo che il file esista
+        if (! File::exists($configFilePath)) {
+            throw new \Exception('Il file di configurazione non esiste: '.$configFilePath);
+        }
 
-            // Tolleranza: durante comandi CLI alcuni moduli possono non avere ancora struttura completa
-            $configPath = app(GetModulePathByGeneratorAction::class)->execute($module, 'config');
-            $configFilePath = $configPath.'/config.php';
+        // Carichiamo la configurazione
+        /** @var array<string, mixed> $config */
+        $config = File::getRequire($configFilePath);
+        Assert::isArray($config, 'Il file di configurazione deve restituire un array');
 
-            // Verifichiamo che il file esista
-            if (! File::exists($configFilePath)) {
-                throw new \Exception('Il file di configurazione non esiste: '.$configFilePath);
-            }
+        // Estraiamo i valori di configurazione con valori predefiniti
+        $icon = $config['icon'] ?? 'heroicon-o-question-mark-circle';
+        Assert::string($icon, "L'icona deve essere una stringa");
 
-            // Carichiamo la configurazione
-            /** @var array<string, mixed> $config */
-            $config = File::getRequire($configFilePath);
-            Assert::isArray($config, 'Il file di configurazione deve restituire un array');
+        // $role è sempre stringa non vuota (concatenazione di stringhe non vuote), check ridondante rimosso
+        $role = $module_low.'::admin';
 
-            // Estraiamo i valori di configurazione con valori predefiniti
-            $icon = $config['icon'] ?? 'heroicon-o-question-mark-circle';
-            Assert::string($icon, "L'icona deve essere una stringa");
+        $navigation_sort = $config['navigation_sort'] ?? 1;
+        Assert::integerish($navigation_sort, 'navigation_sort deve essere un intero');
+        $navigation_sort = (int) $navigation_sort;
 
-            // $role è sempre stringa non vuota (concatenazione di stringhe non vuote), check ridondante rimosso
-            $role = $module_low.'::admin';
+        // Check role using pre-loaded roles instead of hasRole() method
+        /*
+         $hasRole = in_array($role, $userRoles, true);
 
-            $navigation_sort = $config['navigation_sort'] ?? 1;
-            Assert::integerish($navigation_sort, 'navigation_sort deve essere un intero');
-            $navigation_sort = (int) $navigation_sort;
+         // Only create NavigationItem if user has the role (memory optimization)
+         if ($hasRole) {
+             $nav = NavigationItem::make($module)
+                 ->url('/'.$module_low.'/admin')
+                 ->icon($icon)
+                 ->group('Modules')
+                 ->sort($navigation_sort)
+                 ->visible(true); // Already checked above
 
-            // Check role using pre-loaded roles instead of hasRole() method
-            /*
-             $hasRole = in_array($role, $userRoles, true);
+             $navs[] = $nav;
+         }
+         */
 
-             // Only create NavigationItem if user has the role (memory optimization)
-             if ($hasRole) {
-                 $nav = NavigationItem::make($module)
-                     ->url('/'.$module_low.'/admin')
-                     ->icon($icon)
-                     ->group('Modules')
-                     ->sort($navigation_sort)
-                     ->visible(true); // Already checked above
+        // Creiamo l'elemento di navigazione
+        $nav = NavigationItem::make($module)
+            ->url('/'.$module_low.'/admin')
+            ->icon($icon)
+            ->group('Modules')
+            ->sort($navigation_sort)
+            ->visible(static function () use ($role): bool {
+                /**
+                 * @var Authenticatable|null $user
+                 */
+                $user = Auth::user();
+                if ($user === null) {
+                    return false;
+                }
 
-                 $navs[] = $nav;
-             }
-             */
+                // Verifichiamo che il metodo hasRole esista
+                if (! method_exists($user, 'hasRole')) {
+                    return false;
+                }
 
-            // Creiamo l'elemento di navigazione
-            $nav = NavigationItem::make($module)
-                ->url('/'.$module_low.'/admin')
-                ->icon($icon)
-                ->group('Modules')
-                ->sort($navigation_sort)
-                ->visible(static function () use ($role): bool {
+                $res = (bool) $user->hasRole($role);
 
-                    /**
-                     * @var Authenticatable|null $user
-                     */
-
-                    $user = Auth::user();
-                    if ($user === null) {
-                        return false;
-                    }
-
-                    // Verifichiamo che il metodo hasRole esista
-                    if (! method_exists($user, 'hasRole')) {
-                        return false;
-                    }
-
-                    $res= (bool) $user->hasRole($role);
-                    return $res;
-
-                });
+                return $res;
+            });
 
         return $nav;
     }

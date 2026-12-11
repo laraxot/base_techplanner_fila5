@@ -6,16 +6,26 @@ namespace Modules\Activity\Models\Policies;
 
 use Modules\User\Models\Policies\UserBasePolicy;
 use Modules\Xot\Contracts\UserContract;
+use Spatie\Permission\Exceptions\PermissionDoesNotExist;
 
 class StoredEventPolicy extends UserBasePolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * Elenco degli eventi: chi ha il permesso `stored_event.viewAny`.
+     *
+     * Se il permesso non esiste ancora nel database l'accesso e' negato senza errore,
+     * come in AuthorizeLogAccessAction. `super-admin` e `activity::admin` non arrivano
+     * qui: passano prima da XotBasePolicy::before().
      */
-    // public function viewAny(UserContract $user): bool
-    // {
-    //     return $user->hasPermissionTo('stored_event.viewAny');
-    // }
+    #[\Override]
+    public function viewAny(UserContract $user): bool
+    {
+        try {
+            return $user->hasPermissionTo('stored_event.viewAny');
+        } catch (PermissionDoesNotExist) {
+            return false;
+        }
+    }
 
     /**
      * Determine whether the user can view the model.

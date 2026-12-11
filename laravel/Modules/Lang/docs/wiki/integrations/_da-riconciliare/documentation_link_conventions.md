@@ -10,8 +10,6 @@ updated: 2026-07-14
 qmd: "redundancy analysis"
 related:
   - "./italian-text-refined-audit-report.md"
-  - "../../../italian-text-refined-audit-report.md"
-status: draft
 ---
 # Convenzioni per i Link nella Documentazione
 
@@ -23,7 +21,7 @@ I collegamenti nei file di documentazione devono **sempre** utilizzare percorsi 
 
 ✅ **CORRETTO**:
 ```markdown
-[Regole Generali](../../Xot/docs/translations.md)
+[Regole Generali](../../../../../Xot/docs/translations/translations.md)
 [Best Practices](../TRANSLATION_KEYS_BEST_PRACTICES.md)
 ```
 

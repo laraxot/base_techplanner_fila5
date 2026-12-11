@@ -11,6 +11,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/fake-seeder-action.md
+ *
+ * @contract docs/contracts/fake-seeder-action.md
+ */
 class FakeSeederAction
 {
     use QueueableAction;
@@ -105,7 +110,9 @@ class FakeSeederAction
         if ($qty <= self::MAX_RECORDS) {
             return;
         }
-        app(self::class)->onQueue()->execute($modelClass, $qty - self::MAX_RECORDS);
+        /** @var self $action */
+        $action = app(self::class)->onQueue();
+        $action->execute($modelClass, $qty - self::MAX_RECORDS);
     }
     /*
         private function getTableName(string $modelClass): string

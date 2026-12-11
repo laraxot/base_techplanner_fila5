@@ -36,7 +36,6 @@ class TimeClockPage extends XotBasePage implements HasTable
 
     protected static string $resource = WorkHourResource::class;
 
-    protected string $view = 'employee::filament.pages.work-hours';
 
     public function table(Table $table): Table
     {
@@ -78,7 +77,7 @@ class TimeClockPage extends XotBasePage implements HasTable
             ->filters([
                 Filter::make('date_range')
                     ->label('Date Range')
-                    ->schema([
+                    ->form([
                         DatePicker::make('date_from')
                             ->label('From'),
                         DatePicker::make('date_to')

@@ -91,33 +91,35 @@ class PasswordData extends Data
     }
 
     /**
-     * Get the helper text.
+     * Regole della password in una frase, nella lingua corrente (`user::password-data.requirements`).
+     * Con `mixedCase` la richiesta di "una lettera" e' gia' detta e non si ripete.
      */
     public function getHelperText(): string
     {
-        $msg = 'La password deve essere composta da minimo '.$this->min.' caratteri';
+        $characters = array_keys(array_filter([
+            'mixed_case' => $this->mixedCase,
+            'letters' => $this->letters && ! $this->mixedCase,
+            'numbers' => $this->numbers,
+            'symbols' => $this->symbols,
+        ]));
 
-        if ($this->mixedCase) {
-            $msg .= ', contenere almeno una lettera maiuscola e una minuscola';
+        $text = (string) __('user::password-data.requirements.min', ['min' => $this->min]);
+
+        if ($characters !== []) {
+            $list = array_map(
+                static fn (string $key): string => (string) __('user::password-data.requirements.'.$key),
+                $characters,
+            );
+            $text .= (string) __('user::password-data.requirements.with', ['list' => implode(', ', $list)]);
         }
 
-        if ($this->letters) {
-            $msg .= ', contenere almeno una lettera';
-        }
-
-        if ($this->numbers) {
-            $msg .= ', contenere almeno un numero';
-        }
-
-        if ($this->symbols) {
-            $msg .= ', contenere almeno un carattere speciale';
-        }
+        $text .= '.';
 
         if ($this->uncompromised) {
-            $msg .= ', non essere stata compromessa in precedenti violazioni di dati';
+            $text .= ' '.__('user::password-data.requirements.uncompromised');
         }
 
-        return $msg;
+        return $text;
     }
 
     /**

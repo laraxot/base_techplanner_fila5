@@ -23,6 +23,7 @@ return [
             'api_key' => null,
             'phone_number_id' => null]],
 
+    // Come in config/sms.php: nessuna Action WhatsApp legge questa chiave (#800).
     'debug' => false,
     'queue' => 'default',
     'timeout' => 30,

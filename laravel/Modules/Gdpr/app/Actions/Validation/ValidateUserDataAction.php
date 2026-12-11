@@ -16,7 +16,7 @@ class ValidateUserDataAction
 
     /**
      * @param  array<string, mixed>  $formData
-     * @return array<string, mixed>
+     * @return array{first_name: string, last_name: string, email: string, password: string, type: string, lang: string, email_verified_at: null}
      */
     public function execute(array $formData): array
     {
@@ -37,7 +37,8 @@ class ValidateUserDataAction
             ),
             'type' => 'customer_user',
             'lang' => app()->getLocale(),
-            'email_verified_at' => now(),
+            // Mai verificata alla registrazione (PRD-02, SEC-14): la verifica arriva solo dal link firmato nella mail.
+            'email_verified_at' => null,
         ];
     }
 }

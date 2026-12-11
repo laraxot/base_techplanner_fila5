@@ -11,9 +11,14 @@ return [
     ],
     'actions' => [
         'save' => [
-            'label' => 'save',
             'icon' => 'save',
-            'tooltip' => 'save',
+        ],
+        'profile' => [
+            'label' => 'profile',
+        ],
+        'logout' => [
+            'label' => 'logout',
         ],
     ],
+    'title' => 'test',
 ];

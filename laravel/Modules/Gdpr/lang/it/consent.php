@@ -52,22 +52,39 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
-            'label' => 'toggleColumns',
+            'label' => 'Colonne',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
-            'label' => 'reorderRecords',
+            'label' => 'Riordina',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'resetFilters' => [
-            'label' => 'resetFilters',
+            'label' => 'Azzera filtri',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+        ],
+        'id' => [
+            'label' => 'id',
+        ],
+        'treatment' => [
+            'name' => [
+                'label' => 'treatment.name',
+            ],
+        ],
+        'subject_id' => [
+            'label' => 'subject_id',
+        ],
+        'created_at' => [
+            'label' => 'created_at',
+        ],
+        'updated_at' => [
+            'label' => 'updated_at',
         ],
     ],
     'statuses' => [
@@ -77,11 +94,28 @@ return [
         'expired' => 'Scaduto',
     ],
     'actions' => [
+        'create' => [
+            'label' => 'Crea consenso',
+        ],
         'grant' => 'Concedi',
         'deny' => 'Nega',
         'withdraw' => 'Revoca',
         'renew' => 'Rinnova',
+        'logout' => [
+            'tooltip' => '',
+            'icon' => 'logout',
+            'label' => 'logout',
+        ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'createAnother' => [
+            'label' => 'Salva e nuovo',
+        ],
+        'cancel' => [
+            'label' => 'Annulla',
+        ],
     ],
-    'label' => 'Consent',
-    'plural_label' => 'Consent (Plurale)',
+    'label' => 'Consenso',
+    'plural_label' => 'Consensi',
 ];

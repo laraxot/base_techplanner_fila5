@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
 use Webmozart\Assert\Assert;
 
 use function Safe\exec;
+use function Safe\filesize;
 
 class DatabaseBackUpCommand extends Command
 {
@@ -32,8 +33,14 @@ class DatabaseBackUpCommand extends Command
 
     /**
      * Execute the console command.
+     *
+     * L'esito va verificato (module_quaeris_fila5#73): prima il codice di ritorno di
+     * mysqldump/gzip veniva ignorato, quindi un dump fallito sembrava un backup riuscito.
+     * Nota: la password resta nella riga di comando come prima (visibile in `ps`); e' un
+     * debito noto del percorso legacy `database:backup` — il backup schedulato REQ-31/32 e'
+     * spatie/laravel-backup (routes/console.php), che non espone credenziali in argv.
      */
-    public function handle(): void
+    public function handle(): int
     {
         $filename = 'backup-'.Carbon::now()->format('Y-m-d').'.gz';
         $backupPath = storage_path('app/backup/'.$filename);
@@ -61,5 +68,23 @@ class DatabaseBackUpCommand extends Command
         $output = null;
         // echo $command;
         exec($command, $output, $returnVar);
+
+        if ($returnVar !== 0) {
+            $this->error(sprintf('database:backup fallito: mysqldump/gzip ha restituito %d.', $returnVar));
+
+            return self::FAILURE;
+        }
+
+        // Anche con exit 0, un file vuoto o assente non e' un backup.
+        clearstatcache(true, $backupPath);
+        if (! is_file($backupPath) || filesize($backupPath) === 0) {
+            $this->error('database:backup fallito: file di dump assente o vuoto ('.$backupPath.').');
+
+            return self::FAILURE;
+        }
+
+        $this->info('Backup scritto in '.$backupPath);
+
+        return self::SUCCESS;
     }
 }

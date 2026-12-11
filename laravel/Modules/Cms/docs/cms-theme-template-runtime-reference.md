@@ -7,7 +7,6 @@ updated: 2026-09-26
 qmd: "cms theme template runtime reference"
 issues: []
 discussions: []
-status: draft
 ---
 
 # CMS Theme Template Runtime Reference
@@ -228,10 +227,10 @@ $data = $block->data;           // ['title' => 'Welcome', ...]
 $isLivewire = $block->livewire; // false
 ```
 
-### ResolveBlockQueryAction
+### GetBlockQueryAction
 
 ```php
-$action = app(ResolveBlockQueryAction::class);
+$action = app(GetBlockQueryAction::class);
 
 $result = $action->execute([
     'model' => 'Modules\\Meetup\\Models\\Event',
@@ -292,7 +291,7 @@ laravel/Modules/Cms/app/Models/Traits/HasBlocks.php
 ### Actions
 
 ```
-laravel/Modules/Cms/app/Actions/ResolveBlockQueryAction.php
+laravel/Modules/Cms/app/Actions/GetBlockQueryAction.php
 ```
 
 ### Datas
@@ -482,7 +481,7 @@ $this->data = array_map(function ($value) {
 
 ```php
 test('BlockData resolves dynamic query', function () {
-    $action = app(ResolveBlockQueryAction::class);
+    $action = app(GetBlockQueryAction::class);
     
     $result = $action->execute([
         'model' => \Modules\Cms\Models\Page::class,

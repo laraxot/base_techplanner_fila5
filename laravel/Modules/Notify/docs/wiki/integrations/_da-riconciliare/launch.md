@@ -7,8 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
-status: draft
+updated: 2026-11-23
 ---
 
 # Product Launch Plan - Notify Platform
@@ -30,7 +29,7 @@ Ogni rilascio di modulo o feature core deve seguire questa checklist non negozia
 
 ### Documentation
 - [ ] `prd.md` aggiornato con le nuove funzionalità.
-- [ ] `changelog.md` aggiornato.
+- [ ] `CHANGELOG.md` aggiornato.
 - [ ] Roadmap aggiornata con lo stato 'Completed'.
 
 ## 2. Release Phases
@@ -54,4 +53,4 @@ Ogni rilascio di modulo o feature core deve seguire questa checklist non negozia
 ## 4. References
 - [prd.md](prd.md)
 - [roadmap.md](roadmap.md)
-- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [contributing-2.md](contributing-2.md)

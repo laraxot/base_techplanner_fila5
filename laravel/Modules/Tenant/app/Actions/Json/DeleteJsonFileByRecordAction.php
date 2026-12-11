@@ -18,6 +18,10 @@ use Webmozart\Assert\Assert;
  * `getRows()` restituisce righe indicizzate per posizione, quindi la chiave va
  * recuperata da `Arr::keyBy()` sulla colonna primaria: e' la stessa coppia
  * `($keyName, $key)` che `UpdateJsonFileByRecordAction` usa per riscrivere la riga.
+ *
+ * @see docs/contracts/delete-json-file-by-record-action.md
+ *
+ * @contract docs/contracts/delete-json-file-by-record-action.md
  */
 class DeleteJsonFileByRecordAction
 {
@@ -30,7 +34,9 @@ class DeleteJsonFileByRecordAction
         $keyName = $record->getKeyName();
         $key = $record->getKey();
 
-        Assert::integer($key);
+        // Gli id letti dai file JSON possono essere stringhe numeriche ("11"): valgono come interi.
+        Assert::true(is_int($key) || (is_string($key) && ctype_digit($key)), 'Id del record JSON non numerico.');
+        $key = (int) $key;
 
         /** @var array<int|string, array<string, mixed>> $keyed */
         $keyed = Arr::keyBy($rows, $keyName);

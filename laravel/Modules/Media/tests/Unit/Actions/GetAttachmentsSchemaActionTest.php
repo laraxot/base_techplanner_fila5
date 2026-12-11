@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 namespace Modules\Media\Tests\Unit\Actions;
 
-uses(\Modules\Media\Tests\TestCase::class);
-
 use Filament\Forms\Components\FileUpload;
 use Modules\Media\Actions\GetAttachmentsSchemaAction;
+use Modules\Media\Tests\TestCase;
+
+// `uses()` deve stare DOPO gli `use`: gli import valgono dalla loro riga in
+// avanti, quindi scritto sopra `TestCase::class` si risolveva come
+// Modules\Media\Tests\Unit\Actions\TestCase e Pest moriva in fase di
+// raccolta, portandosi via tutta la suite (base_quaeris_fila5#213).
+uses(TestCase::class);
 
 /**
  * Test that the action returns attachment schema correctly.
@@ -78,7 +83,7 @@ it('has correct validation', function (): void {
     ];
 
     expect(collect($acceptedTypes)->contains(static fn (mixed $type): bool => is_string($type) && in_array($type, $allowed, true)))->toBeTrue();
-});
+})->group('GET-ATTACHMENTS-SCHEMA-INV-1');
 
 /**
  * Test that the schema has correct storage.
@@ -94,7 +99,7 @@ it('has correct storage', function (): void {
     // Assert
     $component = $form[0];
     expect($component->getDiskName())->toBe('attachments');
-});
+})->group('GET-ATTACHMENTS-SCHEMA-INV-2');
 
 /**
  * Test that the schema has correct directory.
@@ -110,7 +115,7 @@ it('has correct directory', function (): void {
     // Assert
     $component = $form[0];
     expect($component->getDirectory())->toBe('temp');
-});
+})->group('GET-ATTACHMENTS-SCHEMA-INV-2');
 
 /**
  * Test that the schema has correct visibility.
@@ -126,7 +131,7 @@ it('has correct visibility', function (): void {
     // Assert
     $component = $form[0];
     expect($component->getVisibility())->toBe('public');
-});
+})->group('GET-ATTACHMENTS-SCHEMA-INV-2');
 
 /**
  * Test that the schema has correct max size.
@@ -158,7 +163,7 @@ it('has correct multiple setting', function (): void {
     // Assert
     $component = $form[0];
     expect($component->isMultiple())->toBeFalse();
-});
+})->group('GET-ATTACHMENTS-SCHEMA-INV-1');
 
 /**
  * Test that the schema has correct preview setting.
@@ -174,7 +179,7 @@ it('has correct preview setting', function (): void {
     // Assert
     $component = $form[0];
     expect($component->isPreviewable())->toBeTrue();
-});
+})->group('GET-ATTACHMENTS-SCHEMA-INV-1');
 
 /**
  * Test that the schema has correct download setting.
@@ -190,7 +195,7 @@ it('has correct download setting', function (): void {
     // Assert
     $component = $form[0];
     expect($component->isDownloadable())->toBeTrue();
-});
+})->group('GET-ATTACHMENTS-SCHEMA-INV-1');
 
 /**
  * Test that the schema has correct remove setting.
@@ -225,7 +230,7 @@ it('has correct reorder setting', function (): void {
     // Assert
     $component = $form[0];
     expect($component->isReorderable())->toBeFalse();
-});
+})->group('GET-ATTACHMENTS-SCHEMA-INV-1');
 
 /**
  * Test that the schema has correct labels.

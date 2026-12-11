@@ -11,6 +11,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Get activities by event type.
+ *
+ * @see docs/contracts/get-activities-by-type-action.md
+ *
+ * @contract docs/contracts/get-activities-by-type-action.md
  */
 class GetActivitiesByTypeAction
 {
@@ -32,8 +36,7 @@ class GetActivitiesByTypeAction
             ->with(['causer', 'subject'])
             ->where('event', $type)
             ->latest()
-            ->limit($limit)
-            ;
+            ->limit($limit);
 
         return Activity::typedGet($query);
     }

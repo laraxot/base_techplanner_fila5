@@ -3,11 +3,10 @@ title: "integration strategy"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "integration strategy"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Strategia di Integrazione UI
@@ -169,5 +168,5 @@ class TailkitAssetManager
 
 ## Collegamenti
 - [Tailkit Components](tailkit-components.md)
-- [Theme System](../../../../Themes/README.md)
+- [Theme System](../themes/readme.md)
 - [Performance Guidelines](../performance.md)

@@ -10,6 +10,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Action per la traduzione di elementi di una collezione.
+ *
+ * @see docs/contracts/trans-collection-action.md
+ *
+ * @contract docs/contracts/trans-collection-action.md
  */
 class TransCollectionAction
 {
@@ -20,13 +24,12 @@ class TransCollectionAction
     /**
      * Esegue la traduzione di una collezione.
      *
-     * @param Collection<int|string, mixed> $collection
-     *
+     * @param  Collection<int|string, mixed>  $collection
      * @return Collection<int|string, string>
      */
     public function execute(Collection $collection, ?string $transKey): Collection
     {
-        if (null === $transKey) {
+        if ($transKey === null) {
             return $collection->map(SafeStringCastAction::cast(...));
         }
 
@@ -38,8 +41,7 @@ class TransCollectionAction
     /**
      * Traduce un singolo elemento.
      *
-     * @param mixed $item L'elemento da tradurre
-     *
+     * @param  mixed  $item  L'elemento da tradurre
      * @return string L'elemento tradotto o l'elemento originale se la traduzione non esiste
      */
     public function trans(mixed $item): string
@@ -49,7 +51,7 @@ class TransCollectionAction
             $item = SafeStringCastAction::cast($item);
         }
 
-        if ('' === $item || '0' === $item || null === $this->transKey) {
+        if ($item === '' || $item === '0' || $this->transKey === null) {
             return $item;
         }
 

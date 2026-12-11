@@ -3,28 +3,19 @@ title: "Documentation Audit Report"
 type: concept
 tags: [documentation, audit]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "documentation-audit documentation audit report"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
-  - "./00-index.md"
+  - "./00-index-1.md"
   - "./00-index-2.md"
   - "./00-index.md"
-  - "./absolute-completion.md"
+  - "./absolute-completion-100.md"
   - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
-  - "./action-plan-immediate.md"
-  - "./00-index-documentation.md"
-  - "./00-index-2.md"
-  - "./00-index.md"
-  - "./absolute-completion-completamento-assoluto.md"
-  - "./acronym-naming-conventions.md"
-  - "./acronym-naming-conventions.md"
+  - "./acronym-naming-conventions-2.md"
   - "./acronym-naming-conventions.md"
   - "./action-plan-immediate.md"
-status: draft
 ---
 
 # Documentation Audit Report
@@ -66,20 +57,20 @@ status: draft
 
 **Example 1: User Module - 5 duplicates**
 ```
-KEEP: /var/www/_bases/base_ptv_fila5/laravel/Modules/User/docs/volt-errors.md
-DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/User/docs/volt_errors.md
+KEEP: /../../User/docs/volt-errors-2.md
+DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/User/docs/volt-errors-2.md
 DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/User/docs/volts.md
-DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/User/docs/archive/historical/volt-errors.md
-DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/User/docs/archive/volt_errors.md
+DELETE: /../../User/docs/volt-errors-2.md
+DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/User/docs/archive/volt-errors-2.md
 ```
 **Hash:** `00a518f226eb2ad83aeb1528ac1202db`
 
 **Example 2: Xot Module - 4 duplicates**
 ```
-KEEP: /var/www/_bases/base_fixcity_fila5/laravel/Modules/Xot/docs/archive/historical/general-rules.md
+KEEP: /../../Geo/docs/conventions/general-rules-2.md
 DELETE: /var/www/_bases/base_fixcity_fila5/laravel/Modules/Xot/docs/archive/historical/general-rules-1.md
 DELETE: /var/www/_bases/base_fixcity_fila5/laravel/Modules/Xot/docs/archive/general-rules-1.md
-KEEP: /var/www/_bases/base_ptv_fila5/laravel/Modules/Xot/docs/archive/historical/general-rules.md
+KEEP: /../../Geo/docs/conventions/general-rules-2.md
 DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/Xot/docs/archive/historical/general-rules-1.md
 DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/Xot/docs/archive/general-rules-1.md
 ```
@@ -88,11 +79,11 @@ DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/Xot/docs/archive/general-
 **Example 3: CMS Module - 8 duplicates**
 ```
 KEEP: /var/www/_bases/base_ptv_fila5/laravel/Modules/Cms/docs/migrations/theme-content-to-page-component.md
-DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/Cms/docs/migrations/02-theme-content-to-page-component.md
-DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/Cms/docs/migrations/02_theme_content_to_page_component.md
+DELETE: /../../Cms/docs/migrations/02-theme-content-to-page-component-2.md
+DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/Cms/docs/migrations/02-theme-content-to-page-component-2.md
 DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/Cms/docs/migrations/archive/theme-content-to-page-component.md
 DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/Cms/docs/migrations/archive/02-theme-content-to-page-component.md
-DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/Cms/docs/migrations/archive/02_theme_content_to_page_component.md
+DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/Cms/docs/migrations/archive/02-theme-content-to-page-component-2.md
 ```
 **Hash:** `010ec58cafd3ef4bf79c91566188ca13`
 
@@ -118,7 +109,7 @@ DELETE: /var/www/_bases/base_ptv_fila5/laravel/Modules/Cms/docs/migrations/archi
 /var/www/_bases/base_ptv_fila5/laravel/Modules/Xot/docs/00-index-1.md
 /var/www/_bases/base_ptv_fila5/laravel/Modules/Xot/docs/00-index.md
 /var/www/_bases/base_ptv_fila5/laravel/Modules/Xot/docs/README.md
-/var/www/_bases/base_ptv_fila5/laravel/Modules/Xot/docs/readme.md
+/var/www/_bases/base_ptv_fila5/laravel/Modules/Xot/docs/README.md
 ```
 
 **Recommendation:** Enforce lowercase filenames with hyphens as word separators.
@@ -196,13 +187,13 @@ docs/roadmap/
 
 | File | Lines | Recommendation |
 |------|-------|----------------|
-| `User/docs/coverage-full.md` | 11,055 | Split by test category |
+| `../../Geo/docs/coverage-full-2.md` | 11,055 | Split by test category |
 | `Xot/docs/consolidated/laraxot.md` | 8,831 | Split by topic |
 | `Xot/docs/archive/laraxot.md` | 8,831 | **DELETE** (duplicate) |
 | `Xot/docs/archive/historical/laraxot.md` | 8,831 | **DELETE** (duplicate) |
-| `Activity/docs/coverage-full.md` | 2,930 | Split by component |
+| `../../Geo/docs/coverage-full-2.md` | 2,930 | Split by component |
 | `UI/docs/metodi-duplicati-analisi.md` | 2,148 | Split by pattern type |
-| `Geo/docs/coverage-full.md` | 2,048 | Split by entity |
+| `../../Geo/docs/coverage-full-2.md` | 2,048 | Split by entity |
 
 ### 3.2 Overly Complex Directory Structures
 
@@ -251,8 +242,8 @@ Xot/docs/README.md
 ### 3.4 Duplicate Documentation Patterns
 
 **Same pattern documented multiple times:**
-- `naming-conventions.md` / `naming-conventions.md` / `naming-rules.md`
-- `phpstan-fixes.md` / `phpstan-fixes-.md` / `phpstan-fixes-gennaio.md`
+- `naming-conventions.md` / `naming-conventions-2.md` / `naming-rules.md`
+- `phpstan-fixes.md` / `phpstan-fixes-.md` / `phpstan-fixes-early-cycle.md`
 - `conflict-resolution.md` appears in 10+ modules with identical content
 
 ---
@@ -285,7 +276,7 @@ docs/master/
 ├── conflict-resolution-master.md (SSOT for conflicts)
 ├── volt-integration-guide.md (SSOT for Volt patterns)
 ├── translation-system-guide.md (SSOT for i18n)
-├── filament-best-practices.md (SSOT for Filament)
+├── filament-best-practices-2.md (SSOT for Filament)
 └── testing-master-guide.md (SSOT for testing)
 ```
 
@@ -301,16 +292,11 @@ docs/master/
 ### 5.1 Inconsistent Naming Conventions
 
 **Observed patterns:**
-- `snake_case.md` (e.g., `phpstan-fixes.md`)
+- `snake_case.md` (e.g., `phpstan-fixes-2-2.md`)
 - `kebab-case.md` (e.g., `phpstan-fixes.md`)
 - `PascalCase.md` (e.g., `PHPStanFixes.md`)
 - `UPPERCASE.md` (e.g., `README.md`)
-- Mixed with suffixes: `phpstan-fixes-.md`, `phpstan-fixes-1.md`
-- `snake_case.md` (e.g., `phpstan-fixes-documentation-themes-shared.md`)
-- `kebab-case.md` (e.g., `phpstan-fixes.md`)
-- `PascalCase.md` (e.g., `PHPStanFixes.md`)
-- `UPPERCASE.md` (e.g., `README.md`)
-- Mixed with suffixes: `phpstan-fixes-.md`, `phpstan-fixes-documentation-themes.md`
+- Mixed with suffixes: `phpstan-fixes-.md`, `phpstan-fixes-1-2.md`
 
 **Recommended Standard:**
 - Lowercase kebab-case: `topic-subtopic.md`
@@ -321,7 +307,7 @@ docs/master/
 
 **Examples:**
 - `phpstan-analysis-.md.md`
-- `documentation-improvement-summary-.md.md`
+- `documentation-improvement-summary-4.md`
 - `bugfix-report-2025-01-14.md`
 
 **Problem:** Dates in filenames become stale immediately.
@@ -413,7 +399,7 @@ DELETE: laravel/Modules/Cms/docs/**/*-.md (trailing hyphen files)
 **User Module (1,000+ files):**
 ```
 DELETE: laravel/Modules/User/docs/archive/**/*.md
-DELETE: Duplicate naming variants (volt_errors.md → volt-errors.md)
+DELETE: Duplicate naming variants (volt-errors-2.md → volt-errors-2.md)
 ```
 
 ### 7.2 Files to MERGE
@@ -523,8 +509,8 @@ reason: Consolidated into master guide
 | Hash | Count | Example Files |
 |------|-------|---------------|
 | `010ec58cafd3ef4bf79c91566188ca13` | 8 | `theme-content-to-page-component.md` (variants) |
-| `00a518f226eb2ad83aeb1528ac1202db` | 5 | `volt-errors.md` (variants) |
-| `00730f253d3c86417e551745a1b50ad0` | 3 | `general-rules.md` (variants) |
+| `00a518f226eb2ad83aeb1528ac1202db` | 5 | `volt-errors-2.md` (variants) |
+| `00730f253d3c86417e551745a1b50ad0` | 3 | `general-rules-2.md` (variants) |
 | `002d300923a731b62e21f412d6e77d9c` | 2 | `psr4-compliance.md` (variants) |
 | `003d91aedb4a9416c2696dfdfd5a0180` | 2 | `user-module-quality.md` (variants) |
 

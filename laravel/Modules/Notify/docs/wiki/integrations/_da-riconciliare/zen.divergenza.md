@@ -1,14 +1,13 @@
 ---
-qmd: "zen.divergenza"
+qmd: "Zen.divergenza"
 issues: []
 discussions: []
-title: "Divergenza da riconciliare: ZEN.md"
+title: "Zen.divergenza"
 module: Notify
 type: note
 tags: [xot-5.39, riconciliazione, docs-ownership]
 created: 2026-08-24
-updated: 2026-08-24
-status: draft
+updated: 2026-11-23
 ---
 
 # Divergenza: `ZEN.md`
@@ -25,7 +24,7 @@ Vedi [XOT-5.39](../../../stories/5.39.wiki-integrations-ownership.story.md).
 
 ---
 
-## Contenuto assorbito da `zen.DIVERGENZA.md`
+## Contenuto assorbito da `zen-2.divergenza.md`
 
 # Divergenza: `zen-of-ptv.md`
 

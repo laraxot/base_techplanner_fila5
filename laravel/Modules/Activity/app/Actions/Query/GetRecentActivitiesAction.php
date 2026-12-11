@@ -11,6 +11,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Get the most recent activities.
+ *
+ * @see docs/contracts/get-recent-activities-action.md
+ *
+ * @contract docs/contracts/get-recent-activities-action.md
  */
 class GetRecentActivitiesAction
 {
@@ -28,8 +32,7 @@ class GetRecentActivitiesAction
         $query = Activity::typedQuery()
             ->with(['causer', 'subject'])
             ->latest()
-            ->limit($limit)
-            ;
+            ->limit($limit);
 
         return Activity::typedGet($query);
     }

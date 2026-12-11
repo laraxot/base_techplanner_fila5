@@ -208,7 +208,7 @@ class UserServiceProvider extends XotBaseServiceProvider
     public function boot(): void
     {
         parent::boot();
-        
+
         // Solo configurazioni specifiche del modulo
         $this->configurePassport();
         $this->configureSocialite();
@@ -217,7 +217,7 @@ class UserServiceProvider extends XotBaseServiceProvider
     public function register(): void
     {
         parent::register();
-        
+
         // Solo binding specifici non gestiti da XotBase
         $this->registerUserContracts();
     }

@@ -40,9 +40,6 @@ class JobStatusWidget extends XotBaseWidget
     #[Locked]
     public string $old_value = '';
 
-    /** @var view-string */
-    protected string $view = 'job::filament.widgets.job-status';
-
     protected int|string|array $columnSpan = 'full';
 
     public function mount(): void
@@ -155,7 +152,7 @@ class JobStatusWidget extends XotBaseWidget
     protected function authorizeSuperAdmin(): void
     {
         if (! static::canAccess()) {
-            throw new AuthorizationException();
+            throw new AuthorizationException;
         }
     }
 
@@ -172,7 +169,9 @@ class JobStatusWidget extends XotBaseWidget
         $this->authorizeSuperAdmin();
 
         for ($i = 0; $i < 1000; $i++) {
-            app(DummyAction::class)->onQueue()->execute();
+            /** @var DummyAction $action */
+            $action = app(DummyAction::class)->onQueue();
+            $action->execute();
         }
 
         session()->flash('message', '1000 dummy Action');

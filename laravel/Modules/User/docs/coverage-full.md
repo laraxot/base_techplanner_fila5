@@ -9,6 +9,8 @@ issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./00-index-indice-documentazione-modulo-user.md"
+
+  - "./00-index-indice-documentazione-modulo-user.md"
   - "./00-index.md"
   - "./2fa-guide.md"
   - "./2fa.md"
@@ -16,9 +18,12 @@ related:
   - "./actions-path-convention.md"
   - "./actions-path-convention-convenzione-percorsi.md"
   - "./actions-path-convention.md"
+
+  - "./actions-path-convention-convenzione-percorsi.md"
 status: draft
 ---
 
+<!-- Generated coverage report; merge conflict resolved by keeping the newer/HEAD side (local post-PHPStan-wave report). -->
 
    FAIL  Modules\User\tests\Feature\AuthComponentsTest
   ⨯ Auth Components Tests → auth components exist and work correctly     0.41s  
@@ -876,6 +881,8 @@ status: draft
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
   Failed asserting that false is true.
 
   at Modules/User/tests/Feature/AuthComponentsTest.php:23
@@ -891,6 +898,8 @@ status: draft
 
   1   Modules/User/tests/Feature/AuthComponentsTest.php:23
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
   Expected response status code [200] but received 500.
@@ -1259,6 +1268,7 @@ Stack trace:
 ----------------------------------------------------------------------------------
 
 Vite manifest not found at: /var/www/_bases/base_app_fila5_mono/public_html/build/manifest.json (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php)
+Vite manifest not found at: /var/www/_bases/base_app_fila5_mono/public_html/build/manifest.json (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php)
 
   at Modules/User/tests/Feature/AuthComponentsTest.php:31
      27▕     test('login page loads correctly', function (): void {
@@ -1524,6 +1534,7 @@ Stack trace:
 ----------------------------------------------------------------------------------
 
 Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class Modules\User\Filament\Widgets\RegistrationWidget (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/pages/auth/register.blade.php)
+Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class Modules\User\Filament\Widgets\RegistrationWidget (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/pages/auth/register.blade.php)
 
   at Modules/User/tests/Feature/AuthComponentsTest.php:38
      34▕     test('register page loads correctly', function (): void {
@@ -1556,6 +1567,8 @@ Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Auth Components…    
   Failed asserting that false is true.
 
   at Modules/User/tests/Feature/AuthComponentsTest.php:51
@@ -1571,6 +1584,8 @@ Unable to resolve dependency [Parameter #0 [ <required> string $type ]] in class
 
   1   Modules/User/tests/Feature/AuthComponentsTest.php:51
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Authentication F…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Authentication F…   
   Expected response status code [200] but received 500.
@@ -1939,6 +1954,7 @@ Stack trace:
 ----------------------------------------------------------------------------------
 
 Vite manifest not found at: /var/www/_bases/base_app_fila5_mono/public_html/build/manifest.json (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php)
+Vite manifest not found at: /var/www/_bases/base_app_fila5_mono/public_html/build/manifest.json (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/UI/resources/views/components/layouts/main.blade.php)
 
   at Modules/User/tests/Feature/AuthComponentsTest.php:69
      65▕         // Visit login page and ensure all reorganized components render
@@ -1951,6 +1967,8 @@ Vite manifest not found at: /var/www/_bases/base_app_fila5_mono/public_html/buil
      72▕     });
      73▕
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Authentication F…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\AuthComponentsTest > `Authentication F…   
   Expected response status code [200] but received 500.
@@ -2202,12 +2220,17 @@ Database connection [ptvx] not configured.
      88▕ 
      89▕         $response = actingAs($user)->get('/it/profile/edit');
      90▕ 
+     88▕ 
+     89▕         $response = actingAs($user)->get('/it/profile/edit');
+     90▕ 
      91▕         /* @phpstan-ignore-next-line method.nonObject */
   ➜  92▕         $response->assertStatus(200);
      93▕     });
      94▕ });
      95▕
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'edit posts-web' for key 'permissions.permissions_name_guard_name_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `permissions` (`name`, `guard_name`, `updated_at`, `created_at`) values (edit posts, web, [DATE] 17:58:02, [DATE] 17:58:02))
@@ -2228,6 +2251,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'edit posts-web' for key 'permissions.permissions_name_guard_name_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `permissions` (`name`, `guard_name`, `updated_at`, `created_at`) values (edit posts, web, [DATE] 17:58:03, [DATE] 17:58:03))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
@@ -2246,6 +2271,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'edit posts-web' for key 'permissions.permissions_name_guard_name_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `permissions` (`name`, `guard_name`, `updated_at`, `created_at`) values (edit posts, web, [DATE] 17:58:03, [DATE] 17:58:03))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
@@ -2262,6 +2289,8 @@ Database connection [ptvx] not configured.
       [2m+15 vendor frames [22m
   16  Modules/User/tests/Feature/Authentication/UserAuthenticationTest.php:234
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Au…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'edit posts-web' for key 'permissions.permissions_name_guard_name_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `permissions` (`name`, `guard_name`, `updated_at`, `created_at`) values (edit posts, web, [DATE] 17:58:03, [DATE] 17:58:03))
@@ -2320,6 +2349,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
   at vendor/filament/support/src/Concerns/Macroable.php:77
@@ -2336,6 +2367,8 @@ Database connection [ptvx] not configured.
       [2m+1 vendor frames [22m
   2   Modules/User/tests/Feature/Filament/Actions/ChangePasswordActionTest.php:35
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
@@ -2356,6 +2389,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
   at vendor/filament/support/src/Concerns/Macroable.php:77
@@ -2372,6 +2407,8 @@ Database connection [ptvx] not configured.
       [2m+1 vendor frames [22m
   2   Modules/User/tests/Feature/Filament/Actions/ChangePasswordActionTest.php:49
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
@@ -2392,6 +2429,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
   at vendor/filament/support/src/Concerns/Macroable.php:77
@@ -2408,6 +2447,8 @@ Database connection [ptvx] not configured.
       [2m+1 vendor frames [22m
   2   Modules/User/tests/Feature/Filament/Actions/ChangePasswordActionTest.php:63
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
@@ -2428,6 +2469,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
   at vendor/filament/support/src/Concerns/Macroable.php:77
@@ -2444,6 +2487,8 @@ Database connection [ptvx] not configured.
       [2m+1 vendor frames [22m
   2   Modules/User/tests/Feature/Filament/Actions/ChangePasswordActionTest.php:77
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
@@ -2464,6 +2509,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Actio…  BadMethodCallException   
   Method Modules\User\Filament\Actions\ChangePasswordAction::setUp does not exist.
 
   at vendor/filament/support/src/Concerns/Macroable.php:77
@@ -2480,6 +2527,8 @@ Database connection [ptvx] not configured.
       [2m+1 vendor frames [22m
   2   Modules/User/tests/Feature/Filament/Actions/ChangePasswordActionTest.php:91
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Fi…  UniqueConstraintViolationException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Fi…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test4300@mail.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `type`, `id`, `updated_at`, `created_at`) values (1, Antonio, Russo, Giuseppe Bianchi, test4300@mail.com, [DATE] 17:58:18, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, UHHUcJpAfX, de, 0, [DATE] 17:58:18, master_admin, 019bcce4-b04c-7166-a8a4-a96175a7258d, [DATE] 17:58:18, [DATE] 17:58:18))
@@ -2500,6 +2549,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Resources\Use…  ErrorException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Resources\Use…  ErrorException   
   Undefined variable $createUserPage
 
   at Modules/User/tests/Feature/Filament/Resources/UserResourceTest.php:129
@@ -2513,6 +2564,8 @@ Database connection [ptvx] not configured.
     132▕     $editUserPage = new EditUser();
     133▕     expect($passwordField->isRequired($editUserPage))->toBeFalse();
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Resources\UserResource…  Error   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Resources\UserResource…  Error   
   Typed property Filament\Schemas\Components\Component::$container must not be accessed before initialization
@@ -2533,6 +2586,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Resources\UserResource…  Error   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Resources\UserResource…  Error   
   Typed property Filament\Schemas\Components\Component::$container must not be accessed before initialization
 
   at vendor/filament/schemas/src/Components/Concerns/BelongsToContainer.php:24
@@ -2551,22 +2606,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2587,22 +2626,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2623,22 +2646,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2659,22 +2666,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2695,22 +2686,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2731,22 +2706,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2767,22 +2726,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2803,22 +2746,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2839,22 +2766,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2875,22 +2786,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2911,22 +2806,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2947,22 +2826,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -2983,22 +2846,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -3019,22 +2866,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -3055,22 +2886,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -3091,22 +2906,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -3127,22 +2926,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -3161,6 +2944,348 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\U…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/Filament/UserResourceTest.php:17
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\Filament\Widgets\LoginWidgetTest > it…    
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\Filament\Widgets\LoginWidgetTest > it…    
   Expected: user::filament.widgets.login
@@ -3201,6 +3326,9 @@ Database connection [ptvx] not configured.
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\PasswordDataLabelsTest…   ViewException   
   Route [social.redirect] not defined. (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/livewire/auth/login.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/livewire/auth/login.blade.php)
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\PasswordDataLabelsTest…   ViewException   
+  Route [social.redirect] not defined. (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/livewire/auth/login.blade.php) (View: /var/www/_bases/base_app_fila5_mono/laravel/Modules/User/resources/views/livewire/auth/login.blade.php)
 
   at vendor/laravel/framework/src/Illuminate/Routing/UrlGenerator.php:526
     522▕             ! is_null($url = call_user_func($this->missingNamedRouteResolver, $name, $parameters, $absolute))) {
@@ -3220,6 +3348,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
   Failed asserting that '{"read":true,"write":true,"delete":true}' is of type array.
 
   at Modules/User/tests/Feature/TeamManagementBusinessLogicTest.php:110
@@ -3235,6 +3365,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Feature/TeamManagementBusinessLogicTest.php:110
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
   Failed asserting that false is true.
@@ -3254,6 +3386,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
   Failed asserting that actual size 1410 matches expected size 3.
 
   at Modules/User/tests/Feature/TeamManagementBusinessLogicTest.php:250
@@ -3269,6 +3403,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Feature/TeamManagementBusinessLogicTest.php:250
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
   Failed asserting that actual size 940 matches expected size 2.
@@ -3288,6 +3424,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
   Failed asserting that actual size 940 matches expected size 2.
 
   at Modules/User/tests/Feature/TeamManagementBusinessLogicTest.php:293
@@ -3303,6 +3441,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Feature/TeamManagementBusinessLogicTest.php:293
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
   Failed asserting that false is true.
@@ -3322,6 +3462,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusinessLogicTest > it c…   
   Failed asserting that 1410 is identical to 3.
 
   at Modules/User/tests/Feature/TeamManagementBusinessLogicTest.php:402
@@ -3337,6 +3479,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Feature/TeamManagementBusinessLogicTest.php:402
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementBusiness…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementBusiness…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.teams' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `teams` where (`id` = 1583)) as `exists`)
@@ -3357,6 +3501,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `Team Membership`…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementTest > `Team Membership`…   
   Failed asserting that actual size 1413 matches expected size 3.
 
   at Modules/User/tests/Feature/TeamManagementTest.php:96
@@ -3374,6 +3520,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
   Attempt to read property "role" on null
 
   at Modules/User/tests/Feature/TeamManagementTest.php:119
@@ -3387,6 +3535,8 @@ Database connection [ptvx] not configured.
     122▕ });
     123▕
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementTest > `User Team Relati…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `User Team Relati…   
   Failed asserting that actual size 11 matches expected size 2.
@@ -3406,6 +3556,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
   Attempt to read property "team_id" on null
 
   at vendor/laravel/framework/src/Illuminate/Database/Eloquent/Relations/BelongsToMany.php:311
@@ -3423,6 +3575,8 @@ Database connection [ptvx] not configured.
   5   Modules/User/app/Models/Traits/HasTeams.php:184
   6   Modules/User/tests/Feature/TeamManagementTest.php:162
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TeamManagementTest > `…  ErrorException   
   Attempt to read property "role" on null
@@ -3457,6 +3611,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tenant_id' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `tenant_id`, `id`, `updated_at`, `created_at`) values (1, Giuseppe, Bianchi, Tenant 1 User, test3265@mail.com, [DATE] 17:58:49, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, 1PnJXVEEXb, it, 0, [DATE] 17:58:49, f155f975-d42e-380a-9585-db9a377cdf64, 019bcce5-2cb9-724b-aea3-38e8064d0b55, [DATE] 17:58:49, [DATE] 17:58:49))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:47
@@ -3473,6 +3629,8 @@ Database connection [ptvx] not configured.
       [2m+13 vendor frames [22m
   14  Modules/User/tests/Feature/TenantScopeConsoleTest.php:63
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tenant_id' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `tenant_id`, `id`, `updated_at`, `created_at`) values (1, Antonio, Verdi, Tenant 1 User Only, tenant1-only@example.com, [DATE] 17:58:50, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, Lf1zQzoOS9, it, 0, [DATE] 17:58:50, 1c1b4150-dbf4-3c1d-9501-94d513d1661e, 019bcce5-2f22-736d-92cd-e4bca2c7ae52, [DATE] 17:58:50, [DATE] 17:58:50))
@@ -3493,6 +3651,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest > `TenantScope…    
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest > `TenantScope…    
   Failed asserting that null is identical to 'ca71060e-f141-3646-a638-e6d563c483c8'.
 
   at Modules/User/tests/Feature/TenantScopeConsoleTest.php:174
@@ -3502,12 +3662,17 @@ Database connection [ptvx] not configured.
     173▕ 
   ➜ 174▕             expect($user->tenant_id)->toBe($this->tenant1->id);
     175▕ 
+    173▕ 
+  ➜ 174▕             expect($user->tenant_id)->toBe($this->tenant1->id);
+    175▕ 
     176▕             // Verifica che l'utente sia effettivamente associato al tenant
     177▕             $user->refresh();
     178▕             expect($user->tenant_id)->toBe($this->tenant1->id);
 
   1   Modules/User/tests/Feature/TenantScopeConsoleTest.php:174
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\TenantScopeConsoleTest…  QueryException   
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'tenant_id' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `tenant_id`, `id`, `updated_at`, `created_at`) values (1, Marco, Ferrari, Antonio Russo, test9838@mail.com, [DATE] 17:58:51, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, SLhugy5yyz, de, 0, ?, a8354996-2df0-3272-9403-7ccec040e6c9, 019bcce5-341e-731a-8e7b-bffbb6d51790, [DATE] 17:58:51, [DATE] 17:58:51))
@@ -3868,6 +4033,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
   Call to undefined function createUser()
 
   at Modules/User/tests/Feature/UserAuthenticationTest.php:11
@@ -3883,6 +4050,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Feature/UserAuthenticationTest.php:11
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
   Call to undefined function createUser()
@@ -3902,6 +4071,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
   Call to undefined function createUser()
 
   at Modules/User/tests/Feature/UserAuthenticationTest.php:41
@@ -3917,6 +4088,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Feature/UserAuthenticationTest.php:41
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
   Call to undefined function createUser()
@@ -3936,6 +4109,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserAuthenticationTest > `User…   Error   
   Call to undefined function createUser()
 
   at Modules/User/tests/Feature/UserAuthenticationTest.php:67
@@ -3953,22 +4128,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -3989,22 +4148,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4025,22 +4168,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4061,22 +4188,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4097,22 +4208,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4133,22 +4228,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4169,22 +4248,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4205,22 +4268,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4241,22 +4288,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
-  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
-    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
-    1426▕     {
-    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
-    1428▕ 
-  ➜ 1429▕         throw new BindingResolutionException($message);
-    1430▕     }
-    1431▕ 
-    1432▕     /**
-    1433▕      * Register a new before resolving callback for all types.
-
-      [2m+19 vendor frames [22m
-  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4275,6 +4306,188 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserBusine…  BindingResolutionException   
+  Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
+    1425▕     protected function unresolvablePrimitive(ReflectionParameter $parameter)
+    1426▕     {
+    1427▕         $message = "Unresolvable dependency resolving [$parameter] in class {$parameter->getDeclaringClass()->getName()}";
+    1428▕ 
+  ➜ 1429▕         throw new BindingResolutionException($message);
+    1430▕     }
+    1431▕ 
+    1432▕     /**
+    1433▕      * Register a new before resolving callback for all types.
+
+      [2m+19 vendor frames [22m
+  20  Modules/User/tests/Feature/UserBusinessLogicTest.php:15
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Target class [hash] does not exist.
@@ -4295,6 +4508,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4311,6 +4526,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:60
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4331,6 +4548,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4347,6 +4566,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:91
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4367,6 +4588,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4383,6 +4606,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:125
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4403,6 +4628,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4419,6 +4646,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:154
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4439,6 +4668,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4455,6 +4686,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:183
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4475,6 +4708,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4491,6 +4726,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:215
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4511,6 +4748,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4527,6 +4766,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:244
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4547,6 +4788,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4563,6 +4806,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:268
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4583,6 +4828,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4599,6 +4846,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:306
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4619,6 +4868,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4635,6 +4886,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:333
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4655,6 +4908,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4671,6 +4926,8 @@ Database connection [ptvx] not configured.
       [2m+20 vendor frames [22m
   21  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:361
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4691,6 +4948,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4707,6 +4966,8 @@ Database connection [ptvx] not configured.
       [2m+23 vendor frames [22m
   24  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:393
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Target class [config] does not exist.
@@ -4727,6 +4988,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Target class [config] does not exist.
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
@@ -4743,6 +5006,8 @@ Database connection [ptvx] not configured.
       [2m+15 vendor frames [22m
   16  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:437
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4763,6 +5028,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4779,6 +5046,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:470
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4799,6 +5068,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4815,6 +5086,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:497
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4835,6 +5108,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserManage…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1429
@@ -4851,6 +5126,8 @@ Database connection [ptvx] not configured.
       [2m+19 vendor frames [22m
   20  Modules/User/tests/Feature/UserManagementBusinessLogicTest.php:529
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelBasicTest > user model can qu…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelBasicTest > user model can qu…   
   Failed asserting that actual size 468 matches expected size 2.
@@ -4870,6 +5147,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelBasicTest > user model can fi…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelBasicTest > user model can fi…   
   Failed asserting that actual size 465 matches expected size 1.
 
   at Modules/User/tests/Feature/UserModelBasicTest.php:71
@@ -4885,6 +5164,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Feature/UserModelBasicTest.php:71
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
@@ -4905,6 +5186,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
@@ -4921,6 +5204,8 @@ Database connection [ptvx] not configured.
       [2m+7 vendor frames [22m
   8   Modules/User/tests/Feature/UserModelTest.php:48
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Unresolvable dependency resolving [Parameter #0 [ <required> string $storedEventRepository ]] in class Spatie\EventSourcing\StoredEvents\EventSubscriber
@@ -4941,22 +5226,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
-  Target class [hash] does not exist.
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
-    1118▕             }
-    1119▕         }
-    1120▕ 
-    1121▕         try {
-  ➜ 1122▕             $reflector = new ReflectionClass($concrete);
-    1123▕         } catch (ReflectionException $e) {
-    1124▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
-    1125▕         }
-    1126▕
-
-      [2m+7 vendor frames [22m
-  8   Modules/User/tests/Feature/UserModelTest.php:89
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
@@ -4977,22 +5246,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
-  Target class [hash] does not exist.
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
-    1118▕             }
-    1119▕         }
-    1120▕ 
-    1121▕         try {
-  ➜ 1122▕             $reflector = new ReflectionClass($concrete);
-    1123▕         } catch (ReflectionException $e) {
-    1124▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
-    1125▕         }
-    1126▕
-
-      [2m+7 vendor frames [22m
-  8   Modules/User/tests/Feature/UserModelTest.php:89
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
@@ -5013,6 +5266,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
@@ -5029,6 +5284,48 @@ Database connection [ptvx] not configured.
       [2m+7 vendor frames [22m
   8   Modules/User/tests/Feature/UserModelTest.php:89
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  Target class [hash] does not exist.
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
+    1118▕             }
+    1119▕         }
+    1120▕ 
+    1121▕         try {
+  ➜ 1122▕             $reflector = new ReflectionClass($concrete);
+    1123▕         } catch (ReflectionException $e) {
+    1124▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
+    1125▕         }
+    1126▕
+
+      [2m+7 vendor frames [22m
+  8   Modules/User/tests/Feature/UserModelTest.php:89
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  Target class [hash] does not exist.
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
+    1118▕             }
+    1119▕         }
+    1120▕ 
+    1121▕         try {
+  ➜ 1122▕             $reflector = new ReflectionClass($concrete);
+    1123▕         } catch (ReflectionException $e) {
+    1124▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
+    1125▕         }
+    1126▕
+
+      [2m+7 vendor frames [22m
+  8   Modules/User/tests/Feature/UserModelTest.php:89
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
@@ -5049,6 +5346,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
@@ -5065,6 +5364,8 @@ Database connection [ptvx] not configured.
       [2m+7 vendor frames [22m
   8   Modules/User/tests/Feature/UserModelTest.php:127
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
@@ -5085,6 +5386,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
@@ -5101,6 +5404,8 @@ Database connection [ptvx] not configured.
       [2m+7 vendor frames [22m
   8   Modules/User/tests/Feature/UserModelTest.php:154
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
@@ -5121,6 +5426,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
 
   at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
@@ -5137,6 +5444,8 @@ Database connection [ptvx] not configured.
       [2m+7 vendor frames [22m
   8   Modules/User/tests/Feature/UserModelTest.php:179
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
@@ -5157,22 +5466,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
-  Target class [hash] does not exist.
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
-    1118▕             }
-    1119▕         }
-    1120▕ 
-    1121▕         try {
-  ➜ 1122▕             $reflector = new ReflectionClass($concrete);
-    1123▕         } catch (ReflectionException $e) {
-    1124▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
-    1125▕         }
-    1126▕
-
-      [2m+7 vendor frames [22m
-  8   Modules/User/tests/Feature/UserModelTest.php:216
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
@@ -5193,22 +5486,6 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
-  Target class [hash] does not exist.
-
-  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
-    1118▕             }
-    1119▕         }
-    1120▕ 
-    1121▕         try {
-  ➜ 1122▕             $reflector = new ReflectionClass($concrete);
-    1123▕         } catch (ReflectionException $e) {
-    1124▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
-    1125▕         }
-    1126▕
-
-      [2m+7 vendor frames [22m
-  8   Modules/User/tests/Feature/UserModelTest.php:216
-
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
   Target class [hash] does not exist.
@@ -5227,6 +5504,48 @@ Database connection [ptvx] not configured.
       [2m+7 vendor frames [22m
   8   Modules/User/tests/Feature/UserModelTest.php:216
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  Target class [hash] does not exist.
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
+    1118▕             }
+    1119▕         }
+    1120▕ 
+    1121▕         try {
+  ➜ 1122▕             $reflector = new ReflectionClass($concrete);
+    1123▕         } catch (ReflectionException $e) {
+    1124▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
+    1125▕         }
+    1126▕
+
+      [2m+7 vendor frames [22m
+  8   Modules/User/tests/Feature/UserModelTest.php:216
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Feature\UserModelT…  BindingResolutionException   
+  Target class [hash] does not exist.
+
+  at vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
+    1118▕             }
+    1119▕         }
+    1120▕ 
+    1121▕         try {
+  ➜ 1122▕             $reflector = new ReflectionClass($concrete);
+    1123▕         } catch (ReflectionException $e) {
+    1124▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
+    1125▕         }
+    1126▕
+
+      [2m+7 vendor frames [22m
+  8   Modules/User/tests/Feature/UserModelTest.php:216
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > currentT…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > currentT…   
   Failed asserting that null is an instance of class Illuminate\Database\Eloquent\Relations\BelongsTo.
@@ -5246,6 +5565,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > initiali…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > initiali…   
   Failed asserting that 11 is identical to 1626.
 
   at Modules/User/tests/Unit/CurrentTeamInfiniteLoopFixTest.php:147
@@ -5261,6 +5582,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Unit/CurrentTeamInfiniteLoopFixTest.php:147
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > initiali…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > initiali…   
   Failed asserting that 11 is null.
@@ -5280,6 +5603,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > currentT…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > currentT…   
   Failed asserting that an instance of class Modules\User\Models\Team is an instance of class Illuminate\Database\Eloquent\Relations\BelongsTo.
 
   at Modules/User/tests/Unit/CurrentTeamInfiniteLoopFixTest.php:189
@@ -5295,6 +5620,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Unit/CurrentTeamInfiniteLoopFixTest.php:189
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > user cre…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > user cre…   
   Failed asserting that null is an instance of class Illuminate\Database\Eloquent\Relations\BelongsTo.
@@ -5314,6 +5641,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > multiple…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\CurrentTeamInfiniteLoopFixTest > multiple…   
   Failed asserting that null is an instance of class Illuminate\Database\Eloquent\Relations\BelongsTo.
 
   at Modules/User/tests/Unit/CurrentTeamInfiniteLoopFixTest.php:257
@@ -5328,6 +5657,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Unit/CurrentTeamInfiniteLoopFixTest.php:257
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Mario, Esposito, Test User, test@example.com, [DATE] 17:59:19, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, tHO8AKhFZ2, en, 0, [DATE] 17:59:19, 019bcce5-a145-7045-8605-8842a49f8843, [DATE] 17:59:19, [DATE] 17:59:19))
@@ -5348,6 +5679,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `current_team_id`, `id`, `updated_at`, `created_at`) values (1, Francesco, Verdi, Test User, test@example.com, [DATE] 17:59:20, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, sDIEheCJak, en, 0, [DATE] 17:59:20, ?, 019bcce5-a2eb-71b0-9f98-263293ad011a, [DATE] 17:59:20, [DATE] 17:59:20))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
@@ -5364,6 +5697,8 @@ Database connection [ptvx] not configured.
       [2m+13 vendor frames [22m
   14  Modules/User/tests/Unit/HasTeamsTraitCurrentTeamTest.php:30
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Marco, Esposito, Test User, test@example.com, [DATE] 17:59:20, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, lK9eSR9rRi, en, 0, [DATE] 17:59:20, 019bcce5-a3e9-70f8-a476-6b489a1d3b70, [DATE] 17:59:20, [DATE] 17:59:20))
@@ -5384,6 +5719,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Giuseppe, Esposito, Test User, test@example.com, [DATE] 17:59:20, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, 197iwHzcQ0, en, 0, ?, 019bcce5-a4d7-7282-a045-a3166c5d5b84, [DATE] 17:59:20, [DATE] 17:59:20))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
@@ -5402,6 +5739,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Luigi, Verdi, Test User, test@example.com, [DATE] 17:59:20, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, eG0coFuldH, de, 0, [DATE] 17:59:20, 019bcce5-a5c1-71fd-bbff-b034a72026bf, [DATE] 17:59:20, [DATE] 17:59:20))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
@@ -5418,6 +5757,8 @@ Database connection [ptvx] not configured.
       [2m+13 vendor frames [22m
   14  Modules/User/tests/Unit/HasTeamsTraitCurrentTeamTest.php:105
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Mario, Verdi, Test User, test@example.com, [DATE] 17:59:21, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, EjRr2WlkUu, it, 0, ?, 019bcce5-a6be-717d-98f3-63faa77b28d9, [DATE] 17:59:21, [DATE] 17:59:21))
@@ -5455,6 +5796,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly mana…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly mana…   
   Failed asserting that 1638 is identical to '1638'.
 
   at Modules/User/tests/Unit/HasTeamsTraitPestTest.php:82
@@ -5464,12 +5807,17 @@ Database connection [ptvx] not configured.
      81▕ 
   ➜  82▕     expect($result)->toBeTrue()->and($this->user->current_team_id)->toBe((string) $this->team->id);
      83▕ 
+     81▕ 
+  ➜  82▕     expect($result)->toBeTrue()->and($this->user->current_team_id)->toBe((string) $this->team->id);
+     83▕ 
      84▕     // Test: Switch to null
      85▕     $result = $this->user->switchTeam(null);
      86▕     expect($result)->toBeTrue()->and($this->user->current_team_id)->toBeNull();
 
   1   Modules/User/tests/Unit/HasTeamsTraitPestTest.php:82
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it returns all te…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it returns all te…   
   Failed asserting that actual size 10 matches expected size 2.
@@ -5487,6 +5835,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Unit/HasTeamsTraitPestTest.php:112
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly dete…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitPestTest > it correctly dete…   
   Failed asserting that Modules\User\Models\Role Object #27299 (
@@ -5559,6 +5909,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Unit/HasTeamsTraitPestTest.php:147
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'user5628@example.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Giuseppe, Ferrari, Giuseppe Bianchi, user5628@example.com, [DATE] 17:59:25, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, 27dKGLooLd, de, 0, [DATE] 17:59:25, 019bcce5-b5e2-73cd-aacb-430670e5d517, [DATE] 17:59:25, [DATE] 17:59:25))
@@ -5648,6 +6000,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTe…  UniqueConstraintViolationException   
   SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'test6586@mail.com' for key 'users.users_email_unique' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `users` (`is_active`, `first_name`, `last_name`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `lang`, `is_otp`, `password_expires_at`, `id`, `updated_at`, `created_at`) values (1, Antonio, Bianchi, Luigi Verdi, test6586@mail.com, [DATE] 17:59:28, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, LZdItmpkhS, en, 0, [DATE] 17:59:28, 019bcce5-c2ed-7191-9238-df255da041e4, [DATE] 17:59:28, [DATE] 17:59:28))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:53
@@ -5664,6 +6018,8 @@ Database connection [ptvx] not configured.
       [2m+22 vendor frames [22m
   23  Modules/User/tests/Unit/HasTeamsTraitTest.php:29
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it correctly manages…    
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it correctly manages…    
   Failed asserting that two arrays are identical.
@@ -5688,6 +6044,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it provides utility m…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it provides utility m…   
   Failed asserting that false is true.
 
   at Modules/User/tests/Unit/HasTeamsTraitTest.php:213
@@ -5703,6 +6061,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Unit/HasTeamsTraitTest.php:213
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it validates assertio…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\HasTeamsTraitTest > it validates assertio…   
   Exception "InvalidArgumentException" not thrown.
@@ -5736,6 +6096,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can c…  QueryException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > can c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.devices' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `devices` where (`id` = 481 and `device` = iPhone and `platform` = iOS)) as `exists`)
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:420
@@ -5752,6 +6114,8 @@ Database connection [ptvx] not configured.
       [2m+5 vendor frames [22m
   6   Modules/User/tests/Unit/Models/DeviceTest.php:19
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > can c…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can c…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.devices' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `devices` where (`id` = 482 and `uuid` = 550e8400-e29b-41d4-a716-446655440000 and `mobile_id` = mobile123 and `device` = iPhone 13 and `platform` = iOS and `browser` = Safari and `version` = 15.0 and `is_robot` = 0 and `is_desktop` = 0 and `is_mobile` = 1 and `is_tablet` = 0 and `is_phone` = 1)) as `exists`)
@@ -5772,6 +6136,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > devic…  QueryException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > devic…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.devices' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `devices` where (`id` = 483) and `deleted_at` is not null) as `exists`)
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:420
@@ -5788,6 +6154,8 @@ Database connection [ptvx] not configured.
       [2m+5 vendor frames [22m
   6   Modules/User/tests/Unit/Models/DeviceTest.php:70
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > can find desktop devi…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can find desktop devi…   
   Failed asserting that actual size 3 matches expected size 2.
@@ -5807,6 +6175,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can u…  QueryException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > can u…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.devices' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `devices` where (`id` = 515 and `device` = New Device)) as `exists`)
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:420
@@ -5823,6 +6193,8 @@ Database connection [ptvx] not configured.
       [2m+5 vendor frames [22m
   6   Modules/User/tests/Unit/Models/DeviceTest.php:232
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\DeviceTest > can h…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\DeviceTest > can h…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.devices' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `devices` where (`id` = 516 and `mobile_id` is null and `browser` is null and `version` is null and `robot` is null)) as `exists`)
@@ -5854,6 +6226,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
@@ -5869,6 +6244,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -5913,10 +6291,15 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\PermissionTest > permission has fi…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\PermissionTest > permission has fi…   
   Failed asserting that an array contains 'id'.
 
   at Modules/User/tests/Unit/Models/PermissionTest.php:55
      51▕     $permission = new Permission();
+     52▕ 
+     53▕     $fillable = $permission->getFillable();
+     54▕ 
      52▕ 
      53▕     $fillable = $permission->getFillable();
      54▕ 
@@ -5958,6 +6341,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
@@ -5973,6 +6359,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -5994,6 +6383,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
@@ -6009,6 +6401,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -6030,6 +6425,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
@@ -6045,6 +6443,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -6066,6 +6467,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
@@ -6081,6 +6485,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -6102,6 +6509,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+21 vendor frames [22m
@@ -6117,6 +6527,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -6138,6 +6551,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+21 vendor frames [22m
@@ -6153,6 +6569,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -6174,11 +6593,16 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+21 vendor frames [22m
   22  Modules/User/tests/Unit/Models/PermissionTest.php:189
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.profiles' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `profiles` where (`id` = 019bcce6-083e-7111-8d71-69c9baaab179 and `first_name` = John and `last_name` = Doe and `user_name` = johndoe and `email` = john@example.com)) as `exists`)
@@ -6199,6 +6623,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.profiles' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `profiles` where (`id` = 019bcce6-092e-717b-954e-153a94327246 and `first_name` = Jane and `last_name` = Smith and `user_name` = janesmith and `email` = jane@example.com and `phone` = +1234567890 and `bio` = Software Developer and `avatar` = avatar.jpg and `timezone` = UTC and `locale` = en and `status` = active)) as `exists`)
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:420
@@ -6217,6 +6643,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.profiles' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `profiles` where (`id` = 019bcce6-15be-738e-9399-ca158d96a12b and `first_name` = New Name)) as `exists`)
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:420
@@ -6233,6 +6661,8 @@ Database connection [ptvx] not configured.
       [2m+5 vendor frames [22m
   6   Modules/User/tests/Unit/Models/ProfileTest.php:167
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\ProfileTest > can…   QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.profiles' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `profiles` where (`id` = 019bcce6-16cb-72c8-a28e-9f3dbc351c67 and `phone` is null and `bio` is null and `avatar` is null and `timezone` is null and `locale` is null)) as `exists`)
@@ -6264,11 +6694,16 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
   23  Modules/User/tests/Unit/Models/RoleTest.php:12
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\RoleTest > can cre…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can cre…  QueryException   
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'uuid' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `roles` (`name`, `guard_name`, `team_id`, `uuid`, `updated_at`, `created_at`) values (Full Role, web, 1692, 550e8400-e29b-41d4-a716-446655440000, [DATE] 17:59:52, [DATE] 17:59:52))
@@ -6334,6 +6769,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
@@ -6349,6 +6787,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -6370,11 +6811,16 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
   23  Modules/User/tests/Unit/Models/RoleTest.php:81
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can fin…  QueryException   
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'uuid' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `roles` (`name`, `guard_name`, `uuid`, `updated_at`, `created_at`) values (contributor, web, 550e8400-e29b-41d4-a716-446655440000, [DATE] 17:59:54, [DATE] 17:59:54))
@@ -6406,6 +6852,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
@@ -6424,11 +6873,16 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
   23  Modules/User/tests/Unit/Models/RoleTest.php:111
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\RoleTest > can han…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\RoleTest > can han…  QueryException   
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'uuid' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `roles` (`name`, `guard_name`, `team_id`, `uuid`, `updated_at`, `created_at`) values (Test Role, web, ?, ?, [DATE] 17:59:55, [DATE] 17:59:55))
@@ -6460,6 +6914,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
@@ -6475,6 +6932,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -6496,6 +6956,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+21 vendor frames [22m
@@ -6511,6 +6974,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -6532,6 +6998,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+21 vendor frames [22m
@@ -6547,6 +7016,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -6591,6 +7063,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TeamTest > can find teams by multi…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TeamTest > can find teams by multi…   
   Failed asserting that false is identical to 0.
 
   at Modules/User/tests/Unit/Models/TeamTest.php:188
@@ -6604,6 +7078,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Unit/Models/TeamTest.php:188
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.tenants' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `tenants` where (`id` = 077820da-868e-3a65-92ce-2a372f370d46 and `name` = Test Tenant)) as `exists`)
@@ -6624,6 +7100,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'settings' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `tenants` (`id`, `name`, `domain`, `database`, `is_active`, `slug`, `settings`, `trial_ends_at`, `updated_at`, `created_at`) values (e636089a-9a19-38b2-b3e9-6d316cb60920, Full Tenant, fulltenant.com, fulltenant_db, 1, full-tenant, ?, [DATE] 18:00:00, [DATE] 18:00:00, [DATE] 18:00:00))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:47
@@ -6640,6 +7118,8 @@ Database connection [ptvx] not configured.
       [2m+13 vendor frames [22m
   14  Modules/User/tests/Unit/Models/TenantTest.php:35
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it te…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it te…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_user_test.media' doesn't exist (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: select * from `media` where `media`.`model_type` = Modules\User\Models\Tenant and `media`.`model_id` = 644ffd11-3103-39a5-ad70-59b9f890c869 and `media`.`model_id` is not null)
@@ -6740,6 +7220,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find active te…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find active te…   
   Failed asserting that actual size 201 matches expected size 2.
 
   at Modules/User/tests/Unit/Models/TenantTest.php:123
@@ -6755,6 +7237,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Unit/Models/TenantTest.php:123
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
   Failed asserting that actual size 49 matches expected size 1.
@@ -6774,6 +7258,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
   Failed asserting that actual size 51 matches expected size 3.
 
   at Modules/User/tests/Unit/Models/TenantTest.php:145
@@ -6789,6 +7275,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Unit/Models/TenantTest.php:145
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.tenants' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `tenants` where (`id` = f26f2687-0d18-3e07-bdeb-67be1941b6fd and `name` = New Name)) as `exists`)
@@ -6809,6 +7297,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.tenants' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: select exists(select * from `tenants` where (`id` = 1405478d-d29f-3e98-8a34-9c24629bcc94 and `slug` is null and `domain` is null and `database` is null)) as `exists`)
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:420
@@ -6827,10 +7317,15 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it can find tenants b…   
   Failed asserting that actual size 112 matches expected size 1.
 
   at Modules/User/tests/Unit/Models/TenantTest.php:191
     187▕     ]);
+    188▕ 
+    189▕     $tenants = Tenant::where('is_active', true)->where('domain', 'like', '%.com')->get();
+    190▕ 
     188▕ 
     189▕     $tenants = Tenant::where('is_active', true)->where('domain', 'like', '%.com')->get();
     190▕ 
@@ -6842,6 +7337,8 @@ Database connection [ptvx] not configured.
 
   1   Modules/User/tests/Unit/Models/TenantTest.php:191
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'trial_ends_at' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `tenants` (`id`, `name`, `domain`, `database`, `is_active`, `trial_ends_at`, `slug`, `updated_at`, `created_at`) values (a1c99ef4-046d-3122-b725-fed77e663d53, Vitali SPA, longo.it, in, 1, [DATE] 18:00:04, vitali-spa, [DATE] 18:00:04, [DATE] 18:00:04))
@@ -6862,6 +7359,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\TenantTest > it ca…  QueryException   
   SQLSTATE[42S22]: Column not found: 1054 Unknown column 'settings' in 'field list' (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: insert into `tenants` (`id`, `name`, `domain`, `database`, `is_active`, `settings`, `slug`, `updated_at`, `created_at`) values (ff4d2720-9c20-3347-bb1e-ec2d28f97bb1, Fabbri, Amato e Romano Group, neri.net, atque, 0, ?, fabbri-amato-e-romano-group, [DATE] 18:00:04, [DATE] 18:00:04))
 
   at vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:47
@@ -6878,6 +7377,8 @@ Database connection [ptvx] not configured.
       [2m+13 vendor frames [22m
   14  Modules/User/tests/Unit/Models/TenantTest.php:237
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
@@ -6899,6 +7400,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
   at vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasAttributes.php:635
@@ -6916,6 +7419,8 @@ Database connection [ptvx] not configured.
   5   Modules/User/app/Models/Traits/HasTeams.php:77
   6   Modules/User/tests/Unit/Models/Traits/HasTeamsTest.php:68
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
@@ -6937,6 +7442,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
   at vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasAttributes.php:635
@@ -6954,6 +7461,8 @@ Database connection [ptvx] not configured.
   5   Modules/User/app/Models/Traits/HasTeams.php:77
   6   Modules/User/tests/Unit/Models/Traits/HasTeamsTest.php:100
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
@@ -6975,6 +7484,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
   at vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasAttributes.php:635
@@ -6992,6 +7503,8 @@ Database connection [ptvx] not configured.
   5   Modules/User/app/Models/Traits/HasTeams.php:77
   6   Modules/User/tests/Unit/Models/Traits/HasTeamsTest.php:182
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
@@ -7013,6 +7526,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
   at vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasAttributes.php:635
@@ -7030,6 +7545,8 @@ Database connection [ptvx] not configured.
   5   Modules/User/app/Models/Traits/HasTeams.php:77
   6   Modules/User/tests/Unit/Models/Traits/HasTeamsTest.php:213
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
@@ -7051,6 +7568,8 @@ Database connection [ptvx] not configured.
 
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
 
   at vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasAttributes.php:635
@@ -7068,6 +7587,8 @@ Database connection [ptvx] not configured.
   5   Modules/User/app/Models/Traits/HasTeams.php:77
   6   Modules/User/tests/Unit/Models/Traits/HasTeamsTest.php:352
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\Models\Traits\Has…  BadMethodCallException   
   Received Mockery_5_Illuminate_Database_Eloquent_Relations_BelongsToMany::getResults(), but no expectations were specified
@@ -7100,21 +7621,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/PermissionTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7136,21 +7642,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/PermissionTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7172,21 +7663,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/PermissionTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7208,21 +7684,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/PermissionTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7244,21 +7705,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/PermissionTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7280,21 +7726,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/PermissionTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7316,21 +7747,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/PermissionTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7352,21 +7768,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/PermissionTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7388,21 +7789,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/PermissionTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7424,21 +7810,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/PermissionTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7457,6 +7828,219 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/PermissionTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/PermissionTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/PermissionTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/PermissionTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/PermissionTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/PermissionTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/PermissionTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/PermissionTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/PermissionTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/PermissionTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\PermissionTest > permissi…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7478,21 +8062,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/RoleTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\RoleTest > role has corre…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7514,6 +8083,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
@@ -7529,6 +8101,30 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/RoleTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\RoleTest > role has corre…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7550,6 +8146,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
@@ -7568,21 +8167,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/RoleTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\RoleTest > role can have…   QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7601,6 +8185,30 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/RoleTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\RoleTest > role can have…   QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7622,21 +8230,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/RoleTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\RoleTest > role can be fo…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7655,6 +8248,30 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/RoleTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\RoleTest > role can be fo…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7676,21 +8293,6 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
-    609▕             $statement->execute();
-
-      [2m+22 vendor frames [22m
-  23  Modules/User/tests/Unit/RoleTest.php:12
-
-  ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\RoleTest > role can be cr…  QueryException   
-  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
-
-  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
-    601▕ 
-    602▕             // For update or delete statements, we want to get the number of rows affected
-    603▕             // by the statement and return that back to the developer. We'll first need
-    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
-  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7712,13 +8314,16 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
   23  Modules/User/tests/Unit/RoleTest.php:12
 
   ────────────────────────────────────────────────────────────────────────────  
-   FAILED  Modules\User\tests\Unit\RoleTest > role can check…  QueryException   
+   FAILED  Modules\User\tests\Unit\RoleTest > role can be cr…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
 
   at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
@@ -7727,6 +8332,9 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7745,6 +8353,30 @@ Database connection [ptvx] not configured.
     603▕             // by the statement and return that back to the developer. We'll first need
     604▕             // to execute the statement and then we'll use PDO to fetch the affected.
   ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
+    609▕             $statement->execute();
+
+      [2m+22 vendor frames [22m
+  23  Modules/User/tests/Unit/RoleTest.php:12
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\RoleTest > role can check…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_data_test.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: app_data_test, SQL: delete from `cache` where `key` in (laravel_cache_spatie.permission.cache, laravel_cache_illuminate:cache:flexible:created:spatie.permission.cache))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:605
+    601▕ 
+    602▕             // For update or delete statements, we want to get the number of rows affected
+    603▕             // by the statement and return that back to the developer. We'll first need
+    604▕             // to execute the statement and then we'll use PDO to fetch the affected.
+  ➜ 605▕             $statement = $this->getPdo()->prepare($query);
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
@@ -7766,6 +8398,9 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
@@ -7784,11 +8419,16 @@ Database connection [ptvx] not configured.
     606▕ 
     607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
     608▕ 
+    606▕ 
+    607▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    608▕ 
     609▕             $statement->execute();
 
       [2m+22 vendor frames [22m
   23  Modules/User/tests/Unit/RoleTest.php:12
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\TenantTest > tenant has f…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\TenantTest > tenant has f…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_user_test.media' doesn't exist (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: select * from `media` where `media`.`model_id` in (ce551e05-712f-4234-a3c1-45acae098386) and `media`.`model_type` = Modules\User\Models\Tenant)
@@ -7808,6 +8448,8 @@ Database connection [ptvx] not configured.
   26  Modules/User/app/Models/BaseTenant.php:108
   27  Modules/User/tests/Unit/TenantTest.php:121
 
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Modules\User\tests\Unit\TenantTest > tenant can b…  QueryException   
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Modules\User\tests\Unit\TenantTest > tenant can b…  QueryException   
   SQLSTATE[42S02]: Base table or view not found: 1146 Table 'app_user_test.media' doesn't exist (Connection: user, Host: 127.0.0.1, Port: 3306, Database: app_user_test, SQL: select * from `media` where `media`.`model_type` = Modules\User\Models\Tenant and `media`.`model_id` = 5f58b2a4-e769-4b49-a43d-22170079b6de and `media`.`model_id` is not null)

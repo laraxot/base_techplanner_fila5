@@ -7,11 +7,17 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 status: draft
 ---
 
 # super: Consolidated Documentation
+
+> **Obsoleto: `npm run copy` non esiste piu' (2026-11-11).** Gli asset dei temi
+> arrivano nella document root con un symlink, non con una copia. Per il
+> procedimento valido vedi
+> [Xot/docs/theme-assets-workflow.md](/laravel/Modules/Xot/docs/theme-assets-workflow.md).
+> Le istruzioni di copia qui sotto sono lasciate come documentazione storica.
 
 Consolidated from **9** individual files.
 
@@ -31,7 +37,7 @@ Consolidated from **9** individual files.
 
 ## super-admin-setup-fix-
 
-*Consolidated from: `super-admin-setup-fix-.md`*
+*Consolidated from: `super-admin-setup-fix-2.md`*
 
 title: "super-admin-setup-fix-2025-10-15.deprecated"
 type: concept
@@ -45,7 +51,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -77,7 +83,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -459,16 +465,15 @@ Questa è la **terza implementazione** della giornata:
 
 ### Modulo User
 - [Setup Super Admin - Guida Dettagliata](../Modules/User/docs/setup-super-admin.md)
-- [Roles & Permissions](../Modules/User/docs/roles-permissions.md)
+- [Roles & Permissions](../../../../User/docs/roles-permissions-2.md)
 - [User Module README](../Modules/User/docs/README.md)
 
 ### Root Progetto
 - [View Cache Fix](./view-cache-components-fix.md)
 - [Transaction Fix](./transaction-removal-fix.md)
-- [Setup Guide](./setup-guide.md)
+- [Setup Guide](../../bmad/setup-guide.md)
 - [View Cache Fix](../../view-cache-components-fix.md)
 - [Transaction Fix](../../transaction-removal-fix.md)
-- [Setup Guide](../../bmad/setup-guide.md)
 
 ### Package Documentation
 - [Spatie Laravel Permission](https://spatie.be/docs/laravel-permission)
@@ -574,7 +579,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -592,7 +597,7 @@ related:
 
 ## super-mucca-completion
 
-*Consolidated from: `super-mucca-completion.md`*
+*Consolidated from: `super-mucca-completion-2.md`*
 
 title: "🐄⚡ SUPER MUCCA MODE - COMPLETAMENTO TOTALE"
 type: concept
@@ -607,7 +612,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -725,7 +730,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -769,7 +774,7 @@ related:
 
 #### 4. **Naming Inconsistente**
 - **README.md**: 56 file (corretto)
-- **readme.md**: 13 file (minuscolo - errato)
+- **README.md**: 13 file (minuscolo - errato)
 - **Convenzione**: Solo README.md in maiuscolo
 - **Priorità**: **MEDIA** - Inconsistenza nelle convenzioni
 
@@ -850,7 +855,7 @@ touch laravel/Modules/Seo/docs/README.md
 
 #### 3.1 Correggere File Minuscoli
 ```bash
-# 13 file "readme.md" da rinominare in "README.md"
+# 13 file "README.md" da rinominare in "README.md"
 # Mantenere consistenza con convezioni
 ```
 
@@ -880,7 +885,7 @@ touch laravel/Modules/Seo/docs/README.md
 
 1. README.md (56 occorrenze)
 2. structure.md (34 occorrenze)
-3. links.md (32 occorrenze)
+3. links-2.md (32 occorrenze)
 4. roadmap.md (31 occorrenze)
 5. best-practices.md (24 occorrenze)
 6. filament.md (22 occorrenze)
@@ -962,7 +967,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1174,7 +1179,7 @@ class LoginWidget extends XotBaseWidget
 
 1. `docs/super-mucca-docs-analysis.md` - Report analisi completa
 2. `docs/documentation-index.md` - Indice generale
-3. `docs/SUPER_MUCCA_final-summary.md` - Questo file
+3. `../../super-mucca-final-summary-2.md` - Questo file
 4. `laravel/Modules/Comment/docs/README.md` - Doc Comment module
 5. `laravel/Modules/Seo/docs/README.md` - Doc SEO module
 6. `laravel/Themes/One/docs/README.md` - Doc Theme One
@@ -1265,7 +1270,7 @@ wire:submit="method" → Azione submit
 ### Aree di Miglioramento
 
 1. **Link Assoluti**: 335 file da correggere (automatizzabile)
-2. **Naming Consistency**: 13 file "readme.md" minuscolo da rinominare
+2. **Naming Consistency**: 13 file "README.md" minuscolo da rinominare
 3. **Documentation Coverage**: Alcuni moduli con doc minimale
 4. **Cross-References**: Migliorare collegamenti bidirezionali
 
@@ -1347,7 +1352,7 @@ Con questi miglioramenti, la documentazione raggiungerà **livello ECCELLENTE**.
 
 ## super-mucca-login-completed
 
-*Consolidated from: `super-mucca-login-completed.md`*
+*Consolidated from: `super-mucca-login-completed-2.md`*
 
 title: "🐄 SUPER MUCCA - LOGIN PAGE COMPLETATA!"
 type: concept
@@ -1362,7 +1367,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -1720,8 +1725,8 @@ Premi **CTRL+F5** (hard refresh) per svuotare cache browser
 3. **documentation-index.md** - Indice navigazione completa
 4. **login-timeout-issue.md** - Diagnosi problema timeout
 5. **login-page-status.md** - Status tecnico pagina
-6. **login-page-translation-fix.md** - Fix traduzioni
-7. **super-mucca-login-completed.md** - Questo file
+6. **login-page-translation-fix-2.md** - Fix traduzioni
+7. **super-mucca-login-completed-2.md** - Questo file
 
 ### Documentazione Moduli
 8. **User/docs/WIDGET_RENDERING_analysis.md** - Analisi architettura widget
@@ -1951,7 +1956,7 @@ related:
   - "./00-index-2.md"
   - "./00-index.md"
   - "./absolute-completion.md"
-  - "./acronym-naming-conventions.md"
+  - "../../acronym-naming-conventions-2.md"
   - "./00-index-documentation.md"
   - "./00-index-2.md"
   - "./00-index.md"
@@ -2061,15 +2066,21 @@ supermemory add --tag <nome progetto> --content "<nome progetto> module: Ticket 
 ### 3. Theme Conventions
 Store theme development patterns:
 ```bash
-supermemory add --tag laraxot --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', then npm run copy to public_html/themes/Sixteen/."
-supermemory add --tag <nome progetto> --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', then npm run copy to public_html/themes/Sixteen/."
+niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+niente `npm run copy`: `public_html/themes/<Tema>` è un symlink a `../../laravel/Themes/<Tema>/public`
+supermemory add --tag laraxot --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', served via symlink public_html/themes/Sixteen (no copy)."
+supermemory add --tag <nome progetto> --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', served via symlink public_html/themes/Sixteen (no copy)."
+supermemory add --tag laraxot --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', then symlink public_html/themes (npm run copy obsoleto) to public_html/themes/Sixteen/."
+supermemory add --tag <nome progetto> --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', then symlink public_html/themes (npm run copy obsoleto) to public_html/themes/Sixteen/."
+supermemory add --tag laraxot --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', served via symlink public_html/themes/Sixteen (no copy)."
+supermemory add --tag <nome progetto> --content "Sixteen theme: Bootstrap Italia classes replicated with Tailwind @apply. Vite outDir: './public', served via symlink public_html/themes/Sixteen (no copy)."
 ```
 
 ### 4. Development Workflows
 Store build processes:
 ```bash
-supermemory remember "After ANY CSS/JS change in theme: cd Themes/Sixteen && npm run build && npm run copy" --tag laraxot
-supermemory remember "After ANY CSS/JS change in theme: cd Themes/Sixteen && npm run build && npm run copy" --tag <nome progetto>
+supermemory remember "After ANY CSS/JS change in theme: cd Themes/Sixteen && npm run build" --tag laraxot
+supermemory remember "After ANY CSS/JS change in theme: cd Themes/Sixteen && npm run build" --tag <nome progetto>
 ```
 
 ### 5. Architectural Decisions
@@ -2110,8 +2121,8 @@ supermemory search "file upload Livewire" --tag <nome progetto>
 ### After Completion
 ```bash
 # Store completed work summary
-supermemory add --tag laraxot --file path/to/session-summary.md
-supermemory add --tag <nome progetto> --file path/to/session-summary.md
+supermemory add --tag laraxot --file ../session-summary-2.md
+supermemory add --tag <nome progetto> --file ../session-summary-2.md
 
 # Update project context if needed
 supermemory update <context-memory-id> --content "Updated architecture..."

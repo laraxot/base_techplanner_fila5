@@ -3,11 +3,11 @@ title: "email templates layouts"
 type: note
 tags: [documentation]
 created: 2026-09-26
+updated: 2026-11-23
 updated: 2026-09-26
 qmd: "email templates layouts"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Template Email e Layout - Modulo Notify
@@ -113,7 +113,7 @@ MailTemplate::create([
 ## Collegamenti Bidirezionali
 
 ### Documentazione Correlata
-- **Tema One**: `/Themes/One/docs/email_templates.md`
+- **Tema One**: `/Themes/One/docs/email-templates-2.md`
 - **Modulo Notify**: Questo documento
 - **SpatieEmail**: `docs/spatie-email/`
 - **Mail Templates**: `docs/mail-templates/`
@@ -151,6 +151,15 @@ MailTemplate::create([
 - Immagini ottimizzate con fallback
 
 ---
+
+title: "email templates layouts"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-09-26
+qmd: "email templates layouts"
+issues: []
+discussions: []
 **Ultimo aggiornamento**: [DATE]  
 **Versione**: 1.0  
 **Compatibilità**: Laravel 12.x, Filament 3.x, Spatie Mail Templates

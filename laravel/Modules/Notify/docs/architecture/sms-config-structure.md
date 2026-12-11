@@ -4,6 +4,7 @@ type: concept
 tags: [notify, docs, architecture, sms, config, structure]
 module: Notify
 created: 2026-07-20
+updated: 2026-11-23
 updated: 2026-07-20
 qmd: "notify documentazione architecture sms config structure struttura della configurazione sms frontmatter qmd search"
 issues:
@@ -16,7 +17,6 @@ related:
   - ../conventions/README.md
   - ../rules/README.md
   - ../best-practices/naming-conventions.md
-status: draft
 ---
 # Struttura della Configurazione SMS 
 
@@ -171,9 +171,8 @@ $retryDelay = $config['drivers'][$driver]['retry_delay'] ?? $config['retry']['de
 
 ## Collegamenti
 
-- [Configurazione Netfun](./netfun_config_requirements.md)
-- [Configurazione Netfun](../netfun_config_requirements.md)
-- [Provider SMS Supportati](./notifications/sms_provider_configuration.md)
+- [Configurazione Netfun](../netfun-config-requirements-2.md)
+- [Provider SMS Supportati](./notifications/sms-provider-configuration-2.md)
 
 ---
 

@@ -8,6 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Xot\Datas\RelationData as RelationDTO;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/update-morphed-by-many-action.md
+ *
+ * @contract docs/contracts/update-morphed-by-many-action.md
+ */
 class MorphedByManyAction
 {
     use QueueableAction;
@@ -19,7 +24,6 @@ class MorphedByManyAction
     {
         // Assert::isInstanceOf($relation = $relationDTO->rows, HasMany::class);
         throw new \LogicException('Update\MorphedByManyAction not implemented');
-
         /*
          * foreach ($data as $k => $v) {
          * if (! \is_array($v)) {

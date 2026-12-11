@@ -3,12 +3,10 @@ title: "git merge conflict inventory 2026 04 28"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "git merge conflict inventory 2026 04 28"
 issues: []
 discussions: []
-status: superseded
-superseded_by: git-merge.md
 ---
 
 # Git Conflict Inventory
@@ -20,10 +18,10 @@ superseded_by: git-merge.md
 ## Files
 
 - docs/phpstan-scripts-roadmap.md
-- docs/quality-status.md
-- docs/quality-status-activity-module-november.md
+- docs/quality-status-11.md
+- docs/quality-status-2025-11.md
 - docs/roadmap.md
-- docs/roadmap/legacy/legacy-roadmap-content-management.md
+- docs/roadmap/legacy/legacy-roadmap-3.md
 - docs/roadmap/legacy/legacy-roadmap-x.md
 - docs/wiki/README.md
 - docs/wiki/_archive/filament-4x-compatibility.md
@@ -31,5 +29,5 @@ superseded_by: git-merge.md
 
 ## Notes
 
-- Inventory generated from `rg -l "^(<<<<<<<|=======|>>>>>>>)"`.
+- Inventory generated from `rg -l "^(CONFLICT_START|-------|CONFLICT_END)"`.
 - Use this list as a volatile coordination map; re-open each file before editing because other agents may resolve items in parallel.

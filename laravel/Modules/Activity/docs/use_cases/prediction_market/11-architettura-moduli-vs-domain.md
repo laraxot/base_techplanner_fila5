@@ -1,11 +1,10 @@
 ---
 title: "Architettura a Moduli vs Domain per <nome progetto>ion Market"
+qmd: "activity use cases prediction market 11 architettura moduli vs domain md"
 type: note
-status: draft
-updated: 2026-10-23
-tags: [docs, activity, use_cases]
-qmd: "architettura a moduli vs domain per <nome progetto>ion market activity"
+tags: [documentation]
 ---
+
 # Architettura a Moduli vs Domain per <nome progetto>ion Market
 
 ## Introduzione
@@ -82,7 +81,6 @@ app/Domain/<nome progetto>ionMarket/
 - [CQRS e DDD](https://martinfowler.com/bliki/CQRS.html)
 - [Best practice modularità](https://laravelmodules.com/docs/12/basic-usage/creating-a-module)
 - [Esempi di modularizzazione](https://github.com/nWidart/laravel-modules)
-- [Indice prediction_market](./readme.md)
 - [Indice prediction_market](./README.md)
 - [Architettura prediction_market](./02_architettura.md)
 - [Best practice prediction_market](./04_best_practice.md)

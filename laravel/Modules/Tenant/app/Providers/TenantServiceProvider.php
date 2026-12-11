@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Tenant\Providers;
 
+use Illuminate\Database\Connection;
+use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Arr;
@@ -13,7 +15,7 @@ use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Schema;
 use Modules\Tenant\Actions\Config\FilterConfigStringKeysAction;
 use Modules\Tenant\Actions\Config\GetTenantConfigNamesAction;
-use Modules\Tenant\Actions\Config\ResolveTenantConfigValueAction;
+use Modules\Tenant\Actions\Config\GetTenantConfigValueAction;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Providers\XotBaseServiceProvider;
 use Nwidart\Modules\Facades\Module;
@@ -33,10 +35,7 @@ class TenantServiceProvider extends XotBaseServiceProvider
     {
         parent::boot();
 
-        // Skip complex configuration during testing
-        // if (! $this->app->environment('testing')) {
         $this->mergeConfigs();
-        // }
 
         $this->registerDB();
         $this->registerMorphMap();
@@ -50,7 +49,7 @@ class TenantServiceProvider extends XotBaseServiceProvider
 
     public function registerMorphMap(): void
     {
-        $map = app(ResolveTenantConfigValueAction::class)->execute('morph_map');
+        $map = app(GetTenantConfigValueAction::class)->execute('morph_map');
         if (! \is_array($map)) {
             $map = [];
         }
@@ -101,15 +100,51 @@ class TenantServiceProvider extends XotBaseServiceProvider
             }
 
             DB::purge($name);
-            DB::extend($name, static fn (): \Illuminate\Database\ConnectionInterface => DB::connection($defaultConnection));
+            DB::extend(
+                $name,
+                static fn (array $config, string $connectionName): ConnectionInterface => self::resolveModuleConnection($config, $connectionName, $defaultConnection),
+            );
         }
+    }
+
+    /**
+     * Alias della default solo finche' la config del modulo e' quella della default: una config
+     * ridefinita a runtime (es. un test su un file sqlite proprio) apre la sua connessione.
+     *
+     * @param  array<mixed>  $config  config che Laravel passa al resolver di `DB::extend()` (callable non tipizzato)
+     */
+    private static function resolveModuleConnection(array $config, string $connectionName, string $defaultConnection): ConnectionInterface
+    {
+        $default = DB::connection($defaultConnection);
+
+        if (self::hasSameDatabaseConfig($config, $default)) {
+            return $default;
+        }
+
+        return app('db.factory')->make($config, $connectionName);
+    }
+
+    /**
+     * `name` e' escluso perche' differisce per costruzione (e' il nome della connessione);
+     * `==` confronta le chiavi senza badare all'ordine.
+     *
+     * @param  array<mixed>  $moduleConfig
+     */
+    private static function hasSameDatabaseConfig(array $moduleConfig, ConnectionInterface $default): bool
+    {
+        if (! $default instanceof Connection) {
+            return false;
+        }
+
+        $defaultConfig = $default->getConfig();
+
+        return \is_array($defaultConfig) && Arr::except($moduleConfig, ['name']) == Arr::except($defaultConfig, ['name']);
     }
 
     #[Override]
     public function register(): void
     {
         parent::register();
-        // $this->app->register(AdminPanelProvider::class);
     }
 
     public function mergeConfigs(): void
@@ -123,7 +158,7 @@ class TenantServiceProvider extends XotBaseServiceProvider
 
             $configName = $config['name'];
             if (is_string($configName)) {
-                app(ResolveTenantConfigValueAction::class)->execute($configName);
+                app(GetTenantConfigValueAction::class)->execute($configName);
             }
         }
     }
@@ -148,7 +183,7 @@ class TenantServiceProvider extends XotBaseServiceProvider
      */
     private function loadTenantDatabaseConfig(string $preMergeDefaultConn): array
     {
-        $raw = app(ResolveTenantConfigValueAction::class)->execute('database');
+        $raw = app(GetTenantConfigValueAction::class)->execute('database');
         /** @var array<string, mixed> $data */
         $data = is_array($raw) ? $raw : [];
 

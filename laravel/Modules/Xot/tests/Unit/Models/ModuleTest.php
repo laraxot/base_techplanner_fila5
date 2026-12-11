@@ -15,8 +15,8 @@ namespace Modules\Xot\Tests\Unit\Models;
 use Illuminate\Foundation\Testing\WithFaker;
 use Modules\Xot\Database\Factories\ModuleFactory;
 use Modules\Xot\Models\Module;
+use Modules\Xot\Tests\TestCase;
 use PHPUnit\Framework\Assert;
-use Tests\TestCase;
 
 class ModuleTest extends TestCase
 {

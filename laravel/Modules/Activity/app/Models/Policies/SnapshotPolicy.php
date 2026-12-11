@@ -6,16 +6,26 @@ namespace Modules\Activity\Models\Policies;
 
 use Modules\User\Models\Policies\UserBasePolicy;
 use Modules\Xot\Contracts\UserContract;
+use Spatie\Permission\Exceptions\PermissionDoesNotExist;
 
 class SnapshotPolicy extends UserBasePolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * Elenco degli snapshot: chi ha il permesso `snapshot.viewAny`.
+     *
+     * Se il permesso non esiste ancora nel database l'accesso e' negato senza errore,
+     * come in AuthorizeLogAccessAction. `super-admin` e `activity::admin` non arrivano
+     * qui: passano prima da XotBasePolicy::before().
      */
-    // public function viewAny(UserContract $user): bool
-    // {
-    //     return $user->hasPermissionTo('snapshot.viewAny');
-    // }
+    #[\Override]
+    public function viewAny(UserContract $user): bool
+    {
+        try {
+            return $user->hasPermissionTo('snapshot.viewAny');
+        } catch (PermissionDoesNotExist) {
+            return false;
+        }
+    }
 
     /**
      * Determine whether the user can view the model.

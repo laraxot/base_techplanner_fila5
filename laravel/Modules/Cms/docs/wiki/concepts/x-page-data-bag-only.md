@@ -7,7 +7,6 @@ updated: 2026-09-26
 qmd: "x page data bag only"
 issues: []
 discussions: []
-status: draft
 ---
 
 # `<x-page>` — solo `side`, `slug`, `data`
@@ -50,7 +49,7 @@ $this->data = [
 |-----------|---------|
 | KISS | Un contratto per tutte le route |
 | DRY | Nessuna modifica a `Page` per `containerN` |
-| Zen | Shell agnostica; significato nei blocchi / `ResolvePageAction` |
+| Zen | Shell agnostica; significato nei blocchi / `GetPageAction` |
 
 ## collegamenti
 

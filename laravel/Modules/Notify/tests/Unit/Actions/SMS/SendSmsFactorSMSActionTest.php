@@ -13,7 +13,7 @@ use PHPUnit\Framework\Assert;
 
 use function Safe\class_uses;
 
-uses(\Modules\Notify\Tests\TestCase::class);
+uses(TestCase::class);
 describe('SendSmsFactorSMSAction', function () {
     it('can be referenced via ReflectionClass without instantiation', function () {
         $reflection = new \ReflectionClass(SendSmsFactorSMSAction::class);
@@ -74,13 +74,6 @@ describe('SendSmsFactorSMSAction', function () {
     it('uses QueueableAction trait', function () {
         $traits = class_uses(SendSmsFactorSMSAction::class);
         Assert::assertArrayHasKey('Spatie\QueueableAction\QueueableAction', $traits);
-    });
-
-    it('has protected debug property', function () {
-        $reflection = new \ReflectionClass(SendSmsFactorSMSAction::class);
-        $property = $reflection->getProperty('debug');
-
-        Assert::assertTrue($property->isProtected());
     });
 
     it('has protected defaultSender property', function () {

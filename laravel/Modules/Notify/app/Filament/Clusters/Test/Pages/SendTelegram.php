@@ -30,6 +30,7 @@ use Webmozart\Assert\Assert;
 
 /**
  * @property Schema $emailForm
+ * @see ../../../../../docs/telegram-integration.md
  */
 class SendTelegram extends XotBasePage
 {
@@ -40,9 +41,6 @@ class SendTelegram extends XotBasePage
     /** @var array<string, mixed>|null */
     public ?array $emailData = [];
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
-
-    protected string $view = 'notify::filament.pages.send-email';
 
     protected static ?string $cluster = Test::class;
 
@@ -106,6 +104,7 @@ class SendTelegram extends XotBasePage
         Notification::route('telegram', $data['recipient'])->notify(new TelegramNotification($message));
     }
 
+    /** @return array<int|string, string|Schema> */
     protected function getForms(): array
     {
         return [

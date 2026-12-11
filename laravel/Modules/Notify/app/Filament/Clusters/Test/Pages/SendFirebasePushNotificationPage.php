@@ -25,6 +25,7 @@ use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
 /**
  * @property Schema $pushForm
+ * @see ../../../../../docs/contracts/send-firebase-push-notification-page.md
  */
 class SendFirebasePushNotificationPage extends XotBasePage
 {
@@ -33,9 +34,6 @@ class SendFirebasePushNotificationPage extends XotBasePage
     /** @var array<string, mixed>|null */
     public ?array $pushData = [];
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-bell-alert';
-
-    protected string $view = 'notify::filament.pages.send-push';
 
     protected static ?string $cluster = Test::class;
 
@@ -44,6 +42,7 @@ class SendFirebasePushNotificationPage extends XotBasePage
         $this->fillForms();
     }
 
+    /** @return array<int|string, string|Schema> */
     protected function getForms(): array
     {
         return [

@@ -10,6 +10,8 @@ use Modules\Cms\Database\Factories\PageFactory;
 use Modules\Cms\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
+uses(TestCase::class);
+
 describe('Resolve Page Action', function (): void {
     test('it resolves adynamic model from known mappings', function (): void {
         /* @var TestCase $this */
@@ -29,7 +31,7 @@ describe('Resolve Page Action', function (): void {
 
         Assert::assertSame('cms', $result->renderMode);
         Assert::assertSame($slug, $result->pageSlug);
-    });
+    })->group('CMS-RESOLVE-PAGE-INV-6');
 
     test('it falls back to container view if slug not found', function (): void {
         $viewSlug = 'blog.view';
@@ -41,7 +43,7 @@ describe('Resolve Page Action', function (): void {
 
         Assert::assertSame('cms', $result->renderMode);
         Assert::assertSame($viewSlug, $result->pageSlug);
-    });
+    })->group('CMS-RESOLVE-PAGE-INV-6');
 
     test('it returns full slug as final fallback', function (): void {
         $action = app(ResolvePageAction::class);
@@ -49,5 +51,5 @@ describe('Resolve Page Action', function (): void {
 
         Assert::assertSame('cms', $result->renderMode);
         Assert::assertSame('unknown.page', $result->pageSlug);
-    });
+    })->group('CMS-RESOLVE-PAGE-INV-6');
 });

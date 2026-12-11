@@ -11,16 +11,15 @@ use Illuminate\Support\Str;
 use Illuminate\View\Factory;
 use Illuminate\View\FileViewFinder;
 use Livewire\Wireable;
-use Modules\Cms\Actions\ResolveBlockQueryAction;
-
-use function Safe\fclose;
-use function Safe\fopen;
-use function Safe\fread;
-
+use Modules\Cms\Actions\GetBlockQueryAction;
 use Spatie\LaravelData\Concerns\WireableData;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
 use Webmozart\Assert\Assert;
+
+use function Safe\fclose;
+use function Safe\fopen;
+use function Safe\fread;
 
 class BlockData extends Data implements Wireable
 {
@@ -42,7 +41,7 @@ class BlockData extends Data implements Wireable
     public bool $active = true;
 
     /**
-     * @param array<string, mixed> $data
+     * @param  array<string, mixed>  $data
      */
     public function __construct(string $type, array $data, ?string $slug = null, bool $active = true)
     {
@@ -54,7 +53,7 @@ class BlockData extends Data implements Wireable
         /** @var array<string, mixed> $query */
         $query = Arr::get($data, 'query');
         if (is_array($query)) {
-            $dynamicData = app(ResolveBlockQueryAction::class)->execute($query);
+            $dynamicData = app(GetBlockQueryAction::class)->execute($query);
             $data = array_merge($data, $dynamicData);
         }
 
@@ -73,8 +72,7 @@ class BlockData extends Data implements Wireable
     }
 
     /**
-     * @param EloquentCollection<int, mixed>|Collection<int, mixed>|array<int, mixed> $data
-     *
+     * @param  EloquentCollection<int, mixed>|Collection<int, mixed>|array<int, mixed>  $data
      * @return DataCollection<int, BlockData>|array<int, BlockData>
      */
     public static function collection(EloquentCollection|Collection|array $data): DataCollection|array

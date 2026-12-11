@@ -17,9 +17,10 @@ class ThemeComposer
     /**
      * Get all supported languages as a DataCollection.
      *
-     * @throws \Exception if supportedLocales config is not an array
      *
      * @return DataCollection<int, LangData>
+     *
+     * @throws \Exception if supportedLocales config is not an array
      */
     public function languages(): DataCollection
     {
@@ -35,8 +36,24 @@ class ThemeComposer
             throw new \Exception(sprintf('Invalid config for supportedLocales on line %d in %s', __LINE__, class_basename($this)));
         }
 
-        /** @var array<string, array<array-key, mixed>> $langs */
-        $languages = collect($langs)->map(function (array $item, string $locale): array {
+        $languages = collect($langs)->map(function (mixed $item, int|string $key): array {
+            $locale = (string) $key;
+
+            // `supportedLocales` e' configurazione scritta a mano, quindi il
+            // valore non e' necessariamente un array. Dichiararlo `array` nella
+            // firma della closure non lo rendeva tale: lo faceva diventare un
+            // «Argument #1 ($item) must be of type array, string given» lanciato
+            // da dentro Arr::map, che non dice **quale** locale e' sbagliato —
+            // l'unica cosa che serve sapere a chi deve correggere il file
+            // (base_quaeris_fila5#234).
+            if (! is_array($item)) {
+                throw new \InvalidArgumentException(sprintf(
+                    'Expected array at locale %s, got %s',
+                    $locale,
+                    get_debug_type($item),
+                ));
+            }
+
             // Ensure $item has the required keys
             if (! isset($item['regional'], $item['name'])) {
                 throw new \InvalidArgumentException(sprintf('Expected array with "regional" and "name" keys at locale %s', $locale));
@@ -51,7 +68,7 @@ class ThemeComposer
             $regionalParts = explode('_', $regional);
             $regionalCode = $regionalParts[0] ?? 'en';
 
-            if ('en' === $regionalCode) {
+            if ($regionalCode === 'en') {
                 $regionalCode = 'gb';
             }
 
@@ -122,19 +139,45 @@ class ThemeComposer
         }
 
         // Verifichiamo che il valore del campo sia una stringa o lo convertiamo in modo sicuro
-        $value = $lang->{$field};
+        $value = $this->langFieldValue($lang, $field);
         if (! is_string($value)) {
-            return 'id' === $field ? $currentLocale : '';
+            return $field === 'id' ? $currentLocale : '';
         }
 
         return $value;
     }
 
     /**
+     * Legge dal LangData il campo richiesto.
+     *
+     * ## Perche' `mixed`, che di norma non si usa
+     *
+     * `$field` e' un parametro, quindi la proprieta' letta non e' nota mentre si
+     * scrive: `LangData` dichiara `id`, `name`, `flag` e `url` tutte `string`,
+     * ma un blade puo' chiedere un nome che non e' fra quelli. Dichiarare
+     * `string` sarebbe quindi una promessa che questo metodo non e' in grado di
+     * mantenere, e il controllo `is_string()` del chiamante — che e' corretto,
+     * perche' `currentLang()` deve restituire una stringa a chiunque — non
+     * avrebbe piu' senso di esistere.
+     *
+     * ## Perche' e' un metodo
+     *
+     * Per rendere raggiungibile quel controllo in un test senza inventare un
+     * `LangData` malformato. La fixture
+     * `Modules\Lang\Tests\Fixtures\ThemeComposerNonStringFieldStub` lo
+     * sovrascriveva **gia'** restituendo `42`, ma qui non esisteva: l'override
+     * era inerte e il test leggeva il campo vero, ottenendo «Italiano» dove
+     * attendeva la stringa vuota (base_quaeris_fila5#234).
+     */
+    protected function langFieldValue(LangData $lang, string $field): mixed
+    {
+        return $lang->{$field};
+    }
+
+    /**
      * Build the URL for the admin panel based on the current route and parameters.
      *
-     * @param string $locale The locale code to build URL for
-     *
+     * @param  string  $locale  The locale code to build URL for
      * @return string The generated URL
      */
     public function buildAdminLanguageUrl(string $locale): string
@@ -154,8 +197,7 @@ class ThemeComposer
     /**
      * Build the HTML for the language flag.
      *
-     * @param string $regionalCode The regional code for the flag
-     *
+     * @param  string  $regionalCode  The regional code for the flag
      * @return string The HTML for the flag
      */
     private function buildFlagHtml(string $regionalCode): string

@@ -7,82 +7,72 @@ module: Xot
 status: active
 tags: [xot, foundation, laraxot, filament, architecture]
 created: 2026-09-14
-updated: 2026-09-28
+updated: 2026-11-26
 qmd: "xot laraxot foundation base classes xotbase filament architecture module documentation"
 issues:
-  - "https://github.com/laraxot/module_xot_fila5/issues/120"
-discussions:
-  - "https://github.com/laraxot/module_xot_fila5/discussions/121"
+  - "https://github.com/laraxot/module_xot_fila5/issues/154"
 related:
   - "./docs/"
 sources: []
 ---
 
-# 🏗️ Xot
+# Xot
 
-> **Fondazione architetturale di Laraxot.**
+> **Modello base e convenzioni dell'ecosistema Laraxot.**
 
-Classi base, contratti e convenzioni condivise; nessuna logica di dominio.
+Modulo Composer standalone (`laraxot/module_xot_fila5`), cuore dell'ecosistema:
+fornisce le classi base (`XotBase*`), i contratti e le convenzioni condivise
+da cui dipendono gli altri moduli. Non contiene logica di dominio.
 
-## Cosa offre
+<p align="center">
+  <img src="https://raw.githubusercontent.com/laraxot/module_xot_fila5/dev/docs/manuals/assets/xot-admin-modules.png" width="880" alt="Pagina admin dei moduli del modulo Xot">
+</p>
 
-- **BaseModel** – modello base per tutti i moduli
-- **XotBase Filament** – base per pannelli admin
-- **Migrazioni/provider** – schemi e provider
-- **Convenzioni comuni** – standard di codifica
+[![PHP](https://img.shields.io/badge/PHP-%5E8.3-777BB4.svg)](composer.json)
+[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20.svg)](https://laravel.com/)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contribuire)
 
-## Confini architetturali
+## Cosa fa
 
-This module publishes contracts usable by other modules. Logic lives in `Actions`; admin UI follows Laraxot/XotBase.
-
-## Integrazione rapida
-
-```bash
-cd laravel
-php artisan module:list
-./vendor/bin/phpstan analyse Modules/Xot
-```
-
-See local docs for integration patterns.
+- **Classi base `XotBase*`** — modelli, risorse Filament, provider e componenti
+  da cui ereditano gli altri moduli dell'ecosistema.
+- **Convenzioni condivise** — pattern `Actions` (QueueableAction), contratti,
+  stati, value object e helper comuni a tutti i moduli.
+- **Stack dell'applicazione** — integrazione con Laravel Modules (Nwidart),
+  Livewire, Volt, Folio, permessi (Spatie), feature flag (Pennant), health
+  check ePulse, export Excel e media library.
+- **Tooling di qualità** — convenzioni PHPStan, Pest e documentazione
+  (ADR/contratti) applicate a tutto l'ecosistema.
+- **Interfaccia admin** — pagine Filament per moduli, impostazioni, log,
+  cache, sessioni e comandi Artisan.
 
 ## Documentazione
 
-The technical map is in [docs/README.md](./docs/README.md).
+- [Indice della documentazione](docs/index.md)
+- [Manuale utente](docs/manuals/manuale-utente.md)
+- [ADR — decisioni architetturali](docs/adr)
+- [Contratti delle Action](docs/contracts)
+- [Profilo GitHub del repository](.github/README.md)
+- [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-- [Story BMAD del modulo](./docs/stories/)
-- [Regole del progetto](../../../docs/wiki/)
-- [README del progetto](../../README.md)
+## Sviluppo
 
-## Qualità e manutenzione
+- Branch di lavoro: `dev`. Commit con convenzione
+  [Conventional Commits](https://www.conventionalcommits.org/) e riferimento
+  all'issue (`#N`) nel titolo o nel corpo.
+- Test Pest eseguiti nel contesto dell'applicazione Laravel ospite
+  (`cd laravel && vendor/bin/pest Modules/Xot` nel checkout di sviluppo).
+- La documentazione del modulo vive in `docs/` e non supera le 100 pagine
+  Markdown per cartella.
 
-Maintain `declare(strict_types=1);` in PHP, adhere to project PHPStan config, and update docs when contracts evolve.
+## Contribuire
+
+Issue e pull request sono benvenuti su
+[GitHub](https://github.com/laraxot/module_xot_fila5). Leggi prima
+`docs/index.md` e `CONTRIBUTING.md`; ogni modifica deve citare l'issue di
+riferimento.
 
 ---
 
-**Modulo** `xot` · **Laraxot ecosystem** · **Project-agnostic**
----
-
-## Scheda tecnica verificata (2026-09-28)
-
-| Voce | Valore |
-|---|---|
-| Nome dichiarato | `Xot` |
-| Namespace | `Modules\\Xot\\` |
-| File PHP (escluso vendor) | 1773 |
-| File PHP di test | 286 |
-| Aree `app/` rilevate | Actions, Adapters, Casts, Console, Contracts, DTOs, Database, Datas, Enums, Events, Exceptions, Exports, Facades, Filament, Helpers, Http, Interfaces, Mail, Mixins, Models, PHPStan, Phpstan, Providers, QueryBuilders, Relations, Resources, Routes, Rules, Services, States, Support, Traits, ValueObjects, View |
-| Migrazioni PHP | 40 |
-| SSoT locale | [`docs/`](docs/) e [`docs/bmad/`](docs/bmad/) |
-
-Questa scheda è un inventario statico, non una dichiarazione di qualità. Per ogni
-modifica eseguire i gate dal progetto Laravel:
-
-```bash
-cd laravel
-php -d memory_limit=2G ./vendor/bin/phpstan analyse Modules/Xot
-./vendor/bin/pest Modules/Xot
-```
-
-La responsabilità del modulo, le decisioni architetturali e le opportunità sono
-documentate negli artefatti BMAD sotto [`docs/bmad/`](docs/bmad/). I numeri vanno
-rigenerati quando il modulo cambia; non copiarli in badge non verificati.
+**Modulo** `xot` · **Laraxot ecosystem** · package standalone per applicazioni Laravel

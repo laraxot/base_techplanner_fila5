@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Tests\Modules\Job\Unit\Actions;
+namespace Modules\Job\Tests\Unit\Actions;
 
-use Modules\Job\Actions\GetActiveSchedulesAction;
+use Modules\Job\Actions\Schedule\GetActiveSchedulesAction;
 use Modules\Job\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+use Spatie\QueueableAction\QueueableAction;
 
 uses(TestCase::class);
 
@@ -23,7 +24,7 @@ describe('GetActiveSchedulesAction', function () {
 
     it('uses QueueableAction trait', function () {
         $reflection = new \ReflectionClass(GetActiveSchedulesAction::class);
-        Assert::assertContains(\Spatie\QueueableAction\QueueableAction::class, $reflection->getTraitNames());
+        Assert::assertContains(QueueableAction::class, $reflection->getTraitNames());
     });
 
     it('has private getFromCache method', function () {
@@ -35,11 +36,12 @@ describe('GetActiveSchedulesAction', function () {
 
     it('has correct namespace', function () {
         $reflection = new \ReflectionClass(GetActiveSchedulesAction::class);
-        Assert::assertSame('Modules\Job\Actions', $reflection->getNamespaceName());
+        Assert::assertSame('Modules\Job\Actions\Schedule', $reflection->getNamespaceName());
     });
 
-    it('has model property', function () {
+    it('has private getModel method', function () {
         $reflection = new \ReflectionClass(GetActiveSchedulesAction::class);
-        Assert::assertTrue($reflection->hasProperty('model'));
+        Assert::assertTrue($reflection->hasMethod('getModel'));
+        Assert::assertTrue($reflection->getMethod('getModel')->isPrivate());
     });
 });

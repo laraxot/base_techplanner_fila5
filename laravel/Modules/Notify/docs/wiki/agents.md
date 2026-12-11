@@ -3,11 +3,10 @@ title: "agents"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "agents"
 issues: []
 discussions: []
-status: draft
 ---
 
 # LLM Wiki Agent Instructions
@@ -219,7 +218,7 @@ LLM Agent Actions:
    - Ingest/Query/Lint workflows
    - Tool chain (Obsidian, qmd, Marp)
 3. Create pages:
-   - wiki/concepts/llm-wiki-architecture.md
+   - wiki/concepts/second-brain-llm-wiki.md#llm-wiki-architecture
    - wiki/concepts/ingest-query-lint-workflows.md
    - wiki/entities/andrej-karpathy.md
    - wiki/sources/karpathy-llm-wiki.md
@@ -479,7 +478,7 @@ git merge --no-ff wiki-experiments  # Preserve experiment history
 - [ ] Frontmatter schema is valid
 - [ ] Filename is lowercase-kebab-case.md
 - [ ] Page has at least 1 outgoing link
-- [ ] Index.md is updated (if new page)
+- [ ] index-2.md is updated (if new page)
 - [ ] Log.md is updated (if ingestion)
 - [ ] No content duplication (DRY)
 - [ ] Commit message follows format: `docs: {action} {description}`
@@ -489,7 +488,7 @@ git merge --no-ff wiki-experiments  # Preserve experiment history
 - [ ] All concepts extracted from source
 - [ ] Source summary created in wiki/sources/
 - [ ] Cross-references added to existing pages
-- [ ] Index.md updated
+- [ ] index-2.md updated
 - [ ] Log.md updated
 - [ ] Changes committed and pushed
 
@@ -542,7 +541,7 @@ Logarithmic Market Scoring Rule (LMSR) is the core pricing mechanism...
 - [[concepts/normalisation-patterns]]
 ```
 
-### Example: Index.md Entry
+### Example: index-2.md Entry
 
 ```markdown
 # Wiki Index
@@ -579,7 +578,7 @@ Logarithmic Market Scoring Rule (LMSR) is the core pricing mechanism...
 # Wiki Activity Log
 
 ## [2026-04-15] ingest | Karpathy LLM Wiki Article
-- Created: concepts/llm-wiki-architecture.md
+- Created: bashscripts/ai/wiki/concepts/second-brain-llm-wiki.md#llm-wiki-architecture
 - Created: entities/andrej-karpathy.md
 - Created: sources/karpathy-llm-wiki.md
 - Updated: index.md, log.md
@@ -603,5 +602,8 @@ Logarithmic Market Scoring Rule (LMSR) is the core pricing mechanism...
 
 - [Token Efficiency Religion](../token-efficiency-religion.md)
 - [Documentation Standards](../rules/docs-standards.md)
-- [Multi-Agent Collaboration](../MULTI_AGENT_COLLABORATION.md)
+- [Multi-Agent Collaboration](../multi-agent-collaboration-2.md)
 - [Karpathy's Original Gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
+
+## Contenuto fuso da `agents.md`
+

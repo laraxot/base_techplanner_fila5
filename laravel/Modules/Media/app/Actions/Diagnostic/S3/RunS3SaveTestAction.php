@@ -4,16 +4,19 @@ declare(strict_types=1);
 
 namespace Modules\Media\Actions\Diagnostic\S3;
 
-use Exception;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Storage;
 use Modules\Media\Actions\CloudFront\GetCloudFrontSignedUrlAction;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/run-s3-save-test-action.md
+ *
+ * @contract docs/contracts/run-s3-save-test-action.md
+ */
 class RunS3SaveTestAction
 {
     use QueueableAction;
-
 
     /**
      * @return array<string, mixed>

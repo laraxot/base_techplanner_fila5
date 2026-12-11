@@ -14,6 +14,9 @@ use Modules\User\Contracts\TeamContract;
 use Modules\User\Contracts\TenantContract;
 use Modules\Xot\Contracts\ProfileContract;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Enums\MultiFactorAuthenticationModeEnum;
+use Spatie\LaravelData\Attributes\WithCast;
+use Spatie\LaravelData\Casts\EnumCast;
 use Spatie\LaravelData\Concerns\WireableData;
 use Spatie\LaravelData\Data;
 use Webmozart\Assert\Assert;
@@ -51,6 +54,17 @@ class XotData extends Data implements Wireable
     public string $verification_type = '';
 
     public bool $login_verified = false;
+
+    /**
+     * Autenticazione a due fattori nei pannelli Filament: `disabled` | `optional` | `required` (chiave omonima in xra.php).
+     * Default `required`: chi non la configura resta come l'upstream del 2026-12-01.
+     *
+     * @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
+     */
+    // Cast esplicito: `make()` gira anche durante la registrazione dei provider, prima che laravel-data carichi i cast
+    // globali, e la stringa di xra.php finirebbe cruda nell'enum («Cannot assign string to property»).
+    #[WithCast(EnumCast::class)]
+    public MultiFactorAuthenticationModeEnum $multi_factor_authentication = MultiFactorAuthenticationModeEnum::Required;
 
     public bool $force_ssl = false;
 
@@ -366,9 +380,27 @@ class XotData extends Data implements Wireable
         return asset('themes/'.$this->pub_theme.'/'.$key);
     }
 
+    /**
+     * Layout HTML delle e-mail: prima quelli del tema pubblico, poi quelli del modulo Notify.
+     * Un tema senza `resources/mail-layouts` (es. Two) non deve far fallire l'invio
+     * (reset password, modelli e-mail, pagina «Nuovo modello e-mail»).
+     */
     public function getMailHtmlLayoutPath(string $key = ''): string
     {
-        return base_path('Themes/'.$this->pub_theme.'/resources/mail-layouts/'.$key);
+        $themePath = base_path('Themes/'.$this->pub_theme.'/resources/mail-layouts/'.$key);
+        $notifyPath = base_path('Modules/Notify/resources/mail-layouts/'.$key);
+
+        // Senza chiave serve la cartella (HtmlLayoutPathSelect ne elenca i file): un tema senza mail-layouts
+        // usa quella di Notify, altrimenti «Nuovo modello e-mail» va in errore leggendo una cartella inesistente.
+        if ($key === '') {
+            return is_dir($themePath) || ! is_dir($notifyPath) ? $themePath : $notifyPath;
+        }
+
+        if (is_file($themePath)) {
+            return $themePath;
+        }
+
+        return is_file($notifyPath) ? $notifyPath : $themePath;
     }
 
     /**
@@ -495,6 +527,16 @@ class XotData extends Data implements Wireable
             return false;
         }
         if (isset($_SERVER['SERVER_NAME']) && $_SERVER['SERVER_NAME'] === '127.0.0.1') {
+            return false;
+        }
+        // IP privato/riservato (LAN, 192.168.x.x, 10.x, 172.16-31.x): niente TLS reale
+        // dietro `php artisan serve` — forzare https romperebbe tutti gli asset.
+        $serverName = $_SERVER['SERVER_NAME'] ?? null;
+        if (
+            \is_string($serverName)
+            && filter_var($serverName, FILTER_VALIDATE_IP) !== false
+            && filter_var($serverName, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false
+        ) {
             return false;
         }
         // AWS ELB

@@ -5,18 +5,12 @@ declare(strict_types=1);
 return [
     'fields' => [
         'level' => [
-            'label' => 'level',
-            'description' => 'level',
-            'helper_text' => 'level',
-            'placeholder' => 'level',
             'tooltip' => '',
+            'label' => 'level',
         ],
         'content' => [
-            'label' => 'content',
-            'description' => 'content',
-            'helper_text' => 'content',
-            'placeholder' => 'content',
             'tooltip' => '',
+            'label' => 'content',
         ],
     ],
     'label' => 'Heading',

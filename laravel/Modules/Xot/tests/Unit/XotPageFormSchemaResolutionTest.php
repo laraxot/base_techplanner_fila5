@@ -6,7 +6,6 @@ use Modules\Xot\Filament\Pages\XotBasePage;
 use Modules\Xot\Tests\TestCase;
 use Modules\Xot\Tests\Unit\Fixtures\FormSchemaPageFixture;
 use PHPUnit\Framework\Assert;
-use ReflectionMethod;
 
 uses(TestCase::class);
 
@@ -27,7 +26,6 @@ test('senza override getFormSchema restituisce schema vuoto', function (): void 
     {
         protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document';
 
-        protected string $view = 'xot::filament.pages.base';
     };
 
     $method = new ReflectionMethod($fixture, 'resolveFormSchemaForXotPage');

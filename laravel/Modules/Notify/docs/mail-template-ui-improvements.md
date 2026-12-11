@@ -3,11 +3,10 @@ title: "mail template ui improvements"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "mail template ui improvements"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Miglioramenti UI/UX per MailTemplateResource
@@ -171,7 +170,7 @@ Section::make('Informazioni Template')
 
 - [Documentazione Filament](https://filamentphp.com/docs)
 - [Best Practices UI/UX](./best-practices.md)
-- [Componenti Filament](./filament_components.md)
+- [Componenti Filament](../../Cms/docs/filament-components-2.md)
 
 ## Note Importanti
 

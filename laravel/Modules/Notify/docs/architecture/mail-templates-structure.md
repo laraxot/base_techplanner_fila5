@@ -4,6 +4,7 @@ type: concept
 tags: [notify, docs, architecture, mail, templates, structure]
 module: Notify
 created: 2026-07-20
+updated: 2026-11-23
 updated: 2026-07-20
 qmd: "notify documentazione architecture mail templates structure struttura template email frontmatter qmd search"
 issues:
@@ -16,7 +17,6 @@ related:
   - ../conventions/README.md
   - ../rules/README.md
   - ../best-practices/naming-conventions.md
-status: draft
 ---
 # Struttura Template Email
 
@@ -140,8 +140,7 @@ $attachments = [
 ## Collegamenti Correlati
 
 - [Documentazione MailPace](https://github.com/mailpace/templates)
-- [Best Practices Email HTML](./EMAIL_HTML_BEST_PRACTICES.md)
-- [Best Practices Email HTML](../email_html_best_practices.md)
+- [Best Practices Email HTML](../email-html-best-practices-2.md)
 - [Guida Testing](./EMAIL_TESTING.md)
 
 ## Supporto

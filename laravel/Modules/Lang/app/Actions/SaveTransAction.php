@@ -8,15 +8,25 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Modules\Xot\Actions\Arr\SaveArrayAction;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * Scrive una chiave nel file di lingua del modulo: `execute()` per le chiavi mancanti (solo dove l'interruttore lo
+ * permette), `persist()` per il salvataggio voluto dal pannello di traduzione.
+ *
+ * @see Modules/Lang/docs/translation-files.md
+ * @see docs/contracts/save-trans-action.md
+ *
+ * @contract docs/contracts/save-trans-action.md
+ */
 class SaveTransAction
 {
     use QueueableAction;
 
     /**
-     * @param array<string, mixed>|int|string|Htmlable|null $data
+     * @param  array<string, mixed>|int|string|Htmlable|null  $data
      */
     public function execute(string $key, int|string|array|Htmlable|null $data): void
     {
@@ -30,7 +40,27 @@ class SaveTransAction
         // l'ambiente e' `testing`, quindi resta spento. L'override `lang.save_missing_translations`
         // (true o false) vince sempre; la config del modulo non e' caricata con questo nome, quindi
         // un default preso solo da li' sarebbe rimasto acceso proprio dove serve spento.
-        if (true !== Config::get('lang.save_missing_translations', app()->isLocal())) {
+        if (Config::get('lang.save_missing_translations', app()->isLocal()) !== true) {
+            return;
+        }
+
+        $this->persist($key, $data);
+    }
+
+    /**
+     * Scrive davvero nel file di lingua, senza il filtro sulle chiavi mancanti.
+     * Lo usa il pannello Lang quando il traduttore preme "Salva": li' la scrittura e'
+     * voluta anche in produzione (prima il salvataggio era ignorato fuori da `local`).
+     *
+     * @param  array<string, mixed>|int|string|Htmlable|null  $data
+     */
+    public function persist(string $key, int|string|array|Htmlable|null $data): void
+    {
+        // Chiave senza nome file (`modulo::` o `modulo::.x`): GetTransPathAction darebbe `lang/it/.php`,
+        // un file che nessun `trans()` legge. Segnalarlo e non scrivere (era successo in 14 moduli).
+        if (Str::of($key)->after('::')->before('.')->toString() === '') {
+            report(new \InvalidArgumentException('Chiave di lingua senza nome file: '.$key));
+
             return;
         }
 
@@ -60,7 +90,7 @@ class SaveTransAction
         }
 
         $piece = implode('.', array_slice(explode('.', $key), 1));
-        if ('' !== $piece) {
+        if ($piece !== '') {
             Arr::set($cont, $piece, $data);
         } else {
             $cont = $data;

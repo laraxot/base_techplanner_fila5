@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\Job\Tests\Unit\Actions;
 
-use Modules\Job\Actions\ClearScheduleCacheAction;
+use Modules\Job\Actions\Schedule\ClearScheduleCacheAction;
 use Modules\Job\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+use Spatie\QueueableAction\QueueableAction;
 
 uses(TestCase::class);
 
@@ -23,11 +24,11 @@ describe('ClearScheduleCacheAction', function () {
 
     it('uses QueueableAction trait', function () {
         $reflection = new \ReflectionClass(ClearScheduleCacheAction::class);
-        Assert::assertContains(\Spatie\QueueableAction\QueueableAction::class, $reflection->getTraitNames());
+        Assert::assertContains(QueueableAction::class, $reflection->getTraitNames());
     });
 
     it('has correct namespace', function () {
         $reflection = new \ReflectionClass(ClearScheduleCacheAction::class);
-        Assert::assertSame('Modules\Job\Actions', $reflection->getNamespaceName());
+        Assert::assertSame('Modules\Job\Actions\Schedule', $reflection->getNamespaceName());
     });
 });

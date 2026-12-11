@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+
 use Illuminate\Database\Schema\Blueprint;
 use Modules\Xot\Database\Migrations\XotBaseMigration;
 use Modules\Xot\Datas\XotData;
@@ -27,7 +28,7 @@ return new class extends XotBaseMigration
             $table->string('avatar')->nullable();
 
             /*
-             * $table->unique([)
+             * $table->unique([
              * 'provider',
              * 'provider_id',
              * ]);
@@ -36,7 +37,7 @@ return new class extends XotBaseMigration
 
         // -- UPDATE --
         $this->tableUpdate(function (Blueprint $table): void {
-            // if (! $this->hasColumn('email'))
+            // if (! $this->hasColumn('email')) {
             //    $table->string('email')->nullable();
             // }
             if ($this->getColumnType('token') === 'varchar') {

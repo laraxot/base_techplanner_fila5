@@ -3,14 +3,14 @@ title: "Design Comuni Italia - BMad Master Plan"
 type: concept
 tags: [design, comuni, bmad, master]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-11-23
 qmd: "design-comuni-bmad-master-plan design comuni italia - bmad master plan"
 issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
 discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
 related:
   - "./2-1-1-plan.md"
   - "./2-1-context.md"
-  - "./agents.md"
+  - "./agents-2.md"
   - "./ai-agent-lessons-learned.md"
   - "./ai-skills-and-plugins-complete.md"
   - "./commit-message.md"
@@ -323,14 +323,14 @@ laravel/Themes/Sixteen/docs/
 docs/project/
 ├── module-docs-index.md              ← Master index
 ├── theme-detection-system.md         ← Theme detection
-└── DESIGN_COMUNI_BMAD_master-plan.md ← This file
+└── design-comuni-bmad-master-plan-2.md ← This file
 ```
 
 ### BMad Docs
 
 ```
 _bmad-output/
-├── DESIGN_COMUNI_INDEX.md            ← BMad index
+├── design-comuni-index-3.md            ← BMad index
 ├── design-comuni-prd.md              ← PRD
 ├── design-comuni-architecture.md     ← Architecture
 ├── design-comuni-ui-spec.md          ← UI Spec
@@ -377,7 +377,7 @@ _bmad-output/
 - **Index:** [Sixteen Docs Index](Themes/Sixteen/docs/00-index.md)
 - **Key Topics:**
   - [Layout Architecture](Themes/Sixteen/docs/layout-architecture-and-namespace.md)
-  - [Theme Detection](docs/project/theme-detection-system.md)
+  - [Theme Detection](theme-detection-system.md)
   - [Design Comuni Replication](Themes/Sixteen/docs/design-comuni-html-replication.md)
 ```
 
@@ -596,7 +596,6 @@ pages/tests/argomenti.blade.php     # NO
 ### Key Documents
 
 - [Master Index](docs/project/module-docs-index.md)
-- [Theme Detection](docs/project/theme-detection-system.md)
 - [Theme Detection](theme-detection-system.md)
 - [Layout Architecture](Themes/Sixteen/docs/layout-architecture-and-namespace.md)
 - [Page Component](Modules/Cms/docs/PAGE_COMPONENT_architecture.md)

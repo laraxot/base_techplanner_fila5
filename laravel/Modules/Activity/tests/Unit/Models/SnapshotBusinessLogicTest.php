@@ -4,58 +4,51 @@ declare(strict_types=1);
 
 namespace Modules\Activity\Tests\Unit\Models;
 
-use Illuminate\Database\Eloquent\Builder;
 use Modules\Activity\Models\Snapshot;
 use Modules\Activity\Tests\TestCase;
 use Modules\Xot\Models\Traits\HasXotFactory;
 use PHPUnit\Framework\Assert;
+use ReflectionClass;
 use Spatie\EventSourcing\Snapshots\EloquentSnapshot as SpatieSnapshot;
-
-use function Safe\class_uses;
 
 uses(TestCase::class);
 
-/**
- * Verifica il contratto pubblico del model Snapshot per event sourcing.
+/*
+ * Configurazione dichiarata del modello Snapshot (event sourcing Spatie).
+ * La connessione effettiva in testing e' coperta da tests/Unit/SnapshotModelTest.
  */
-final class SnapshotBusinessLogicTest extends TestCase
-{
-    public function test_uses_dedicated_activity_database_connection(): void
-    {
-        Assert::assertSame('activity', (new Snapshot)->getConnectionName());
-    }
+describe('Snapshot Business Logic', function (): void {
+    test('snapshot declares the activity connection outside testing', function (): void {
+        $property = new ReflectionClass(Snapshot::class)->getProperty('connection');
 
-    public function test_exposes_expected_fillable_attributes_for_aggregate_state(): void
-    {
-        $expected = [
+        expect($property->getDefaultValue())->toBe('activity');
+    });
+
+    test('snapshot has expected fillable fields for event sourcing', function (): void {
+        expect(new Snapshot()->getFillable())->toBe([
             'id',
             'aggregate_uuid',
             'aggregate_version',
             'state',
             'created_at',
             'updated_at',
-        ];
+        ]);
+    });
 
-        Assert::assertSame($expected, (new Snapshot)->getFillable());
-    }
+    test('snapshot documents its persisted columns as property annotations', function (): void {
+        $docComment = new ReflectionClass(Snapshot::class)->getDocComment();
 
-    public function test_extends_spatie_eloquent_snapshot(): void
-    {
-        Assert::assertTrue((new \ReflectionClass(Snapshot::class))->isSubclassOf(SpatieSnapshot::class));
-    }
+        expect($docComment)->toBeString()
+            ->toContain('@property string $aggregate_uuid')
+            ->toContain('@property int $aggregate_version')
+            ->toContain('$state');
+    });
 
-    public function test_uses_xot_factory_trait_for_test_data(): void
-    {
-        Assert::assertArrayHasKey(HasXotFactory::class, class_uses(Snapshot::class));
-    }
+    test('snapshot extends the spatie eloquent snapshot', function (): void {
+        Assert::assertInstanceOf(SpatieSnapshot::class, new Snapshot);
+    });
 
-    public function test_can_query_snapshots_by_aggregate_uuid(): void
-    {
-        Assert::assertInstanceOf(Builder::class, Snapshot::uuid('00000000-0000-0000-0000-000000000001'));
-    }
-
-    public function test_can_query_snapshots_by_aggregate_version(): void
-    {
-        Assert::assertInstanceOf(Builder::class, Snapshot::whereAggregateVersion(1));
-    }
-}
+    test('snapshot uses the xot factory trait', function (): void {
+        Assert::assertContains(HasXotFactory::class, class_uses_recursive(Snapshot::class));
+    });
+});

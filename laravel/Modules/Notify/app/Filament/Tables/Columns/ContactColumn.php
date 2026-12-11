@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Filament\Tables\Columns;
 
-use Modules\Xot\Filament\Tables\Columns\XotBaseViewColumn;
 use Modules\Notify\Enums\ContactTypeEnum;
+use Modules\Xot\Filament\Tables\Columns\XotBaseViewColumn;
 
 /**
  * ContactColumn - Colonna Filament riutilizzabile per rendering contatti
@@ -23,14 +23,11 @@ use Modules\Notify\Enums\ContactTypeEnum;
  * @version 2.0 - REFACTOR COMPLETO
  *
  * @since 2025-01-06
+ *
+ * @see ../../../../../docs/notification_channels_implementation.md
  */
 class ContactColumn extends XotBaseViewColumn
 {
-    /**
-     * View Blade per il rendering della colonna
-     */
-    protected string $view = 'notify::filament.tables.columns.contact';
-
     protected function setUp(): void
     {
         parent::setUp();

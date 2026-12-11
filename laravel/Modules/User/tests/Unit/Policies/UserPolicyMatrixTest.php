@@ -28,7 +28,7 @@ const DCP285_ADMIN_ROLES = ['super-admin', 'admin', 'user::admin'];
 /**
  * Ruoli che esistono nel progetto ma non amministrano gli utenti. `null` = cittadino senza ruoli.
  */
-const DCP285_NON_ADMIN_ROLES = [null, 'user', 'operator', 'moderator', 'fixcity::admin'];
+const DCP285_NON_ADMIN_ROLES = [null, 'user', 'operator', 'moderator', 'fixcity::admin', 'restaurant::admin'];
 
 /**
  * @param  class-string<Model&UserContract>  $class

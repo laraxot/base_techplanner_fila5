@@ -13,6 +13,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification as FilamentNotification;
 use Filament\Panel;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
@@ -25,6 +26,7 @@ use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
 /**
  * @property Schema $emailForm
+ * @see ../../../../../docs/contracts/send-aws-email-page.md
  */
 class SendAwsEmailPage extends XotBasePage
 {
@@ -33,9 +35,6 @@ class SendAwsEmailPage extends XotBasePage
     /** @var array<string, mixed>|null */
     public ?array $emailData = [];
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-envelope';
-
-    protected string $view = 'notify::filament.pages.send-email';
 
     protected static ?string $cluster = Test::class;
 
@@ -54,10 +53,10 @@ class SendAwsEmailPage extends XotBasePage
         $this->fillForms();
     }
 
+    /** @return array<int|string, string|Schema> */
     protected function getForms(): array
     {
-        return [
-            'emailForm'];
+        return ['emailForm'];
     }
 
     protected function fillForms(): void
@@ -71,7 +70,7 @@ class SendAwsEmailPage extends XotBasePage
     }
 
     /**
-     * @return array<string, TextInput|RichEditor|Select|Toggle>
+     * @return array<string, Component>
      */
     public function getEmailFormSchema(): array
     {

@@ -7,7 +7,7 @@ module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-11-23
 status: draft
 ---
 
@@ -498,11 +498,8 @@ Themes/Sixteen/resources/views/
 ## 📚 Risorse
 
 ### Documentazione
-- [Analisi Visiva](docs/screenshots/homepage/analisi-visiva.md)
-- [Screenshot Analysis](docs/screenshots/homepage/SCREENSHOT_analysis.md)
-- [Fix Plan](docs/screenshots/homepage/fix-plan.md)
 - [Analisi Visiva](../../screenshots/homepage/analisi-visiva.md)
-- [Screenshot Analysis](docs/screenshots/homepage/SCREENSHOT_analysis.md)
+- [Screenshot Analysis](docs/screenshots/homepage/screenshot_analysis.md)
 - [Fix Plan](../../screenshots/homepage/fix-plan.md)
 - [OpenViking Context](.openvikings/homepage_alignment_context.md)
 
@@ -985,7 +982,7 @@ Analizzare e documentare la necessità di creare `XotBasePivot` seguendo princip
    - ✅ Filosofia Zen e principi SOLID
    - ✅ **Raccomandazione: IMPLEMENTARE ⭐⭐⭐⭐⭐**
 
-2. **[XotBasePivot Strategy](./architecture/xotbasepivot-strategy.md)** (3.500+ parole)
+2. **[XotBasePivot Strategy](../../architecture/xotbasepivot-strategy.md)** (3.500+ parole)
 2. **[XotBasePivot Strategy](../../architecture/xotbasepivot-strategy.md)** (3.500+ parole)
    - ✅ Piano step-by-step (3-4 ore totali)
    - ✅ 13 moduli impattati, 26 file da refactorare
@@ -1295,7 +1292,7 @@ public function getConnectionName(): ?string
 
 **Passi:**
 1. Leggere [XotBasePivot Analysis](./architecture/xotbasepivot-analysis.md)
-2. Seguire [XotBasePivot Strategy](./architecture/xotbasepivot-strategy.md)
+2. Seguire [XotBasePivot Strategy](../../architecture/xotbasepivot-strategy.md)
 2. Seguire [XotBasePivot Strategy](../../architecture/xotbasepivot-strategy.md)
 3. Iniziare da User module (priorità alta)
 4. Testare continuamente con PHPStan Level 10
@@ -1453,7 +1450,7 @@ Analizzare e documentare la necessità di creare `XotBasePivot` seguendo princip
    - ✅ Filosofia Zen e principi SOLID
    - ✅ **Raccomandazione: IMPLEMENTARE ⭐⭐⭐⭐⭐**
 
-2. **[XotBasePivot Strategy](./architecture/xotbasepivot-strategy.md)** (3.500+ parole)
+2. **[XotBasePivot Strategy](../../architecture/xotbasepivot-strategy.md)** (3.500+ parole)
 2. **[XotBasePivot Strategy](../../architecture/xotbasepivot-strategy.md)** (3.500+ parole)
    - ✅ Piano step-by-step (3-4 ore totali)
    - ✅ 13 moduli impattati, 26 file da refactorare
@@ -1480,7 +1477,7 @@ Analizzare e documentare la necessità di creare `XotBasePivot` seguendo princip
    - ✅ Next steps e pattern correlati
    - ✅ FAQ per nuovi developer
 
-6. **[Executive Summary](./XotBasePivot-Executive-Summary.md)** (2.000+ parole)
+6. **[Executive Summary](./xotbasepivot-executive-summary.md)** (2.000+ parole)
    - ✅ TL;DR per management
    - ✅ Business case con ROI 58.500%
    - ✅ Risk assessment (basso)
@@ -1763,7 +1760,7 @@ public function getConnectionName(): ?string
 
 **Passi:**
 1. Leggere [XotBasePivot Analysis](./architecture/xotbasepivot-analysis.md)
-2. Seguire [XotBasePivot Strategy](./architecture/xotbasepivot-strategy.md)
+2. Seguire [XotBasePivot Strategy](../../architecture/xotbasepivot-strategy.md)
 2. Seguire [XotBasePivot Strategy](../../architecture/xotbasepivot-strategy.md)
 3. Iniziare da User module (priorità alta)
 4. Testare continuamente con PHPStan Level 10

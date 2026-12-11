@@ -44,6 +44,8 @@ class AdminPanelProvider extends XotBasePanelProvider
         FilamentAsset::register([
             Js::make('coordinate-picker', Vite::asset('resources/js/components/coordinate-picker-lit.js', self::BUILD_DIRECTORY))->module(),
             Css::make('coordinate-picker', asset(self::BUILD_DIRECTORY.'/assets/coordinate-picker-lit.css')),
+            // `<geo-map-widget>` della dashboard: compilato da vite.config.js con gli altri componenti (#114).
+            Js::make('geo-map-widget', Vite::asset('resources/js/widgets/geo-map-widget.js', self::BUILD_DIRECTORY))->module(),
         ]);
 
         return $panel;

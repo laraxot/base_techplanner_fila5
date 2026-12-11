@@ -3,7 +3,7 @@ title: "model slug implementation"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "model slug implementation"
 issues: []
 discussions: []
@@ -14,7 +14,7 @@ status: draft
 
 ## Panoramica delle Modifiche
 
-Il modello `MailTemplate` (`/var/www/html/Quaeris/laravel/Modules/Notify/app/Models/MailTemplate.php`) è stato aggiornato per supportare l'identificazione dei template tramite slug. Questa implementazione segue le migliori pratiche di Laravel e migliora l'usabilità del sistema di template email.
+Il modello `MailTemplate` (`/var/www/html/<nome progetto>/laravel/Modules/Notify/app/Models/MailTemplate.php`) è stato aggiornato per supportare l'identificazione dei template tramite slug. Questa implementazione segue le migliori pratiche di Laravel e migliora l'usabilità del sistema di template email.
 Il modello `MailTemplate` (`/var/www/_bases/base_ptvx_fila5/laravel/Modules/Notify/app/Models/MailTemplate.php`) è stato aggiornato per supportare l'identificazione dei template tramite slug. Questa implementazione segue le migliori pratiche di Laravel e migliora l'usabilità del sistema di template email.
 
 ## Modifiche Effettuate
@@ -29,7 +29,7 @@ class MailTemplate extends SpatieMailTemplate implements MailTemplateInterface
 {
     use HasTranslations;
     use HasSlug;
-    
+
     // ...
 }
 ```
@@ -184,7 +184,7 @@ echo $uniqueSlug;
 
 ## Riferimenti
 
-- [Struttura della Migrazione](./migration_structure.md)
-- [Implementazione Campo Slug nella Migrazione](./slug_field_implementation.md)
-- [Guida alla Migrazione MailTemplate](../mail_template_migration_guide.md)
+- [Struttura della Migrazione](./migration-structure-2.md)
+- [Implementazione Campo Slug nella Migrazione](./slug-field-implementation-2.md)
+- [Guida alla Migrazione MailTemplate](../mail-template-migration-guide-2.md)
 - [Documentazione Spatie Sluggable](https://github.com/spatie/laravel-sluggable)

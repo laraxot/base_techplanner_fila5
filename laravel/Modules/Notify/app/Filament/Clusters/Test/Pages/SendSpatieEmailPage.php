@@ -9,7 +9,6 @@ use Filament\Actions\Action;
 use Filament\Facades\Filament;
 use Filament\Forms;
 use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification as FilamentNotification;
 use Filament\Schemas\Schema;
@@ -21,7 +20,7 @@ use Modules\Notify\Datas\EmailData;
 use Modules\Notify\Emails\EmailDataEmail;
 use Modules\Notify\Emails\SpatieEmail;
 use Modules\Notify\Filament\Clusters\Test;
-use Modules\Notify\Models\MailTemplate;
+use Modules\Notify\Filament\Forms\Components\MailTemplateSelect;
 use Modules\Notify\Notifications\RecordNotification;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
@@ -29,6 +28,7 @@ use Webmozart\Assert\Assert;
 
 /**
  * @property Schema $emailForm
+ * @see ../../../../../docs/contracts/send-spatie-email-page.md
  */
 class SendSpatieEmailPage extends XotBasePage
 {
@@ -37,9 +37,6 @@ class SendSpatieEmailPage extends XotBasePage
     /** @var array<string, mixed>|null */
     public ?array $emailData = [];
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
-
-    protected string $view = 'notify::filament.pages.send-email';
 
     protected static ?string $cluster = Test::class;
 
@@ -48,6 +45,7 @@ class SendSpatieEmailPage extends XotBasePage
         $this->fillForms();
     }
 
+    /** @return array<int|string, string|Schema> */
     protected function getForms(): array
     {
         return [
@@ -68,7 +66,7 @@ class SendSpatieEmailPage extends XotBasePage
     }
 
     /**
-     * @return array<string, TextInput|Select|RichEditor>
+     * @return array<string, TextInput|MailTemplateSelect|RichEditor>
      */
     public function getEmailFormSchema(): array
     {
@@ -78,9 +76,9 @@ class SendSpatieEmailPage extends XotBasePage
              * 'subject' => Forms\Components\TextInput::make('subject')
              * ->required(),
              */
-            'mail_template_slug' => Select::make('mail_template_slug')
-                ->options(MailTemplate::all()->pluck('slug', 'slug'))
-                ->required(),
+            // MailTemplateSelect carica le opzioni con una closure, quindi la query parte quando
+            // serve il campo e non a ogni costruzione del form come faceva MailTemplate::all().
+            'mail_template_slug' => MailTemplateSelect::make('mail_template_slug'),
             'body_html' => RichEditor::make('body_html')->required()];
     }
 

@@ -8,7 +8,7 @@ use Filament\AvatarProviders\Contracts\AvatarProvider;
 use Filament\Facades\Filament;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
-
+use Illuminate\Support\Str;
 use function Safe\preg_replace;
 
 /**
@@ -17,6 +17,8 @@ use function Safe\preg_replace;
  * Il provider di Filament (`UiAvatarsProvider`) carica l'immagine da `ui-avatars.com` a ogni pagina del back office: un servizio terzo riceve l'indirizzo
  * IP e le iniziali di chi amministra, e una CSP con `img-src 'self'` lo bloccherebbe. Qui le iniziali (al massimo due) diventano un SVG incorporato
  * (`data:`), senza nessuna richiesta di rete e senza trasferire dati personali a terzi.
+ *
+ * @see docs/ecc/00-index.md
  */
 final class InitialsAvatarProvider implements AvatarProvider
 {
@@ -37,7 +39,7 @@ final class InitialsAvatarProvider implements AvatarProvider
             ->squish()
             ->explode(' ')
             // inizio con una lettera o una cifra: "[SYSTEM] Admin" non deve dare "[" come iniziale
-            ->map(static fn (string $segment): string => mb_substr(preg_replace('/^[^\p{L}\p{N}]+/u', '', $segment), 0, 1))
+            ->map(static fn (string $segment): string => Str::of($segment)->replaceMatches('/^[^\p{L}\p{N}]+/u', '')->substr(0, 1)->toString())
             ->filter()
             ->take(2)
             ->join('');

@@ -16,6 +16,9 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * @see https://github.com/mpociot/laravel-test-factory-helper/blob/master/src/Console/GenerateCommand.php#L213
+ * @see docs/contracts/get-faker-action.md
+ *
+ * @contract docs/contracts/get-faker-action.md
  */
 class GetFakerAction
 {
@@ -82,7 +85,7 @@ class GetFakerAction
             return $fakeableNames[$name];
         }
 
-        if (isset($fakeableTypes[$type])) {
+        if ($type !== null && isset($fakeableTypes[$type])) {
             return $fakeableTypes[$type];
         }
 

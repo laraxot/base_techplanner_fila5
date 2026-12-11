@@ -22,7 +22,9 @@ uses(TestCase::class);
  */
 
 test('the callback is a Folio page, not a controller route', function (): void {
-    $page = base_path('Themes/Sixteen/resources/views/pages/auth/login/[provider]/callback.blade.php');
+    // La pagina sta nel tema pubblico del progetto (Sixteen, Four...): il modulo User e' condiviso.
+    $theme = config('xra.pub_theme');
+    $page = base_path('Themes/'.(is_string($theme) ? $theme : 'Sixteen').'/resources/views/pages/auth/login/[provider]/callback.blade.php');
 
     // nessun controller di callback: la rotta e' la pagina Folio (DCP-360), non un adattatore che la rimette in vita
     expect(is_file(base_path('Modules/User/app/Http/Controllers/Socialite/ProcessCallbackController.php')))->toBeFalse()
@@ -44,7 +46,7 @@ test('the callback page answers with a real redirect, not an empty 200', functio
 
     // senza `code` Google non e' tornato: il cittadino rientra nel login, con status 302 (mai una pagina vuota con 200)
     get('/it/auth/login/google/callback')->assertStatus(302)->assertRedirect('/it/auth/login');
-});
+})->group('USER-SOCIAL-CALLBACK-INV-3');
 
 test('the entry language is read and consumed by the Action', function (): void {
     config(['services.google' => ['client_id' => 'test-client', 'client_secret' => 'test-secret', 'redirect' => 'http://localhost/it/auth/login/google/callback']]);
@@ -54,4 +56,4 @@ test('the entry language is read and consumed by the Action', function (): void 
         ->assertRedirect('/en/auth/login');
 
     expect(session()->has(ProcessCallbackSession::KEY))->toBeFalse();
-});
+})->group('USER-SOCIAL-CALLBACK-INV-1');

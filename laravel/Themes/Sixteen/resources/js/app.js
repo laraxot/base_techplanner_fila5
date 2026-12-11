@@ -28,6 +28,10 @@ import { dcCarousel, dcFormValidate, dcNavscroll, dcRating, mountDesignComuniCom
 import motionReveal from './components/motion-reveal.js';
 // window.MediaCameraImage: riduzione foto da fotocamera prima di $wire.upload (heic2any resta un chunk a parte)
 import '@modules/Media/resources/js/camera-image.js';
+import { registerServiceWorker } from './pwa/register-service-worker.js';
+
+// Sito installabile sul telefono e pagina offline (docs/pwa.md).
+registerServiceWorker();
 
 /**
  * Register theme Alpine components onto Livewire/Filament’s Alpine bundle.

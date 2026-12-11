@@ -3,11 +3,10 @@ title: "mail templates structure"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2026-11-23
 qmd: "mail templates structure"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Struttura Template Email
@@ -132,7 +131,7 @@ $attachments = [
 ## Collegamenti Correlati
 
 - [Documentazione MailPace](https://github.com/mailpace/templates)
-- [Best Practices Email HTML](./email_html_best_practices.md)
+- [Best Practices Email HTML](./email-html-best-practices-2.md)
 - [Best Practices Email HTML](./email-html-best-practices.md)
 - [Guida Testing](./email_testing.md)
 

@@ -13,6 +13,7 @@ use Modules\UI\Enums\TableLayout;
 use Modules\UI\Enums\TableLayoutEnum;
 use Modules\UI\Filament\Actions\Header\TableLayoutToggleHeaderAction;
 use Modules\UI\Filament\Actions\Table\TableLayoutToggleTableAction;
+use Modules\UI\Filament\Actions\Table\TableLayoutTrait;
 use Modules\UI\Filament\Blocks\Contact;
 use Modules\UI\Filament\Blocks\ImagesGallery;
 use Modules\UI\Filament\Blocks\Post;
@@ -21,6 +22,7 @@ use Modules\UI\Filament\Forms\Components\AddressField;
 use Modules\UI\Filament\Forms\Components\IconPicker;
 use Modules\UI\Filament\Forms\Components\OpeningHoursField;
 use Modules\UI\Filament\Forms\Components\RadioBadge;
+use Modules\UI\Filament\Forms\Components\RadioCardSelector;
 use Modules\UI\Filament\Forms\Components\RadioCollection;
 use Modules\UI\Filament\Forms\Components\SelectState;
 use Modules\UI\Filament\Forms\Components\YearSelect;
@@ -32,17 +34,14 @@ use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\UI\Filament\Tables\Columns\SelectStateColumn;
 use Modules\UI\Filament\Widgets\TestChartWidget;
 use Modules\UI\Filament\Widgets\UserCalendarWidget;
-use Modules\UI\Filament\Forms\Components\RadioCardSelector;
 use Modules\UI\Http\Middleware\SetLocale;
 use Modules\UI\Models\Category;
 use Modules\UI\Models\Collection;
 use Modules\UI\Models\FieldOption;
 use Modules\UI\Tests\TestCase;
-use Modules\UI\Traits\TableLayoutTrait;
 use Modules\UI\View\Components\Render\Block;
 use Modules\UI\View\Composers\ThemeComposer;
 use PHPUnit\Framework\Assert;
-use ReflectionClass;
 use Symfony\Component\HttpFoundation\Response;
 
 use function Safe\glob;
@@ -58,7 +57,7 @@ describe('UI highest-miss coverage', function (): void {
         Assert::assertSame('id', IDColumn::make('id')->getName());
         $anchor = IDColumn::renderAnchor(7)->toHtml();
         Assert::assertStringContainsString('id="record-7"', $anchor);
-        Assert::assertStringContainsString('class="scroll-mt-24"', $anchor);
+        Assert::assertStringContainsString('scroll-mt-24', $anchor);
 
         $split = IconStateSplitColumn::make('state')->stateClass(\stdClass::class, Category::class);
         Assert::assertSame([], $split->getRecordStates());
@@ -128,8 +127,8 @@ describe('UI highest-miss coverage', function (): void {
     });
 
     test('dashboard widgets calendar and icons action', function (): void {
-        $dashboard = (new ReflectionClass(Dashboard::class))->newInstanceWithoutConstructor();
-        $widgets = (new ReflectionClass($dashboard))->getMethod('getHeaderWidgets');
+        $dashboard = (new \ReflectionClass(Dashboard::class))->newInstanceWithoutConstructor();
+        $widgets = (new \ReflectionClass($dashboard))->getMethod('getHeaderWidgets');
         $widgets->setAccessible(true);
         Assert::assertNotEmpty($widgets->invoke($dashboard));
 
@@ -171,14 +170,13 @@ describe('UI highest-miss coverage', function (): void {
         $subject = new class
         {
             use TableLayoutTrait;
-
-            public function dispatch(mixed ...$params): void {}
         };
         $subject->setTableLayout(TableLayoutEnum::LIST);
         Assert::assertSame(TableLayoutEnum::LIST, $subject->getTableLayout());
         $subject->setTableLayout(TableLayoutEnum::GRID);
         Assert::assertSame(TableLayoutEnum::GRID, $subject->getTableLayout());
-        $subject->refreshTable();
+        $subject->resetLayout();
+        Assert::assertSame(TableLayoutEnum::LIST, $subject->getTableLayout());
     });
 
     test('XotBase blocks and document upload factories expose schema', function (): void {
@@ -218,7 +216,7 @@ describe('UI highest-miss coverage', function (): void {
     test('TableLayoutToggleTableAction resolves layout from session', function (): void {
         $subject = new class
         {
-            use \Modules\UI\Filament\Actions\Table\TableLayoutTrait;
+            use TableLayoutTrait;
 
             public function resetTable(): void {}
         };

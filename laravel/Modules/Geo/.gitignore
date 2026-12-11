@@ -86,7 +86,6 @@ npm-debug.log*
 *.old2
 # OLD DIRECTORIES (LEGACY CLEANUP)
 *.orig
-package-lock.json
 *.phar
 .php-cs-fixer.cache
 .phpintel
@@ -135,3 +134,12 @@ geo.code-workspace
 
 # Forbidden parallel documentation archive
 docs/archive/
+.git/
+tests/coverage-*.*
+docs/screenshots/
+tests/graphify-out/
+docs/project/visual-comparison/
+docs/visual-comparison/
+ruvector.db
+archive/
+archivio/

@@ -6,31 +6,18 @@ return [
     'fields' => [
         'title' => [
             'label' => 'title',
-            'placeholder' => 'title',
-            'helper_text' => 'title',
-            'description' => 'title',
-            'tooltip' => '',
         ],
         'sections' => [
-            'label' => 'sections',
-            'placeholder' => 'sections',
-            'helper_text' => 'sections',
-            'description' => 'sections',
             'tooltip' => '',
+            'label' => 'sections',
         ],
         'description' => [
-            'label' => 'description',
-            'placeholder' => 'description',
-            'helper_text' => 'description',
-            'description' => 'description',
             'tooltip' => '',
+            'label' => 'description',
         ],
         'icon' => [
-            'label' => 'icon',
-            'placeholder' => 'icon',
-            'helper_text' => 'icon',
-            'description' => 'icon',
             'tooltip' => '',
+            'label' => 'icon',
         ],
     ],
     'navigation' => [

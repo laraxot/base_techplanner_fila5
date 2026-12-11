@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\User\Models;
 
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthentication;
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthenticationRecovery;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasName;
 use Filament\Models\Contracts\HasTenants;
@@ -19,8 +23,11 @@ use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Laravel\Passport\Contracts\OAuthenticatable;
 use Laravel\Passport\HasApiTokens;
+use Modules\User\Actions\Activity\LogUserActivationChangeAction;
+use Modules\User\Actions\Auth\RevokeUserAccessAction;
 use Modules\User\Contracts\HasAuthentications;
 use Modules\User\Contracts\HasTeamsContract;
 use Modules\User\Contracts\UserNotificationsContract;
@@ -29,9 +36,11 @@ use Modules\User\Models\Traits\BaseUserRelations;
 use Modules\User\Models\Traits\HasAuthenticationLogTrait;
 use Modules\User\Models\Traits\HasDevices;
 use Modules\User\Models\Traits\HasModules;
+use Modules\User\Models\Traits\HasPasswordExpiry;
 use Modules\User\Models\Traits\HasSocialite;
 use Modules\User\Models\Traits\HasSpatiePermission;
 use Modules\User\Models\Traits\HasTeams;
+use Modules\Xot\Actions\Model\ModelHasColumnAction;
 use Modules\Xot\Contracts\ProfileContract;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Models\Traits as XotTraits;
@@ -43,10 +52,6 @@ use Spatie\Permission\Models\Permission;
 
 /**
  * Base User Model.
- *
- * This is the base user model that provides the core authentication and authorization
- * functionality for the application. It extends Laravel's Authenticatable class
- * and implements the required interfaces for Filament and multi-tenancy.
  *
  * @property Collection<int, OauthClient> $clients
  * @property int|null $clients_count
@@ -84,6 +89,7 @@ use Spatie\Permission\Models\Permission;
  * @property bool|null $is_otp
  * @property string|null $type
  * @property \DateTime|null $password_expires_at
+ * @property \DateTime|null $otp_expires_at
  * @property \DateTime|null $email_verified_at
  * @property string|null $remember_token
  * @property \DateTime|null $created_at
@@ -95,41 +101,11 @@ use Spatie\Permission\Models\Permission;
  * @property string|null $profile_photo_path
  * @property Pivot|null $pivot
  *
- * @method static Builder|User newModelQuery()
- * @method static Builder|User newQuery()
- * @method static Builder|User permission($permissions, $without = false)
- * @method static Builder|User query()
- * @method static Builder|User role($roles, $guard = null, $without = false)
- * @method static Builder|User whereCreatedAt($value)
- * @method static Builder|User whereCreatedBy($value)
- * @method static Builder|User whereCurrentTeamId($value)
- * @method static Builder|User whereDeletedAt($value)
- * @method static Builder|User whereDeletedBy($value)
- * @method static Builder|User whereEmail($value)
- * @method static Builder|User whereEmailVerifiedAt($value)
- * @method static Builder|User whereFirstName($value)
- * @method static Builder|User whereId($value)
- * @method static Builder|User whereIsActive($value)
- * @method static Builder|User whereLang($value)
- * @method static Builder|User whereLastName($value)
- * @method static Builder|User whereName($value)
- * @method static Builder|User wherePassword($value)
- * @method static Builder|User whereProfilePhotoPath($value)
- * @method static Builder|User whereRememberToken($value)
- * @method static Builder|User whereUpdatedAt($value)
- * @method static Builder|User whereUpdatedBy($value)
- * @method static Builder|User withoutPermission($permissions)
- * @method static Builder|User withoutRole($roles, $guard = null)
- * @method static Builder|User whereFacebookId($value)
- * @method static Builder|User whereIsOtp($value)
- * @method static Builder|User wherePasswordExpiresAt($value)
- * @method static Builder|User whereSurname($value)
- *
  * @mixin \Eloquent
  */
-abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuthentications, HasMedia, HasName, HasTeamsContract, HasTenants, MustVerifyEmail, OAuthenticatable, UserContract, UserNotificationsContract
+abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery, HasAuthentications, HasMedia, HasName, HasTeamsContract, HasTenants, MustVerifyEmail, OAuthenticatable, UserContract, UserNotificationsContract
 {
-    use BaseUserMutators, BaseUserRelations, HasSpatiePermission, HasTeams, Notifiable, HasAuthenticationLogTrait {
+    use BaseUserMutators, BaseUserRelations, HasAuthenticationLogTrait, HasSpatiePermission, HasTeams, Notifiable {
         HasSpatiePermission::teams insteadof HasTeams;
         HasTeams::teams as membershipTeams;
         BaseUserRelations::notifications insteadof Notifiable;
@@ -142,12 +118,13 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
     use HasChildren;
     use HasDevices;
     use HasModules;
+    use HasPasswordExpiry;
     use HasSocialite;
     use HasUuids;
     use HasXotFactory;
+    use InteractsWithAppAuthentication;
+    use InteractsWithAppAuthenticationRecovery;
     use InteractsWithMedia;
-
-    // use SoftDeletes;
     use Traits\HasTenants;
     use XotTraits\RelationX;
 
@@ -163,8 +140,6 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
 
     protected $fillable = [
         'id',
-        // 'ente',
-        // 'matr',
         'name',
         'first_name',
         'last_name',
@@ -173,7 +148,8 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         'lang',
         'current_team_id',
         'is_active',
-        'is_otp', // is One Time Password
+        'is_otp',
+        'otp_expires_at',
         'password_expires_at',
         'email_verified_at',
         'type',
@@ -189,14 +165,10 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
     ];
 
     /** @var list<string> */
-    protected $with = [
-        // Removed 'roles' to reduce memory usage - load explicitly when needed
-    ];
+    protected $with = [];
 
     /** @var list<string> */
-    protected $appends = [
-        // 'profile_photo_url',
-    ];
+    protected $appends = [];
 
     /** @var array<string, class-string> */
     protected $childTypes = [];
@@ -205,22 +177,15 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         'is_active' => true,
     ];
 
-    /**
-     * Guard coerente con Spatie/Permission: deve essere 'web'.
-     */
     protected string $guard_name = 'web';
 
     public function __construct(array $attributes = [])
     {
-        // Concateno i fillable del parent con quelli della classe corrente
-        // array_values() garantisce che sia un array indicizzato (list<string>)
         try {
             $this->fillable = array_values(array_merge(parent::getFillable(), $this->getFillable()));
             parent::__construct($attributes);
         } catch (\Throwable $e) {
-            // Fallback in case database connection is not available (e.g., during testing)
             $this->fillable = array_values($this->getFillable());
-            // Avoid calling parent constructor if database is not available
             foreach ($attributes as $key => $value) {
                 $this->setAttribute($key, $value);
             }
@@ -239,17 +204,6 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         return \is_string($configured) ? $configured : 'users';
     }
 
-    /*
-    public function canAccessFilament(?Panel $panel = null): bool
-    {
-         dddx($panel->getId());
-        // return $this->role_id === DefaultRoleId::Administrator->value;
-        return true;
-    }
-    */
-    /**
-     * Get the user's name for Filament.
-     */
     public function getFilamentName(): string
     {
         $name = $this->name ?? '';
@@ -258,7 +212,6 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
 
         $fullName = trim(\sprintf('%s %s %s', $name, $firstName, $lastName));
 
-        // Ensure we always return a non-empty string
         if (empty($fullName)) {
             $email = $this->email ?? '';
 
@@ -268,11 +221,6 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         return $fullName;
     }
 
-    /**
-     * Verifica se l'utente ha il ruolo di super-admin.
-     *
-     * @return bool True se l'utente Ã¨ super-admin, altrimenti false
-     */
     public function isSuperAdmin(): bool
     {
         return $this->hasRole('super-admin');
@@ -285,31 +233,73 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         $this->assignRole($role);
     }
 
+    /**
+     * Ogni cambio di `is_active` finisce nell'audit; la disattivazione revoca token e remember.
+     * Rif: module_quaeris_fila5#110.
+     */
+    protected static function booted(): void
+    {
+        static::updated(static function (self $user): void {
+            if (! $user->wasChanged('is_active')) {
+                return;
+            }
+
+            $isActive = (bool) $user->getAttribute('is_active');
+            app(LogUserActivationChangeAction::class)->execute($user, $isActive);
+
+            if (! $isActive) {
+                app(RevokeUserAccessAction::class)->execute($user);
+            }
+        });
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
-        // $panel->default('admin');
-        if ($panel->getId() === 'access') {
-            return true;
+        $deletedAt = $this->getAttribute('deleted_at');
+        if (is_string($deletedAt) || $deletedAt instanceof \DateTimeInterface) {
+            return false;
         }
 
-        // Admin e super admin entrano solo nel pannello di amministrazione del ristorante (`restaurant::admin`): il pannello principale `admin`
-        // li rimanderebbe alla home del sito. Comanda, cassa, cucina, banco e HACCP restano dei rispettivi ruoli.
-        if ($panel->getId() === 'restaurant::admin' && $this->hasAnyRole(['super-admin', 'admin'])) {
-            return true;
+        // Utente disattivato: nessun pannello (module_quaeris_fila5#110).
+        // null = attivo (default colonna). Confronti multipli per driver/cast.
+        $isActive = $this->getAttribute('is_active');
+        if ($isActive === false || $isActive === 0 || $isActive === '0') {
+            return false;
+        }
+
+        // Scadenza credenziali: NON e' un rifiuto. Una password scaduta (o un OTP da
+        // sostituire) obbliga al cambio: `PasswordExpiryMiddleware`, registrato su tutti i
+        // pannelli da XotBasePanelProvider, porta l'utente alla pagina `PasswordExpired`.
+        // Rifiutare qui chiudeva la porta senza nessuna pagina dove arrivare
+        // (module_quaeris_fila5#119, REQ-01 della gara Viveracqua).
+
+        // Panel `access`: richiede almeno un ruolo applicativo (niente open-door).
+        if ($panel->getId() === 'access') {
+            return $this->roles()->exists();
         }
 
         if ($panel->getId() !== 'admin') {
             $role = $panel->getId();
 
-            // App\Support\AccountFeatures non e' mai esistita (ne' la classe ne'
-            // config/account_features.php): riferimento morto fin dal commit
-            // iniziale del modulo, causava un Error fatale a runtime su ogni
-            // pannello diverso da "admin". hasRole($role) resta l'unico controllo
-            // reale, come gia' documentato qui sopra come fallback.
-            return $this->hasRole($role);
+            if ($this->hasRole('super-admin')) {
+                return true;
+            }
+
+            $operatorRole = Str::before($role, '::').'::operator';
+
+            return $this->hasRole(Str::contains($role, '::') ? [$role, $operatorRole] : $role);
         }
 
-        return $this->hasAnyRole(['super-admin', 'admin', 'restaurant::admin']);
+        if ($this->hasAnyRole(['super-admin', 'admin'])) {
+            return true;
+        }
+
+        return $this->isModuleAdmin();
+    }
+
+    public function isModuleAdmin(): bool
+    {
+        return $this->roles()->where('name', 'like', '%::admin')->exists();
     }
 
     public function detach(Model $model): void
@@ -330,30 +320,31 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
     /**
      * @return Collection<int, Team>
      */
-    /**
-     * @return Collection<int, Team>
-     */
     public function treeSons(): Collection
     {
         return $this->membershipTeams ?? new Collection;
     }
 
-    // public function authentications(): MorphMany
-    // {
-    //    return $this->morphMany(\Modules\User\Models\Authentication::class, 'authenticatable');
-    // }
-
-    /**
-     * Find the user instance for the given username.
-     */
     public static function findForPassport(string $username): ?self
     {
-        return static::where('email', $username)->first();
+        $query = static::query()->where('email', $username);
+        $model = $query->getModel();
+
+        if (app(ModelHasColumnAction::class)->execute($model, 'deleted_at')) {
+            $query->whereNull($model->qualifyColumn('deleted_at'));
+        }
+
+        // Un account disattivato non deve ricevere nuovi token; NULL resta compatibile con schemi legacy.
+        if (app(ModelHasColumnAction::class)->execute($model, 'is_active')) {
+            $isActive = $model->qualifyColumn('is_active');
+            $query->where(static fn (Builder $active): Builder => $active->whereNull($isActive)->orWhere($isActive, true));
+        }
+
+        $user = $query->first();
+
+        return $user instanceof static ? $user : null;
     }
 
-    /**
-     * Validate the password of the user for the given password.
-     */
     public function validateForPassportPasswordGrant(string $password): bool
     {
         return Hash::check($password, (string) $this->password);
@@ -365,13 +356,10 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         return [
             'id' => 'string',
             'email_verified_at' => 'datetime',
-            // 'password' => 'hashed', //Call to undefined cast [hashed] on column [password] in model [Modules\User\Models\User].
             'is_active' => 'boolean',
             'roles.pivot.id' => 'string',
-            // https://github.com/beitsafe/laravel-uuid-auditing
-            // ALTER TABLE model_has_role CHANGE COLUMN `id` `id` CHAR(37) NOT NULL DEFAULT uuid();
-
             'is_otp' => 'boolean',
+            'otp_expires_at' => 'datetime',
             'password_expires_at' => 'datetime',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',

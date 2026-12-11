@@ -8,10 +8,12 @@ use Filament\Actions\Action;
 use Filament\Facades\Filament;
 use Modules\Activity\Actions\Log\AuthorizeLogAccessAction;
 use Modules\Activity\Actions\Log\BuildLogViewerStateAction;
+use Modules\Activity\Actions\Log\DownloadLogFileAction;
+use Modules\Activity\Actions\Log\GetLogFilePathAction;
 use Modules\Activity\Actions\Log\ListLogFilesAction;
-use Modules\Activity\Actions\Log\ResolveLogFilePathAction;
 use Modules\Activity\Datas\LogFileData;
 use Modules\Activity\Datas\LogViewerStateData;
+use Modules\Activity\Exceptions\InvalidLogFileException;
 use Modules\Xot\Filament\Pages\XotBasePage;
 
 /**
@@ -25,16 +27,13 @@ use Modules\Xot\Filament\Pages\XotBasePage;
  * - accesso limitato ai super-admin o a chi ha il permesso `log.viewAny` ({@see AuthorizeLogAccessAction}).
  *
  * La logica sta nelle Action (`app/Actions/Log`): la pagina tiene solo lo stato della scelta dell'utente.
- * Tutti i percorsi passano da {@see ResolveLogFilePathAction}, che impedisce di uscire da storage/logs.
- * Il download e' la pagina Folio `resources/views/pages/api/log-download.blade.php` (nessun Controller).
+ * Tutti i percorsi passano da {@see GetLogFilePathAction}, che impedisce di uscire da storage/logs.
+ * Download: Action Filament + {@see DownloadLogFileAction} (BinaryFileResponse).
+ * Nei progetti FO con Cms resta anche la pagina Folio `pages/api/log-download` (FolioVolt);
+ * in PTVX Cms e' assente: non si monta Folio da Activity ne' da App FolioServiceProvider.
  */
 class LogViewer extends XotBasePage
 {
-    /** Indirizzo della pagina Folio del download. */
-    public const string DOWNLOAD_PATH = '/api/log-download';
-
-    protected string $view = 'activity::filament.pages.log-viewer';
-
     /** Percorso relativo a storage/logs del file scelto. */
     public string $file = '';
 
@@ -74,7 +73,7 @@ class LogViewer extends XotBasePage
     /**
      * Sceglie il file da leggere (click su un file dell'albero).
      *
-     * Il valore viene comunque ricontrollato da {@see ResolveLogFilePathAction} a ogni lettura.
+     * Il valore viene comunque ricontrollato da {@see GetLogFilePathAction} a ogni lettura.
      */
     public function selectFile(string $path): void
     {
@@ -96,11 +95,6 @@ class LogViewer extends XotBasePage
         }
 
         $this->expanded[] = $path;
-    }
-
-    public function getDownloadUrl(): string
-    {
-        return url(self::DOWNLOAD_PATH).'?'.http_build_query(['file' => $this->file]);
     }
 
     /**
@@ -125,8 +119,19 @@ class LogViewer extends XotBasePage
             'download' => Action::make('download')
                 ->label($this->translation('activity::log_viewer.actions.download.label'))
                 ->icon('heroicon-o-arrow-down-tray')
-                ->url(fn (): string => $this->getDownloadUrl())
-                ->disabled(fn (): bool => $this->file === ''),
+                ->disabled(fn (): bool => $this->file === '')
+                ->action(function () {
+                    abort_unless(
+                        app(AuthorizeLogAccessAction::class)->execute(Filament::auth()->user()),
+                        403,
+                    );
+
+                    try {
+                        return app(DownloadLogFileAction::class)->execute($this->file);
+                    } catch (InvalidLogFileException) {
+                        abort(404);
+                    }
+                }),
         ];
     }
 

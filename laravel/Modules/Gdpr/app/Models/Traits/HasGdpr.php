@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Cache;
 use Modules\Gdpr\Enums\ConsentType;
 use Modules\Gdpr\Models\Consent;
 use Modules\Gdpr\Models\Treatment;
+use Modules\Gdpr\Tests\Unit\Traits\HasGdprTraitTest;
 use Stringable;
 
 /**
@@ -21,7 +22,7 @@ use Stringable;
  * @property Collection<int, Consent> $consents
  * @property Collection<int, Consent> $activeConsents
  *
- * @see \Modules\Gdpr\Tests\Unit\Traits\HasGdprTraitTest
+ * @see HasGdprTraitTest
  */
 trait HasGdpr
 {
@@ -91,7 +92,6 @@ trait HasGdpr
     /**
      * Give consent for a specific type.
      *
-     * @param  array<string, mixed>  $metadata
      * @param  array<string, mixed>  $metadata
      */
     public function giveConsent(ConsentType|string $type, array $metadata = []): Consent

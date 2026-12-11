@@ -1,4 +1,5 @@
 ---
+qmd: "ui wiki skills index md"
 title: "Skills Index"
 type: index
 created: 2026-05-11
@@ -7,9 +8,6 @@ tags: [skills, index, on-demand]
 related:
   - ../rules/00-TRIGGER_MAP.md
   - ../rules/on-demand-pattern.md
-qmd: "skills index ui"
-status: superseded
-superseded_by: INDEX.md
 ---
 
 # Skills Index
@@ -37,7 +35,7 @@ Le Skills progettuali vivono qui, nel wiki del Module **UI**, e vengono caricate
 
 - La sorgente di verita' per le Skills e' sempre il wiki locale
 - Non embeddare Skills nei prompt di avvio
-- Per Skills globali, consulta il [wiki root](../../docs/wiki/skills/INDEX.md)
+- Per Skills globali, consulta il [wiki root](../../docs/wiki/skills/index-2.md)
 
 ## Aggiungere una Nuova SKILLS
 

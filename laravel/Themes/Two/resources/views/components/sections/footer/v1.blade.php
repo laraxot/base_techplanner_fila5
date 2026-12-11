@@ -179,10 +179,19 @@
             <div>
                 <h3 class="text-lg font-bold mb-5 text-white">{{ $services['title'] ?? __('pub_theme::header.navigation.services') }}</h3>
                 <ul class="space-y-3">
+                    {{-- Voce: testo semplice oppure {label, url}; con url diventa un link interno alla pagina del servizio. --}}
                     @foreach($services['items'] ?? [] as $item)
+                    @php
+                        $itemLabel = is_array($item) ? (string) ($item['label'] ?? '') : (string) $item;
+                        $itemUrl = is_array($item) ? (string) ($item['url'] ?? '') : '';
+                    @endphp
                     <li class="flex items-center gap-2 group">
                         <span class="w-1.5 h-1.5 bg-green-400 rounded-full group-hover:scale-150 transition-transform" aria-hidden="true"></span>
-                        <span class="text-sm text-gray-100 group-hover:text-white transition-colors">{{ $item }}</span>
+                        @if($itemUrl !== '')
+                        <a href="{{ $itemUrl }}" class="text-sm text-gray-100 hover:text-white underline-offset-4 hover:underline transition-colors">{{ $itemLabel }}</a>
+                        @else
+                        <span class="text-sm text-gray-100 group-hover:text-white transition-colors">{{ $itemLabel }}</span>
+                        @endif
                     </li>
                     @endforeach
                 </ul>
@@ -267,7 +276,7 @@
                        class="block w-full h-32 rounded-lg overflow-hidden border border-white/20 hover:border-white/40 transition-colors relative group focus:outline-none focus:ring-2 focus:ring-white">
                         {{-- Mobile: immagine sotto la piega -> lazy + dimensioni (niente salto di layout, niente byte sprecati). --}}
                         <img
-                            src="{{ asset('modules/techplanner/images/map-via-vanzo.png') }}"
+                            src="{{ asset('assets/techplanner/images/map-via-vanzo.png') }}"
                             loading="lazy" decoding="async" width="400" height="128"
                             alt="{{ __('pub_theme::footer.fields.map.alt') }}"
                             class="w-full h-full object-cover grayscale-[30%] contrast-[1.1] group-hover:grayscale-0 transition-all duration-500"

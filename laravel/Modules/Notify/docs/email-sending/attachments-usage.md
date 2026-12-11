@@ -3,11 +3,11 @@ title: "attachments usage"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-10-23
+updated: 2026-11-23
+updated: 2026-09-26
 qmd: "attachments usage"
 issues: []
 discussions: []
-status: draft
 ---
 
 # Utilizzo Corretto degli Allegati nelle Email Spatie
@@ -28,14 +28,15 @@ Il metodo `addAttachments()` supporta **due formati** per gli allegati:
 // Formato corretto - allegato da file su filesystem
 $attachments = [
     [
-        // public_path() punta a public_html/ (vedi laravel/app/Application.php): mai percorsi assoluti di un'installazione
-        'path' => public_path('images/avatars/default-3.svg'),
+'path' => '/var/www/html/Quaeris/public_html/images/avatars/default-3.svg',
+'path' => '/var/www/_bases/base_ptvx_fila5/public_html/images/avatars/default-3.svg',
         'as' => 'logo.svg',  // Opzionale: nome del file da mostrare nell'email
         'mime' => 'image/svg+xml',  // Opzionale: MIME type del file
     ],
     // Eventualmente altri allegati...
     [
-        'path' => public_path('documents/terms.pdf'),
+'path' => '/var/www/html/Quaeris/public_html/documents/terms.pdf',
+'path' => '/var/www/_bases/base_ptvx_fila5/public_html/documents/terms.pdf',
         'as' => 'termini.pdf',
         'mime' => 'application/pdf',
     ],
@@ -301,10 +302,10 @@ foreach ($records as $record) {
 ### Documentazione Interna
 - [Ptv - Complete PDF Email Guide](../../../ptv/docs/pdf-email-attachments-complete-guide.md)
 - [Xot - PDF Generation Technical](../../../xot/docs/actions/pdf-content-generation-technical.md)
-- [EMAIL_LAYOUTS_BEST_PRACTICES.md](../mail-templates/email_layouts_best_practices.md)
-- [SPATIE_MAIL_TEMPLATES_STRUCTURE.md](../mail-templates/spatie_mail_templates_structure.md)
-- [SPATIE_MAIL_TEMPLATES_STRUCTURE.md](../mail-templates/spatie-mail-templates-structure.md)
-- [EMAIL_TROUBLESHOOTING.md](./email_troubleshooting.md)
+- [email-layouts-best-practices-2.md](../mail-templates/email-layouts-best-practices-2.md)
+- [spatie-mail-templates-structure-2.md](../mail-templates/spatie-mail-templates-structure-2.md)
+- [spatie-mail-templates-structure-2.md](../mail-templates/spatie-mail-templates-structure.md)
+- [email-troubleshooting-2.md](./email-troubleshooting-2.md)
 
 ### File Correlati
 - `Modules/Notify/app/Emails/SpatieEmail.php` - Gestione allegati

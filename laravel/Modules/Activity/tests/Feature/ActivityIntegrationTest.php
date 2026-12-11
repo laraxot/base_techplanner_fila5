@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modules\Activity\Tests\Feature;
 
 use Closure;
+use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 use Modules\Activity\Database\Factories\ActivityFactory;
@@ -239,7 +241,7 @@ test('activity module supports complex query patterns', function () {
     $complexQuery = Activity::query()
         ->where('causer_type', User::class)
         ->whereIn('log_name', ['security', 'audit'])
-        ->where(function ($query) use ($user1, $user2) {
+        ->where(function (Builder $query) use ($user1, $user2) {
             $query->where('causer_id', $user1->id)
                 ->orWhere('causer_id', $user2->id);
         })
@@ -303,14 +305,19 @@ test('activity module handles data consistency across models', function () {
 
     $activityPropertiesValue = $activity->properties;
     Assert::assertNotNull($activityPropertiesValue);
+    // SchemalessAttributes is Arrayable (toArray), not Collection (all).
     $activityProperties = is_array($activityPropertiesValue)
         ? $activityPropertiesValue
-        : $activityPropertiesValue->all();
+        : ($activityPropertiesValue instanceof Arrayable
+            ? $activityPropertiesValue->toArray()
+            : []);
     $snapshotStateValue = $snapshot->state;
     Assert::assertNotNull($snapshotStateValue);
     $snapshotState = is_array($snapshotStateValue)
         ? $snapshotStateValue
-        : $snapshotStateValue->all();
+        : ($snapshotStateValue instanceof Arrayable
+            ? $snapshotStateValue->toArray()
+            : (array) $snapshotStateValue);
     $storedEventPropertiesValue = $storedEvent->event_properties;
     Assert::assertIsArray($storedEventPropertiesValue);
     $storedEventProperties = $storedEventPropertiesValue;
@@ -331,7 +338,9 @@ test('activity module handles data consistency across models', function () {
     Assert::assertNotNull($freshActivityPropertiesValue);
     $freshActivityProperties = is_array($freshActivityPropertiesValue)
         ? $freshActivityPropertiesValue
-        : $freshActivityPropertiesValue->all();
+        : ($freshActivityPropertiesValue instanceof Arrayable
+            ? $freshActivityPropertiesValue->toArray()
+            : []);
     $freshSnapshotState = $freshSnapshot->state;
     $freshEventProperties = $freshEvent->event_properties;
 
@@ -382,12 +391,16 @@ test('activity module supports bulk operations efficiently', function () {
     Assert::assertNotNull($firstActivityPropertiesValue);
     $firstActivityProperties = is_array($firstActivityPropertiesValue)
         ? $firstActivityPropertiesValue
-        : $firstActivityPropertiesValue->all();
+        : ($firstActivityPropertiesValue instanceof Arrayable
+            ? $firstActivityPropertiesValue->toArray()
+            : []);
     $lastActivityPropertiesValue = $lastActivity->properties;
     Assert::assertNotNull($lastActivityPropertiesValue);
     $lastActivityProperties = is_array($lastActivityPropertiesValue)
         ? $lastActivityPropertiesValue
-        : $lastActivityPropertiesValue->all();
+        : ($lastActivityPropertiesValue instanceof Arrayable
+            ? $lastActivityPropertiesValue->toArray()
+            : []);
 
     Assert::assertSame($user->id, $firstActivity->causer_id);
     Assert::assertSame($user->id, $lastActivity->causer_id);

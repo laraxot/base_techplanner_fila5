@@ -1,14 +1,13 @@
 ---
-qmd: "theme architecture"
+qmd: "Theme Architecture"
 issues: []
 discussions: []
-title: "Theme Architecture - 'Il Tema è un Vestito'"
+title: "Theme Architecture"
 module: notify
 type: integration
 tags: [integrations, modules, notify]
 created: 2026-08-24
-updated: 2026-08-24
-status: draft
+updated: 2026-11-23
 ---
 
 # 🎨 Theme Architecture - "Il Tema è un Vestito"
@@ -307,9 +306,9 @@ Tema configurabile
 ## 🔗 Riferimenti
 
 ### Project Documentation
-- [THEME_ARCHITECTURE.md](THEME_ARCHITECTURE.md) - Questo file
-- [COMPOSER_STRATEGY.md](COMPOSER_STRATEGY.md) - Strategia composer
-- [FILAMENT_5_OFFICIAL_POLICY.md](FILAMENT_5_OFFICIAL_POLICY.md) - Politica Filament
+- [THEME_ARCHITECTURE.md](theme-architecture-3.md) - Questo file
+- [COMPOSER_STRATEGY.md](composer-strategy-3.md) - Strategia composer
+- [filament-5-official-policy-2.md](filament-5-official-policy-2.md) - Politica Filament
 
 ### Laravel Documentation
 - [Package Discovery](https://laravel.com/docs/packages#package-discovery)

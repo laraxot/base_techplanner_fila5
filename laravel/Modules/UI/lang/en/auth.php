@@ -59,6 +59,8 @@ return [
         'manage_account' => 'Account Management',
         'profile' => 'Profile',
         'settings' => 'Settings',
+        'panels' => 'Panels',
+        'admin_panel' => 'Administration',
         'logout' => 'Logout',
         'login_link' => 'Sign in',
         'register_link' => 'Register',
@@ -69,14 +71,11 @@ return [
         'home' => 'Home',
         'dashboard' => 'Dashboard',
         'primary' => 'Primary navigation',
+        'theme_toggle' => 'Switch between light and dark theme',
         'learn_more' => 'Learn more',
         'profile' => 'Profile',
         'settings' => 'Settings',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
-    'fields' => [
-    ],
-    'actions' => [
-    ],
 ];

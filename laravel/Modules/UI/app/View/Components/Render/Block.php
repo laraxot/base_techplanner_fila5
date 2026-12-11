@@ -9,12 +9,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 use Illuminate\View\View;
-use Modules\UI\Actions\Block\ResolveLocalizedBlockDataAction;
+use Modules\UI\Actions\Block\GetLocalizedBlockDataAction;
 use UnexpectedValueException;
 use Webmozart\Assert\Assert;
 
 /**
- * .
+ * Blade component that renders a CMS block.
  */
 class Block extends Component
 {
@@ -44,7 +44,9 @@ class Block extends Component
 
         $view = $this->view;
         if (! view()->exists(is_string($view) ? $view : ((string) $view))) {
-            $message = 'view not exists ['.$view.'] ! <pre>'.print_r($this->block, true).'</pre>';
+            // Solo vista e tipo: il contenuto del blocco non va mostrato a chi visita il sito.
+            $type = $this->block['type'];
+            $message = 'view not exists ['.$view.'] (block type: '.(is_scalar($type) ? (string) $type : get_debug_type($type)).')';
             $viewParams = [
                 'title' => 'deprecated',
                 'message' => $message,
@@ -54,7 +56,7 @@ class Block extends Component
         }
         $rawData = $this->block['data'] ?? [];
         $viewParams = \is_array($rawData) ? $this->normalizeViewData($rawData) : [];
-        $viewParams = app(ResolveLocalizedBlockDataAction::class)->execute($viewParams);
+        $viewParams = app(GetLocalizedBlockDataAction::class)->execute($viewParams);
         $viewParams = $this->normalizeViewData($viewParams);
         Assert::string($view, __FILE__.':'.__LINE__.' - '.class_basename(self::class));
 

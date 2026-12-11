@@ -12,6 +12,11 @@ use Spatie\QueueableAction\QueueableAction;
 use Staudenmeir\LaravelAdjacencyList\Eloquent\Collection as TreeCollection;
 use Webmozart\Assert\Assert;
 
+/**
+ * @see docs/contracts/get-tree-options-by-model-class-action.md
+ *
+ * @contract docs/contracts/get-tree-options-by-model-class-action.md
+ */
 class GetTreeOptionsByModelClassAction
 {
     use QueueableAction;
@@ -44,7 +49,7 @@ class GetTreeOptionsByModelClassAction
     }
 
     /**
-     * @param HasRecursiveRelationshipsContract<Model> $model
+     * @param  HasRecursiveRelationshipsContract<Model>  $model
      */
     public function parse(HasRecursiveRelationshipsContract $model): void
     {

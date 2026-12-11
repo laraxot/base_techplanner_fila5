@@ -13,63 +13,57 @@ return [
     'fields' => [
         'authenticatable' => [
             'name' => [
-                'label' => 'authenticatable.name',
+                'label' => 'Utente autenticato',
             ],
-            'label' => '',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'login_at' => [
-            'label' => 'login_at',
+            'label' => 'Ora accesso',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'ip_address' => [
-            'label' => 'ip_address',
+            'label' => 'Indirizzo IP',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'user_agent' => [
-            'label' => 'user_agent',
+            'label' => 'Browser (user agent)',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'toggleColumns' => [
-            'label' => 'toggleColumns',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
-            'label' => 'reorderRecords',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'resetFilters' => [
-            'label' => 'resetFilters',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'applyFilters' => [
-            'label' => 'applyFilters',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'openFilters' => [
-            'label' => 'openFilters',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'user' => [
-            'label' => 'user',
+            'label' => 'Utente',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -78,53 +72,43 @@ return [
     'actions' => [
         'reorderRecords' => [
             'icon' => 'reorderRecords',
-            'label' => 'reorderRecords',
-            'tooltip' => 'reorderRecords',
+            'label' => 'Riordina',
         ],
         'openColumnManager' => [
             'icon' => 'openColumnManager',
-            'label' => 'openColumnManager',
-            'tooltip' => 'openColumnManager',
+            'label' => 'Gestisci colonne',
         ],
         'applyTableColumnManager' => [
             'icon' => 'applyTableColumnManager',
-            'label' => 'applyTableColumnManager',
-            'tooltip' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'resetFilters' => [
             'icon' => 'resetFilters',
-            'label' => 'resetFilters',
-            'tooltip' => 'resetFilters',
+            'label' => 'Reimposta filtri',
         ],
         'applyFilters' => [
             'icon' => 'applyFilters',
-            'tooltip' => 'applyFilters',
-            'label' => 'applyFilters',
+            'label' => 'Applica filtri',
         ],
         'openFilters' => [
-            'tooltip' => 'openFilters',
             'icon' => 'openFilters',
-            'label' => 'openFilters',
+            'label' => 'Apri filtri',
         ],
         'resetColumnManager' => [
-            'tooltip' => 'resetColumnManager',
             'icon' => 'resetColumnManager',
-            'label' => 'resetColumnManager',
+            'label' => 'Reimposta colonne',
         ],
         'delete' => [
-            'tooltip' => 'delete',
             'icon' => 'delete',
-            'label' => 'delete',
+            'label' => 'Elimina',
         ],
         'layout' => [
-            'tooltip' => 'layout',
             'icon' => 'layout',
-            'label' => 'layout',
+            'label' => 'Layout',
         ],
         'create' => [
-            'tooltip' => 'create',
             'icon' => 'create',
-            'label' => 'create',
+            'label' => 'Crea',
         ],
     ],
     'navigation' => [

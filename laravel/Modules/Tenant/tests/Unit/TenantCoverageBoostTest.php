@@ -10,9 +10,9 @@ use Mockery\MockInterface;
 use Modules\Tenant\Actions\Config\FilterConfigStringKeysAction;
 use Modules\Tenant\Actions\Config\GetTenantConfigArrayAction;
 use Modules\Tenant\Actions\Config\GetTenantConfigPathAction;
+use Modules\Tenant\Actions\Config\GetTenantConfigValueAction;
 use Modules\Tenant\Actions\Config\GetTenantFilePathAction;
 use Modules\Tenant\Actions\Config\MergeRecursiveStringKeyConfigAction;
-use Modules\Tenant\Actions\Config\ResolveTenantConfigValueAction;
 use Modules\Tenant\Actions\Domains\GetDomainsArrayAction;
 use Modules\Tenant\Actions\GetTenantNameAction;
 use Modules\Tenant\Filament\Resources\DomainResource;
@@ -24,7 +24,6 @@ use Modules\Tenant\Models\Domain;
 use Modules\Tenant\Models\Policies\DomainPolicy;
 use Modules\Tenant\Models\Policies\TenantBasePolicy;
 use Modules\Tenant\Models\Tenant;
-use Modules\Tenant\Models\Traits\SushiToCsv;
 use Modules\Tenant\Tests\TestCase;
 use Modules\Tenant\Tests\Unit\Fixtures\CatalogSushiCsvModel;
 use Modules\Tenant\Tests\Unit\Fixtures\CatalogSushiJsonsModel;
@@ -67,13 +66,13 @@ describe('Tenant coverage boost — Config actions', function (): void {
 
 describe('Tenant coverage boost — Domain sushi', function (): void {
     test('Domain getRows loads from GetDomainsArrayAction', function (): void {
-        TestCase::mockAppService(GetDomainsArrayAction::class, static function (MockInterface $mock): void {
+        $this->mockAppService(GetDomainsArrayAction::class, static function (MockInterface $mock): void {
             $mock->allows(['execute' => [
                 ['id' => 1, 'name' => 'tenant.example.com'],
             ]]);
         });
 
-        $rows = (new Domain)->getRows();
+        $rows = (new Domain())->getRows();
 
         Assert::assertCount(1, $rows);
         Assert::assertSame('tenant.example.com', $rows[0]['name']);
@@ -92,7 +91,7 @@ describe('Tenant coverage boost — Models and resolvers', function (): void {
 
 describe('Tenant coverage boost — tenant-aware Actions', function (): void {
     test('file path, config path and config value derive from the current tenant name', function (): void {
-        TestCase::mockAppService(GetTenantNameAction::class, static function (MockInterface $mock): void {
+        $this->mockAppService(GetTenantNameAction::class, static function (MockInterface $mock): void {
             $mock->allows(['execute' => 'tenant/a']);
         });
         config(['app' => ['name' => 'Base App'], 'tenant.a.app' => ['name' => 'Tenant App']]);
@@ -102,7 +101,7 @@ describe('Tenant coverage boost — tenant-aware Actions', function (): void {
             app(GetTenantFilePathAction::class)->execute('settings.json'),
         );
         Assert::assertSame('tenant.a.app', app(GetTenantConfigPathAction::class)->execute('app'));
-        Assert::assertSame('Tenant App', app(ResolveTenantConfigValueAction::class)->execute('app.name'));
+        Assert::assertSame('Tenant App', app(GetTenantConfigValueAction::class)->execute('app.name'));
     });
 });
 
@@ -111,10 +110,10 @@ describe('Tenant coverage boost — Filament and policy surface', function (): v
         $resourcePages = DomainResource::getPages();
         $formSchema = app(DomainForm::class)->getFormSchema();
         $infolistSchema = app(DomainInfolist::class)->getInfolistSchema();
-        $tableColumns = (new DomainsTable)->getTableColumns();
+        $tableColumns = (new DomainsTable())->getTableColumns();
 
         Assert::assertArrayHasKey('index', $resourcePages);
-        Assert::assertArrayHasKey('title', $formSchema);
+        Assert::assertSame(['name'], array_keys($formSchema));
         Assert::assertArrayHasKey('id', $infolistSchema);
         Assert::assertArrayHasKey('updated_at', $tableColumns);
         Assert::assertSame([], DomainResource::getRelations());
@@ -123,28 +122,28 @@ describe('Tenant coverage boost — Filament and policy surface', function (): v
     test('tenant policies enforce business rules', function (): void {
         /** @var MockInterface&UserContract $superAdmin */
         $superAdmin = Mockery::mock(UserContract::class);
-        TestCase::expectMockery($superAdmin, 'hasRole')->with('super-admin')->andReturn(true);
-        TestCase::expectMockery($superAdmin, 'hasPermissionTo')->andReturn(false);
+        $superAdmin->shouldReceive('hasRole')->with('super-admin')->andReturn(true);
+        $superAdmin->shouldReceive('hasPermissionTo')->andReturn(false);
 
         /** @var MockInterface&UserContract $editor */
         $editor = Mockery::mock(UserContract::class);
-        TestCase::expectMockery($editor, 'hasRole')->with('super-admin')->andReturn(false);
-        TestCase::expectMockery($editor, 'hasPermissionTo')->andReturnUsing(
+        $editor->shouldReceive('hasRole')->with('super-admin')->andReturn(false);
+        $editor->shouldReceive('hasPermissionTo')->andReturnUsing(
             static fn (string $permission): bool => in_array($permission, ['domain.view', 'domain.update'], true),
         );
 
-        $policy = new DomainPolicy;
-        $domain = new Domain;
+        $policy = new DomainPolicy();
+        $domain = new Domain();
         $domain->exists = true;
 
-        Assert::assertTrue((new class extends TenantBasePolicy {})->before($superAdmin, 'viewAny'));
+        Assert::assertTrue((new class() extends TenantBasePolicy {})->before($superAdmin, 'viewAny'));
         Assert::assertTrue($policy->view($editor, $domain));
         Assert::assertTrue($policy->update($editor, $domain));
         Assert::assertFalse($policy->delete($editor, $domain));
     });
 
     test('DatabaseConfig model casts port and options', function (): void {
-        $model = new DatabaseConfig;
+        $model = new DatabaseConfig();
 
         Assert::assertSame('integer', $model->getCasts()['port']);
         Assert::assertSame('array', $model->getCasts()['options']);
@@ -157,13 +156,13 @@ describe('Tenant coverage boost — Sushi file traits', function (): void {
         File::ensureDirectoryExists($baseDir.'/database/content/catalog');
         File::put($baseDir.'/database/content/catalog/1.json', json_encode(['name' => 'Alpha', 'meta' => ['x' => 1]]));
 
-        TestCase::mockAppService(GetTenantFilePathAction::class, static function (MockInterface $mock) use ($baseDir): void {
-            TestCase::expectMockery($mock, 'execute')->andReturnUsing(
+        $this->mockAppService(GetTenantFilePathAction::class, static function (MockInterface $mock) use ($baseDir): void {
+            $mock->shouldReceive('execute')->andReturnUsing(
                 static fn (string $path): string => $baseDir.'/'.ltrim($path, '/'),
             );
         });
 
-        $model = new CatalogSushiJsonsModel;
+        $model = new CatalogSushiJsonsModel();
 
         $rows = $model->getSushiRows();
 
@@ -178,13 +177,13 @@ describe('Tenant coverage boost — Sushi file traits', function (): void {
         File::ensureDirectoryExists($baseDir);
         File::put($baseDir.'/catalog.csv', "id,name\n1,Alpha\n2,Beta\n");
 
-        TestCase::mockAppService(GetTenantFilePathAction::class, static function (MockInterface $mock) use ($baseDir): void {
-            TestCase::expectMockery($mock, 'execute')->andReturnUsing(
+        $this->mockAppService(GetTenantFilePathAction::class, static function (MockInterface $mock) use ($baseDir): void {
+            $mock->shouldReceive('execute')->andReturnUsing(
                 static fn (string $path): string => $baseDir.'/'.basename($path),
             );
         });
 
-        $model = new CatalogSushiCsvModel;
+        $model = new CatalogSushiCsvModel();
 
         Assert::assertSame(['id', 'name'], $model->getCsvHeader());
         Assert::assertCount(2, $model->getSushiRows());
@@ -192,13 +191,13 @@ describe('Tenant coverage boost — Sushi file traits', function (): void {
     });
 
     test('sushi to php array normalizes tenant config rows', function (): void {
-        TestCase::mockAppService(GetTenantConfigArrayAction::class, static function (MockInterface $mock): void {
+        $this->mockAppService(GetTenantConfigArrayAction::class, static function (MockInterface $mock): void {
             $mock->allows(['execute' => [
                 ['name' => 'Alpha', 'meta' => null, 0 => 'skip'],
                 ['name' => 'Beta', 'meta' => '{"x":1}'],
             ]]);
         });
-        $model = new SushiToPhpArrayCoverageModel;
+        $model = new SushiToPhpArrayCoverageModel();
 
         $rows = $model->getSushiRows();
 

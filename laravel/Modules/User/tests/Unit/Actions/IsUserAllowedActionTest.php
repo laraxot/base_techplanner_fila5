@@ -12,7 +12,7 @@ uses(TestCase::class);
 describe('IsUserAllowedAction', function (): void {
     beforeEach(function (): void {
         /* @var \Modules\User\Tests\TestCase $this */
-        config(['filament-socialite.domain_allowlist' => []]);
+        config(['socialite.domain_allowlist' => []]);
     });
 
     $getMockUser = function (string $email = 'user@example.com'): SocialiteUserContract {
@@ -30,7 +30,7 @@ describe('IsUserAllowedAction', function (): void {
         $oauthUser = $getMockUser('user@example.com');
 
         Assert::assertTrue($action->execute($oauthUser));
-    });
+    })->group('SOCIALITE-ALLOWED-INV-1');
 
     test('can be resolved from container', function (): void {
         $action = app(IsUserAllowedAction::class);

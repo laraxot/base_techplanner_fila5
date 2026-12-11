@@ -118,7 +118,6 @@ coverage.xml/ruvector.db.vscode/
 .vscode.backup-20260120_154353
 reports
 laravel/Modules/Lang/packages/lara-zeus/
-public_html/assets/geo
 bashscripts/ai/.agents/skills/ui-ux-pro-max/scripts/__pycache__/core.cpython-312.pyc
 ${HOME}/.cache/qmd-cache/qmd/index.sqlite-wal
 ${HOME}/.cache/qmd-cache/qmd/index.sqlite-shm
@@ -142,9 +141,51 @@ ___FILE___tests/
 ${HOME}
 artifacts
 public/
+# Gli asset compilati di moduli e temi sono versionati: public_html li vede con i symlink
+# (public_html/assets/<modulo> e public_html/themes/<Tema>).
+!laravel/Modules/*/public/
+!laravel/Themes/*/public/
 .pi
 .omp
 .kilocode
 /ploi-*.sh
 laravel/composer.lock
 /public/
+
+# Residui di merge e copie di sicurezza: mai nel repo (il 2026-11-13 ne erano finiti 77, con marcatori di conflitto).
+.merge_file_*
+*.orig
+*.rej
+*.bak
+*.backup
+
+# Generato da `php artisan seo:robots` a ogni rilascio (deploy.sh).
+/public_html/robots.txt
+
+# screenshot di comparazione visiva
+docs/visual-comparison/
+docs/project/visual-comparison/
+laravel/Modules/*/docs/project/visual-comparison/
+laravel/Modules/*/docs/visual-comparison/
+laravel/Themes/*/docs/visual-comparison/
+
+# Fixcity e' un modulo di base_fixcity_fila5: non appartiene a techplanner
+laravel/Modules/Fixcity/
+.claude-plugin
+.harness
+.qwen
+.planning
+.playwright-mcp
+build
+skill-observations
+.claudeignore
+.opencode
+.qwen-phpstan-now.raw
+goose-x86_64-unknown-linux-gnu.tar.bz2
+laravel/laravel/
+laravel/test-results
+laravel/build
+
+# Output dei test PDF (issue #171): non va nel repo
+/cache/*.pdf
+laravel/config/local/techplanner/database/content/information_schema_tables.json

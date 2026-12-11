@@ -10,9 +10,10 @@ use Illuminate\Support\Facades\Notification;
 use Modules\Notify\Actions\SendRecordNotificationAction;
 use Modules\Notify\Enums\ChannelEnum;
 use Modules\Notify\Notifications\RecordNotification;
+use Modules\Notify\Tests\TestCase;
 use Modules\Xot\Actions\Cast\SafeEloquentCastAction;
 
-uses(\Modules\Notify\Tests\TestCase::class);
+uses(TestCase::class);
 /**
  * @param  array<string, mixed>  $attributes
  */
@@ -59,7 +60,7 @@ test('send record notification routes valid mail channel', function () {
             return ($notifiable->routes['mail'] ?? null) === 'record@example.test';
         }
     );
-});
+})->group('NOTIFY-RECORD-INV-1');
 
 test('send record notification ignores non enum channels', function () {
     Notification::fake();
@@ -73,4 +74,4 @@ test('send record notification ignores non enum channels', function () {
     );
 
     Notification::assertNothingSent();
-});
+})->group('NOTIFY-RECORD-INV-3');
