@@ -9,13 +9,8 @@ use Filament\Facades\Filament;
 use Modules\Activity\Actions\Log\AuthorizeLogAccessAction;
 use Modules\Activity\Actions\Log\BuildLogViewerStateAction;
 use Modules\Activity\Actions\Log\DownloadLogFileAction;
-<<<<<<< HEAD
-use Modules\Activity\Actions\Log\ListLogFilesAction;
-use Modules\Activity\Actions\Log\ResolveLogFilePathAction;
-=======
 use Modules\Activity\Actions\Log\GetLogFilePathAction;
 use Modules\Activity\Actions\Log\ListLogFilesAction;
->>>>>>> laraxot/dev
 use Modules\Activity\Datas\LogFileData;
 use Modules\Activity\Datas\LogViewerStateData;
 use Modules\Activity\Exceptions\InvalidLogFileException;
@@ -32,11 +27,7 @@ use Modules\Xot\Filament\Pages\XotBasePage;
  * - accesso limitato ai super-admin o a chi ha il permesso `log.viewAny` ({@see AuthorizeLogAccessAction}).
  *
  * La logica sta nelle Action (`app/Actions/Log`): la pagina tiene solo lo stato della scelta dell'utente.
-<<<<<<< HEAD
- * Tutti i percorsi passano da {@see ResolveLogFilePathAction}, che impedisce di uscire da storage/logs.
-=======
  * Tutti i percorsi passano da {@see GetLogFilePathAction}, che impedisce di uscire da storage/logs.
->>>>>>> laraxot/dev
  * Download: Action Filament + {@see DownloadLogFileAction} (BinaryFileResponse).
  * Nei progetti FO con Cms resta anche la pagina Folio `pages/api/log-download` (FolioVolt);
  * in PTVX Cms e' assente: non si monta Folio da Activity ne' da App FolioServiceProvider.
@@ -82,11 +73,7 @@ class LogViewer extends XotBasePage
     /**
      * Sceglie il file da leggere (click su un file dell'albero).
      *
-<<<<<<< HEAD
-     * Il valore viene comunque ricontrollato da {@see ResolveLogFilePathAction} a ogni lettura.
-=======
      * Il valore viene comunque ricontrollato da {@see GetLogFilePathAction} a ogni lettura.
->>>>>>> laraxot/dev
      */
     public function selectFile(string $path): void
     {

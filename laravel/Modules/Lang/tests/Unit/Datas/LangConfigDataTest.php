@@ -2,15 +2,9 @@
 
 declare(strict_types=1);
 
-<<<<<<< HEAD
-use Modules\Lang\Actions\ListLocaleOptionsAction;
-use Modules\Lang\Actions\ResolveDefaultTranslatableLocaleAction;
-use Modules\Lang\Actions\ResolveTranslatableLocalesAction;
-=======
 use Modules\Lang\Actions\GetDefaultTranslatableLocaleAction;
 use Modules\Lang\Actions\GetTranslatableLocalesAction;
 use Modules\Lang\Actions\ListLocaleOptionsAction;
->>>>>>> laraxot/dev
 use Modules\Lang\Datas\LangConfigData;
 use Modules\Lang\Filament\Actions\LocaleSwitcherRefresh;
 use Modules\Lang\Filament\Pages\SettingPage;
@@ -75,21 +69,13 @@ test('a default language outside the chosen ones is ignored', function (): void 
         'supported_locales' => ['it', 'en'],
     ]);
 
-<<<<<<< HEAD
-    expect(app(ResolveDefaultTranslatableLocaleAction::class)->execute('it'))->toBe('it');
-=======
     expect(app(GetDefaultTranslatableLocaleAction::class)->execute('it'))->toBe('it');
->>>>>>> laraxot/dev
 })->group('LANG-DEFLOC-INV-1');
 
 test('an empty list of languages never reaches the editors', function (): void {
     FakeTenantLangConfig::bind(['supported_locales' => []]);
 
-<<<<<<< HEAD
-    expect(app(ResolveTranslatableLocalesAction::class)->execute())->toBe(['it', 'en']);
-=======
     expect(app(GetTranslatableLocalesAction::class)->execute())->toBe(['it', 'en']);
->>>>>>> laraxot/dev
 })->group('LANG-TRANSLOC-INV-1');
 
 test('the language switcher offers the chosen languages and starts from the saved default', function (): void {

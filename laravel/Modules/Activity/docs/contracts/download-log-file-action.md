@@ -11,22 +11,14 @@ tags: [contract, action, log-viewer, download, filesystem]
 qmd: "contract DownloadLogFileAction activity log download file BinaryFileResponse streaming storage logs"
 related:
   - ../adr/0003-log-viewer-single-path-resolver.md
-<<<<<<< HEAD
-  - resolve-log-file-path-action.md
-=======
   - get-log-file-path-action.md
->>>>>>> laraxot/dev
   - ../../app/Actions/Log/DownloadLogFileAction.php
   - ../../tests/Unit/Actions/Log/DownloadLogFileActionTest.php
 ---
 
 # DownloadLogFileAction
 
-<<<<<<< HEAD
-Risposta HTTP di download per un file di log scelto dall'utente (azione Filament di download della pagina `LogViewer`). Il percorso passa da `ResolveLogFilePathAction` (`app/Actions/Log/DownloadLogFileAction.php`, riga 31).
-=======
 Risposta HTTP di download per un file di log scelto dall'utente (azione Filament di download della pagina `LogViewer`). Il percorso passa da `GetLogFilePathAction` (`app/Actions/Log/DownloadLogFileAction.php`, riga 31).
->>>>>>> laraxot/dev
 
 Test: `cd laravel && vendor/bin/pest Modules/Activity/tests/Unit/Actions/Log/DownloadLogFileActionTest.php`.
 
@@ -43,11 +35,7 @@ Test: `cd laravel && vendor/bin/pest Modules/Activity/tests/Unit/Actions/Log/Dow
 | ID | Regola | Group Pest |
 |---|---|---|
 | ACTIVITY-LOGDOWNLOAD-INV-1 | Il file completo arriva come `BinaryFileResponse` (letto a blocchi dal disco, non in memoria ne' in base64), `text/plain`, con nome senza barre. | ACTIVITY-LOGDOWNLOAD-INV-1 |
-<<<<<<< HEAD
-| ACTIVITY-LOGDOWNLOAD-INV-2 | Il percorso passa da `ResolveLogFilePathAction`: file fuori dalla cartella dei log, inesistenti, non `.log`, vuoti o assoluti sono rifiutati con `InvalidLogFileException`. | ACTIVITY-LOGDOWNLOAD-INV-2 |
-=======
 | ACTIVITY-LOGDOWNLOAD-INV-2 | Il percorso passa da `GetLogFilePathAction`: file fuori dalla cartella dei log, inesistenti, non `.log`, vuoti o assoluti sono rifiutati con `InvalidLogFileException`. | ACTIVITY-LOGDOWNLOAD-INV-2 |
->>>>>>> laraxot/dev
 
 ## Effetti collaterali
 
@@ -55,11 +43,7 @@ Test: `cd laravel && vendor/bin/pest Modules/Activity/tests/Unit/Actions/Log/Dow
 
 ## Errori
 
-<<<<<<< HEAD
-- `InvalidLogFileException`, propagata da `ResolveLogFilePathAction` e non catturata: la pagina e la pagina Folio rispondono 404.
-=======
 - `InvalidLogFileException`, propagata da `GetLogFilePathAction` e non catturata: la pagina e la pagina Folio rispondono 404.
->>>>>>> laraxot/dev
 
 ## Non fa
 

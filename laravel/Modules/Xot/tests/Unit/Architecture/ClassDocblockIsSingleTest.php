@@ -39,12 +39,6 @@ function hasDetachedClassDocblockTags(string $source): bool
 function classesWithDetachedDocblockTags(): array
 {
     $root = dirname(__DIR__, 5);
-<<<<<<< HEAD
-    $finder = Finder::create()->files()->name('*.php')->in([
-        ...glob($root.'/Modules/*/app'),
-        ...glob($root.'/Themes/*/app'),
-        ...glob($root.'/Themes/*/src'),
-=======
     $directories = [];
 
     foreach ([...glob($root.'/Modules/*/app'), ...glob($root.'/Themes/*/app'), ...glob($root.'/Themes/*/src')] as $directory) {
@@ -55,7 +49,6 @@ function classesWithDetachedDocblockTags(): array
 
     $finder = Finder::create()->files()->name('*.php')->in([
         ...$directories,
->>>>>>> laraxot/dev
     ]);
 
     $offenders = [];

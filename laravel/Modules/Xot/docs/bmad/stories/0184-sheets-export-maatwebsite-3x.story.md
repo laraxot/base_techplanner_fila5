@@ -54,3 +54,18 @@ Chosen: **opzione 3**, con l'opzione 4 segnalata come lavoro di infrastruttura.
 ## Esito
 
 Fix in Xot; il server riceve la correzione al prossimo aggiornamento del modulo Xot. Non verificato sul server.
+
+### Addendum 2026-12-11: conflitto committato risolto dal lato sbagliato
+
+`SheetsExport.php` e il suo test erano committati con marker di conflitto (merge `laraxot/dev` in `dev`). Una
+ripulitura automatica ha tenuto sempre il lato `laraxot/dev`, che non ha l'alias e fa implementare alla classe solo
+`ExcelExportPolyfillContract`. Con maatwebsite/excel 4.0.7 (quello di `composer.lock` qui) `Excel::download(Export $export)`
+avrebbe lanciato `TypeError` al click su Esporta. PHPStan lo segnalava (`argument.type` in
+`ExportXlsSheetsByCollection`); i test no, perche' asserivano `instanceof ExcelExportPolyfillContract`.
+
+Ripristinato il lato di `dev` (alias + `implements Export`); il test ora asserisce `instanceof Export`, vero su 3.x
+(alias) e su 4.x (interfaccia reale). Controprova: la versione scartata non e' `Export` su 4.0.7 (`false`), quella
+ripristinata si' (`true`). `SheetsExportMaatwebsiteCompatibilityTest` 2/2, PHPStan Modules 0 errori.
+
+Aperto: la divergenza con `laraxot/dev` resta, e allo stesso sync il conflitto si ripresenta finche' l'alias non e' nel
+modulo Xot upstream. Spingere nel repo del modulo e' una decisione del proprietario.

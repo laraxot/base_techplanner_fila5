@@ -1864,11 +1864,7 @@ Quaeris/app/Actions/Contact/CreateContactFromArrayAction [90m..............[39
   Tenant/app/Actions/Config/GetTenantConfigNamesAction [90m..................[39m [31m0.0%[39m  
   Tenant/app/Actions/Config/GetTenantConfigPathAction [90m...................[39m [31m0.0%[39m  
   Tenant/app/Actions/Config/GetTenantFilePathAction [90m.....................[39m [31m0.0%[39m  
-<<<<<<< HEAD
-  Tenant/app/Actions/Config/ResolveTenantConfigValueAction [90m..............[39m [31m0.0%[39m  
-=======
   Tenant/app/Actions/Config/GetTenantConfigValueAction [90m..............[39m [31m0.0%[39m  
->>>>>>> laraxot/dev
   Tenant/app/Actions/Config/SaveTenantConfigAction [90m......................[39m [31m0.0%[39m  
   Tenant/app/Actions/Domains/GetDomainsArrayAction [90m......................[39m [31m0.0%[39m  
   Tenant/app/Actions/GetTenantNameAction [90m................................[39m [31m0.0%[39m  

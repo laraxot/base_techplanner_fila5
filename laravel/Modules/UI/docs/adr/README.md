@@ -68,11 +68,7 @@ Anche le varianti non numerate restano indicizzate qui (verificato il 2026-12-08
 - **0002**: l'ADR dice «obbligatoria» ma 19 file usano ancora `TextColumn::make('id')` e la conferma originale (`NoDomainPrefixedTableColumnsTest`, regola `.cursor`) non esiste. Aggiungere il test arch con il debito in `tests/Arch/debt.php`, oppure declassare il mandato a «consigliata».
 - **0006**: nessun consumer dei contratti Map/Geocoding di UI e nessun binding (`UIServiceProvider.php:15-17`). Accettare (e collegare Geo), oppure togliere contratti e adapter e chiudere l'ADR come `deprecated`. Il file `docs/geo-boundary.md`, citato nel provider, non esiste.
 - **0003 / 0005**: `title` e `message` dell'avviso di vista mancante sono stringhe inglesi fisse in `Block.php:49-52`; vanno spostate nei file lingua (modifica di codice, non fatta qui).
-<<<<<<< HEAD
-- Il contratto della localizzazione ha nome file legacy (`resolve-localized-block-data-action.md`, classe `GetLocalizedBlockDataAction`): rinominarlo richiede `git mv`.
-=======
 - Il contratto della localizzazione ha nome file legacy (`get-localized-block-data-action.md`, classe `GetLocalizedBlockDataAction`): rinominarlo richiede `git mv`.
->>>>>>> laraxot/dev
 
 ## Riferimenti
 

@@ -97,11 +97,7 @@ rivendica quella correzione: documenta perche' i 183 non erano difetti di Activi
 
 ## Sicurezza — la lettura dei log dal pannello
 
-<<<<<<< HEAD
-`ResolveLogFilePathAction` e' l'unico punto che trasforma input dell'utente in un percorso
-=======
 `GetLogFilePathAction` e' l'unico punto che trasforma input dell'utente in un percorso
->>>>>>> laraxot/dev
 su disco. E' stato riletto riga per riga proprio perche' le segnalazioni ci passavano
 sopra. **Non e' stato modificato**: le garanzie ci sono gia' e i test le coprono.
 

@@ -55,11 +55,7 @@ describe('GroupColumn class', function (): void {
         // convenzionale `filament/tables/columns/group` e la base applica la convenzione.
         Assert::assertFileExists(dirname(__DIR__, 2).'/resources/views/filament/tables/columns/group.blade.php');
         Assert::assertContains(
-<<<<<<< HEAD
-            \Modules\Xot\Filament\Traits\ResolvesViewByClass::class,
-=======
             \Modules\Xot\Filament\Traits\GetViewByClass::class,
->>>>>>> laraxot/dev
             class_uses_recursive(GroupColumn::class),
         );
     });

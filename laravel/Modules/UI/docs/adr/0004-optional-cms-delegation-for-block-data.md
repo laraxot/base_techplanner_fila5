@@ -18,11 +18,7 @@ qmd: "optional cms delegation for block data"
 
 `app/View/Components/Render/Block.php` (componente Blade `x-ui::render.block`) disegna un blocco di contenuto con
 la vista indicata in `data.view`. Le URL e i testi dei blocchi vanno localizzati, e chi sa farlo è
-<<<<<<< HEAD
-`Modules\Cms\Actions\ResolveLocalizedBlockDataAction` (usa `mcamara/laravel-localization`). Ma `module.json` di UI
-=======
 `Modules\Cms\Actions\GetLocalizedBlockDataAction` (usa `mcamara/laravel-localization`). Ma `module.json` di UI
->>>>>>> laraxot/dev
 richiede solo `Xot` e `User`: UI è un modulo di base che gira anche dove Cms non c'è, e Cms dipende da UI
 (`Cms/app/Filament/Fields/PageContent.php` usa `GetAllBlocksAction` di UI). Un `use Modules\Cms\...` in UI creerebbe
 una dipendenza circolare e romperebbe le installazioni senza Cms. Come localizza UI i dati dei blocchi senza
@@ -46,11 +42,7 @@ dipendere da Cms?
 ## Decisione
 
 - `app/Actions/Block/GetLocalizedBlockDataAction.php` nomina il resolver di Cms **come stringa**
-<<<<<<< HEAD
-  (`'Modules\Cms\Actions\ResolveLocalizedBlockDataAction'`), controlla `class_exists`, lo risolve dal container e
-=======
   (`'Modules\Cms\Actions\GetLocalizedBlockDataAction'`), controlla `class_exists`, lo risolve dal container e
->>>>>>> laraxot/dev
   chiama `execute()` se esiste; altrimenti ritorna i dati invariati.
 - Il risultato di Cms passa per `normalizeViewData()`: le chiavi devono essere stringhe (diventano variabili della vista).
 - Nessun file in `Modules/UI/app` importa (`use`) una classe di `Modules\Cms`.
@@ -59,15 +51,9 @@ dipendere da Cms?
 
 - Buono: UI funziona da solo; con Cms installato i blocchi escono localizzati senza configurazione.
 - Cattivo: il nome della classe è una stringa, PHPStan e il rename dell'IDE non la vedono: chi rinomina l'Action di
-<<<<<<< HEAD
-  Cms deve aggiornare la stringa. Il rischio si è avverato: Cms ha rinominato la classe in `ResolveLocalizedBlockDataAction`
-  e la stringa è rimasta `GetLocalizedBlockDataAction`, quindi `class_exists` era false e i blocchi non venivano localizzati,
-  senza errori (corretto il 2026-11-25, come scrive il docblock di `GetLocalizedBlockDataAction.php`).
-=======
   Cms deve aggiornare la stringa. Il rischio si è avverato due volte. Nel 2026-11 Cms fu rinominata in `Resolve…` e la stringa restò `Get…`: `class_exists` era false e i blocchi non venivano localizzati,
   senza errori (corretto il 2026-11-25). Il 2026-12-11 (issue #320) Cms è tornata a `GetLocalizedBlockDataAction`, come impone ADR Xot 0016,
   e la stringa è stata riallineata nello stesso commit.
->>>>>>> laraxot/dev
   Lo rileva ora il test «names a Cms resolver class that really exists» (group `UI-BLOCKDATA-INV-1`), saltato se Cms non è installato.
 - Il pattern vale per ogni nuova delega da UI verso un modulo che dipende da UI.
 
@@ -81,12 +67,6 @@ dipendere da Cms?
 
 ## Stato attuale
 
-<<<<<<< HEAD
-Il nome dell'Action UI è cambiato rispetto alla versione precedente di questo ADR: la classe è `GetLocalizedBlockDataAction` (convenzione `Get*`,
-ADR Xot [0016](../../../Xot/docs/adr/0016-action-names-get-not-resolve.md)), non `ResolveLocalizedBlockDataAction`; quest'ultimo è il nome della classe di **Cms**.
-Il contratto conserva il nome file storico `resolve-localized-block-data-action.md` perché il docblock e i test lo citano.
-=======
 Dal 2026-12-11 le Action di UI e di Cms hanno lo stesso nome corto, `GetLocalizedBlockDataAction` (convenzione `Get*`,
 ADR Xot [0016](../../../Xot/docs/adr/0016-action-names-get-not-resolve.md)), in namespace diversi: la classe di UI è `Modules\UI\Actions\Block\…`, quella di Cms `Modules\Cms\Actions\…`.
 Il contratto di UI è `docs/contracts/get-localized-block-data-action.md` (prima `resolve-…`).
->>>>>>> laraxot/dev
