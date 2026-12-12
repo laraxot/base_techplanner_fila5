@@ -11,6 +11,9 @@ return [
         'x' => [
             'label' => 'x',
         ],
+        'template_slug' => [
+            'label' => 'template_slug',
+        ],
     ],
     'label' => 'Mail Template Select',
     'plural_label' => 'Mail Template Select (Plurale)',

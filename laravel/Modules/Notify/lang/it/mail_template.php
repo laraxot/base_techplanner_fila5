@@ -237,9 +237,11 @@ return [
         ],
         'delete' => [
             'icon' => 'delete',
+            'label' => 'delete',
         ],
         'save' => [
             'icon' => 'save',
+            'label' => 'save',
         ],
         'view' => [
             'icon' => 'view',
