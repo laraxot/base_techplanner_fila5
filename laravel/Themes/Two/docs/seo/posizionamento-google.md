@@ -1,0 +1,148 @@
+---
+title: "sottana.com: piano per il primo posto su Google"
+type: plan
+status: active
+created: 2026-11-19
+updated: 2026-12-12
+tags: [seo, google, local-seo, sottana.com, tema-two, techplanner]
+qmd: "sottana.com seo google primo posto ricerca locale radioprotezione elettromedicali Treviso"
+related:
+  - ../../../../config/local/techplanner/metatag.php
+  - ../../../../Modules/Cms/app/Actions/Head/BuildHeadSchemaAction.php
+  - ../../../../Modules/Seo/app/Console/Commands/WriteRobotsTxtCommand.php
+  - ../stories/seo-parole-chiave-sottana.story.md
+---
+
+# sottana.com: piano per il primo posto su Google
+
+Sito di **Sottana Service** (radioprotezione, verifiche elettromedicali e autorizzazioni sanitarie per studi dentistici
+e cliniche veterinarie, Mogliano Veneto). Tenant `config/local/techplanner`, tema Two.
+
+Nessuno può garantire il primo posto: Google decide da sé. In questa nicchia però la concorrenza locale è debole
+(per «radioprotezione studi dentistici Treviso» oggi escono soprattutto tesi universitarie e PDF), quindi con il sito
+indicizzato, la scheda Google Business Profile e qualche recensione il primo posto per le ricerche locali è realistico.
+
+## Ricerche da presidiare
+
+| Ricerca | Pagina che deve uscire |
+|---|---|
+| Sottana Service, sottana.com | home |
+| **controllo (di) apparecchiature radiografiche in Veneto**, controllo apparecchi RX studio dentistico | `/it/services/controllo-apparecchiature-radiografiche` |
+| controlli di qualità apparecchiature radiologiche, prova di accettazione RX, CBCT/OPT | `/it/services/controllo-apparecchiature-radiografiche` |
+| radioprotezione studio dentistico Treviso / Venezia / Padova / Veneto | `/it/services/radioprotezione` |
+| esperto di radioprotezione studio dentistico Treviso | `/it/services/radioprotezione` |
+| verifiche elettromedicali studio dentistico Treviso, CEI EN 62353 | `/it/services/elettromedicali` |
+| autorizzazione sanitaria studio dentistico Veneto | `/it/services/documentazione` |
+| radioprotezione clinica veterinaria Veneto | `/it/services/radioprotezione` |
+| verifiche elettromedicali ogni quanto / periodicità / costo, CEI 62-148 | `/it/blog/sicurezza-elettromedicali` → elettromedicali |
+| esperto di radioprotezione cosa fa / quando serve / elenco | `/it/blog/esperto-di-radioprotezione-cosa-fa` → radioprotezione |
+| corso radioprotezione obbligatorio / ogni quanto / odontoiatri / ECM / ASO | `/it/blog/formazione-radioprotezione-odontoiatri` → radioprotezione |
+| camici piombati conservazione / come appenderli / lavaggio / controllo | `/it/blog/camici-piombati-conservazione-controllo` → controllo RX |
+| d lgs 101 2020 cosa cambia | `/it/blog/novita-dlgs-101-2020` → radioprotezione |
+
+Le parole chiave informative (le domande) vengono dai suggerimenti di Google (`hl=it`, 2026-12-12): sono le ricerche
+che i titolari fanno prima di cercare un fornitore. Ogni articolo risponde alla domanda nel primo paragrafo, ha le
+domande frequenti e porta alla pagina servizio; le pagine servizio rimandano agli articoli («Approfondimenti»).
+
+## Audit del 2026-11-19 (sito in produzione)
+
+| Problema | Effetto | Stato |
+|---|---|---|
+| `robots.txt` con contenuto giusto ma stato **404** (nginx `location = /robots.txt` cerca il file) | Google lo ignora, compresa la riga `Sitemap:` | Corretto: `php artisan seo:robots` scrive il file a ogni rilascio (`deploy.sh`) |
+| Dati strutturati solo `Organization` (nome e logo) | Google non lega il sito a indirizzo, telefono e zona | Corretto: `ProfessionalService` con indirizzo, telefono, P.IVA, zona servita, servizi, profili social |
+| Titoli generici («Elettromedicali — Sottana Service») | Nessuna parola cercata nel titolo | Corretto: servizio + norma/zona nel titolo |
+| Pagine servizi con circa 100 parole | Troppo poco per posizionarsi | Corretto: 400–650 parole, obblighi di legge, periodicità, domande frequenti |
+| Indirizzo scritto in tre modi | Segnale locale incoerente | Corretto: ovunque «Via Augusto Vanzo 86 A, 31021 Mogliano Veneto (TV)» |
+| Stili del testo CMS mai caricati (`@stack('styles')` assente) | Privacy, termini, articoli e servizi senza titoli né elenchi formattati | Corretto in `cms::components.head` |
+| Sitemap senza `lastmod` | Google non sa quando ripassare | Corretto: data da `updated_at` della pagina |
+| Home: redirect `/` → `/it` con 302 | — | Corretto così: per la scelta della lingua Google raccomanda 302 + `x-default` |
+| Pagine inglesi dei servizi senza testo | — | Già `noindex` e fuori dalla sitemap: va bene |
+
+## Ricerca «controllo di apparecchiature radiografiche in Veneto» (2026-12-04)
+
+**SERP:** per questa ricerca Google mostra soprattutto PDF di enti e tesi universitarie (piani provinciali, manuali
+di qualità regionali, brochure); nessun fornitore ha una pagina dedicata. Una pagina mirata può arrivare in cima.
+
+**Fatto nel codice:**
+- Nuova pagina `/it/services/controllo-apparecchiature-radiografiche`: title e H1 con la ricerca esatta, meta description
+  con RX endorali, OPT, CBCT e province, circa 1.000 parole (prova di accettazione, controlli di qualità di norma annuali,
+  Allegato XXVIII come modificato dal D.Lgs 203/2022, sorveglianza fisica art. 130, cosa si misura, come si svolge,
+  zone servite) e 6 domande frequenti.
+- **Le pagine dei servizi erano orfane:** nessun link da home, pagina Servizi, menu o footer (solo sitemap). Ora:
+  card della home e della pagina Servizi puntano alle pagine dei servizi; il footer elenca i quattro servizi con link
+  (il componente `footer/v1` accetta voci `{label, url}`); radioprotezione ed elettromedicali linkano la nuova pagina.
+- JSON-LD: offerta «Controllo apparecchiature radiografiche in Veneto» nel catalogo `ProfessionalService` e due voci
+  in `knowsAbout`.
+
+**Da fare fuori dal codice (Marco):**
+1. Search Console → Controllo URL → `https://sottana.com/it/services/controllo-apparecchiature-radiografiche` →
+   «Richiedi indicizzazione», dopo il deploy.
+2. Google Business Profile: aggiungere il servizio «Controllo apparecchiature radiografiche» con la stessa descrizione
+   e il link alla pagina.
+3. Articolo del blog collegato: «Controlli di qualità sugli apparecchi RX dopo il D.Lgs 203/2022» con link alla pagina.
+4. Dopo 4–6 settimane: Search Console → Rendimento, filtro query «apparecchiature radiografiche», controllare posizione
+   e CTR; se il CTR è basso, provare un title più invitante.
+
+**Locale:** `/sitemap.xml` risponde 500 perché il database locale (sqlite) non ha la tabella `articles`; non dipende da
+queste modifiche, va verificato in produzione con `curl -I https://sottana.com/sitemap.xml`.
+
+## Audit del 2026-12-12 e interventi (issue #63)
+
+| Problema | Intervento |
+|---|---|
+| `/it/about`, `/it/faqs`, `/it/contatti`, `/it/cookie` rispondono 200, indicizzabili e autocanonici, con contenuto diverso dalle pagine vere: il 301 degli alias (`registerCanonicalPathRedirect`) è commentato in `SeoServiceProvider` dal 2026-12-10 | `noindex` via `config/local/techplanner/head.php` (`noindex_slugs`); header linka `chi-siamo` e `faq`. Riaccendere il 301 è una scelta di Marco |
+| H1 senza le parole cercate (home, radioprotezione, elettromedicali, documentazione, servizi) | H1 con servizio + destinatari/norma |
+| Title dell'articolo elettromedicali a 107 caratteri, articoli di ~330 parole | Articolo riscritto (periodicità, prove, costo, documenti, FAQ), title ≤ 62 caratteri |
+| 2 soli articoli, nessun link dagli articoli ai servizi | 3 articoli nuovi, link reciproci articolo ↔ servizio; test `SeoContentContractTest` |
+| Riferimento «art. 130» per le verifiche annuali | «artt. 130 e 131» (la periodicità almeno annuale è all'art. 131) |
+| IndexNow spento (nessuna chiave) | Chiave in `config/local/techplanner/seo.php`, primo invio: 27 URL, risposta 202 |
+
+Immagini di blog e servizi con `alt=""`: è giusto così. Sono decorative accanto al titolo visibile della card; un alt
+con il titolo lo farebbe leggere due volte agli screen reader e non aiuta il posizionamento.
+
+## Cosa deve fare Marco (fuori dal codice), in ordine di impatto
+
+1. **Google Business Profile** (business.google.com): categoria principale «Consulente per la sicurezza» o
+   «Servizio di consulenza», secondarie pertinenti; nome **Sottana Service**, indirizzo e telefono identici al sito;
+   zona servita (province di Treviso, Venezia, Padova); servizi con le stesse parole delle pagine; link a
+   `https://sottana.com/it`. È il fattore più forte per le ricerche «servizio + città».
+2. **Google Search Console**: verificare il dominio, inviare `https://sottana.com/sitemap.xml`, chiedere
+   l'indicizzazione di home e pagine servizi. Ripetere su **Bing Webmaster Tools** (importa da Search Console).
+3. **Recensioni**: chiedere ai clienti soddisfatti una recensione su Google, con il link diretto della scheda.
+4. **Citazioni coerenti**: stessa ragione sociale, indirizzo e telefono su PagineGialle, Europages, LinkedIn (pagina
+   aziendale), Facebook, eventuali elenchi di associazioni di categoria.
+5. **Link da siti del settore**: fornitori di apparecchi, ordini/associazioni, studi clienti che citano il servizio.
+6. **Rilascio**: dopo il deploy controllare `curl -I https://sottana.com/robots.txt` (atteso `200`) e il test dei
+   risultati multimediali di Google sulla home (deve riconoscere `ProfessionalService`).
+
+## Contenuti da scrivere (uno al mese, in italiano)
+
+Articoli nel blog, ciascuno con link alla pagina servizio collegata:
+
+- ~~Ogni quanto fare le verifiche elettromedicali nello studio dentistico (CEI EN 62353).~~ Fatto 2026-12-12.
+- ~~Esperto di radioprotezione: quando serve e cosa fa nello studio dentistico.~~ Fatto 2026-12-12.
+- ~~Formazione in radioprotezione: chi e ogni quanto.~~ Fatto 2026-12-12.
+- ~~Camici piombati: conservazione e controllo.~~ Fatto 2026-12-12.
+- Registro di sorveglianza fisica e denuncia INAIL dell'apparecchio radiologico.
+- Voltura dell'autorizzazione sanitaria dello studio dentistico.
+- Dosimetro personale: chi deve portarlo nello studio.
+- Controlli di qualità sugli apparecchi RX dopo il D.Lgs 203/2022.
+- Aprire uno studio dentistico in Veneto: autorizzazione all'esercizio (L.R. 22/2002) passo per passo.
+- Radioprotezione nella clinica veterinaria: obblighi e controlli.
+
+Fonti usate per i testi delle pagine servizi: D.Lgs 101/2020 art. 130 (sorveglianza fisica almeno annuale),
+Allegato XXVIII come modificato dal D.Lgs 203/2022 (controlli di qualità «di norma annuali»), artt. 110–111
+(formazione almeno quinquennale), CEI EN 62353 (intervallo 6–36 mesi; guida CEI: almeno biennale per locali di
+gruppo 1), L.R. Veneto 16 agosto 2002 n. 22.
+
+## Come si verifica
+
+```bash
+cd laravel
+php artisan seo:robots --dry-run                  # contenuto di robots.txt
+./vendor/bin/pest Modules/Cms/tests/Unit/Actions/Head Modules/Seo/tests/Feature/WriteRobotsTxtCommandTest.php
+./vendor/bin/pest Modules/TechPlanner/tests       # contratto dei contenuti, link senza prefisso di lingua
+```
+
+Misura dei risultati: Search Console → Rendimento (query e posizione media) e Google Business Profile → Rendimento,
+una volta al mese.

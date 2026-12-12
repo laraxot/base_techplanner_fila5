@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+use Modules\Seo\Datas\SeoConfigData;
+use PHPUnit\Framework\Assert;
+use Symfony\Component\Finder\Finder;
+
+use function Safe\file_get_contents;
+use function Safe\json_decode;
+
+/*
+ * Regole SEO del contenuto di sottana.com (#63, story Themes/Two seo-parole-chiave-sottana).
+ * Il <title> e' «titolo pagina — Sottana Service» (18 caratteri di brand): oltre ~62 caratteri Google lo taglia.
+ * La meta description e' il primo `subtitle` della pagina: oltre ~155 caratteri viene troncata.
+ * Gli articoli del blog sono le pagine che rispondono alle ricerche informative: ognuno deve portare a un servizio.
+ * Test puro sui file, senza applicazione.
+ */
+function techplannerContentDir(): string
+{
+    return dirname(__DIR__, 5).'/config/local/techplanner/database/content';
+}
+
+/** @return array<string, array{title: string, subtitle: string, blocks: string}> slug => titolo, descrizione e blocchi serializzati */
+function techplannerBlogArticles(): array
+{
+    $articles = [];
+    foreach (Finder::create()->files()->in(techplannerContentDir().'/pages/blog')->name('*.json') as $file) {
+        /** @var array{title: array{it: string}, content_blocks: array{it: list<array{data: array<string, mixed>}>}} $page */
+        $page = json_decode(file_get_contents($file->getPathname()), true);
+        $blocks = $page['content_blocks']['it'];
+        $subtitle = $blocks[0]['data']['subtitle'] ?? '';
+        Assert::assertIsString($subtitle);
+        $articles[$file->getBasename('.json')] = [
+            'title' => $page['title']['it'],
+            'subtitle' => $subtitle,
+            'blocks' => json_encode($blocks, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+        ];
+    }
+    ksort($articles);
+
+    return $articles;
+}
+
+/** @return list<string> alias di pagina del modulo Seo (default di `SeoConfigData::$path_aliases`), senza la home */
+function techplannerPageAliases(): array
+{
+    /** @var list<array{alias: string, target: string}> $rows */
+    $rows = (new ReflectionProperty(SeoConfigData::class, 'path_aliases'))->getDefaultValue();
+
+    return array_values(array_diff(array_map(static fn (array $row): string => $row['alias'], $rows), ['home']));
+}
+
+test('every blog article has a title Google shows whole, a short description and a link to a service', function (): void {
+    foreach (techplannerBlogArticles() as $slug => $article) {
+        expect(mb_strlen($article['title'].' — Sottana Service'))->toBeLessThanOrEqual(62, $slug)
+            ->and(mb_strlen($article['subtitle']))->toBeGreaterThan(50, $slug)
+            ->and(mb_strlen($article['subtitle']))->toBeLessThanOrEqual(155, $slug)
+            ->and($article['blocks'])->toContain("'container0'=>'services'");
+    }
+});
+
+test('the blog lists every article', function (): void {
+    $blog = file_get_contents(techplannerContentDir().'/pages/blog.json');
+
+    foreach (array_keys(techplannerBlogArticles()) as $slug) {
+        expect($blog)->toContain("'slug'=>'".$slug."'");
+    }
+});
+
+test('the header links canonical pages, never their aliases', function (): void {
+    $header = file_get_contents(techplannerContentDir().'/sections/header.json');
+
+    foreach (techplannerPageAliases() as $alias) {
+        expect($header)->not->toContain("'container0'=>'".$alias."'");
+    }
+});
+
+test('every page alias stays out of the index while the 301 redirect is off', function (): void {
+    /** @var array{noindex_slugs?: list<string>} $head */
+    $head = require dirname(__DIR__, 5).'/config/local/techplanner/head.php';
+    expect(array_values(array_diff(techplannerPageAliases(), $head['noindex_slugs'] ?? [])))->toBe([]);
+});

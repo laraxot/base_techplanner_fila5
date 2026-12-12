@@ -12,7 +12,7 @@
                 "slug": "service-hero",
                 "data": {
                     "view": "pub_theme::components.blocks.hero.internal",
-                    "title": "Documentazione e Conformità",
+                    "title": "Autorizzazioni sanitarie e documentazione per studi dentistici",
                     "subtitle": "Autorizzazioni sanitarie (L.R. 22/2002), relazioni tecniche e scadenzari per studi dentistici e veterinari a Treviso, Venezia, Padova e in Veneto.",
                     "image": "/images/hero-bg-2000.jpg"
                 }
@@ -78,5 +78,5 @@
             }
         ]
     },
-    "updated_at": "2026-11-19T00:00:00.000000Z"
+    "updated_at": "2026-12-12T00:00:00.000000Z"
 }

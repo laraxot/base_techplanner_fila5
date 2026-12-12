@@ -14,7 +14,7 @@
                 "slug": "services-hero",
                 "data": {
                     "view": "pub_theme::components.blocks.hero.internal",
-                    "title": "Autorizzazioni Sanitarie, Controllo Apparecchi RX ed Elettromedicali, Documenti di Valutazione del Rischio",
+                    "title": "Servizi di radioprotezione e verifiche elettromedicali",
                     "subtitle": "Soluzioni per la sicurezza, l'igiene e la conformità normativa nel tuo studio dentistico o clinica veterinaria",
                     "breadcrumb_label": "Servizi"
                 }
@@ -222,7 +222,7 @@
         "en": []
     },
     "created_at": "2025-07-08T09:02:57.000000Z",
-    "updated_at": "2026-02-06T20:20:00.000000Z",
+    "updated_at": "2026-12-12T00:00:00.000000Z",
     "created_by": null,
     "updated_by": "01985ae8-8039-71ea-88c7-54ebce6295b0"
 }

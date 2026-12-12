@@ -14,8 +14,8 @@
                 "slug": "hero-section",
                 "data": {
                     "view": "pub_theme::components.blocks.hero.simple",
-                    "title": "Consulenza Sicurezza e Conformità per Studi Professionali",
-                    "subtitle": "Specialisti in radioprotezione, elettromedicali e sicurezza per studi dentistici e cliniche veterinarie. Consulenza per la conformità al D.Lgs 101/2020 e per la tutela di pazienti e operatori.",
+                    "title": "Radioprotezione e verifiche elettromedicali per studi dentistici e veterinari",
+                    "subtitle": "Esperto di radioprotezione, controlli RX e verifiche elettromedicali CEI EN 62353 per studi dentistici e cliniche veterinarie in Veneto.",
                     "primary_cta_label": "Richiedi Consulenza",
                     "primary_cta_url": "{{ route('container0.index',['container0'=>'contacts']) }}",
                     "secondary_cta_label": "Scopri i Servizi",
@@ -235,7 +235,7 @@
         "en": []
     },
     "created_at": "2025-07-08T09:02:57.000000Z",
-    "updated_at": "2026-02-06T18:00:00.000000Z",
+    "updated_at": "2026-12-12T00:00:00.000000Z",
     "created_by": null,
     "updated_by": "01985ae8-8039-71ea-88c7-54ebce6295b0"
 }
