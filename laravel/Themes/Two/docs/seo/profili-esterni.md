@@ -74,8 +74,21 @@ scadenzario. Sede a Mogliano Veneto (TV).
 6. **PagineGialle** (paginegialle.it, «Inserisci la tua attività» gratuito) — stessi NAP e descrizione breve,
    categoria radioprotezione/consulenza sicurezza.
 
-## Da controllare sul sito
+## Profili collegati al sito (2026-12-12)
 
-`metatag.php` e il footer usano `linkedin.com/in/marcosottana`, `facebook.com/marcosottana`,
-`instagram.com/marcosottana`: se uno di questi profili non esiste o non è dell'attività, va tolto (un `sameAs`
-sbagliato confonde Google sull'entità). Marco conferma quali sono veri.
+| Piattaforma | URL pubblico | Stato |
+|---|---|---|
+| LinkedIn (pagina aziendale) | https://www.linkedin.com/company/143362999/ | attiva |
+| Instagram | https://www.instagram.com/sottanaservice/ | attivo |
+| Facebook | — | da creare: serve l'account personale di Marco (Meta crea le pagine solo da un profilo con login e verifica) |
+
+Footer, pagina contatti e `sameAs` di `metatag.php` usano questi URL; i vecchi `/in/marcosottana` erano segnaposto.
+Quando la pagina Facebook esiste: URL in `metatag.php` (`facebook_href` + `sameAs`) e nel `social` di footer e
+contatti; il test `SeoContentContractTest` controlla che i link social coincidano con lo `sameAs`.
+
+### Pagina Facebook: dati da usare alla creazione
+
+- Nome: **Sottana Service** · Categoria: «Servizio di consulenza» (secondaria: «Servizio per la sicurezza»)
+- Bio (≤ 255): la descrizione breve sopra
+- Contatti, indirizzo e sito: tabella NAP · Pulsante: «Contattaci» → https://sottana.com/it/contacts
+- Immagine profilo: logo del sito; copertina: `Themes/Two/public/images/social-share.jpg`

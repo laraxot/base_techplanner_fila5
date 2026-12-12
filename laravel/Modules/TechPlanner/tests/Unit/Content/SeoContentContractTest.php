@@ -8,6 +8,7 @@ use Symfony\Component\Finder\Finder;
 
 use function Safe\file_get_contents;
 use function Safe\json_decode;
+use function Safe\preg_match_all;
 
 /*
  * Regole SEO del contenuto di sottana.com (#63, story Themes/Two seo-parole-chiave-sottana).
@@ -97,5 +98,19 @@ test('every service page is reachable from home, services page and footer, and d
             Assert::assertStringContainsString("'slug0'=>'".$slug."'", $json, $name.' → '.$slug);
         }
         Assert::assertStringContainsString('/it/services/'.$slug."'", $metatag, 'metatag → '.$slug);
+    }
+});
+
+test('the social links of footer and contacts are the profiles declared in the structured data', function (): void {
+    $dir = techplannerContentDir();
+    $metatag = file_get_contents(dirname(__DIR__, 5).'/config/local/techplanner/metatag.php');
+
+    foreach (['sections/footer.json', 'pages/contatti.json'] as $file) {
+        $matches = [];
+        preg_match_all('#"(?:linkedin|facebook|instagram)": "([^"]+)"#', file_get_contents($dir.'/'.$file), $matches);
+        Assert::assertNotSame([], $matches[1], $file);
+        foreach ($matches[1] as $url) {
+            Assert::assertStringContainsString("'".$url."'", $metatag, $file.' → '.$url);
+        }
     }
 });

@@ -11,7 +11,7 @@ return [
     'color_primary' => '#0071b0',
     'color_title' => 'white',
     'description' => '',
-    'facebook_href' => 'https://facebook.com/marcosottana',
+    'facebook_href' => '',
     'fastlink' => false,
     'favicon' => 'xot::img/favicon.ico',
     'generator' => '',
@@ -63,9 +63,8 @@ return [
         ],
         'founder' => ['@type' => 'Person', 'name' => 'Marco Sottana'],
         'sameAs' => [
-            'https://linkedin.com/in/marcosottana',
-            'https://facebook.com/marcosottana',
-            'https://instagram.com/marcosottana',
+            'https://www.linkedin.com/company/143362999/',
+            'https://www.instagram.com/sottanaservice/',
         ],
         'knowsAbout' => [
             'Radioprotezione',
