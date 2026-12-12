@@ -14,12 +14,17 @@ uses(XotBaseTestCase::class);
  * `set -e` + `--quiet` il deploy muore in silenzio. Il blocco va risolto a runtime e, se manca, la pagina e' 404.
  */
 it('compiles the event detail page even when the active theme has no events block', function (): void {
-    if (view()->exists('pub_theme::components.blocks.events.detail')) {
+    $compiler = app('blade.compiler');
+
+    try {
+        $compiler->compileString('<x-pub_theme::blocks.events.detail />');
         $this->markTestSkipped('Il tema attivo ha il blocco events.detail: il test non discrimina.');
+    } catch (InvalidArgumentException) {
+        // Il blocco manca nel tema attivo: e' la condizione da provare.
     }
 
     $page = dirname(__DIR__, 2).'/resources/views/pages/events/[slug].blade.php';
 
     expect(file_exists($page))->toBeTrue();
-    expect(fn (): string => app('blade.compiler')->compileString(file_get_contents($page)))->not->toThrow(InvalidArgumentException::class);
+    expect(fn (): string => $compiler->compileString(file_get_contents($page)))->not->toThrow(InvalidArgumentException::class);
 });

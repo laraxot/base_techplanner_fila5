@@ -54,4 +54,9 @@ return [
         'tenant' => env('MICROSOFT_TENANT_ID', 'common'),
     ],
 
+    'mailtrap' => [
+        'api_key' => env('MAILTRAP_API_KEY'),
+        'test_recipient' => env('MAILTRAP_TEST_RECIPIENT'),
+    ],
+
 ];

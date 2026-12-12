@@ -10,7 +10,8 @@ updated: 2026-12-06
 
 Sintesi rapida. Il dettaglio con le fonti verificabili è nel
 [manuale utente](manuale-utente.md) e nel [manuale actor-oriented](../manuale-uso-attori.md).
-Notify centralizza template, canali e provider.
+Notify centralizza template, canali e provider. Per impostare Mailtrap (Sandbox, dominio di invio, DNS, token)
+vedi il [manuale Mailtrap](manuale-mailtrap.md).
 
 ## Attori e uso
 
