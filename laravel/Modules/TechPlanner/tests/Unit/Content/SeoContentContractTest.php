@@ -81,3 +81,21 @@ test('every page alias stays out of the index while the 301 redirect is off', fu
     $head = require dirname(__DIR__, 5).'/config/local/techplanner/head.php';
     expect(array_values(array_diff(techplannerPageAliases(), $head['noindex_slugs'] ?? [])))->toBe([]);
 });
+
+test('every service page is reachable from home, services page and footer, and declared in the structured data', function (): void {
+    $dir = techplannerContentDir();
+    $sources = [
+        'home' => file_get_contents($dir.'/pages/home.json'),
+        'services' => file_get_contents($dir.'/pages/services.json'),
+        'footer' => file_get_contents($dir.'/sections/footer.json'),
+    ];
+    $metatag = file_get_contents(dirname(__DIR__, 5).'/config/local/techplanner/metatag.php');
+
+    foreach (Finder::create()->files()->in($dir.'/pages/services')->name('*.json') as $file) {
+        $slug = $file->getBasename('.json');
+        foreach ($sources as $name => $json) {
+            Assert::assertStringContainsString("'slug0'=>'".$slug."'", $json, $name.' → '.$slug);
+        }
+        Assert::assertStringContainsString('/it/services/'.$slug."'", $metatag, 'metatag → '.$slug);
+    }
+});

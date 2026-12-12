@@ -57,6 +57,10 @@
                             {
                                 "label": "Autorizzazioni sanitarie e documentazione",
                                 "url": "{{ route('container0.view',['container0'=>'services','slug0'=>'documentazione']) }}"
+                            },
+                            {
+                                "label": "Registrazione STRIMS",
+                                "url": "{{ route('container0.view',['container0'=>'services','slug0'=>'strims']) }}"
                             }
                         ]
                     },

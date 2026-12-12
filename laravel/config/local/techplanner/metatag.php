@@ -77,6 +77,8 @@ return [
             'Autorizzazioni sanitarie',
             'Radiologia odontoiatrica',
             'Radiologia veterinaria',
+            'STRIMS',
+            'Registrazione STRIMS ISIN',
         ],
         'hasOfferCatalog' => [
             '@type' => 'OfferCatalog',
@@ -86,6 +88,7 @@ return [
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Controllo apparecchiature radiografiche in Veneto (RX endorali, OPT, CBCT)', 'url' => 'https://sottana.com/it/services/controllo-apparecchiature-radiografiche']],
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Verifiche di sicurezza elettrica degli elettromedicali (CEI EN 62353)', 'url' => 'https://sottana.com/it/services/elettromedicali']],
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Documentazione e autorizzazioni sanitarie', 'url' => 'https://sottana.com/it/services/documentazione']],
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Registrazione STRIMS e comunicazioni ISIN degli apparecchi RX', 'url' => 'https://sottana.com/it/services/strims']],
             ],
         ],
     ],

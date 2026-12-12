@@ -39,6 +39,7 @@ indicizzato, la scheda Google Business Profile e qualche recensione il primo pos
 | corso radioprotezione obbligatorio / ogni quanto / odontoiatri / ECM / ASO | `/it/blog/formazione-radioprotezione-odontoiatri` → radioprotezione |
 | camici piombati conservazione / come appenderli / lavaggio / controllo | `/it/blog/camici-piombati-conservazione-controllo` → controllo RX |
 | d lgs 101 2020 cosa cambia | `/it/blog/novita-dlgs-101-2020` → radioprotezione |
+| strims registrazione, portale strims, strims isin, strims studio dentistico / veterinari | `/it/services/strims` |
 
 Le parole chiave informative (le domande) vengono dai suggerimenti di Google (`hl=it`, 2026-12-12): sono le ricerche
 che i titolari fanno prima di cercare un fornitore. Ogni articolo risponde alla domanda nel primo paragrafo, ha le
@@ -99,6 +100,28 @@ queste modifiche, va verificato in produzione con `curl -I https://sottana.com/s
 
 Immagini di blog e servizi con `alt=""`: è giusto così. Sono decorative accanto al titolo visibile della card; un alt
 con il titolo lo farebbe leggere due volte agli screen reader e non aiuta il posizionamento.
+
+## Servizio STRIMS (2026-12-12)
+
+Nuova pagina `/it/services/strims`: registrazione al portale STRIMS dell'ISIN, inventario iniziale, comunicazioni
+trimestrali (nuovi apparecchi) e annuali (dismissioni), variazioni, verifica della posizione. Linkata da home,
+pagina servizi, footer, radioprotezione e documentazione; offerta nel catalogo `ProfessionalService` (`metatag.php`).
+Il test `SeoContentContractTest` obbliga ogni pagina in `pages/services/` a comparire in home, servizi, footer e
+`metatag.php`.
+
+Fonti dei fatti (verificate 2026-12-12):
+- ISIN, notizia STRIMS per strutture sanitarie e studi dentistici: obbligo dal 31 marzo 2023 (art. 48 D.Lgs 101/2020),
+  nuove detenzioni ogni tre mesi e cessazioni ogni anno, in forma cumulativa (D.Lgs 203/2022).
+- FAQ STRIMS (strims.isinucleare.it/faq-it): veterinari non esentati (obbligo dal 20 gennaio 2022); accesso SPID 2/CIE/CNS;
+  pratiche firmate con CNS; delegati; comunicazioni non modificabili una volta acquisite.
+- ISIN, sintesi D&R webinar 8–9 febbraio e 22–29 marzo 2023: delega a chi ha firma digitale, non frazionabile
+  (registrazione e inventario insieme); dichiarare anche le sorgenti non più usate; matricola, kV e mA;
+  esclusi gli apparecchi in prova ≤ 30 giorni; sanzione art. 218 c. 2.
+- D.Lgs 101/2020 art. 218 c. 2: sanzione amministrativa da 2.000 a 6.000 euro.
+
+Ricerche: volume piccolo (suggerimenti Google: «strims registrazione», «portale strims registrazione», «strims isin»),
+concorrenza quasi solo di enti e riviste: la pagina dedicata ha buone probabilità di uscire in cima.
+Da verificare con Marco: che Sottana Service abbia la firma digitale (CNS) con cui operare da delegato.
 
 ## Cosa deve fare Marco (fuori dal codice), in ordine di impatto
 
