@@ -28,22 +28,31 @@
                     "subtitle": "Gli articoli più recenti",
                     "articles": [
                         {
-                            "title": "La sicurezza elettrica degli elettromedicali",
-                            "excerpt": "Perché la verifica IEC 62353 è fondamentale per il tuo studio.",
-                            "date": "1 Febbraio 2026",
+                            "title": "Verifiche elettromedicali: ogni quanto farle",
+                            "excerpt": "Periodicità CEI EN 62353, cosa si misura e quali verbali conservare nello studio.",
+                            "date": "12 Dicembre 2026",
                             "category": "Elettromedicali",
-                            "image": "/themes/Two/images/service-patient-safety.jpg",
-                            "reading_time": "5 min lettura",
+                            "image": "/themes/Two/images/medical-equipment-control.jpg",
+                            "reading_time": "7 min lettura",
                             "url": "{{ route('blog.show',['slug'=>'sicurezza-elettromedicali']) }}"
                         },
                         {
-                            "title": "Le novità del D.Lgs 101/2020",
-                            "excerpt": "Guida pratica ai cambiamenti normativi per la radioprotezione.",
-                            "date": "20 Gennaio 2026",
-                            "category": "Normative",
-                            "image": "/images/stock/unsplash-1576091160550-2173dba999ef-800.jpg",
-                            "reading_time": "8 min lettura",
-                            "url": "{{ route('blog.show',['slug'=>'novita-dlgs-101-2020']) }}"
+                            "title": "Esperto di radioprotezione: cosa fa",
+                            "excerpt": "Quando va nominato e cosa fa ogni anno nello studio dentistico o veterinario.",
+                            "date": "12 Dicembre 2026",
+                            "category": "Radioprotezione",
+                            "image": "/themes/Two/images/sector-dental.jpg",
+                            "reading_time": "6 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'esperto-di-radioprotezione-cosa-fa']) }}"
+                        },
+                        {
+                            "title": "Formazione in radioprotezione: chi e ogni quanto",
+                            "excerpt": "I due obblighi per odontoiatri e personale e le scadenze dopo il D.Lgs 203/2022.",
+                            "date": "12 Dicembre 2026",
+                            "category": "Formazione",
+                            "image": "/themes/Two/images/service-formazione-igiene.jpg",
+                            "reading_time": "5 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'formazione-radioprotezione-odontoiatri']) }}"
                         }
                     ]
                 }
@@ -57,13 +66,40 @@
                     "subtitle": "Esplora la nostra raccolta di guide, aggiornamenti e approfondimenti",
                     "articles": [
                         {
-                            "title": "Manutenzione Elettromedicali",
-                            "excerpt": "Comprendi la normativa IEC 62353 per la sicurezza elettrica dei dispositivi medici.",
-                            "date": "1 Febbraio 2026",
+                            "title": "Verifiche elettromedicali: ogni quanto farle",
+                            "excerpt": "Periodicità CEI EN 62353, cosa si misura e quali verbali conservare nello studio.",
+                            "date": "12 Dicembre 2026",
                             "category": "Elettromedicali",
-                            "image": "/themes/Two/images/service-patient-safety.jpg",
-                            "reading_time": "6 min lettura",
+                            "image": "/themes/Two/images/medical-equipment-control.jpg",
+                            "reading_time": "7 min lettura",
                             "url": "{{ route('blog.show',['slug'=>'sicurezza-elettromedicali']) }}"
+                        },
+                        {
+                            "title": "Esperto di radioprotezione: cosa fa",
+                            "excerpt": "Quando va nominato e cosa fa ogni anno nello studio dentistico o veterinario.",
+                            "date": "12 Dicembre 2026",
+                            "category": "Radioprotezione",
+                            "image": "/themes/Two/images/sector-dental.jpg",
+                            "reading_time": "6 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'esperto-di-radioprotezione-cosa-fa']) }}"
+                        },
+                        {
+                            "title": "Formazione in radioprotezione: chi e ogni quanto",
+                            "excerpt": "I due obblighi per odontoiatri e personale e le scadenze dopo il D.Lgs 203/2022.",
+                            "date": "12 Dicembre 2026",
+                            "category": "Formazione",
+                            "image": "/themes/Two/images/service-formazione-igiene.jpg",
+                            "reading_time": "5 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'formazione-radioprotezione-odontoiatri']) }}"
+                        },
+                        {
+                            "title": "Camici piombati: conservazione e controlli",
+                            "excerpt": "Come appenderli, pulirli e farli controllare ogni anno ai raggi X.",
+                            "date": "12 Dicembre 2026",
+                            "category": "Radioprotezione",
+                            "image": "/themes/Two/images/radiologia-veterinaria.jpg",
+                            "reading_time": "5 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'camici-piombati-conservazione-controllo']) }}"
                         },
                         {
                             "title": "Le novità del D.Lgs 101/2020",
@@ -138,7 +174,7 @@
         }
     },
     "created_at": "2026-02-06T10:00:00.000000Z",
-    "updated_at": "2026-02-07T10:00:00.000000Z",
+    "updated_at": "2026-12-12T00:00:00.000000Z",
     "created_by": null,
     "updated_by": null
 }

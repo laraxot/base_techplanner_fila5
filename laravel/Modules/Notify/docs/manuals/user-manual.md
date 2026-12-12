@@ -3,7 +3,7 @@ title: "Manuale utente Notify"
 type: user-manual
 status: active
 module: Notify
-updated: 2026-12-06
+updated: 2026-12-11
 ---
 
 # Manuale utente Notify
@@ -23,6 +23,12 @@ vedi il [manuale Mailtrap](manuale-mailtrap.md).
 | Super-admin | Supera le policy Notify e governa la configurazione dei canali. |
 
 Prima dell'invio verificare destinatario, consenso, canale e idempotenza.
+
+## Configurare i provider email
+
+Guida passo passo con i nomi `.env` ufficiali e gli screenshot delle pagine dei provider:
+[configurazione-provider-email.md](configurazione-provider-email.md). Il nome di una variabile si
+copia dalla documentazione del provider: per Resend è `RESEND_API_KEY`, non `RESEND_KEY` (ADR 0007).
 
 ## Evidenza visuale
 

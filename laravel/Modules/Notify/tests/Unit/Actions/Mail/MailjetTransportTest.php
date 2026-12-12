@@ -25,7 +25,7 @@ it('sends through the Mailjet Send API v3.1 with sandbox, CustomID and basic aut
 
     $transport = app(CreateMailjetTransportAction::class)->execute('pub', 'priv', sandbox: true, client: $client);
 
-    $email = (new Email)
+    $email = (new Email())
         ->from('Trattoria <prenotazioni@example.com>')
         ->to('cliente@example.com')
         ->subject('Prenotazione confermata')
@@ -53,7 +53,7 @@ it('sends through the Mailjet Send API v3.1 with sandbox, CustomID and basic aut
 })->group('NOTIFY-MAILJET-TR-INV-3');
 
 it('refuses to build a transport without keys or with an unknown scheme', function (): void {
-    expect(fn () => app(CreateMailjetTransportAction::class)->execute('', 'x'))->toThrow(InvalidArgumentException::class, 'MAILJET_APIKEY_PUBLIC');
+    expect(fn () => app(CreateMailjetTransportAction::class)->execute('', 'x'))->toThrow(InvalidArgumentException::class, 'MJ_APIKEY_PUBLIC');
     expect(fn () => app(CreateMailjetTransportAction::class)->execute('a', 'b', scheme: 'ftp'))->toThrow(InvalidArgumentException::class, 'ftp');
 })->group('NOTIFY-MAILJET-TR-INV-1', 'NOTIFY-MAILJET-TR-INV-2');
 

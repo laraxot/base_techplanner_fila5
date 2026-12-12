@@ -4,20 +4,19 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Filament\Clusters\Test\Pages;
 
-use Modules\Notify\Filament\Clusters\Test;
-use Modules\Xot\Filament\Pages\XotBasePage;
-use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
+use Modules\Notify\Filament\Clusters\Test\Concerns\RedirectsToCanonicalPage;
 
 /**
- * Entry point for the Notify Slack test page.
+ * Unificata in SendSlack (webhook o bot token): il vecchio URL resta valido e reindirizza.
  *
- * @see ../../../../../docs/notification_channels_implementation.md
+ * @see ../../../../../docs/adr/0006-test-cluster-sends-synchronously-from-enums.md
  */
-
-class SlackNotification extends XotBasePage
+class SlackNotification extends SendSlack
 {
-    use SuperAdminOnlyTrait;
+    use RedirectsToCanonicalPage;
 
-
-    protected static ?string $cluster = Test::class;
+    public static function canonicalUrl(): string
+    {
+        return SendSlack::getUrl([]);
+    }
 }

@@ -59,6 +59,8 @@ return [
             'tooltip' => '',
             'description' => '']],
     'drivers' => [
+        'facebook' => 'Meta (Facebook) Cloud API',
+        '360dialog' => '360dialog',
         'twilio' => 'Twilio',
         'messagebird' => 'MessageBird',
         'vonage' => 'Vonage',

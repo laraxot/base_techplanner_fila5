@@ -15,7 +15,7 @@ return [
             'description' => 'Send messages through Telegram',
         ],
         'label' => 'Invio Telegram',
-        'icon' => 'notify-telegram-animated',
+        'icon' => 'heroicon-o-paper-airplane',
         'sort' => '50',
     ],
     'fields' => [

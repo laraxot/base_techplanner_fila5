@@ -6,7 +6,7 @@ return [
     'navigation' => [
         'label' => 'WhatsApp',
         'group' => 'Notify',
-        'icon' => 'heroicon-o-chat-bubble-left-right',
+        'icon' => 'heroicon-o-chat-bubble-oval-left-ellipsis',
         'sort' => 10,
     ],
     'fields' => [
@@ -31,6 +31,18 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+        ],
+        'recipient' => [
+            'label' => 'recipient',
+        ],
+        'driver' => [
+            'label' => 'driver',
+        ],
+        'from' => [
+            'label' => 'from',
+        ],
+        'body' => [
+            'label' => 'body',
         ],
     ],
     'actions' => [

@@ -14,7 +14,7 @@ return [
             'description' => 'Send push notifications via Firebase',
         ],
         'label' => 'Send Push Notifications',
-        'icon' => 'notify-push-animated',
+        'icon' => 'heroicon-o-bell-alert',
         'sort' => '51',
     ],
     'fields' => [

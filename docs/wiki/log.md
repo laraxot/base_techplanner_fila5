@@ -6,7 +6,7 @@ tags:
   - qmd
   - techplanner
 created: "2026-06-06"
-updated: "2026-12-10"
+updated: "2026-12-11"
 qmd: "tp-wiki-root"
 issues:
   - "https://github.com/laraxot/base_techplanner_fila5/issues/11"
@@ -15,6 +15,15 @@ discussions:
 ---
 
 # TechPlanner LLM Wiki Log
+
+## 2026-12-11
+
+- **Notify/Theme Two: versioni 6 e 7 della mascotte di Natale (#427)**: `natale-2026-6-mascotte-chiusura` (l'elefante chiude lo studio, con la checklist di radioprotezione prima delle ferie e «Prenota i controlli di gennaio») e `natale-2026-7-mascotte-raggi-x` (camice piombato e negatoscopio, quiz delle feste). L'elefante è ridisegnato; si aggiungono timeline della chiusura, link calendario (Google, Outlook, .ics) e `mailto` precompilati. Regola nuova: [ADR Notify 0009](../../laravel/Modules/Notify/docs/adr/0009-new-mail-layout-versions-improve-not-reuse.md), una nuova versione migliora e non riusa.
+- **Notify/Theme Two: cinque layout email «Buone feste 2026» (#427)** — mascotte (elefante con cappello da Babbo Natale, GIF animata generata da SVG), biglietto, lettera, calendario ed essenziale. Chiusura dal 24/12/2026 al 07/01/2027, riapertura l'08/01/2027. Sono email-safe: tabelle, icone SVG esportate in PNG, nessuna emoji, unica variabile `{{{ body }}}`. Regola: [ADR Notify 0008](../../laravel/Modules/Notify/docs/adr/0008-seasonal-mail-layouts-are-email-safe.md); generatore e procedura in `laravel/Themes/Two/docs/mail-layouts-natale-2026/`. La pagina `/notify/admin/test/send-sms` dava 404 per la cache dei componenti Filament non rigenerata: dopo nuove pagine va eseguito `php artisan filament:cache-components`.
+
+- **Notify: i nomi `.env` dei provider email si prendono dalla documentazione ufficiale (#426)** — un agente aveva segnalato come mancante `RESEND_KEY`. Il nome ufficiale è `RESEND_API_KEY`, era già presente e Resend funzionava. Allineati `config/services.php` (`RESEND_API_KEY`, `POSTMARK_API_KEY`, `MJ_APIKEY_*`, blocchi `mailgun`/`mailjet`) e `MailerEnum::requirements()`; la diagnostica ora nomina la variabile da scrivere nel `.env`. Regola: [ADR Notify 0007](../../laravel/Modules/Notify/docs/adr/0007-mailer-env-names-from-official-docs.md); guida con screenshot: [configurazione-provider-email](../../laravel/Modules/Notify/docs/manuals/configurazione-provider-email.md). Lezione: un nome di variabile si comunica solo dopo averlo verificato sulla documentazione del provider, nella chiamata `env()` della config e nel valore risolto.
+
+- **Notify, cluster Test: una pagina per canale (#423, #424, #425)** — l'email di prova «non arrivava» senza errori perché `RecordNotification` è `ShouldQueue` e in produzione non gira un queue worker. Il cluster ora ha sei pagine canoniche `Send{Canale}` (Email, Sms, Telegram, WhatsApp, Slack, PushNotification) che inviano in modo sincrono e mostrano l'errore del provider; le pagine legacy sono redirect fuori menu. Mailer da `MailerEnum` (con `mailtrap`, mancante in `config/mail.php`), driver da enum che sono la mappa delle Action. Regola: [ADR Notify 0006](../../laravel/Modules/Notify/docs/adr/0006-test-cluster-sends-synchronously-from-enums.md), verificata da `TestClusterCanonicalPagesTest`. Lezione di metodo: quando una richiesta nomina alcuni elementi, sono esempi di una regola; si applica a tutti e si trasforma in test.
 
 ## 2026-12-10
 

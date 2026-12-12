@@ -189,3 +189,4 @@ laravel/build
 # Output dei test PDF (issue #171): non va nel repo
 /cache/*.pdf
 laravel/config/local/techplanner/database/content/information_schema_tables.json
+bashscripts/
