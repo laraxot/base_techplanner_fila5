@@ -114,6 +114,24 @@ con il titolo lo farebbe leggere due volte agli screen reader e non aiuta il pos
 | Immagini senza `width`/`height` nelle card (servizi, blog) | aperto: rischio CLS, modifica di tema da fare a parte |
 | HTML `Cache-Control: no-store` (sessione Laravel su ogni pagina pubblica) | aperto: non blocca l'indicizzazione |
 
+## Velocità (2026-12-13)
+
+Immagini dei contenuti ottimizzate sul posto (stesso nome, lato lungo ≤ 1600 px, JPEG progressivo q 70-80, senza
+metadati; mappa PNG a 256 colori): hero delle pagine interne 369 → 240 KB, foto veterinaria 628 → 236 KB,
+`service-odontoiatria` 731 → 225 KB, `medical-equipment*` 438 → 186 KB, stock 1920 664 → 175 KB, mappa del footer
+385 → 158 KB. Il test `SeoContentContractTest` tiene ogni immagine dei contenuti sotto 250 KB.
+
+**Da fare in Ploi (Marco, serve root):** nginx non manda `Cache-Control` per immagini, CSS e JS: ogni visita li
+riconvalida. In Ploi → sito sottana.com → Nginx configuration, dentro `server { }` prima di `location /`:
+
+```nginx
+location ~* \.(?:css|js|woff2?|svg|ico)$ { expires 1y; add_header Cache-Control "public, max-age=31536000, immutable"; access_log off; try_files $uri =404; }
+location ~* \.(?:jpe?g|png|webp|gif|avif)$ { expires 30d; add_header Cache-Control "public, max-age=2592000"; access_log off; try_files $uri =404; }
+```
+
+CSS e JS di Vite hanno l'hash nel nome, quindi `immutable` è sicuro; le immagini cambiano nome di rado, 30 giorni.
+Poi «Test configuration» e salva. Verifica: `curl -sI https://sottana.com/themes/Two/images/sector-dental.jpg | grep -i cache-control`.
+
 ## Servizio STRIMS (2026-12-12)
 
 Nuova pagina `/it/services/strims`: registrazione al portale STRIMS dell'ISIN, inventario iniziale, comunicazioni

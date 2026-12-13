@@ -7,6 +7,7 @@ use PHPUnit\Framework\Assert;
 use Symfony\Component\Finder\Finder;
 
 use function Safe\file_get_contents;
+use function Safe\filesize;
 use function Safe\json_decode;
 use function Safe\preg_match_all;
 
@@ -113,4 +114,30 @@ test('the social links of footer and contacts are the profiles declared in the s
             Assert::assertStringContainsString("'".$url."'", $metatag, $file.' → '.$url);
         }
     }
+});
+
+test('every image the content shows stays under 250 KB, so pages load fast on mobile', function (): void {
+    $laravel = dirname(__DIR__, 5);
+    $matches = [];
+    $json = '';
+    foreach (Finder::create()->files()->in(techplannerContentDir())->name('*.json') as $file) {
+        $json .= $file->getContents();
+    }
+    preg_match_all('#"(/(?:themes/Two/)?images/[^"]+\.(?:jpe?g|png|webp))"#', $json, $matches);
+    $paths = array_unique([...$matches[1], '/assets/techplanner/images/map-via-vanzo.png']);
+
+    $offenders = [];
+    foreach ($paths as $path) {
+        $file = match (true) {
+            str_starts_with($path, '/themes/Two/') => $laravel.'/Themes/Two/public/'.substr($path, strlen('/themes/Two/')),
+            str_starts_with($path, '/assets/techplanner/') => $laravel.'/Modules/TechPlanner/public/'.substr($path, strlen('/assets/techplanner/')),
+            default => dirname($laravel).'/public_html'.$path,
+        };
+        Assert::assertFileExists($file, $path);
+        if (filesize($file) > 250 * 1024) {
+            $offenders[] = $path.' ('.intdiv(filesize($file), 1024).' KB)';
+        }
+    }
+
+    Assert::assertSame([], $offenders, 'Ridimensiona (lato lungo ≤ 1600 px) e ricomprimi (JPEG progressivo q 70-80)');
 });
