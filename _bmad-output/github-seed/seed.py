@@ -98,16 +98,16 @@ OWNERS = {
 OWNER_TOPIC = {"Gdpr": "Q3"}
 # Decided while reviewing the manifest: content is about policy, though the title does not say it.
 TOPIC_OVERRIDE = {
-    "laravel/Modules/Blog/docs/stories/inbound-editorial-governance.story.md": "Q3",
-    "laravel/Modules/Comment/docs/stories/cmt-019.comment-resource-moderation-blueprint-qa.story.md": "Q3",
+    "laravel/Modules/Blog/docs/stories/0006-inbound-editorial-governance.story.md": "Q3",
+    "laravel/Modules/Comment/docs/stories/0016-cmt-019-comment-resource-moderation-blueprint-qa.story.md": "Q3",
 }
 # Stories rejected while reviewing the manifest (path -> reason).
 REVIEW_EXCLUDE = {
     "laravel/Modules/Job/docs/bmad/stories/0005-e1-job-policy-create-deny.story.md": "authorisation finding",
-    "laravel/Modules/Gdpr/docs/stories/dcp-135-registrazione-documenti-accettati-termini-e-consensi-registrati.story.md":
+    "laravel/Modules/Gdpr/docs/stories/0010-dcp-135-registrazione-documenti-accettati-termini-e-consensi-registrati.story.md":
         "privacy compliance gap",
-    "docs/stories/mobile-ui-ux-pass.story.md": "describes an authorisation hole in a policy",
-    "laravel/Modules/AI/docs/stories/user-ids-as-strings.story.md": "records attributed to the wrong user",
+    "docs/stories/0006-mobile-ui-ux-pass.story.md": "describes an authorisation hole in a policy",
+    "laravel/Modules/AI/docs/stories/0010-user-ids-as-strings.story.md": "records attributed to the wrong user",
     "laravel/Modules/Rating/docs/stories/0004-rating-readme-agnostic-zshrc.story.md": "personal machine configuration",
 }
 

@@ -10,7 +10,7 @@ decision-makers: Gdpr module owner
 related:
   - ../contracts/save-gdpr-consents-action.md
   - ../contracts/revoke-gdpr-consents-action.md
-  - ../stories/dcp-135-registrazione-documenti-accettati-termini-e-consensi-registrati.story.md
+  - ../stories/0010-dcp-135-registrazione-documenti-accettati-termini-e-consensi-registrati.story.md
 ---
 
 # ADR: la prova del consenso è una riga per scelta, mai sovrascritta

@@ -5,10 +5,10 @@ date: 2026-12-02
 module: User
 epic: documentation
 related:
-  - ./docs-md-filename-date-debt.story.md
+  - ./0184-docs-md-filename-date-debt.story.md
   - ../../git-conflicts-resolution.md
   - ../../wiki/integrations/git-consolidated.md
-  - ../../stories/user-nested-conflict-marker-cleanup.story.md
+  - ../../stories/0203-user-nested-conflict-marker-cleanup.story.md
 qmd: "bmad story user docs conflitti git consolidamento duplicati merge residui git-conflicts-resolution passwordresetwidget index archive link rotti"
 ---
 

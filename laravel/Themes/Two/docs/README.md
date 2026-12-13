@@ -45,7 +45,7 @@ Questo file è l'**unico indice** della docs del tema (i vecchi `00-index.md` / 
 | Privacy | [gdpr-privacy](./gdpr-privacy.md) |
 | Prodotto | [prd](./prd.md), [product-roadmap](./product-roadmap.md) |
 | Qualità | [ponytail-audit-over-engineering](./ponytail-audit-over-engineering.md), [documentation-philosophy](./documentation-philosophy.md) |
-| Story BMAD | cartella [stories/](./stories/) — ultima: [audit-qualita](./stories/audit-qualita.story.md) |
+| Story BMAD | cartella [stories/](./stories/) — ultima: [audit-qualita](./stories/0014-audit-qualita.story.md) |
 | Wiki LLM | [wiki/index.md](./wiki/index.md), [wiki/log.md](./wiki/log.md) |
 
 Molti altri file nella cartella (report `*-complete*`, `replication-*`, `target-*`, `footer-*`) sono **storici**:

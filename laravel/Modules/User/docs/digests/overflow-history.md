@@ -2557,7 +2557,7 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 Scelta: **implementare**, perché i driver sopra.
 
 
-### `bmad/stories/continuazione-domani.md` — User — Continuazione Domani
+### `bmad/stories/0020-continuazione-domani.md` — User — Continuazione Domani
 
 # User — Continuazione Domani
 
@@ -6271,7 +6271,7 @@ composer require filament/filament:"^5.0"
 - In Blade del widget leggere i valori con `data_get($this->pageFilters, 'startDate')` e `data_get($this->pageFilters, 'endDate')`.
 - Evitare `HasFiltersSchema` in questo caso (serve ai chart widget), e niente `->label()` / `->helperText()`.
 - Table filter (`BaseFilter`): su Filament tables ≥ 5.11.2 usare `->form([...])`, non `->schema([...])`
-  (vedi story `docs/bmad/stories/phpstan-filter-form-schema.story.md` e nota Xot
+  (vedi story `docs/bmad/stories/0185-phpstan-filter-form-schema.story.md` e nota Xot
   `filament-filter-sch
 
 ### `filament-nesting-opportunities.md` — Filament 5.x Nested Resources - Opportunità di Applicazione
@@ -14766,7 +14766,7 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 Scelta: **implementare**, perché i driver sopra.
 
 
-### `stories/roles-teams-scoping-disabled-by-override.md` — Story: il team scoping dei ruoli e' disattivato da un override di `roles()`
+### `stories/0174-roles-teams-scoping-disabled-by-override.md` — Story: il team scoping dei ruoli e' disattivato da un override di `roles()`
 
 # Story: il team scoping dei ruoli e' disattivato da un override di `roles()`
 
@@ -14812,7 +14812,7 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 Scelta: **implementare**, perché i driver sopra.
 
 
-### `stories/user-passport-create-client-credentials-button.md` — STORY — Pulsante "Nuovo cliente OAuth" nella Passport Dashboard
+### `stories/0178-user-passport-create-client-credentials-button.md` — STORY — Pulsante "Nuovo cliente OAuth" nella Passport Dashboard
 
 # STORY — Pulsante "Nuovo cliente OAuth" nella Passport Dashboard
 
@@ -20908,7 +20908,7 @@ Sintesi automatica di 4 documenti (chiave `user-profile`).
 
 ## STORY — ProfileEditVoltComponent controllava instanceof contro la classe User sbagliata
 
-_Fonte: `stories/user-profile-volt-instanceof-wrong-user-class.md`_
+_Fonte: `stories/0179-user-profile-volt-instanceof-wrong-user-class.md`_
 
 # STORY — ProfileEditVoltComponent controllava instanceof contro la classe User sbagliata
 
@@ -21483,7 +21483,7 @@ Canon epic modulo: [epics.md](./epics.md) (Epic 9 SuperAdmin + Epic 10 restante)
 lettere A–D; non esiste Epic 11.
 Canon piattaforma: [Xot/docs/bmad/livewire-widget-epics.md](livewire-widget-epics.md).
 
-### `bmad/stories/phpstan-l10-user-lang-fix.story.md` — PHPStan L10 User + Lang Modules Fix
+### `bmad/stories/0181-phpstan-l10-user-lang-fix.story.md` — PHPStan L10 User + Lang Modules Fix
 
 
 # PHPStan L10 User + Lang Modules Fix
@@ -21506,7 +21506,7 @@ Confirmation that 77 offsetAccess errors from Story 8.1 remain resolved:
 
 ### Lang Module (Story 8.10/8.11)
 
-### `bmad/stories/phpstan-l10-user-phase2.story.md` — PHPStan L10 User Module — Phase 2
+### `bmad/stories/0183-phpstan-l10-user-phase2.story.md` — PHPStan L10 User Module — Phase 2
 
 
 # PHPStan L10 User Module — Phase 2
@@ -22091,7 +22091,7 @@ Dopo aver esaminato il codice, ho notato che manca la parte relativa al salvatag
 ---
 
 
-### `stories/06-phpstan-cleanup-user.story.md` — [STORY] PHPStan cleanup modulo User
+### `stories/0188-phpstan-cleanup-user.story.md` — [STORY] PHPStan cleanup modulo User
 
 
 # [STORY] PHPStan cleanup modulo User
@@ -22111,7 +22111,7 @@ Ogni segnalazione e' stata letta come sintomo dello *scopo* del codice, non come
 |------|------------------|------------------------------|
 | Migrazione `2026_10_05_174817_create_permission_tables` (+ 2 copie legacy) | Creare le tabelle Spatie **con i nomi di `config/permission.php`** (immutabili: `model_has_permission`, ...) | `config()` e' `mixed`: i `@var` inline erano finti e PHPStan (`
 
-### `stories/10.3.retire-auth-livewire-twins.story.md` — 10.3: Ritiro auth Livewire HTTP (gemelli)
+### `stories/0184-retire-auth-livewire-twins.story.md` — 10.3: Ritiro auth Livewire HTTP (gemelli)
 
 
 # 10.3: Ritiro auth Livewire HTTP (gemelli)
@@ -22134,7 +22134,7 @@ Ogni segnalazione e' stata letta come sintomo dello *scopo* del codice, non come
 
 ## Story
 
-### `stories/2.1.profile-contract-migration.story.md` — Story 2.1: User/Profile Contract Migration — User Module
+### `stories/0177-profile-contract-migration.story.md` — Story 2.1: User/Profile Contract Migration — User Module
 
 # Story 2.1: User/Profile Contract Migration — User Module
 
@@ -22157,7 +22157,7 @@ User module contains ProfileContract. Earlier session (Lang fix 2026-09-06) repl
   - FQCN consistency across module
 
 
-### `stories/3.11.admin-manual-email-verification.story.md` — 3.11: Admin — verifica manuale email account (nessuna mail inviata)
+### `stories/0183-admin-manual-email-verification.story.md` — 3.11: Admin — verifica manuale email account (nessuna mail inviata)
 
 
 # 3.11: Admin — verifica manuale email account (nessuna mail inviata)
@@ -22177,7 +22177,7 @@ così da poter sbloccare un account bloccato da `email-verification/prompt` senz
 
 In produzione (manager.<nome progetto>.it), dopo aver configurato il driver SMS in Impostazioni ed essere loggato come admin, l'utente è stato reindirizzato a `/<nome progetto>/admin/email-verification/prompt` mentre tentava di lanciare il comando di m
 
-### `stories/9.4.super-admin-widget-tests.story.md` — 9.4: Test Pest SuperAdmin widget
+### `stories/0185-super-admin-widget-tests.story.md` — 9.4: Test Pest SuperAdmin widget
 
 
 # 9.4: Test Pest SuperAdmin widget
@@ -22197,10 +22197,10 @@ In produzione (manager.<nome progetto>.it), dopo aver configurato il driver SMS 
 | DA CREARE | discussion |
 
 ```bash
-gh -R laraxot/module_user_fila5 issue create --title "9.4 Pest SuperAdminWidget" --body "Canon: laravel/Modules/User/docs/stories/9.4.super-admin-widget-tests.story.md"
+gh -R laraxot/module_user_fila5 issue create --title "9.4 Pest SuperAdminWidget" --body "Canon: laravel/Modules/User/docs/stories/0185-super-admin-widget-tests.story.md"
 ```
 
-### `stories/auth-i18n-all-locales-07.story.md` — Pagine auth e segnalazioni in tutte le lingue (it, en, de, es)
+### `stories/0209-auth-i18n-all-locales-07.story.md` — Pagine auth e segnalazioni in tutte le lingue (it, en, de, es)
 
 # Pagine auth e segnalazioni in tutte le lingue (it, en, de, es)
 
@@ -22222,7 +22222,7 @@ visibili con la stessa pagina in italiano (identiche = non tradotte) e cerca chi
 
 - `/auth/password/reset
 
-### `stories/auth-pages-i18n-en-de-es-.story.md` — Login e registrazione in inglese, tedesco e spagnolo
+### `stories/0210-auth-pages-i18n-en-de-es.story.md` — Login e registrazione in inglese, tedesco e spagnolo
 
 # Login e registrazione in inglese, tedesco e spagnolo
 
@@ -22243,7 +22243,7 @@ grezze minuscole (`email*`, `password*`, `remember` due volte). `de` e `es` avev
    di fallback (`it`).
 2. Le 4 chiavi `login.no_account`, `
 
-### `stories/auth-pages-i18n-en-de-es.story.md` — Login e registrazione in inglese, tedesco e spagnolo
+### `stories/0198-auth-pages-i18n-en-de-es.story.md` — Login e registrazione in inglese, tedesco e spagnolo
 
 # Login e registrazione in inglese, tedesco e spagnolo
 
@@ -22264,7 +22264,7 @@ grezze minuscole (`email*`, `password*`, `remember` due volte). `de` e `es` avev
    di fallback (`it`).
 2. Le 4 chiavi `login.no_account`, `
 
-### `stories/cache-store-env-var-test-infra-21.story.md` — phpunit.xml: CACHE_DRIVER non ha effetto, serve CACHE_STORE
+### `stories/0212-cache-store-env-var-test-infra-21.story.md` — phpunit.xml: CACHE_DRIVER non ha effetto, serve CACHE_STORE
 
 
 # phpunit.xml: CACHE_DRIVER non ha effetto, serve CACHE_STORE
@@ -22287,7 +22287,7 @@ QueryException: SQLSTATE[42S02]: Base table or view not found:
 - `phpunit.xml` impostava `<env name="CACHE_DRIVER" value="array" />` — nessun effetto,
   var mai letta.
 
-### `stories/cache-store-env-var-test-infra.story.md` — phpunit.xml: CACHE_DRIVER non ha effetto, serve CACHE_STORE
+### `stories/0200-cache-store-env-var-test-infra.story.md` — phpunit.xml: CACHE_DRIVER non ha effetto, serve CACHE_STORE
 
 
 # phpunit.xml: CACHE_DRIVER non ha effetto, serve CACHE_STORE
@@ -22310,7 +22310,7 @@ QueryException: SQLSTATE[42S02]: Base table or view not found:
   `CACHE_STORE`. Non legge `CACHE_DRIVER` (nome deprecato, pre-Laravel 11).
 - `phpunit.xml` impostava `<env name="CACHE_DRIVER" value="array" />`: nessun effetto,
 
-### `stories/continuation-11.story.md` — User Module — Continuation Task
+### `stories/0049-continuation-11.story.md` — User Module — Continuation Task
 
 # User Module — Continuation Task
 
@@ -22328,7 +22328,7 @@ Modulo con modifiche non ancora sincronizzate nel proprio .git.
 - Tabella: `Modules\$m\Filament\Resources\*`
 - Modello: `Modules\$m\Models\*`
 
-### `stories/dashboard-lang-collateral-damage-21.story.md` — STORY — 500 reale su /user/admin da file lang troncato, audit blast radius commit 0701a777a
+### `stories/0214-dashboard-lang-collateral-damage-21.story.md` — STORY — 500 reale su /user/admin da file lang troncato, audit blast radius commit 0701a777a
 
 
 # STORY — 500 reale su /user/admin da file lang troncato, audit blast radius commit 0701a777a
@@ -22351,7 +22351,7 @@ Filament Action — incluse le action del menu utente sulla Dashboard, da cui il
 
 ## Root cause
 
-### `stories/docs-index-audit.story.md` — Story: audit indice documentazione (Modules/User/docs)
+### `stories/0001-docs-index-audit.story.md` — Story: audit indice documentazione (Modules/User/docs)
 
 
 # Story: audit indice documentazione (Modules/User/docs)
@@ -22366,7 +22366,7 @@ Come manutentore del modulo User, voglio un `docs/index.md` organizzato per argo
 - [x] Nessun file `.md` esistente rinominato, spostato o cancellato
 - [x] Duplicati e contenuto storico raggruppati sotto "Storico / da consolidare" (cartelle di archivio in blocco con conteggio, varianti root/sottocartella per cluster, 
 
-### `stories/docs-merge-conflict-markers-cleanup.story.md` — User: marker di conflitto git residui in docs/ — pulizia + aggiornamento indice
+### `stories/0186-docs-merge-conflict-markers-cleanup.story.md` — User: marker di conflitto git residui in docs/ — pulizia + aggiornamento indice
 
 
 # User: marker di conflitto git residui in docs/ — pulizia + aggiornamento indice
@@ -22376,7 +22376,7 @@ Come manutentore del modulo User, voglio un `docs/index.md` organizzato per argo
 ## Contesto
 
 Story figlia del follow-up second-brain segnalato (ma non eseguito) in
-`uppercase-root-dirs-database-application.story.md`: "`Modules/User/docs/` ha
+`0187-uppercase-root-dirs-database-application.story.md`: "`Modules/User/docs/` ha
 rumore evidente da ripulire in una story dedicata". Task delegato con lock
 `laravel/Modules/User:docs` (non l'intero modulo — un'altra sessione lavorava
 
@@ -22389,7 +22389,7 @@ esclusi da questa story).
 Il comando di ricerca inizialmente suggerito
 (`grep -rl '^<<<<<<< \|^=======$\|^>>>>>>> ' docs/`) dava troppi falsi
 
-### `stories/docs-user-studio-e-ingressi.story.md` — User: studio del modulo, ingressi docs e cause dei link rotti
+### `stories/0189-docs-user-studio-e-ingressi.story.md` — User: studio del modulo, ingressi docs e cause dei link rotti
 
 
 # User: studio del modulo, ingressi docs e cause dei link rotti
@@ -22408,7 +22408,7 @@ Vietato spostare, rinominare o cancellare file e lanciare `dups --fix`.
 16 comandi Artisan, 102 migrazioni, 32 cartelle `lang/`, 316 file in `tests/` (185 `.php`). Rotte caricate: `POST /logout`,
 `P
 
-### `stories/form-column-parity.story.md` — Story: parita' Forms/Components ↔ Tables/Columns (User)
+### `stories/0175-form-column-parity.story.md` — Story: parita' Forms/Components ↔ Tables/Columns (User)
 
 
 # Story: parita' Forms/Components ↔ Tables/Columns (User)
@@ -22431,7 +22431,7 @@ allineandomi alla regola piattaforma gia' applicata in Ptv.
 - [form-column-parity.md](../form-column-parity.md)
 - [Ptv form-column-parity.md](../form-column-parity.md)
 
-### `stories/login-page-it-translations-fix-07.story.md` — Login FO /it/auth/login: traduzioni mancanti e copy errato
+### `stories/0215-login-page-it-translations-fix-07.story.md` — Login FO /it/auth/login: traduzioni mancanti e copy errato
 
 # Login FO /it/auth/login: traduzioni mancanti e copy errato
 
@@ -22453,7 +22453,7 @@ di registrazione ("Minimo 12 caratteri...") sotto la password del login.
 3. `Modules/Fixcity/lang/it.json`: `"Password": "Parola d'ordine"` (override globale).
 4. `UserForm` e' condiviso da logi
 
-### `stories/login-unknown-database-fixcity-user-07.story.md` — Login FO: Unknown database 'fixcity_user'
+### `stories/0216-login-unknown-database-fixcity-user-07.story.md` — Login FO: Unknown database 'fixcity_user'
 
 # Login FO: Unknown database 'fixcity_user'
 
@@ -22476,7 +22476,7 @@ Non e' un bug di codice. Lo script citato dalla wiki (`provision-local-mysql.sh`
 - `CREATE DATABASE IF NOT EXISTS` per `fixcity_user` e `fixcity_data` (utf8mb4_unicode_ci, come `trade_*`).
 - `php artisan migrate --database=user`: su DB fresco falliva per migrazioni raw (`Schema
 
-### `stories/logout-post-localized-route-07.story.md` — Logout: POST /{lang}/auth/logout rispondeva 405
+### `stories/0217-logout-post-localized-route-07.story.md` — Logout: POST /{lang}/auth/logout rispondeva 405
 
 # Logout: POST /{lang}/auth/logout rispondeva 405
 
@@ -22496,7 +22496,7 @@ Supported methods: GET, HEAD." Gli header del tema inviano un form POST con CSRF
    `XotBaseRouteServiceProvider::map()` e' disabilitato di proposito ("Folio + Volt").
 3. `LogoutAction` faceva `redirect()->route('home')`, route inesistente: avrebb
 
-### `stories/phpstan-merge-bootstrap.story.md` — User: PHP merge-marker bootstrap
+### `stories/0013-phpstan-merge-bootstrap.story.md` — User: PHP merge-marker bootstrap
 
 
 # User: PHP merge-marker bootstrap
@@ -22504,14 +22504,14 @@ Supported methods: GET, HEAD." Gli header del tema inviano un form POST con CSRF
 ## GateGuard (first touch)
 
 1. **Existing related docs (not duplicates of this scope):**
-   - `docs-merge-conflict-markers-cleanup.story.md` — solo `docs/`, già done
+   - `0186-docs-merge-conflict-markers-cleanup.story.md` — solo `docs/`, già done
    - `resolve-conflict-markers-user-app-tests.story.md` — 10 file storici, status blocked-verification; inventory attuale è 150 PHP
    - `resolve-conflict-markers-user-lang.story.md` — 6 file lang storici
-   - `user-nested-conflict-marker-cleanup.story.md` — cleanup nested docs/markers legacy
+   - `0203-user-nested-conflict-marker-cleanup.story.md` — cleanup nested docs/markers legacy
 2. **Linked from:** claim table di questa lane swarm; riferimenti crociati nelle story `supersedes`/`related` sopra; write-back progress in questa story.
-3. **Perché nuovo file:** nome canonico richiesto dal task multi-agente (`phpstan-merge-bootstrap.story.md`) con claim table su **tutti** i PHP User 
+3. **Perché nuovo file:** nome canonico richiesto dal task multi-agente (`0235-phpstan-merge-bootstrap.story.md`) con claim table su **tutti** i PHP User 
 
-### `stories/phpstan-modules-zero-remediation.story.md` — PHPStan zero errori nel modulo User
+### `stories/0193-phpstan-modules-zero-remediation.story.md` — PHPStan zero errori nel modulo User
 
 
 # PHPStan zero errori nel modulo User
@@ -22527,7 +22527,7 @@ Ogni test deve continuare a guardare lo stesso comportamento; Pest non e' esegui
 **1. `PermissionTest.php` (61 errori, `property.nonObject`, `method.nonObject`, `offsetAccess.nonOffsetAccessible`, `argument.type`).**
 Il test voleva dare a ogni caso un 
 
-### `stories/register-logout-verify-email-07.story.md` — Registrazione, logout e verifica email (FO)
+### `stories/0219-register-logout-verify-email-07.story.md` — Registrazione, logout e verifica email (FO)
 
 # Registrazione, logout e verifica email (FO)
 
@@ -22543,7 +22543,7 @@ Il test voleva dare a ogni caso un
 3. Registrazione: utente creato ma risposta 500, nessuna mail: `verification.verify` non definita; poi layout mail rotto
    (`html_layout_path` NULL, sintassi Handlebars in un motore Mustache), poi template di v
 
-### `stories/register-page-ui-ux-07.story.md` — Registrazione FO /it/auth/register: traduzioni, struttura card, mobile
+### `stories/0220-register-page-ui-ux-07.story.md` — Registrazione FO /it/auth/register: traduzioni, struttura card, mobile
 
 # Registrazione FO /it/auth/register: traduzioni, struttura card, mobile
 
@@ -22562,7 +22562,7 @@ CTA come contorno bianco mentre il login ha il CTA pieno.
 1. Chiavi mai definite in `lang/it` (`auth.register_page.*` e `registration.actions.register.*`, `registration.already_registered`).
 2. `register.blade.php` del widget annidava `x-filament::section` e padding dentr
 
-### `stories/superadmin-widget-crown-icons-21.story.md` — SuperAdminWidget: icone corona + fix bug reale @svg()
+### `stories/0221-superadmin-widget-crown-icons-21.story.md` — SuperAdminWidget: icone corona + fix bug reale @svg()
 
 
 # SuperAdminWidget: icone corona + fix bug reale @svg()
@@ -22585,7 +22585,7 @@ sessione pomeridiana), e' comparsa questa chiamata:
 @svg('user::svg.super-admin', 'w-7 h-7 ...')
 ```
 
-### `stories/superadmin-widget-icons-21.story.md` — SuperAdminWidget: icone piu' adeguate
+### `stories/0222-superadmin-widget-icons-21.story.md` — SuperAdminWidget: icone piu' adeguate
 
 
 # SuperAdminWidget: icone piu' adeguate
@@ -22607,7 +22607,7 @@ stato riscritto da una sessione concorrente mentre lavoravo, in sequenza:
    `config/blade-icons.php` — nomi morti, probabile 404 icona)
 2. `heroicon-
 
-### `stories/superadmin-widget-negate-icon-fix-21.story.md` — SuperAdminWidget: icona "negato" ambigua, ripristinata a simbolo di divieto standard
+### `stories/0223-superadmin-widget-negate-icon-fix-21.story.md` — SuperAdminWidget: icona "negato" ambigua, ripristinata a simbolo di divieto standard
 
 # SuperAdminWidget: icona "negato" ambigua, ripristinata a simbolo di divieto standard
 
@@ -22630,7 +22630,7 @@ Modulo owner: User
 `user` e' registrato altrove nel bootstrap Filament del modulo, confermato via
 `app(\Blade
 
-### `stories/user-hash-password-solo-nelle-actions.story.md` — Password hashate solo in un'Action
+### `stories/0190-user-hash-password-solo-nelle-actions.story.md` — Password hashate solo in un'Action
 
 
 # Password hashate solo in un'Action
@@ -22647,7 +22647,7 @@ Il brief temeva un doppio hash per un cast `'password' => 'hashed'`. Quel cast n
 
 Cambiare, reimpostare o creare una password deve sempre: hashare una volta sola, rinnovare la scadenza (`password_expires_at`), azzerare `is_otp`, ruotare il `remember_token` e lanciare `NewPasswordSet`. Oggi ogni sito lo fa a modo suo (alcuni dimenti
 
-### `stories/user-module-closure-11.story.md` — User: chiusura modulo 2026-09-11
+### `stories/0224-user-module-closure-11.story.md` — User: chiusura modulo 2026-09-11
 
 
 # User: chiusura modulo 2026-09-11
@@ -22669,7 +22669,7 @@ gestite subito, non rimandate con una domanda.
 delle mie sole modifiche: ~50 file `Tables/*.php` toccati, 20 file
 `.github/workflows/*` CANCELLATI, `.codeclimate.yml`
 
-### `stories/user-nested-conflict-marker-cleanup-22.story.md` — User: marker di conflitto annidati residui + disposizione .wip/.corrected
+### `stories/0226-user-nested-conflict-marker-cleanup-22.story.md` — User: marker di conflitto annidati residui + disposizione .wip/.corrected
 
 
 # User: marker di conflitto annidati residui + disposizione .wip/.corrected
@@ -22687,7 +22687,7 @@ automatici che hanno committato marker letterali non risolti — **gia' presenti
 sul remote `laraxot/dev`** (verificato con `git show laraxot/dev:<path>`, non solo
 locale). Commit-hash ricorrenti nei marker: `87273113 (.)` (qua
 
-### `stories/user-nested-conflict-marker-cleanup.story.md` — User: marker di conflitto annidati residui + disposizione .wip/.corrected
+### `stories/0203-user-nested-conflict-marker-cleanup.story.md` — User: marker di conflitto annidati residui + disposizione .wip/.corrected
 
 
 # User: marker di conflitto annidati residui + disposizione .wip/.corrected
@@ -22705,7 +22705,7 @@ automatici che hanno committato marker letterali non risolti — **gia' presenti
 sul remote `laraxot/dev`** (verificato con `git show laraxot/dev:<path>`, non solo
 locale). Commit-hash ricorrenti nei marker: `87273113 (.)` (qua
 
-### `stories/user-pagine-appearance-salvataggio-o-nascondi.story.md` — Pagine Appearance di User: implementare il salvataggio o nasconderle
+### `stories/0191-user-pagine-appearance-salvataggio-o-nascondi.story.md` — Pagine Appearance di User: implementare il salvataggio o nasconderle
 
 
 # Pagine Appearance di User: implementare il salvataggio o nasconderle
@@ -22719,7 +22719,7 @@ Oggi sei pagine del cluster Appearance sono nel menu e "Salva" lancia `LogicExce
 ## Scopo
 Le sei pagine (Logo, Colors, Background, Alignment, Favicon, CustomCss) erano il pannello "aspetto" copiato da uno scaffold di terze parti (ipotesi, non verificabile: nessun pacchetto in `vendor`; i campi sono quelli tipici di un pannello auth: logo chiaro/scuro, 5 colori, sfondo con overlay, allineamento, favicon, CS
 
-### `stories/user-profile-volt-instanceof-wrong-user-class.md` — STORY — ProfileEditVoltComponent controllava instanceof contro la classe User sbagliata
+### `stories/0179-user-profile-volt-instanceof-wrong-user-class.md` — STORY — ProfileEditVoltComponent controllava instanceof contro la classe User sbagliata
 
 
 # STORY — ProfileEditVoltComponent controllava instanceof contro la classe User sbagliata
@@ -22742,7 +22742,7 @@ errori `cast.string` / `argument.type` / `method.nonObject` su
 
 Il model di auth reale e' `Modules\<nome progetto>\Models\User`, non
 
-### `stories/user-quality-gate-04.story.md` — Story: Quality-gate closure — Modules/User (2026-09-04)
+### `stories/0227-user-quality-gate-04.story.md` — Story: Quality-gate closure — Modules/User (2026-09-04)
 
 # Story: Quality-gate closure — Modules/User (2026-09-04)
 
@@ -22760,7 +22760,7 @@ story copre il resto del gate: phpmd, phpinsights (verificato non disponibile), 
   `user-profile-instanceof-two-independent-fixes.md` (`ProfileEditVoltComponent.php` — due varianti dello
   stesso fix di sicurezza gi
 
-### `stories/user-stringhe-ui-tradotte.story.md` — Stringhe UI del Filament User tradotte
+### `stories/0192-user-stringhe-ui-tradotte.story.md` — Stringhe UI del Filament User tradotte
 
 
 # Stringhe UI del Filament User tradotte
@@ -22777,7 +22777,7 @@ La story 12.2 ha fatto l'inventario di 23 etichette in 8 file ed e' ancora in ba
 
 Le stringhe scritte nel codice (`->label('Nome')`) scavalcano il sistema di chiavi di Xot: la chiave attesa e' `user::<classe_in_snake>.fields.<campo>.label` (regola in `Modules/Xot/app/Actions/Ge
 
-### `stories/user-tenant-fillable-cast-e-colonne.story.md` — Tenant User: fillable, cast e colonne allineati alla migration
+### `stories/0193-user-tenant-fillable-cast-e-colonne.story.md` — Tenant User: fillable, cast e colonne allineati alla migration
 
 
 # Tenant User: fillable, cast e colonne allineati alla migration
@@ -22794,7 +22794,7 @@ Oggi il model non casta nulla: `is_active` torna come intero, `trial_ends_at` co
 
 La tabella `tenants` (connessione `user`) descrive i clienti multi-tenant: nome, slug, dominio, database dedicato, attivo si/no, fine prova e impostazioni. Chi la usa sono la `Tena
 
-### `stories/user-test-igiene-phpunit-testcase-e-svuotati.story.md` — Igiene dei test User: file non eseguiti, tautologie, stile PHPUnit
+### `stories/0194-user-test-igiene-phpunit-testcase-e-svuotati.story.md` — Igiene dei test User: file non eseguiti, tautologie, stile PHPUnit
 
 
 # Igiene dei test User: file non eseguiti, tautologie, stile PHPUnit
@@ -22808,7 +22808,7 @@ Oggi due file con test veri non sono mai caricati, 26 test non possono fallire e
 ## Scopo
 I test servono a proteggere il comportamento di User (auth, team, ruoli, OAuth). Un test dentro un `try` con `catch` vuoto, o in un file che `phpunit.xml` non vede, da' copertura apparente: la regola e' "riscritti o rimossi alla fonte" (`7.2.phpstan-test-harness-contracts.story.md`, criterio 3). Il lavoro sul database (`RefreshDatabase`, `T
 
-### `stories/user-test-senza-refresh-database.story.md` — Test User senza RefreshDatabase
+### `stories/0195-user-test-senza-refresh-database.story.md` — Test User senza RefreshDatabase
 
 
 # Test User senza RefreshDatabase
@@ -23111,7 +23111,7 @@ Sintesi automatica di 3 documenti (chiave `stories:oauth-access-token-permi`).
 
 ## Permission self-heal: PermissionDoesNotExist non deve piu' produrre 500
 
-_Fonte: `stories/oauth-access-token-permission-self-heal-21.story.md`_
+_Fonte: `stories/0218-oauth-access-token-permission-self-heal-21.story.md`_
 
 # Permission self-heal: PermissionDoesNotExist non deve piu' produrre 500
 
@@ -23138,7 +23138,7 @@ named `oauth-access-token.view.any` for guard `web`." Origine: `OauthAccessToken
 ## Stato 2026-11-16
 
 - Marker PHP User risolti (bootstrap `UserServiceProvider` + BaseUser/BaseTenant/Socialite/UserForm):
-  [phpstan-conflict-markers-bootstrap](../../bmad/stories/phpstan-conflict-markers-bootstrap.story.md).
+  [phpstan-conflict-markers-bootstrap](../../bmad/stories/0025-phpstan-conflict-markers-bootstrap.story.md).
 - Scan marker su `*.php` / `*.blade.php` → **NONE**.
 - Aggiorna (non sostituisce) lo storico 2026-07; link da story BMAD e `git-conflicts-resolution.md`.
 

@@ -49,4 +49,4 @@ SSoT dettagliata: [audits/user-audit.md](./audits/user-audit.md) · scopo: [purp
 
 ## Seguito
 
-[epics.md](./epics.md) · [decision-log.md](./decision-log.md) · [story](./stories/module-bmad-audit.story.md) · [piano](./piano-miglioramento.md) · [ECC](../ecc/user-ecc-audit.md)
+[epics.md](./epics.md) · [decision-log.md](./decision-log.md) · [story](./stories/0186-module-bmad-audit.story.md) · [piano](./piano-miglioramento.md) · [ECC](../ecc/user-ecc-audit.md)

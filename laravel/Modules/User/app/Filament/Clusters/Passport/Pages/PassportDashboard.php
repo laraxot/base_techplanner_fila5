@@ -109,7 +109,7 @@ class PassportDashboard extends XotBasePage
     }
 
     /**
-     * Story user-passport-create-client-credentials-button.md: crea un
+     * Story 0178-user-passport-create-client-credentials-button.md: crea un
      * client OAuth `client_credentials` con credenziali funzionanti,
      * senza SSH. Chiama direttamente ClientRepository (la stessa logica
      * usata da `php artisan passport:client --client`), non un comando

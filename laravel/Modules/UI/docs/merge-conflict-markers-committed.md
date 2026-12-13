@@ -9,7 +9,7 @@ updated: 2026-08-18
 qmd: "marker conflitto merge committati T_SL phpstan.parse UI blocchi lang blade risoluzione"
 related:
   - "../../../../docs/chat/formschema-widget-hierarchy-regression.md"
-  - "./stories/5.8.merge-conflict-markers-cleanup.story.md"
+  - "./stories/0021-merge-conflict-markers-cleanup.story.md"
 ---
 
 # Marker di merge committati nel modulo UI
@@ -52,7 +52,7 @@ php -d memory_limit=-1 ./vendor/bin/phpstan analyse Modules
 un conflitto nested lascia i marker nel commit. Nel modulo `UI` ne sono rientrati nove, tutti sotto `app/`.
 Criterio come sopra: ogni file e' stato confrontato con lo snapshot pulito del repo radice (`6e32612c`), con i
 chiamanti e con i test, non scelto per posizione nel diff. Esito in una riga per file; il dettaglio e' nella
-[story 20](./stories/20.ui-sync-marker-repair.story.md).
+[story 20](./stories/0029-ui-sync-marker-repair.story.md).
 
 | Classe | A cosa serve | Esito |
 |---|---|---|
@@ -63,12 +63,12 @@ chiamanti e con i test, non scelto per posizione nel diff. Esito in una riga per
 | `Data/UserData` | **duplicato** di `Datas/UserData`, zero caller | tenuto come `@deprecated`: vedi sotto |
 | `Forms/Components/RadioCardSelector` | **duplicato** di `Filament/Forms/Components/RadioCardSelector` (quello importato dai test) | tenuto come `@deprecated`: vedi sotto |
 
-I due duplicati erano gia' stati rimossi dalla story [audit-qualita](./stories/audit-qualita.story.md) e sono
+I due duplicati erano gia' stati rimossi dalla story [audit-qualita](./stories/0028-audit-qualita.story.md) e sono
 rientrati dal merge. `Xot/tests/Unit/Architecture/DatasFolderConventionTest` vieta qualunque `*.php` sotto
 `app/Data`, quindi finche' `Data/UserData.php` esiste quel test e' rosso. Cancellarli richiede autorizzazione
 (regola no-delete): fino ad allora restano marcati `@deprecated` con il rimando a questa pagina.
 
 ## Riferimenti
 
-- [Story 5.8 — pulizia marker di merge](./stories/5.8.merge-conflict-markers-cleanup.story.md)
-- [Story 20 — rientro del sync nei nove file di `app/`](./stories/20.ui-sync-marker-repair.story.md)
+- [Story 5.8 — pulizia marker di merge](./stories/0021-merge-conflict-markers-cleanup.story.md)
+- [Story 20 — rientro del sync nei nove file di `app/`](./stories/0029-ui-sync-marker-repair.story.md)

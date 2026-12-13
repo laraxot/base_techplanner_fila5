@@ -376,7 +376,7 @@ Sostituisce il template con segnaposto. Ogni epic nasce da un finding dell'[audi
 
 SSoT del modulo Lang per la campagna Livewire → Filament widget; formato e metodo come [Modules/Cms/docs/bmad/livewire-inventory.md](../../Cms/docs/bmad/livewire-inventory.md).
 
-> **Stato 2026-09-21 (post 12.1):** HTTP `Switcher`/`Change` ritirati. Header FO monta `LanguageSwitcherWidget` via FQCN. `View\Components\LanguageSwitcher` resta inerte. Story [12.1](../stories/12.1.retire-lang-http-switchers.story.md) `done`.
+> **Stato 2026-09-21 (post 12.1):** HTTP `Switcher`/`Change` ritirati. Header FO monta `LanguageSwitcherWidget` via FQCN. `View\Components\LanguageSwitcher` resta inerte. Story [12.1](../stories/0046-retire-lang-http-switchers.story.md) `done`.
 
 ## Metodo (comandi eseguiti, non assunti)
 
@@ -448,7 +448,7 @@ Internazionalizzazione: traduzioni, locale, selettori lingua. Provider con `$nam
 - `docs/wiki/lang-purpose.md` (nuovo)
 - `docs/bmad/status.md` (nuovo)
 
-### `bmad/stories/cluster3-phpstan-swarm.story.md` — Lang — swarm cluster3 PHPStan 2026-10-06
+### `bmad/stories/0042-cluster3-phpstan-swarm.story.md` — Lang — swarm cluster3 PHPStan 2026-10-06
 
 
 # Lang — swarm cluster3 PHPStan 2026-10-06
@@ -471,7 +471,7 @@ Lang = traduzioni e auto-label: `Translation`/`LanguageLine`,
 - Cleanup peer in corso rilevato e rispettato (tutto unstaged):
   cancellato il doppione fuori PSR-4 `app/Filament/LangBasePanelProvider.php`
 
-### `bmad/stories/continuazione-domani.md` — Lang — Continuazione Domani
+### `bmad/stories/0020-continuazione-domani.md` — Lang — Continuazione Domani
 
 
 # Lang — Continuazione Domani
@@ -489,14 +489,14 @@ Lang = traduzioni e auto-label: `Translation`/`LanguageLine`,
     riga per riga il 21/09), che dichiara "Campagna Lang **chiusa**".
 - **Le doc `docs/bmad/livewire-w
 
-### `bmad/stories/continuazione-domani.story.md` — Continuazione domani
+### `bmad/stories/0022-continuazione-domani.story.md` — Continuazione domani
 
 
 # Continuazione domani
 
 TODO: story description
 
-### `bmad/stories/docs-consolidation-.story.md` — Lang Module Docs Consolidation (2026-10-06)
+### `bmad/stories/0049-docs-consolidation.story.md` — Lang Module Docs Consolidation (2026-10-06)
 
 
 # Lang Module Docs Consolidation (2026-10-06)
@@ -519,7 +519,7 @@ Eliminate duplicates, apply BMAD structure, zero orphans.
 | `advanced_language_switching.md` | Underscore variant, less content | `advanced-language-switching.md` |
 | `automatic_translations.md` | Underscore variant | `automatic-translations.md` |
 
-### `bmad/stories/docs-consolidation.story.md` — Lang Module Docs Consolidation (2026-10-06)
+### `bmad/stories/0050-docs-consolidation.story.md` — Lang Module Docs Consolidation (2026-10-06)
 
 
 # Lang Module Docs Consolidation (2026-10-06)
@@ -542,7 +542,7 @@ Eliminate duplicates, apply BMAD structure, zero orphans.
 | `advanced_language_switching.md` | Underscore variant, less content | `advanced-language-switching.md` |
 | `automatic_translations.md` | Underscore variant | `automatic-translations.md` |
 
-### `bmad/stories/docs-reorg-core.story.md` — Story — riorganizzazione docs core: Lang
+### `bmad/stories/0023-docs-reorg-core.story.md` — Story — riorganizzazione docs core: Lang
 
 
 # Story — riorganizzazione docs core: Lang
@@ -564,7 +564,7 @@ Canoniche: [`docs/bmad/architecture`](../architecture/), [`brainstorming`](../br
 
 Legacy: [`docs/integration`](../../integration/), [`docs/_integration`](../../_integration/), [`docs/raw`](../../raw/), [`docs/roadmap`](../../roadmap/), [`docs/chat`](../../c
 
-### `bmad/stories/git-status-fleet-merge-markers-lang.story.md` — git-status-fleet-merge-markers-lang
+### `bmad/stories/0038-git-status-fleet-merge-markers-lang.story.md` — git-status-fleet-merge-markers-lang
 
 
 # git-status-fleet-merge-markers-lang
@@ -587,7 +587,7 @@ history. Tool: `bashscripts/tools/resolve-merge-markers.sh`.
 | Metrica | Valore |
 |---|---|
 
-### `bmad/stories/lang-phpstan-l10.story.md` — Lang — PHPStan Level 10 fixes (2026-10-06)
+### `bmad/stories/0045-lang-phpstan-l10.story.md` — Lang — PHPStan Level 10 fixes (2026-10-06)
 
 
 # Lang — PHPStan Level 10 fixes (2026-10-06)
@@ -604,7 +604,7 @@ Lang modulo: gestire traduzioni (`Translation`, `LanguageLine`), sincronizzarle 
 - **Translation.php:59** — `@mixin \Eloquent` — FIX: cambiato in `\Illuminate\Database\Eloquent\Model`
 - **Translation.php:108, 113** — `DB::getDriverName()`, `DB::raw()`
 
-### `bmad/stories/module-bmad-audit-.story.md` — Story — Lang: baseline BMAD
+### `bmad/stories/0039-module-bmad-audit.story.md` — Story — Lang: baseline BMAD
 
 # Story — Lang: baseline BMAD
 
@@ -626,7 +626,7 @@ Come manutentore del modulo Lang, voglio una baseline BMAD verificabile, così d
 - [ ] Quality gate e second-brain write-back.
 
 
-### `bmad/stories/module-bmad-audit.story.md` — Story: Lang: baseline BMAD
+### `bmad/stories/0031-module-bmad-audit.story.md` — Story: Lang: baseline BMAD
 
 # Story: Lang: baseline BMAD
 
@@ -641,7 +641,7 @@ Come manutentore del modulo Lang, voglio una baseline BMAD verificabile, così d
 - [ ] Pest `Modules/Lang`: `tests/Feature` 10 pass / 13 fail (schema `user_id`, E2); `tests/Unit` non eseguito.
 - [ ] E1–E5 chiuse con test
 
-### `bmad/stories/phpstan-modules-zero.story.md` — Story: PHPStan zero — Lang
+### `bmad/stories/0026-phpstan-modules-zero.story.md` — Story: PHPStan zero — Lang
 
 
 # Story: PHPStan zero — Lang
@@ -664,7 +664,7 @@ Nessun errore al primo scan. Solo gate + story.
 
 ## Verifica
 
-### `bmad/stories/quality-gates-phpstan-swarm.story.md` — PHPStan quality gate swarm — modulo Lang
+### `bmad/stories/0021-quality-gates-phpstan-swarm.story.md` — PHPStan quality gate swarm — modulo Lang
 
 
 # PHPStan quality gate swarm — modulo Lang
@@ -4655,7 +4655,7 @@ Status: DOCUMENTED - not fixable via code (internal Larastan bug)
 File: Lang/tests/Unit/LangCoverageGapsTest.php:33
 Bug report: https://github.com/larastan/larastan/issues (da verificare)
 
-### `stories/06-phpstan-cleanup-lang.dev.md` — [DEV] PHPStan cleanup modulo Lang
+### `stories/0054-phpstan-cleanup-lang.dev.md` — [DEV] PHPStan cleanup modulo Lang
 
 
 # [DEV] PHPStan cleanup modulo Lang
@@ -4674,7 +4674,7 @@ Bug report: https://github.com/larastan/larastan/issues (da verificare)
 - `laravel/Modules/Lang/docs-archive-2026/italian-text-audit-script.php`
 - `laravel/Modules/Lang/docs-archive-2026
 
-### `stories/12.1.retire-lang-http-switchers.story.md` — 12.1: Ritiro Lang HTTP Switcher/Change su widget cablato nel tema
+### `stories/0046-retire-lang-http-switchers.story.md` — 12.1: Ritiro Lang HTTP Switcher/Change su widget cablato nel tema
 
 
 # 12.1: Ritiro Lang HTTP Switcher/Change su widget cablato nel tema
@@ -4692,12 +4692,12 @@ Bug report: https://github.com/larastan/larastan/issues (da verificare)
 | [#57](https://github.com/laraxot/module_lang_fila5/discussions/57) | discussion |
 
 ```bash
-gh -R laraxot/module_lang_fila5 issue create --title "12.1 Ritiro Http/Livewire Lang Switcher e Change" --body "Canon: laravel/Modules/Lang/docs/stories/12.1.retire-lang-http-switchers.story.md"
+gh -R laraxot/module_lang_fila5 issue create --title "12.1 Ritiro Http/Livewire Lang Switcher e Change" --body "Canon: laravel/Modules/Lang/docs/stories/0046-retire-lang-http-switchers.story.md"
 ```
 
 ## Story
 
-### `stories/7.2.phpstan-test-harness-contracts.story.md` — Story 7.2-LANG — Contratti PHPStan test harness
+### `stories/0035-phpstan-test-harness-contracts.story.md` — Story 7.2-LANG — Contratti PHPStan test harness
 
 
 # Story 7.2-LANG — Contratti PHPStan test harness
@@ -4720,7 +4720,7 @@ asserzioni prive di significato.
    verificabili prima di offset, iterazione o accesso a proprietà.
 4. Mock e 
 
-### `stories/7.3.phpstan-paramtype-coverage.story.md` — LANG-7.3 — Param type mancanti nel modulo Lang
+### `stories/0037-phpstan-paramtype-coverage.story.md` — LANG-7.3 — Param type mancanti nel modulo Lang
 
 
 # LANG-7.3 — Param type mancanti nel modulo Lang
@@ -4743,7 +4743,7 @@ così che **il gate full-tree `phpstan analyse Modules` torni verde senza toccar
 Story coordinatrice: `Modules/Xot/docs/stories/17.17.phpstan-modules-typecoverage-zero.story.md`.
 
 
-### `stories/7.4.phpstan-canonical-schemas-static-call-fix.story.md` — Story 7.4-LANG — Fix PHPStan method.staticCall dopo migrazione canonical Schemas
+### `stories/0041-phpstan-canonical-schemas-static-call-fix.story.md` — Story 7.4-LANG — Fix PHPStan method.staticCall dopo migrazione canonical Schemas
 
 
 # Story 7.4-LANG — Fix PHPStan method.staticCall dopo migrazione canonical Schemas
@@ -4763,7 +4763,7 @@ sulle classi `Schemas/` dedicate.
 `bashscripts/docs/prompts/03-quality-gates.md`, il modulo aveva già ~27 file dirty di
 un'altra sessione attiva in parallelo che
 
-### `stories/8.11-phpstan-l10-test-types-fix.story.md` — PHPStan L10 Test Fixtures & Files Type Fixes
+### `stories/0059-phpstan-l10-test-types-fix.story.md` — PHPStan L10 Test Fixtures & Files Type Fixes
 
 
 # PHPStan L10 Test Fixtures & Files Type Fixes
@@ -4785,7 +4785,7 @@ un'altra sessione attiva in parallelo che
    - Files: LangHundredPercentCoverageTest, LangFinalGapsTest, Models/* tests
 
 
-### `stories/changelog-case-duplicate-and-merge-conflict.story.md` — Story: Lang — CHANGELOG.MD duplicato + conflitto di merge non risolto in CHANGELOG.md
+### `stories/0047-changelog-case-duplicate-and-merge-conflict.story.md` — Story: Lang — CHANGELOG.MD duplicato + conflitto di merge non risolto in CHANGELOG.md
 
 
 # Story: Lang — CHANGELOG.MD duplicato + conflitto di merge non risolto in CHANGELOG.md
@@ -4808,7 +4808,7 @@ risolti:
 ---
 title: "changelog case duplicate and merge conflict.story"
 
-### `stories/continuation.story.md` — Lang Module — Continuation Task
+### `stories/0014-continuation.story.md` — Lang Module — Continuation Task
 
 # Lang Module — Continuation Task
 
@@ -4826,7 +4826,7 @@ Modulo con modifiche non ancora sincronizzate nel proprio .git.
 - Tabella: `Modules\$m\Filament\Resources\*`
 - Modello: `Modules\$m\Models\*`
 
-### `stories/docs-index-audit.story.md` — Lang: audit e ricostruzione indice docs/index.md
+### `stories/0001-docs-index-audit.story.md` — Lang: audit e ricostruzione indice docs/index.md
 
 
 # Lang: audit e ricostruzione indice docs/index.md
@@ -4837,7 +4837,7 @@ Modulo con modifiche non ancora sincronizzate nel proprio .git.
 
 **Cosa NON e' stato fat
 
-### `stories/lang-autolabelaction-hardening.story.md` — Lang — AutoLabelAction hardening and type safety
+### `stories/0043-lang-autolabelaction-hardening.story.md` — Lang — AutoLabelAction hardening and type safety
 
 
 # Lang — AutoLabelAction hardening and type safety
@@ -4860,7 +4860,7 @@ Come developer, voglio che `AutoLabelAction::execute()` sia robusta e type-safe,
 1. **Tipo di ritorno flessibile ma non validato**: 7 classi diverse
 2. **Ges
 
-### `stories/lang-mixed-type-reduction.story.md` — LANG — riduzione uso di `mixed`
+### `stories/0039-lang-mixed-type-reduction.story.md` — LANG — riduzione uso di `mixed`
 
 
 # LANG — riduzione uso di `mixed`
@@ -4883,7 +4883,7 @@ Distinzione fatta prima di editare: native type-hint (`mixed $x`, `: mixed`) vs
 docblock-only (`@param array<string, mixed>`). Priorita' data alle prime, come da
 indicazione del task.
 
-### `stories/lang-services-to-actions.story.md` — Lang — app/Services retired, no-services-rule compliance
+### `stories/0040-lang-services-to-actions.story.md` — Lang — app/Services retired, no-services-rule compliance
 
 
 # Lang — app/Services retired, no-services-rule compliance
@@ -4902,7 +4902,7 @@ task) né un vero collaborator/Strategy da spostare intatto (Kind B classico). E
 morto**: un sottotipo di `Illuminate\Translation\Translator`, pensato per essere bindato come
 singleton `translator` nel container, di cui esisteva 
 
-### `stories/lang-translation-loading-fix.story.md` — Lang — Fix array_replace_recursive TypeError in FileLoader
+### `stories/0044-lang-translation-loading-fix.story.md` — Lang — Fix array_replace_recursive TypeError in FileLoader
 
 
 # Lang — Fix array_replace_recursive TypeError in FileLoader
@@ -4925,7 +4925,7 @@ Stack trace:
 - `FileLoader::loadNamespaceOverrides()` → `array_replace_recursive($output, getRequire($file))`
 
 
-### `stories/phpstan-cleanup-lang.story.md` — [STORY] PHPStan cleanup modulo Lang
+### `stories/0060-phpstan-cleanup-lang.story.md` — [STORY] PHPStan cleanup modulo Lang
 
 
 # [STORY] PHPStan cleanup modulo Lang
@@ -4946,7 +4946,7 @@ Scopo del codice toccato, non solo l'errore:
   (o `*/lang/*/*.php` per helper_text), cercano testo italiano residuo / `helper_text` uguale alla chiave padre,
   e scrivono un report `.md`. Servono come
 
-### `stories/placeholder-translations.story.md` — Niente traduzioni segnaposto, niente titoli di sezione doppi
+### `stories/0063-placeholder-translations.story.md` — Niente traduzioni segnaposto, niente titoli di sezione doppi
 
 
 # Niente traduzioni segnaposto, niente titoli di sezione doppi
@@ -4965,7 +4965,7 @@ Scopo del codice toccato, non solo l'errore:
 - **Section**: si imposta solo `heading`.
 - **Pulizia dei file di lingua** con `bashscripts/tools/lang/clean
 
-### `stories/services-to-actions-lang.story.md` — Services -> Actions nel modulo Lang
+### `stories/0062-services-to-actions-lang.story.md` — Services -> Actions nel modulo Lang
 
 
 # Services -> Actions nel modulo Lang
@@ -4986,7 +4986,7 @@ Lo scopo e' gia' coperto da due pezzi:
 - `Adapters/TranslatorAdapter`: estensione del Translator Laravel legata al container (`translator`) da
   `LangServiceProvider::registerTranslator()` e da `Providers/Traits/TranslatorTrait`. Un
 
-### `stories/xotbaseresourcetable-model-audit-batch-tenant-limesurvey-lang-ai.story.md` — XotBaseResourceTable model audit - Lang/TranslationFilesTable
+### `stories/0042-xotbaseresourcetable-model-audit-batch-tenant-limesurvey-lang-ai.story.md` — XotBaseResourceTable model audit - Lang/TranslationFilesTable
 
 
 # XotBaseResourceTable model audit - Lang/TranslationFilesTable
@@ -8403,7 +8403,7 @@ Sintesi automatica di 3 documenti (chiave `stories:lang-docs-conflict-marke`).
 
 ## Story: Lang — pulizia marker di conflitto residui in docs/
 
-_Fonte: `stories/lang-docs-conflict-marker-cleanup-.story.md`_
+_Fonte: `stories/0051-lang-docs-conflict-marker-cleanup.story.md`_
 
 # Story: Lang — pulizia marker di conflitto residui in docs/
 

@@ -140,7 +140,7 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 Scelta: **implementare**, perché i driver sopra.
 
 
-### `stories/audit-qualita.story.md` — Audit qualita' — tema Zero
+### `stories/0011-audit-qualita.story.md` — Audit qualita' — tema Zero
 
 
 # Audit qualita' — tema Zero

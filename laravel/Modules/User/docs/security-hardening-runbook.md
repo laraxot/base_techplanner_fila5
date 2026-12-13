@@ -68,5 +68,5 @@ Laravel: non dichiarare risultati finché scope e lockfile non sono definiti.
 
 Allegare all'offerta: output di `composer audit --locked`, output `curl -sI` degli
 header, screenshot della configurazione cookie. Senza queste tre evidenze gli AC 1 e 6
-della story `Modules/Xot/docs/stories/issue-76-security-hardening.story.md` restano
+della story `Modules/Xot/docs/stories/0200-issue-76-security-hardening.story.md` restano
 «parziali» per costruzione, non per difetto del codice.

@@ -9,7 +9,7 @@ status: review
 qmd: "phpstan rating tests class.notFound HasRatingResource StatsOverview RatingsRelationManager RatingsHostStub morphToManyX childReturnType"
 related:
   - ./0069-phpstan-fix-rating.story.md
-  - ../../stories/audit-qualita.story.md
+  - ../../stories/0011-audit-qualita.story.md
   - ../../redundancy-report.md
   - ../../../tests/Fixtures/RatingsHostStub.php
   - ../../../tests/Unit/StatsOverviewWidgetTest.php

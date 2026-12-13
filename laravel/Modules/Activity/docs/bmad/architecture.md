@@ -310,7 +310,7 @@ ADR Xot *module-admin-role-policy-bypass*). Nessuna policy del modulo la estende
 `ActivityPolicy`, `SnapshotPolicy` e `StoredEventPolicy` estendono tutte
 `UserBasePolicy`; le uniche sottoclassi vivono nei test
 (`tests/Unit/ActivityBasePolicyTest.php:37`, classe anonima). Vedi
-[audit P2](./audits/activity-audit.md#p2--debito).
+[audit P2](./audits/0008-activity-audit.md#p2--debito).
 
 L'accesso al log viewer e' deciso da `AuthorizeLogAccessAction`: `super-admin`
 oppure permesso `log.viewAny`.
@@ -385,7 +385,7 @@ directory `app/Http/Middleware` e' vuota e non ci sono proiettori.
 
 Alto numero ma qualita da verificare: file senza casi, punti di skip, 0
 `Livewire::test`
-([audit](./audits/activity-audit.md#p1-4--test-svuotati-e-saltati)).
+([audit](./audits/0008-activity-audit.md#p1-4--test-svuotati-e-saltati)).
 
 Comando (vedi `laravel/AGENTS.md`):
 
@@ -404,5 +404,5 @@ PHPStan gira a `level: max` sulla configurazione del progetto: i riferimenti a
 - [module-map.md](./architecture/module-map.md) — mappa file -> responsabilita, una riga per file.
 - [brainstorming.md](./brainstorming.md) — decisioni prese e problemi aperti.
 - [README.md](./README.md) — scopo, kit BMAD e quick start del modulo.
-- [audits/activity-audit.md](./audits/activity-audit.md) — SSoT dei finding.
+- [audits/0008-activity-audit.md](./audits/0008-activity-audit.md) — SSoT dei finding.
 - [queueable-action-execute-entrypoint.md](../wiki/concepts/queueable-action-execute-entrypoint.md) — mappa Actions e contratto di `execute()`.

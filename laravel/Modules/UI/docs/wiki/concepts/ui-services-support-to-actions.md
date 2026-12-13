@@ -11,8 +11,8 @@ discussions: []
 related:
   - ../../Xot/docs/wiki/concepts/queueable-action-trait-mandatory.md
   - ../../Xot/docs/wiki/concepts/no-app-support-queueable-actions.md
-  - ../../stories/ui-services-to-actions.story.md
-  - ../../stories/services-to-actions-ui.story.md
+  - ../../stories/0023-ui-services-to-actions.story.md
+  - ../../stories/0027-services-to-actions-ui.story.md
 ---
 
 # UI Services/Support → Actions/Adapters mapping

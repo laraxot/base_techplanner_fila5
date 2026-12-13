@@ -4,7 +4,7 @@
     Head centralizzato del modulo Cms (<x-cms::head>, laravel/head): SEO, canonical, hreflang,
     JSON-LD, icone e theme-color vengono da la'. Sixteen aggiunge solo cio' che e' suo:
     la registrazione Alpine `mobileMenu` e la guardia FOUC critica, via stack `head`/`styles`
-    (story Modules/Cms/docs/stories/head-sixteen-layout-migration.story.md).
+    (story Modules/Cms/docs/stories/0024-head-sixteen-layout-migration.story.md).
 --}}
 @push('head')
     {{--

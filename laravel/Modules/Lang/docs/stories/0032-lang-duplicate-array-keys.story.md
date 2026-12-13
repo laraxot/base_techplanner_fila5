@@ -30,7 +30,7 @@ related:
   - "../README.md"
 owned_scope:
   - laravel/Modules/Lang/lang/en/lang_service.php
-  - laravel/Modules/Lang/docs/stories/lang-duplicate-array-keys.story.md
+  - laravel/Modules/Lang/docs/stories/0036-lang-duplicate-array-keys.story.md
 ---
 # LANG-7.3 — chiavi duplicate in `lang_service.php`
 

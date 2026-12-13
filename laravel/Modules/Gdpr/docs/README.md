@@ -47,7 +47,7 @@ Il modulo **Gdpr** gestisce la conformità privacy dell'ecosistema Laraxot:
 | Test | [testing.md](./testing.md), [testing/](./testing/) |
 | Qualità (PHPStan, DRY/KISS) | [phpstan-fixes.md](./phpstan-fixes.md), [analysis/](./analysis/), [code-quality-report.md](./code-quality-report.md) |
 | Roadmap | [roadmap/README.md](./roadmap/README.md), [development/](./development/) |
-| Story BMAD | [stories/](./stories/), [bmad/README.md](./bmad/README.md) — audit corrente: [stories/audit-qualita.story.md](./stories/audit-qualita.story.md) |
+| Story BMAD | [stories/](./stories/), [bmad/README.md](./bmad/README.md) — audit corrente: [stories/0020-audit-qualita.story.md](./stories/0020-audit-qualita.story.md) |
 | Task | [tasks/](./tasks/) |
 | Wiki / second brain | [wiki/README.md](./wiki/README.md), [llm-wiki/](./llm-wiki/) |
 | Materiale importato (non canonico) | [raw/README.md](./raw/README.md), [root-md-files/](./root-md-files/) |

@@ -101,7 +101,7 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 Scelta: **implementare**, perché i driver sopra.
 
 
-### `stories/harness-adr-contracts-governance.story.md` — Governance ADR e contratti (harness laravelday)
+### `stories/0020-harness-adr-contracts-governance.story.md` — Governance ADR e contratti (harness laravelday)
 
 
 # Governance ADR e contratti (harness laravelday)

@@ -12,7 +12,7 @@ related:
   - ./BACKLOG_AND_ROADMAP.md
   - ./RELEASE.md
   - ./TEST_RESULTS.md
-  - ../stories/project-audit.story.md
+  - ../stories/0007-project-audit.story.md
 ---
 
 # Audit TechPlanner — 2026-11-05
@@ -26,7 +26,7 @@ nuovi che falliscono sul codice originale (9 su 12) e passano dopo; la suite di 
 cancellazione a cascata, la vista delle scadenze, una CI su `dev` e un deploy reversibile; restano aperti punti
 di sicurezza che richiedono decisioni del proprietario (dettagli solo nel report riservato).
 
-Questo audit parte da quello del 2026-10-29 (statico, 500 finding, `../stories/project-audit.story.md`), ne
+Questo audit parte da quello del 2026-10-29 (statico, 500 finding, `../stories/0007-project-audit.story.md`), ne
 riverifica i punti P0 sul HEAD `19909e62b` e aggiunge ciò che mancava: ricostruzione del prodotto, esecuzione
 degli strumenti, correzioni con test.
 

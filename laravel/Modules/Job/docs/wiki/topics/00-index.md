@@ -56,7 +56,7 @@ _Fonte: `bmad/00-index.md`_
 - [Brainstorming](./brainstorming.md)
 - [Piano di miglioramento](./piano-miglioramento.md)
 - [ECC audit](../ecc/job-ecc-audit.md)
-- [Story audit modulo](./stories/module-bmad-audit.story.md)
+- [Story audit modulo](./stories/0031-module-bmad-audit.story.md)
 - [ECC](../ecc/00-index.md)
 - [Purpose root](../purpose.md)
 

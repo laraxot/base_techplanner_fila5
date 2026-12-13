@@ -152,7 +152,7 @@
 - **Owner**: Media modulo
 - **Status**: READY_FOR_DEV
 - **GitHub Issue**: https://github.com/laraxot/base_techplanner_fila5/issues/56
-- **Story File**: laravel/Modules/Media/docs/stories/16.5.spatie-medialibrary.story.md
+- **Story File**: laravel/Modules/Media/docs/stories/0031-spatie-medialibrary.story.md
 - **Deliverables**:
   - `composer.json`: add `spatie/laravel-medialibrary:^11.0`
   - ServiceProvider integration (publish config + migrations)

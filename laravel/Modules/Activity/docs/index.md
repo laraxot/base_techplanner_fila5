@@ -258,10 +258,10 @@ sono elencati nello Storico.
 - [stories/4.6.dpo-signoff-evidence.story.md](stories/4.6.dpo-signoff-evidence.story.md)
 - [stories/6.4.cleanup-policy-archive-scheduling.story.md](stories/6.4.cleanup-policy-archive-scheduling.story.md)
 - [stories/7.1.phpstan-activity-contracts.story.md](stories/7.1.phpstan-activity-contracts.story.md)
-- [stories/7.2.phpstan-test-harness-contracts.story.md](stories/7.2.phpstan-test-harness-contracts.story.md)
+- [stories/0035-phpstan-test-harness-contracts.story.md](stories/0035-phpstan-test-harness-contracts.story.md)
 - [stories/9.1.fix-connection-property-removed.story.md](stories/9.1.fix-connection-property-removed.story.md)
-- [stories/docs-index-audit.story.md](stories/docs-index-audit.story.md) — questo task (audit indice docs).
-- [stories/blade-i18n-no-hardcoded-text.story.md](stories/blade-i18n-no-hardcoded-text.story.md) — niente testi fissi nelle Blade: chiavi `activity::` in it, en, de, es.
+- [stories/0001-docs-index-audit.story.md](stories/0001-docs-index-audit.story.md) — questo task (audit indice docs).
+- [stories/0009-blade-i18n-no-hardcoded-text.story.md](stories/0009-blade-i18n-no-hardcoded-text.story.md) — niente testi fissi nelle Blade: chiavi `activity::` in it, en, de, es.
 
 ## Task e backlog dettagliato
 
@@ -535,14 +535,14 @@ cartelle di import grezzo sopra citate (49 file a 0 righe in tutto il modulo).
 Audit qualita' #64: tutti i `.md` con data/timestamp nel nome sono stati rinominati
 (la data e' ora nel frontmatter `created:`) oppure uniti al file canonico omonimo;
 i placeholder vuoti datati di `raw/root-import/` sono stati rimossi.
-Dettagli: [stories/audit-qualita.story.md](stories/audit-qualita.story.md). Verifica:
+Dettagli: [stories/0011-audit-qualita.story.md](stories/0011-audit-qualita.story.md). Verifica:
 
 ```bash
 python3 -I bashscripts/tools/docs/md-filenames.py check --paths laravel/Modules/Activity/docs
 ```
 
 Esempi ancora presenti: `documentation-2024-03-27.md`, `quality-status-2025-11.md`,
-`stories/phpstan-cleanup-activity.story.md`,
+`stories/0007-phpstan-cleanup-activity.story.md`,
 `bmad/stories/*-20260928*.story.md`, `wiki/troubleshooting/git-merge-conflict-inventory-april.md`,
 `raw/root-import/*2024*`. Procedura: [docs-clean.md](../../../../bashscripts/docs/prompts/docs-clean.md).
 

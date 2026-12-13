@@ -128,7 +128,7 @@ AC #1 richiede follow-up separati per `tests/TestCase.php`, `LangCoverageBoostTe
 ### File List
 
 - `Modules/Lang/docs/phpstan.md`
-- `Modules/Lang/docs/stories/7.1.phpstan-translation-contracts.story.md`
+- `Modules/Lang/docs/stories/0034-phpstan-translation-contracts.story.md`
 
 
 ### Consequences

@@ -18,6 +18,8 @@ related:
 
 # Le story BMAD usano nomi numerati (NNN-slug.story.md)
 
+> **2026-12-13:** cartelle, numero di cifre e divieto di rinomina superati da [0055](0055-story-sempre-numerate-nnnn.md): ogni story, in ogni cartella di story, comincia con `NNNN-`.
+
 > Regola valida per tutti i tenant che usano Xot: la sequenza numerica è per cartella di modulo o tema, non globale.
 
 ## Contesto

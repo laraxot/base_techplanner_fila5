@@ -9,7 +9,7 @@ updated: 2026-12-09
 status: "superseded by ADR-0007"
 related:
   - ../../tests/Unit/ModulePestBootstrapDoesNotBindTestCaseTest.php
-  - ../stories/sync-unrelated-histories-repair.story.md
+  - ../stories/0183-sync-unrelated-histories-repair.story.md
   - ../../../Rating/docs/testing-and-coverage.md
 superseded_by: 0007-module-local-pest-testcase-binding.md
 ---

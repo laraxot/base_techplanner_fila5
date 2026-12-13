@@ -9,7 +9,7 @@ qmd: "backlog roadmap techplanner P0 P1 P2 P3 percorso critico criteri accettazi
 related:
   - ./README.md
   - ./FUNCTIONAL_COVERAGE.md
-  - ../stories/project-audit.story.md
+  - ../stories/0007-project-audit.story.md
 ---
 
 # Backlog prioritizzato e roadmap
@@ -83,7 +83,7 @@ Ancora aperti:
 
 Manuale d'uso: `laravel/Modules/TechPlanner/docs/manual/manuale-uso.{md,pdf}` (anche documento Claude Docs). Rilascio: `RELEASE.md`.
 
-Story: `laravel/Modules/TechPlanner/docs/stories/device-verifications-fix.story.md`.
+Story: `laravel/Modules/TechPlanner/docs/stories/0006-device-verifications-fix.story.md`.
 
 ## P0 — Bloccanti
 

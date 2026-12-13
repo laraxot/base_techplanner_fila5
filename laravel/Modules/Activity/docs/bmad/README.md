@@ -242,7 +242,7 @@ activity()
 
 Per i campi da nascondere c'e' `RedactModelAttributesAction`: i segreti non
 redatti prima del log sono un finding aperto
-([P1-3](./audits/activity-audit.md#p1-3--i-segreti-non-vengono-redatti-prima-del-log)).
+([P1-3](./audits/0008-activity-audit.md#p1-3--i-segreti-non-vengono-redatti-prima-del-log)).
 
 ### Eventi immutabili
 
@@ -270,7 +270,7 @@ final class UserRegisteredEvent
 | Sintomo | Dove guardare |
 |---|---|
 | Attivita' che non compaiono | la tabella e' scrivibile? `CheckActivityLogWritableAction` / `IsActivityLogSchemaWritableAction`. Poi la config applicata da `ApplyActivityConfigAction`. |
-| Login non tracciato | atteso: `LoginListener::handle()` e' vuoto, il login lo traccia il modulo User ([P1-1](./audits/activity-audit.md#p1-1--loginlistener-è-un-segnaposto-registrato)) |
+| Login non tracciato | atteso: `LoginListener::handle()` e' vuoto, il login lo traccia il modulo User ([P1-1](./audits/0008-activity-audit.md#p1-1--loginlistener-è-un-segnaposto-registrato)) |
 | Storico lento su tabelle grandi | `CanPaginate` supporta `PaginationMode::Cursor`; verificare gli indici su `subject_*`/`causer_*` |
 | Statistiche "ferme" | sono in cache 5 minuti (`activity.statistics.*`) |
 | Tabella che cresce | `ActivityMaintenanceAction::execute($days)`; non esiste un comando artisan, va schedulata |
@@ -384,7 +384,7 @@ Activity/
 | [epics.md](./epics.md) | epic E1–E5 dai finding |
 | [brainstorming.md](./brainstorming.md) | opzioni aperte |
 | [audit.md](./audit.md) | sintesi + gate |
-| [audits/activity-audit.md](./audits/activity-audit.md) | **audit profondo** (SSoT dei finding) |
+| [audits/0008-activity-audit.md](./audits/0008-activity-audit.md) | **audit profondo** (SSoT dei finding) |
 | [piano-miglioramento.md](./piano-miglioramento.md) | piano P1/P2 |
 | [quick-reference.md](./quick-reference.md) | riferimento rapido |
 | [setup-guide.md](./setup-guide.md) | setup |
@@ -415,9 +415,9 @@ Non sono funzioni presenti: sono le direzioni registrate negli
 - **Analytics e dashboard** — widget di statistiche, aggiornamento in tempo reale.
 - **Event replay** — ricostruzione dello stato da `stored_events`.
 - **Retention e archivio** — oggi la manutenzione cancella; conservare a lungo termine richiede una tabella o uno storage di archivio.
-- **Immutabilita' del registro** — oggi le attivita' sono modificabili e cancellabili da UI ([P1-2](./audits/activity-audit.md#p1-2--il-registro-si-può-modificare-e-cancellare-da-ui)).
-- **Redazione dei segreti** — applicare `RedactModelAttributesAction` sul percorso di scrittura ([P1-3](./audits/activity-audit.md#p1-3--i-segreti-non-vengono-redatti-prima-del-log)).
-- **Test end-to-end di autorizzazione e UI** — 0 `Livewire::test` oggi ([P1-5](./audits/activity-audit.md#p1-5--autorizzazione-e-ui-senza-test-end-to-end)).
+- **Immutabilita' del registro** — oggi le attivita' sono modificabili e cancellabili da UI ([P1-2](./audits/0008-activity-audit.md#p1-2--il-registro-si-può-modificare-e-cancellare-da-ui)).
+- **Redazione dei segreti** — applicare `RedactModelAttributesAction` sul percorso di scrittura ([P1-3](./audits/0008-activity-audit.md#p1-3--i-segreti-non-vengono-redatti-prima-del-log)).
+- **Test end-to-end di autorizzazione e UI** — 0 `Livewire::test` oggi ([P1-5](./audits/0008-activity-audit.md#p1-5--autorizzazione-e-ui-senza-test-end-to-end)).
 - **Consolidamento migrazioni** — cinque migrazioni creano la stessa tabella.
 - **Compliance GDPR** — cosa si logga, per quanto, con quale base giuridica.
 
@@ -463,4 +463,4 @@ voci qui sotto sono state eliminate dopo verifica sul codice, non dimenticate.
 
 - [ ] Aprire issue e discussion per questo pack e metterle nel frontmatter (oggi `issues: []`).
 - [ ] Decidere se i cinque documenti BMAD mancanti vanno scritti o cancellati dai riferimenti.
-- [ ] Portare a termine i finding P1 dell'[audit](./audits/activity-audit.md).
+- [ ] Portare a termine i finding P1 dell'[audit](./audits/0008-activity-audit.md).

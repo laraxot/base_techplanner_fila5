@@ -42,7 +42,7 @@ sorgente, non un comportamento di dominio esprimibile in Pest.
 
 ### References
 
-- [Source: laravel/Modules/Activity/docs/stories/lang-files-pipe-corruption.story.md] — pattern gemello, stesso meccanismo di corruzione
+- [Source: laravel/Modules/Activity/docs/stories/0004-lang-files-pipe-corruption.story.md] — pattern gemello, stesso meccanismo di corruzione
 - [Source: laravel/Modules/User/docs/stories/lang-files-empty-stub-corruption.story.md] — trovato nella stessa sessione, meccanismo diverso, stesso crash live
 
 ## Decision Drivers
@@ -67,7 +67,7 @@ Status: done
 |---|---|
 | Issue (module_job_fila5) | https://github.com/laraxot/module_job_fila5/issues/58 |
 
-Pattern gemello di [`Modules/Activity/docs/stories/lang-files-pipe-corruption.story.md`](../../Activity/docs/stories/0009-lang-files-pipe-corruption.story.md)
+Pattern gemello di [`Modules/Activity/docs/stories/0004-lang-files-pipe-corruption.story.md`](../../Activity/docs/stories/0009-lang-files-pipe-corruption.story.md)
 (issue https://github.com/laraxot/module_job_fila5/issues/58 rimanda a
 `laraxot/module_activity_fila5` per il precedente). Story separata perche' `Modules/Job`
 e' un submodule con ownership/repo propri, non lo stesso repo di Activity.
@@ -131,7 +131,7 @@ sorgente, non un comportamento di dominio esprimibile in Pest.
 
 ### References
 
-- [Source: laravel/Modules/Activity/docs/stories/lang-files-pipe-corruption.story.md] — pattern gemello, stesso meccanismo di corruzione
+- [Source: laravel/Modules/Activity/docs/stories/0004-lang-files-pipe-corruption.story.md] — pattern gemello, stesso meccanismo di corruzione
 - [Source: laravel/Modules/User/docs/stories/lang-files-empty-stub-corruption.story.md] — trovato nella stessa sessione, meccanismo diverso, stesso crash live
 
 ## Dev Agent Record

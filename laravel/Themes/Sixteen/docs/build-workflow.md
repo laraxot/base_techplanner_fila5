@@ -85,5 +85,5 @@ the same name overwrite each other and the last one compiled wins. Dead folders 
 ### Performance
 
 The built CSS is about 3.3 MB (270 KB gzip) and the JS about 1.5 MB: purge and per-route bundles are open (UX-03 in
-`stories/front-office-production-readiness-audit.story.md`). Use production builds only, enable caching headers on the web server, check bundle size
+`stories/0028-front-office-production-readiness-audit.story.md`). Use production builds only, enable caching headers on the web server, check bundle size
 after each change.

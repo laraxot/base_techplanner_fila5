@@ -3,7 +3,7 @@ title: "Issue #167 — Runbook uptime e richiesta formale al fornitore"
 issue: https://github.com/laraxot/module_quaeris_fila5/issues/167
 status: external-blocked
 owner: Xot
-related_story: docs/stories/issue-167-health-history-and-uptime-evidence.story.md
+related_story: docs/stories/0196-issue-167-health-history-and-uptime-evidence.story.md
 ---
 
 # Issue #167 — Runbook uptime e richiesta formale al fornitore

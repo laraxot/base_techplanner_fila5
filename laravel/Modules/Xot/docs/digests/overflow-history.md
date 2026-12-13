@@ -229,8 +229,8 @@ All resources, forms, tables, infolists, widgets and actions must follow the v5 
 - [Epic e story](./epics.md)
 - [Decision log](../decision-log.md)
 - [Brainstorming](./brainstorming.md)
-- [Story audit modulo](./stories/module-bmad-audit.story.md)
-- [PHPStan Modules zero (swarm Quick Flow)](./stories/phpstan-modules-zero-swarm.story.md) — campagna attiva `Xot/phpstan-modules-zero-swarm`
+- [Story audit modulo](./stories/0031-module-bmad-audit.story.md)
+- [PHPStan Modules zero (swarm Quick Flow)](./stories/0231-phpstan-modules-zero-swarm.story.md) — campagna attiva `Xot/phpstan-modules-zero-swarm`
 - [ECC](../ecc/00-index.md)
 - [Purpose root](../purpose.md)
 
@@ -809,7 +809,7 @@ Modules have scattered folder patterns:
 ---
 title: "Xot - 5.262-docs-consolidation-modules-20261006.story.md"
 
-title: "Xot - 5.262-docs-consolidation-modules.story.md"
+title: "Xot - 0214-docs-consolidation-modules.story.md"
 module: Xot
 bmad: true
 status: active
@@ -1120,7 +1120,7 @@ struttura `docs/wiki/` non più canonica.
 consumare un report stabile senza fare parsing del testo umano. Inoltre
 `--stamp` aggiorna `last_verified` e `confidence` solo sulle pagine senza
 
-### `bmad/stories/5.262-docs-consolidation-modules.story.md` — BMAD Story 5.262: Consolidate docs/ structure in Modules
+### `bmad/stories/0214-docs-consolidation-modules.story.md` — BMAD Story 5.262: Consolidate docs/ structure in Modules
 
 
 # BMAD Story 5.262: Consolidate docs/ structure in Modules
@@ -1143,11 +1143,11 @@ All 18 modules successfully consolidated with 0 orphan .md files remaining.
 
 #### By Tier
 
-### `bmad/stories/8.24-merge-conflict-resolution-fleet-swarm.story.md` — Story 8.24: Risolvi merge conflict marker residui fleet-wide
+### `bmad/stories/0212-merge-conflict-resolution-fleet-swarm.story.md` — Story 8.24: Risolvi merge conflict marker residui fleet-wide
 
 
 ---
-title: "Xot - 8.24-merge-conflict-resolution-fleet-swarm.story.md"
+title: "Xot - 0212-merge-conflict-resolution-fleet-swarm.story.md"
 module: Xot
 bmad: true
 status: done
@@ -1225,7 +1225,7 @@ alla nota precedente che la descriveva come mirror di `docs/` soltanto).
 
 - `git -C laravel/Modules/Xot ls-files .git-rewrite` → vuoto (no
 
-### `bmad/stories/continuazione-domani.md` — Xot — Continuazione Domani
+### `bmad/stories/0020-continuazione-domani.md` — Xot — Continuazione Domani
 
 
 # Xot — Continuazione Domani
@@ -1248,7 +1248,7 @@ alla nota precedente che la descriveva come mirror di `docs/` soltanto).
 
 Export headings collection (done), wiring actio
 
-### `bmad/stories/continuazione-domani.story.md` — Continuazione domani
+### `bmad/stories/0022-continuazione-domani.story.md` — Continuazione domani
 
 
 # Continuazione domani
@@ -1321,7 +1321,7 @@ gia' incluso in quel conteggio o e' nuovo (creato dopo).
 
 `find Modules/Xot -iname "*.md" | grep -E '[0-9]{
 
-### `bmad/stories/docs-md-filename-date-debt.story.md` — Docs md filename date debt
+### `bmad/stories/0184-docs-md-filename-date-debt.story.md` — Docs md filename date debt
 
 
 # Docs md filename date debt
@@ -1473,7 +1473,7 @@ temporale.
 13 file con marker di conflitto Git (`<<<<<<<`/`=======`/`>>>>>>>`) mai risolti,
 prodotti da un merge/pull automatico (probabile il loo
 
-### `bmad/stories/fleet-blocking-merge-conflict-markers.story.md` — Marker di conflitto Git irrisolti — bloccavano tutta la fleet
+### `bmad/stories/0208-fleet-blocking-merge-conflict-markers.story.md` — Marker di conflitto Git irrisolti — bloccavano tutta la fleet
 
 
 # Marker di conflitto Git irrisolti — bloccavano tutta la fleet
@@ -1517,7 +1517,7 @@ incompleto → doppia catch-all e race. ECC: routing FO non vive in `app/Provide
 ## Acceptance criteria
 
 
-### `bmad/stories/gettable-methods-cleanup-independent-verification-.story.md` — Verifica indipendente — hook `getTable*` nelle List page
+### `bmad/stories/0209-gettable-methods-cleanup-independent-verification.story.md` — Verifica indipendente — hook `getTable*` nelle List page
 
 
 # Verifica indipendente — hook `getTable*` nelle List page
@@ -1538,7 +1538,7 @@ Scansione `grep`-based (definizioni reali di funzione, non commenti) su
 Prima di correggerle ho controllato lock/claim (`bashscripts/lock/`, `docs/chat/*.md`,
 story esistenti per soggetto) e trovato la
 
-### `bmad/stories/gettable-methods-cleanup-independent-verification.story.md` — Verifica indipendente — hook `getTable*` nelle List page
+### `bmad/stories/0211-gettable-methods-cleanup-independent-verification.story.md` — Verifica indipendente — hook `getTable*` nelle List page
 
 
 # Verifica indipendente — hook `getTable*` nelle List page
@@ -1693,7 +1693,7 @@ file PHP/JSON/blade = boot rotto o output corrotto.
 - [ ] `php -l` su ogni PHP toccato, `phpstan analyse` finale
 - [ ] Registrare in story qual
 
-### `bmad/stories/module-bmad-audit-2.story.md` — Story — Xot: baseline BMAD
+### `bmad/stories/0024-module-bmad-audit-2.story.md` — Story — Xot: baseline BMAD
 
 # Story — Xot: baseline BMAD
 
@@ -1738,7 +1738,7 @@ altri moduli son comuni a molti progetti e altri moduli a nessun altro»
 ## Altri motivi (senso, trovati sul campo)
 
 
-### `bmad/stories/navigation-translations-audit.story.md` — Audit traduzioni `.navigation` — modulo Xot
+### `bmad/stories/0026-navigation-translations-audit.story.md` — Audit traduzioni `.navigation` — modulo Xot
 
 
 # Audit traduzioni `.navigation` — modulo Xot
@@ -1759,7 +1759,7 @@ tradotto a italiano).
 
 ## Vincoli risp
 
-### `bmad/stories/no-shared-empty-route-file.story.md` — Story — no shared empty route file
+### `bmad/stories/0226-no-shared-empty-route-file.story.md` — Story — no shared empty route file
 
 
 # Story — no shared empty route file
@@ -1860,7 +1860,7 @@ su file toccati da lavoro concorrente dopo la wave 1 (che era a 0 errori):
 
 - User constants 
 
-### `bmad/stories/phpstan-conflict-markers-bootstrap.story.md` — phpstan-conflict-markers-bootstrap (Xot)
+### `bmad/stories/0025-phpstan-conflict-markers-bootstrap.story.md` — phpstan-conflict-markers-bootstrap (Xot)
 
 
 # phpstan-conflict-markers-bootstrap (Xot)
@@ -1883,7 +1883,7 @@ artisan): un marker qui blocca la fleet, non solo il modulo.
   AssetAction, ShowArtisanErrorLogAction
 
 
-### `bmad/stories/phpstan-filterbuilder-schema.story.md` — Scopo
+### `bmad/stories/0227-phpstan-filterbuilder-schema.story.md` — Scopo
 
 
 # Scopo
@@ -1946,7 +1946,7 @@ Come team di manutenzione, vogliamo eseguire `./vendor/bin/phpstan analyse Modul
 - [x] Second brain aggiornato con learnings e regole.
 - [x] PHPStan completo finale senza errori; gate richiesti riportati.
 
-### `bmad/stories/phpstan-fleet-remediation.story.md` — PHPStan fleet remediation — 2026-10-06
+### `bmad/stories/0216-phpstan-fleet-remediation.story.md` — PHPStan fleet remediation — 2026-10-06
 
 
 # PHPStan fleet remediation — 2026-10-06
@@ -1975,7 +1975,7 @@ Come team di manutenzione, vogliamo eseguire `./vendor/bin/phpstan analyse Modul
 ---
 title: "Xot - phpstan-l10-job-media-notify-20261006.story.md"
 
-title: "Xot - phpstan-l10-job-media-notify.story.md"
+title: "Xot - 0217-phpstan-l10-job-media-notify.story.md"
 module: Xot
 bmad: true
 status: active
@@ -1992,7 +1992,7 @@ Three medium-sized, integration-heavy modules require PHPStan L10 remediation:
 - **Job**: batch/queue logic with action contracts and queue payload type narrowing
 - **Media**: file operations without filesystem error ignores; preserve error handling intent  
 
-### `bmad/stories/phpstan-l10-job-media-notify.story.md` — BMAD Story: PHPStan L10 Job, Media, Notify
+### `bmad/stories/0217-phpstan-l10-job-media-notify.story.md` — BMAD Story: PHPStan L10 Job, Media, Notify
 
 
 # BMAD Story: PHPStan L10 Job, Media, Notify
@@ -2047,7 +2047,7 @@ Confrontate base e varianti dell’indice. È stata mantenuta la variante integr
 - [x] Verifica `php -l` superata.
 - [ ] PHPStan globale finale: eseguito dal coordinamento principale.
 
-### `bmad/stories/phpstan-modules-level10.story.md` — PHPStan Level 10 — correzione fleet moduli
+### `bmad/stories/0218-phpstan-modules-level10.story.md` — PHPStan Level 10 — correzione fleet moduli
 
 
 # PHPStan Level 10 — correzione fleet moduli
@@ -2069,7 +2069,7 @@ sintattici, non il criterio funzionale del lavoro.
   rilasciato dal proprietario.
 - Worktree contiene modifiche preesistenti: ogni 
 
-### `bmad/stories/phpstan-modules-remediation.story.md` — Story: remediation PHPStan globale dei moduli
+### `bmad/stories/0219-phpstan-modules-remediation.story.md` — Story: remediation PHPStan globale dei moduli
 
 
 # Story: remediation PHPStan globale dei moduli
@@ -2157,7 +2157,7 @@ rompe.
 - Lock sessione: `bashscripts/lock/phpstan-modules-swarm-session.lock`
 - Claim: `docs/chat/CLAIM-phps
 
-### `bmad/stories/phpstan-modules-zero-swarm.story.md` — PHPStan Modules zero — swarm Quick Flow
+### `bmad/stories/0231-phpstan-modules-zero-swarm.story.md` — PHPStan Modules zero — swarm Quick Flow
 
 
 # PHPStan Modules zero — swarm Quick Flow
@@ -2203,7 +2203,7 @@ gli errori, swarm in parallelo in ordine random, BMAD + second brain.
 Prima run completa (post transient `audit-coverage` parse T_SL): **71 file_errors**
 
 
-### `bmad/stories/phpstan-ptv-incentivi-indennitaresponsabilita.story.md` — PHPStan L10 — Ptv, Incentivi, IndennitaResponsabilita swarm
+### `bmad/stories/0236-phpstan-ptv-incentivi-indennitaresponsabilita.story.md` — PHPStan L10 — Ptv, Incentivi, IndennitaResponsabilita swarm
 
 
 # PHPStan L10 — Ptv, Incentivi, IndennitaResponsabilita swarm
@@ -2321,11 +2321,11 @@ esporre credenziali né confondere il completamento con l'implementazione.
 - [x] Normalizzatore fail-closed deduplica chiavi, impone `APP_ENV=testing` e suffix `_test`, senza leggere `.env` o stampare valori.
 - [x] Test fixture verifica idempotenza, duplicati, rifiuto di segreti letterali 
 
-### `bmad/stories/swarm-phpstan-modular-docs-org.story.md` — BMAD Story — Swarm parallel: analisi PHPStan modulare + docs org + wiki/second brain
+### `bmad/stories/0213-swarm-phpstan-modular-docs-org.story.md` — BMAD Story — Swarm parallel: analisi PHPStan modulare + docs org + wiki/second brain
 
 
 ---
-title: "Xot - swarm-phpstan-modular-docs-org.story.md"
+title: "Xot - 0213-swarm-phpstan-modular-docs-org.story.md"
 module: Xot
 bmad: true
 status: active
@@ -2344,7 +2344,7 @@ SWARM-PHPSTAN-001
 ## Task
 1. Moduli target: Xot, User, Rating, Performance, Progressioni, Ptv, IndennitaCondizioniLavoro, IndennitaResponsabilita
 
-### `bmad/stories/theme-three-docs-index-refresh.story.md` — Theme Three — indice docs completo e navigazione coerente
+### `bmad/stories/0237-theme-three-docs-index-refresh.story.md` — Theme Three — indice docs completo e navigazione coerente
 
 
 # Theme Three — indice docs completo e navigazione coerente
@@ -8454,7 +8454,7 @@ Resolved 4 PHPStan L10 errors in Xot module's `Actions/Arr/` directory by:
 
 ## Root Causes
 
-### `stories/actor-user-manuals.story.md` — Manuali d'uso per attori di moduli e temi
+### `stories/0184-actor-user-manuals.story.md` — Manuali d'uso per attori di moduli e temi
 
 
 # Manuali d'uso per attori di moduli e temi
@@ -8475,7 +8475,7 @@ I temi documentano l'esperienza e i punti di ingresso; i moduli documentano la r
 
 - esiste un manuale actor-oriented in `docs/` per ogni mo
 
-### `stories/adr-0008-no-standalone-livewire-widgets.story.md` — Story: No standalone Livewire, usare Filament widget
+### `stories/0185-adr-0008-no-standalone-livewire-widgets.story.md` — Story: No standalone Livewire, usare Filament widget
 
 
 # Story: No standalone Livewire, usare Filament widget
@@ -8498,7 +8498,7 @@ Aggiungere un ADR che vieta l'uso di componenti Livewire standalone in tutti i m
 ## Conferma
 
 
-### `stories/adr-0009-bootstrap-provider-registry.story.md` — Story: Bootstrap provider registry — composer.json driven
+### `stories/0186-adr-0009-bootstrap-provider-registry.story.md` — Story: Bootstrap provider registry — composer.json driven
 
 
 # Story: Bootstrap provider registry — composer.json driven
@@ -8518,7 +8518,7 @@ Implementare il registry dei service provider basato su `composer.json` come SSo
 - In scope: `bootstrap/providers.php`, `XotBaseServiceProvider::registerModuleProviders()`, audit script
 - Out of scope: migrazione dei prov
 
-### `stories/adr-0011-contract-docblock-reference.story.md` — Story: @contract docblock reference on Actions — ADR 0011
+### `stories/0187-adr-0011-contract-docblock-reference.story.md` — Story: @contract docblock reference on Actions — ADR 0011
 
 
 # Story: @contract docblock reference on Actions — ADR 0011
@@ -8547,7 +8547,7 @@ Implementare l'ADR 0011: ogni Action in `Modules/*/app/Actions/*.php` deve avere
 # Cartelle che differiscono solo per maiuscole
 
 Chiude il punto aperto «debito di nomi per maiuscole» della
-[story della sync](./sync-unrelated-histories-repair.story.md).
+[story della sync](./0183-sync-unrelated-histories-repair.story.md).
 
 ## Perché
 
@@ -8562,7 +8562,7 @@ codice morto che diverge in silenzio (qui le copie «morte» erano spesso le pi�
    (`config/*.php` non ricorsivo), nomi di vista usati nel codice (`xot::components.…`).
 2. Co
 
-### `stories/coverage-artifacts-gitignore-all-modules.story.md` — Story — artefatti generati fuori dai repository dei pacchetti
+### `stories/0188-coverage-artifacts-gitignore-all-modules.story.md` — Story — artefatti generati fuori dai repository dei pacchetti
 
 
 # Story — artefatti generati fuori dai repository dei pacchetti
@@ -8608,7 +8608,7 @@ I report `tests/coverage-*.*`, gli archivi legacy in `docs/archive/` e le immagi
 1. **Analyze conflict patterns** - categorize conflicts by type (lang files, code files, config files, stubs)
 2. **Auto-r
 
-### `stories/graphify-out-in-tests-ignored-all-modules.story.md` — [STORY] tests/graphify-out/ ignorata in tutti i moduli e temi, cartella Activity rimossa
+### `stories/0189-graphify-out-in-tests-ignored-all-modules.story.md` — [STORY] tests/graphify-out/ ignorata in tutti i moduli e temi, cartella Activity rimossa
 
 
 # [STORY] tests/graphify-out/ ignorata in tutti i moduli e temi, cartella Activity rimossa
@@ -8660,7 +8660,7 @@ I report `tests/coverage-*.*`, gli archivi legacy in `docs/archive/` e le immagi
 
 ---
 
-### `stories/module-route-files-exist-in-all-modules.story.md` — [STORY] routes/web.php e routes/api.php esistono in tutti i moduli, niente require di empty.php
+### `stories/0191-module-route-files-exist-in-all-modules.story.md` — [STORY] routes/web.php e routes/api.php esistono in tutti i moduli, niente require di empty.php
 
 
 # [STORY] routes/web.php e routes/api.php esistono in tutti i moduli, niente require di empty.php
@@ -8696,7 +8696,7 @@ Story: [2026-10-06-phpstan-cleanup-xot-app.story.md](./2026-10-06-phpstan-cleanu
 
 ## Files
 
-### `stories/phpstan-cleanup-xot-app.story.md` — [STORY] PHPStan cleanup Xot/app (gruppo Xot_app)
+### `stories/0179-phpstan-cleanup-xot-app.story.md` — [STORY] PHPStan cleanup Xot/app (gruppo Xot_app)
 
 
 # [STORY] PHPStan cleanup Xot/app (gruppo Xot_app)
@@ -8774,7 +8774,7 @@ Systematically resolve all PHPStan Level 10 errors across the codebase using par
 
 
 
-### `stories/phpstan-merge-bootstrap.story.md` — PHPStan merge bootstrap — conflitti PHP in `Modules/Xot`
+### `stories/0013-phpstan-merge-bootstrap.story.md` — PHPStan merge bootstrap — conflitti PHP in `Modules/Xot`
 
 
 # PHPStan merge bootstrap — conflitti PHP in `Modules/Xot`
@@ -8795,7 +8795,7 @@ checkout/restore/reset (forward-only), tenendo entrambe le funzionalità utili (
 | agent-xot-swarm | `app/Models/Traits/HasCommonScopes.php` | phpstan-xot-merge | resolved |
 | agent-xot-swarm | 
 
-### `stories/phpstan-safe-preg-stringable.story.md` — PHPStan: preg_replace di Safe e stringhe
+### `stories/0026-phpstan-safe-preg-stringable.story.md` — PHPStan: preg_replace di Safe e stringhe
 
 
 # PHPStan: preg_replace di Safe e stringhe
@@ -8853,7 +8853,7 @@ Azzerare gli errori PHPStan di `Xot/app` (7 segnalazioni in 5 file) partendo dal
 |---|---|---|---|
 | `Actions/Model/Update/MorphManyAction.php` | `$res` mai letta, `$models` indefinita | Regressione vera: `saveMany($models)` usa ancora `$models`, che e' cio' che scrive morph type/id sui figli. Senza, le righe del form non venivano associate al padre. | Logica ripristinata (`$models`); `$ids` (mai letta nemmeno nell'originale, copia del te
 
-### `stories/phpstan-xot-azzeramento-la-causa-era-la-configurazione.story.md` — PHPStan su Xot: da 193 a 0
+### `stories/0194-phpstan-xot-azzeramento-la-causa-era-la-configurazione.story.md` — PHPStan su Xot: da 193 a 0
 
 
 # PHPStan su Xot: da 193 a 0
@@ -8892,7 +8892,7 @@ Azzerare gli errori PHPStan, alzare la qualita' del codice, partendo dallo scopo
 ### 1. Test scheletro mai scritti (3 file, 6 test)
 Nel `HEAD` (commit `2dc9faf4 first`) i test `throws exception ...` erano `$action = app(X::class);` e basta: nessuna chiamata, nessuna asserzione (verdi per costruzione). Un passaggio meccanico precedente (non committato, concorrente) li aveva "sist
 
-### `stories/placeholder-translations-cleanup.story.md` — Via le traduzioni segnaposto dai file di lingua
+### `stories/0010-placeholder-translations-cleanup.story.md` — Via le traduzioni segnaposto dai file di lingua
 
 
 # Via le traduzioni segnaposto dai file di lingua
@@ -10273,7 +10273,7 @@ Modulo base con funzionalità core e strutture fondamentali. Tutti i 46 moduli d
 - Test PHP in `tests/`: 286 file.
 - Aree applicative principali: `Actions`, `Filament`, `Mo
 
-### `bmad/stories/auditcoverage-guard-hardening-24.story.md` — auditcoverage-guard-hardening-2026-09-24
+### `bmad/stories/0202-auditcoverage-guard-hardening-24.story.md` — auditcoverage-guard-hardening-2026-09-24
 
 # auditcoverage-guard-hardening-2026-09-24
 
@@ -10291,7 +10291,7 @@ dal merge, harness Xot cancellati) che la guardia esistente non vedeva.
    - `[ -d "$pkg" ] || continue`: il glob senza match dava un falso `GITIGNORE incompleto`.
    Test sandbox (repo bare + upstream con `tests/AuditCoverage`, Xot senza harness): entrambi rilevati, exit 1.
 
-### `bmad/stories/gettable-methods-cleanup-independent-verification-29.story.md` — Verifica indipendente — hook `getTable*` nelle List page
+### `bmad/stories/0210-gettable-methods-cleanup-independent-verification-29.story.md` — Verifica indipendente — hook `getTable*` nelle List page
 
 
 # Verifica indipendente — hook `getTable*` nelle List page
@@ -10405,7 +10405,7 @@ class MeetupServiceProvider extends XotBaseServiceProvider
 ```
 
 
-### `stories/8.1-phpstan-l10-error-categorization-207.story.md` — BMAD Story 8.1: PHPStan L10 Error Categorization (207 Remaining Errors)
+### `stories/0180-phpstan-l10-error-categorization-207.story.md` — BMAD Story 8.1: PHPStan L10 Error Categorization (207 Remaining Errors)
 
 
 # BMAD Story 8.1: PHPStan L10 Error Categorization (207 Remaining Errors)

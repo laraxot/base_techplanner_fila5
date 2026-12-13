@@ -18,7 +18,7 @@ artefatti nei docs del modulo:
 - `docs/bmad/brainstorming/module-opportunities.md`;
 - `docs/bmad/epics/module-roadmap.md`;
 - `docs/bmad/stories/module-bmad-audit*.story.md` (la maggior parte dei moduli ha
-  `module-bmad-audit.story.md`; in Xot esiste `module-bmad-audit-baseline.story.md`).
+  `0234-module-bmad-audit.story.md`; in Xot esiste `0206-module-bmad-audit-baseline.story.md`).
 
 I conteggi PHP/test e le aree `app/` sono inventario statico verificato; le ipotesi
 di dominio sono marcate come domande da validare e non come fatti. Le story restano

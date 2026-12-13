@@ -50,7 +50,7 @@ Totale: **45** ADR, di cui **34** canonici e **11** superseded (nessun file canc
 | — | Xot — entrypoint route no-op canonico | superseded | superseded → [0029-no-shared-empty-route-file.md](0029-no-shared-empty-route-file.md) | [0036-route-entrypoints-canonical-empty.md](0036-route-entrypoints-canonical-empty.md) |
 | — | Protocollo delle chiavi di traduzione | accepted | canonico, senza numero | [0037-translation-key-protocol.md](0037-translation-key-protocol.md) |
 | 0039 | BMAD stories use MADR (same spirit as harness ADR template) | accepted | canonico; filename clause → [0040](0040-bmad-stories-numbered-filenames.md) | [0039-bmad-stories-use-madr.md](0039-bmad-stories-use-madr.md) |
-| 0040 | BMAD stories use numbered filenames (NNN-slug.story.md) | accepted | canonico | [0040-bmad-stories-numbered-filenames.md](0040-bmad-stories-numbered-filenames.md) |
+| 0040 | BMAD stories use numbered filenames (NNN-slug.story.md) | accepted | cartelle, cifre e rinomina → [0055](0055-story-sempre-numerate-nnnn.md) | [0040-bmad-stories-numbered-filenames.md](0040-bmad-stories-numbered-filenames.md) |
 | 0041 | No docs archive folders — restore via Git only | accepted | canonico; root pointer → docs/adr/0006 (riferimento non presente in questo checkout) | [0041-no-docs-archive-folders.md](0041-no-docs-archive-folders.md) |
 | 0042 | Adozione incrementale dell'harness Laravel Day | accepted | canonico | [0042-laravel-day-harness-adoption-boundary.md](0042-laravel-day-harness-adoption-boundary.md) |
 | 0042 | MergeListTableFilterStateAction — parity canali export `export_xls` / `export_xlsx` | accepted | canonico; numero doppio (stesso numero di una decisione diversa): nessuna rinumerazione | [0042-export-filter-state-merge-parity.md](0042-export-filter-state-merge-parity.md) |
@@ -86,3 +86,5 @@ Totale: **45** ADR, di cui **34** canonici e **11** superseded (nessun file canc
 ## Authoring
 
 Usare il [README](README.md). Non creare un ADR per un dettaglio locale di implementazione o per un'ipotesi non verificata; una decisione nuova supera la vecchia, non la riscrive.
+
+| 0055 | Ogni story comincia con NNNN- in tutte le cartelle | accepted | canonico | [0055-story-sempre-numerate-nnnn.md](0055-story-sempre-numerate-nnnn.md) |

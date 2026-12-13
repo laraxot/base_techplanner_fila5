@@ -113,7 +113,7 @@ Alle 10:04 il coordinatore ha riportato 7 errori nuovi in `app/Services/Notifica
 **Scopo ricostruito (`git log --follow`, lettura di `Actions\NotificationManager`, `SendNotificationAction`).**
 
 - Il Service nasce il 2026-06-06 (`82ce6087f`, 166 righe) come copia quasi byte per byte di `Actions\NotificationManager` (`b5ef3af7b`, 2026-05-27). Doveva restare l'entry point "gestore di notifiche": inviare una notifica da template (`send`), a piu' destinatari (`sendMultiple`), cercare template per codice, categoria e canale, dare statistiche.
-- La story `4.29.notify-services-to-actions.story.md` (2026-10-08, `3d83897ad`) lo aveva gia' cancellato come duplicato e ripuntato i chiamanti a `Actions\NotificationManager`, con il test `tests/Unit/Services/NotificationManagerTest.php`. Il pull del 2026-10-20 (`f066459c9`) li ha riportati nel working tree. La cancellazione delle 10:06 ripristina quella decisione.
+- La story `0047-notify-services-to-actions.story.md` (2026-10-08, `3d83897ad`) lo aveva gia' cancellato come duplicato e ripuntato i chiamanti a `Actions\NotificationManager`, con il test `tests/Unit/Services/NotificationManagerTest.php`. Il pull del 2026-10-20 (`f066459c9`) li ha riportati nel working tree. La cancellazione delle 10:06 ripristina quella decisione.
 
 **Le quattro domande del coordinatore.**
 

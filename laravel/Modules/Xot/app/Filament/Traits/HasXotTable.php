@@ -281,7 +281,7 @@ trait HasXotTable
             // Mobile: sotto `sm` (640 px) ogni riga diventa una card con etichetta + valore per
             // cella, ordinamento in un select e "seleziona tutti" nell'intestazione: niente scroll
             // orizzontale. Da `sm` in su la tabella resta identica. Vedi
-            // Modules/UI/docs/stories/mobile-ux-pass.story.md
+            // Modules/UI/docs/stories/0007-mobile-ux-pass.story.md
             ->stackedOnMobile()
             ->paginated($this->getTablePaginated());
 

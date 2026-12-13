@@ -358,7 +358,7 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 Scelta: **implementare**, perché i driver sopra.
 
 
-### `bmad/stories/1.4-phpstan-ui-fixes.story.md` — Story: Fix PHPStan Level 10 Errors in UI Module
+### `bmad/stories/0025-phpstan-ui-fixes.story.md` — Story: Fix PHPStan Level 10 Errors in UI Module
 
 
 # Story: Fix PHPStan Level 10 Errors in UI Module
@@ -381,7 +381,7 @@ UI module has test file errors referencing non-existent Ptv module.
 - [ ] Docs updated in `Modules/UI/docs/`
 
 
-### `bmad/stories/cluster3-phpstan-swarm-2.story.md` — UI — swarm cluster3 PHPStan 2026-10-06
+### `bmad/stories/0026-cluster3-phpstan-swarm-2.story.md` — UI — swarm cluster3 PHPStan 2026-10-06
 
 
 # UI — swarm cluster3 PHPStan 2026-10-06
@@ -404,7 +404,7 @@ condivisi dei pannelli Filament. Nessuna logica di dominio: solo presentazione.
   fixture locale `tests/Fixtures/UiGroupColumnTypeEnum.php`.
 - `UiPhpstanTraitProbes.php` cancellato da peer (cleanup probe, unstaged):
 
-### `bmad/stories/cluster3-phpstan-swarm.story.md` — UI — swarm cluster3 PHPStan 2026-10-06
+### `bmad/stories/0042-cluster3-phpstan-swarm.story.md` — UI — swarm cluster3 PHPStan 2026-10-06
 
 
 # UI — swarm cluster3 PHPStan 2026-10-06
@@ -427,7 +427,7 @@ condivisi dei pannelli Filament. Nessuna logica di dominio: solo presentazione.
   fixture locale `tests/Fixtures/UiGroupColumnTypeEnum.php`.
 - `UiPhpstanTraitProbes.php` cancellato da peer (cleanup probe, unstaged):
 
-### `bmad/stories/continuazione-domani.md` — UI — Continuazione Domani
+### `bmad/stories/0020-continuazione-domani.md` — UI — Continuazione Domani
 
 
 # UI — Continuazione Domani
@@ -435,10 +435,10 @@ condivisi dei pannelli Filament. Nessuna logica di dominio: solo presentazione.
 ## Stato verificato ora (sessione 2026-09-22, post cleanup marker root)
 
 - Commit recenti reali: `fdda5618` (rimossi `ARCHITECTURE.md`/`PHILOSOPHY.md`/`TESTING.md` root con marker irrisolti) e `e6bb00a1` (risolti marker in `.github/contributing.md` e `README.md` root, corretto `.gitignore` graphify-out) — verificato: `README.md` root ora **0 marker**.
-- Story `docs/bmad/stories/root-hygiene-conflict-markers.story.md` (status `review`) copre esattamente questi due commit — lavoro fatto, manca solo il flip a `done`.
+- Story `docs/bmad/stories/0021-root-hygiene-conflict-markers.story.md` (status `review`) copre esattamente questi due commit — lavoro fatto, manca solo il flip a `done`.
 - **Il modulo e' scritto in questo momento da un daemon auto-commit concorrente** (commit `.`, autore `marco76tv`/`Marco Xot`): durante *questa stessa sessione* e' arrivato un nuovo commit `c6a14359` (`.`) che ha committato i due file BMAD boilerplat
 
-### `bmad/stories/filament-layout-directives.story.md` — Direttive Filament nel layout UI
+### `bmad/stories/0031-filament-layout-directives.story.md` — Direttive Filament nel layout UI
 
 
 # Direttive Filament nel layout UI
@@ -460,7 +460,7 @@ Nei layout Blade che ospitano componenti Filament/Livewire (stessi obblighi di
 1. `@filamentStyles` in `<head>` (prima del CSS Vite del tema/app).
 2. `@livewire('notifications')` a fine body **senza*
 
-### `bmad/stories/git-status-fleet-merge-markers-ui.story.md` — git-status-fleet-merge-markers-ui
+### `bmad/stories/0023-git-status-fleet-merge-markers-ui.story.md` — git-status-fleet-merge-markers-ui
 
 
 # git-status-fleet-merge-markers-ui
@@ -483,7 +483,7 @@ Tool: `bashscripts/tools/resolve-merge-markers.sh` (detection: marker fuori dai 
 
 ## R
 
-### `bmad/stories/module-bmad-audit-2.story.md` — Story — UI: baseline BMAD
+### `bmad/stories/0024-module-bmad-audit-2.story.md` — Story — UI: baseline BMAD
 
 # Story — UI: baseline BMAD
 
@@ -505,7 +505,7 @@ Come manutentore del modulo UI, voglio una baseline BMAD verificabile, così da 
 - [ ] Quality gate e second-brain write-back.
 
 
-### `bmad/stories/ui-guest-header-ux.story.md` — Obiettivo funzionale
+### `bmad/stories/0028-ui-guest-header-ux.story.md` — Obiettivo funzionale
 
 
 ## Obiettivo funzionale
@@ -2159,7 +2159,7 @@ The **UI** module is fully compliant with PHPStan Level 10. No errors were repor
 - **Level**: max (root `laravel/phpstan.neon`)
 - **Errors**: **0**
 - **Last Checked**: 2026-11-16
-- **Story**: [bmad/stories/phpstan-modules-zero.story.md](bmad/stories/phpstan-modules-zero.story.md)
+- **Story**: [bmad/stories/0026-phpstan-modules-zero.story.md](bmad/stories/0026-phpstan-modules-zero.story.md)
 
 ## Measure
 
@@ -2598,7 +2598,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/selectstatec
     <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
       <!-- Form -->
 
-### `stories/01.ui-phpstan-fix.story.md` — Story: UI PHPStan fix
+### `stories/0022-ui-phpstan-fix.story.md` — Story: UI PHPStan fix
 
 
 # Story: UI PHPStan fix
@@ -2618,7 +2618,7 @@ in `app/Filament/Blocks/` (`Category.php`, `Contact.php`, `Image.php`, `Navigati
 (`$this->getFormSchema()`, usata in `XotBaseResource`, `XotBasePage`, `XotBaseWidget`,
 `XotBaseRelationManager`). Nessun claim attivo trovato in `docs/chat/INDEX.md`
 
-### `stories/19.ui-merge-conflict-resolution.story.md` — 19.UI: risoluzione dei marker del merge HEAD vs laraxot/dev
+### `stories/0026-ui-merge-conflict-resolution.story.md` — 19.UI: risoluzione dei marker del merge HEAD vs laraxot/dev
 
 
 # 19.UI: risoluzione dei marker del merge HEAD vs laraxot/dev
@@ -2626,7 +2626,7 @@ in `app/Filament/Blocks/` (`Category.php`, `Contact.php`, `Image.php`, `Navigati
 **Fase BMAD:** Docs/Review (chiusura del merge, verifica, tracciamento followups)
 **Story ID:** 19.UI-merge-conflict-resolution
 **Stato:** done (risoluzione); followups aperti elencati sotto
-**Precedenti dello stesso problema:** [5.8](./5.8.merge-conflict-markers-cleanup.story.md), [5.12](./5.12.merge-markers-regressione-c89696dc.story.md)
+**Precedenti dello stesso problema:** [5.8](./0021-merge-conflict-markers-cleanup.story.md), [5.12](./0020-merge-markers-regressione-c89696dc.story.md)
 
 ## Problema
 
@@ -2634,14 +2634,14 @@ Il commit `e7e667b11` (7 ottobre 2026) ha portato nel repository un merge `HEAD`
 
 ## Re
 
-### `stories/20.ui-sync-marker-repair.story.md` — 20.UI: marker del sync `laraxot/dev` nei nove file PHP di `app/`
+### `stories/0029-ui-sync-marker-repair.story.md` — 20.UI: marker del sync `laraxot/dev` nei nove file PHP di `app/`
 
 
 # 20.UI: marker del sync `laraxot/dev` nei nove file PHP di `app/`
 
 **Fase BMAD:** Dev/Review (risoluzione e verifica; nessun codice nuovo)
 **Stato:** done per i file PHP; restano aperti i punti sotto "Fuori scope"
-**Precedenti:** [19](./19.ui-merge-conflict-resolution.story.md), [5.12](./5.12.merge-markers-regressione-c89696dc.story.md)
+**Precedenti:** [19](./0026-ui-merge-conflict-resolution.story.md), [5.12](./0020-merge-markers-regressione-c89696dc.story.md)
 
 ## Obiettivo
 
@@ -2654,7 +2654,7 @@ Obiettivo: ogni file torna a fare quello per cui esiste, senza scegliere un lato
 
 | File | Scopo 
 
-### `stories/5.12.merge-markers-regressione-c89696dc.story.md` — 5.12: Regressione dei marker di conflitto nel modulo UI
+### `stories/0020-merge-markers-regressione-c89696dc.story.md` — 5.12: Regressione dei marker di conflitto nel modulo UI
 
 
 # 5.12: Regressione dei marker di conflitto nel modulo UI
@@ -2663,7 +2663,7 @@ Obiettivo: ogni file torna a fare quello per cui esiste, senza scegliere un lato
 **Epic:** 5 — Code Quality & Infrastructure
 **Status:** done
 **Created:** 2026-08-27
-**Precedente:** [5.8 merge-conflict-markers-cleanup](5.8.merge-conflict-markers-cleanup.story.md) — stessa causa, chiusa il 18 agosto 2026 e **rientrata**
+**Precedente:** [5.8 merge-conflict-markers-cleanup](0021-merge-conflict-markers-cleanup.story.md) — stessa causa, chiusa il 18 agosto 2026 e **rientrata**
 
 ## Story
 
@@ -2676,7 +2676,7 @@ La 5.8 aveva chiuso lo stesso problema il 18 agosto limitandosi a `Modules/**/*.
 Il 27 agosto alle 09:12:51 i marker sono rientrati su **316 file**, di cui 292 `.md`,
 20 `.php`, 2 `
 
-### `stories/5.8.merge-conflict-markers-cleanup.story.md` — 5.8: Rimuovere i marker di conflitto git committati nel modulo UI
+### `stories/0021-merge-conflict-markers-cleanup.story.md` — 5.8: Rimuovere i marker di conflitto git committati nel modulo UI
 
 
 # 5.8: Rimuovere i marker di conflitto git committati nel modulo UI
@@ -2699,7 +2699,7 @@ attendibile per nessun altro file e il lavoro di verifica di tutti gli agenti in
 parallelo è azzerato.
 
 
-### `stories/audit-qualita.story.md` — Audit qualita' — modulo UI
+### `stories/0011-audit-qualita.story.md` — Audit qualita' — modulo UI
 
 
 # Audit qualita' — modulo UI
@@ -2722,7 +2722,7 @@ Ambito: solo `Modules/UI` (documentazione e `app/`).
   omonimo (contenuto unico conservato sotto "Contenuto unito da ..."), 14 rimossi perche' vuoti
   o gia' contenuti nel canonico. La data originale e' ora nel frontmatter `created:`.
 
-### `stories/continuation.story.md` — UI Module — Continuation Task
+### `stories/0014-continuation.story.md` — UI Module — Continuation Task
 
 # UI Module — Continuation Task
 
@@ -2763,7 +2763,7 @@ Pest non eseguito (MySQL in `.env.testing`).
 
 ```bash
 
-### `stories/services-to-actions-ui.story.md` — Services -> Actions nel modulo UI
+### `stories/0027-services-to-actions-ui.story.md` — Services -> Actions nel modulo UI
 
 
 # Services -> Actions nel modulo UI
@@ -2776,7 +2776,7 @@ cluster "Moduli piccoli").
 
 ## Analisi (lo scopo, non il messaggio)
 
-La story di settembre [`ui-services-to-actions`](./ui-services-to-actions.story.md) aveva gia' chiuso la questione:
+La story di settembre [`ui-services-to-actions`](./0023-ui-services-to-actions.story.md) aveva gia' chiuso la questione:
 i cinque file erano gia' stati archiviati e `UIService` era stato cancellato. Nel commit `3bae460` (2026-10-07) sono
 ricomparsi tutti e cinque. Verificato prima di toccare qualunque cosa:
 
@@ -2784,7 +2784,7 @@ ricomparsi tutti e cinque. Verificato prima di toccare qualunque cosa:
 |---|---|---|
 | `Services/Compon
 
-### `stories/ui-readme-architecture-conflict-cleanup.story.md` — Risolve conflitti README + consolida docs/architecture case-dupes
+### `stories/0025-ui-readme-architecture-conflict-cleanup.story.md` — Risolve conflitti README + consolida docs/architecture case-dupes
 
 
 # Risolve conflitti README + consolida docs/architecture case-dupes
@@ -2803,7 +2803,7 @@ Root cause nota (non ri-derivata, gia' documentata): `docs/sprint-status.yaml` s
 `5.122-gitmodules-sync-2026-09-15-safe-subset` (done-partial) — un daemon locale di
 auto-commit ("Marco Xot", msg ".
 
-### `stories/ui-root-md-file-limit-audit.story.md` — Audit igiene root — limite 6 file .md in Modules/UI
+### `stories/0024-ui-root-md-file-limit-audit.story.md` — Audit igiene root — limite 6 file .md in Modules/UI
 
 
 # Audit igiene root — limite 6 file .md in Modules/UI
@@ -2818,7 +2818,7 @@ Prima di spostare qualunque file è stato letto integralmente il contenuto dei 3
 
 Scoperta chiave: **24 dei 25 file da rimuovere erano già byte-identici** a una copia pre-esistente
 
-### `stories/ui-services-to-actions.story.md` — Convert app/Services to QueueableAction (no-services-rule)
+### `stories/0023-ui-services-to-actions.story.md` — Convert app/Services to QueueableAction (no-services-rule)
 
 
 # Convert app/Services to QueueableAction (no-services-rule)

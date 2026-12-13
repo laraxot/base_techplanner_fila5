@@ -3,7 +3,7 @@ title: "Decision log — Front Office redesign with DesignComuni"
 type: decision-log
 tags: [design-comuni, front-office, bmad]
 links:
-  story: docs/stories/front-office-design-comuni-rebuild.story.md
+  story: docs/stories/0024-front-office-design-comuni-rebuild.story.md
   investigation: docs/investigation/front-office-design-comuni.md
 status: draft
 updated: 2026-10-11

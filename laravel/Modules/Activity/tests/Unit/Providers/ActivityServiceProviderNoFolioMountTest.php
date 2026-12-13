@@ -10,7 +10,7 @@ use PHPUnit\Framework\Assert;
  * Existing: ActivityServiceProviderTest.php (name/extends only).
  * User: «aggiungere Folio::path in ActivityServiceProvider.php e' sbagliato».
  *
- * @see laravel/Modules/Activity/docs/bmad/stories/folio-routing-centralization.story.md
+ * @see laravel/Modules/Activity/docs/bmad/stories/0030-folio-routing-centralization.story.md
  */
 test('activity service provider source does not mount Folio paths', function (): void {
     $path = dirname(__DIR__, 3).'/app/Providers/ActivityServiceProvider.php';

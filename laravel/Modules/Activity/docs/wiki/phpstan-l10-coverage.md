@@ -105,6 +105,6 @@ The issue stemmed from namespace aliasing inconsistency. Some files used `UserCo
 
 - Inventario: 151 file_errors (quasi tutti test).
 - Esito: `phpstan analyse Modules/Activity` → **[OK] No errors**.
-- Story: [phpstan-modules-zero](../bmad/stories/phpstan-modules-zero.story.md).
+- Story: [phpstan-modules-zero](../bmad/stories/0026-phpstan-modules-zero.story.md).
 - Focus: bootstrap Pest (`TestCase`/`Assert`), assert morph keys senza cast,
   closure Pest non vuote/non ridondanti; nessuna baseline.

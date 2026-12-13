@@ -19,7 +19,7 @@ La descrizione del modulo (identita', cosa contiene, limiti) e' in [README.md](.
 ## Stato (2026-10-26)
 
 Il front office dei commenti (blog, eventi, segnalazioni) permette di pubblicare, rispondere al singolo commento, modificare ed eliminare, con il `MarkdownEditor` di Filament.
-Prove, difetti trovati e decisioni aperte: [CMT-022](./stories/cmt-022.fo-comments-write-reply-markdown-editor.story.md). Decisioni che aspettano l'utente: D-CMT-1..6 in fondo alla story.
+Prove, difetti trovati e decisioni aperte: [CMT-022](./stories/0019-cmt-022-fo-comments-write-reply-markdown-editor.story.md). Decisioni che aspettano l'utente: D-CMT-1..6 in fondo alla story.
 
 ## Dove si trova cosa
 

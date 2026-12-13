@@ -7,7 +7,7 @@ created: 2026-07-14
 updated: 2026-12-02
 qmd: "user git conflitti merge risoluzione marker lezioni passwordresetwidget traduzioni forward-only"
 related:
-  - "./stories/user-nested-conflict-marker-cleanup.story.md"
+  - "./stories/0203-user-nested-conflict-marker-cleanup.story.md"
   - "./wiki/integrations/git-consolidated.md"
   - "../../../../bashscripts/ai/wiki/rules/git-conflicts-merge.md"
 ---

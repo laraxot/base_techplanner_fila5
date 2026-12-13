@@ -6,7 +6,7 @@ updated: 2026-12-11
 issues:
   - "https://github.com/laraxot/base_techplanner_fila5/issues/427"
 related:
-  - ../stories/mail-layouts-natale-2026.story.md
+  - ../stories/0015-mail-layouts-natale-2026.story.md
   - ../../../../Modules/Notify/docs/adr/0008-seasonal-mail-layouts-are-email-safe.md
 ---
 

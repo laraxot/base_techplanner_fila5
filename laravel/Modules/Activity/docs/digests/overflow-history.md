@@ -324,7 +324,7 @@ Vedi [wiki/concepts/queueable-action-execute-entrypoint.md](wiki/concepts/queuea
 
 # Audit BMAD — Activity
 
-SSoT dettagliata (inventario, evidenze `path:line`, non-finding): [audits/activity-audit.md](./audits/activity-audit.md).
+SSoT dettagliata (inventario, evidenze `path:line`, non-finding): [audits/0008-activity-audit.md](./audits/0008-activity-audit.md).
 
 **Scopo in una frase:** Activity risponde a "chi ha cambiato cosa, quando e com'era prima" — in una PA è un obbligo ([purpose.md](./purpose.md)).
 
@@ -342,7 +342,7 @@ SSoT dettagliata (inventario, evidenze `path:line`, non-finding): [audits/activi
 
 | # | Sev | Finding |
 
-### `bmad/audits/activity-audit.md` — Audit approfondito — Activity
+### `bmad/audits/0008-activity-audit.md` — Audit approfondito — Activity
 
 
 # Audit approfondito — Activity
@@ -459,7 +459,7 @@ Collegare ogni decisione a story BMAD, mantenere il second brain e chiudere i du
 
 # Epics — Activity
 
-Derivate dai finding dell'[audit profondo](./audits/activity-audit.md). Roadmap storica: [epics/module-roadmap.md](./epics/module-roadmap.md).
+Derivate dai finding dell'[audit profondo](./audits/0008-activity-audit.md). Roadmap storica: [epics/module-roadmap.md](./epics/module-roadmap.md).
 Ogni epic diventa una story BMAD prima di toccare il codice.
 
 ## E1 — Registro append-only (P1-2)
@@ -499,7 +499,7 @@ grep -rn "@livewire"
 
 # Piano di miglioramento — Activity
 
-Derivato dall'[audit](./audits/activity-audit.md).
+Derivato dall'[audit](./audits/0008-activity-audit.md).
 
 ## P0
 
@@ -562,7 +562,7 @@ In questo modulo, BMAD serve a:
 - **Abilitare il debug**: ricostruire sequenza di eventi
 - **Supportare il code review**: chi ha fatto cosa e quando
 
-### `bmad/stories/continuazione-domani.md` — Activity — Continuazione Domani
+### `bmad/stories/0020-continuazione-domani.md` — Activity — Continuazione Domani
 
 
 # Activity — Continuazione Domani
@@ -585,14 +585,14 @@ qmd: "activity   continuazione domani activity"
   reintrodotto la versione remota stale — entrambi i commit verificati ora
   con `git show -s --fo
 
-### `bmad/stories/continuazione-domani.story.md` — Continuazione domani
+### `bmad/stories/0022-continuazione-domani.story.md` — Continuazione domani
 
 
 # Continuazione domani
 
 TODO: story description
 
-### `bmad/stories/docs-reorg-core.story.md` — Story — riorganizzazione docs core: Activity
+### `bmad/stories/0023-docs-reorg-core.story.md` — Story — riorganizzazione docs core: Activity
 
 
 # Story — riorganizzazione docs core: Activity
@@ -614,7 +614,7 @@ Canoniche: [`docs/bmad/architecture`](../architecture/), [`brainstorming`](../br
 
 Legacy: [`docs/archive`](../../archive/), [`docs/archived`](../../archived/), [`docs/superseded`](../../superseded/), [`docs/raw`](../../raw/), [`docs/chat`](../..
 
-### `bmad/stories/folio-routing-centralization.story.md` — Story: centralizzare il routing Folio dei moduli
+### `bmad/stories/0030-folio-routing-centralization.story.md` — Story: centralizzare il routing Folio dei moduli
 
 
 # Story: centralizzare il routing Folio dei moduli
@@ -637,7 +637,7 @@ Un modulo di dominio **non** è il router Folio, con o senza il modulo Cms.
 
 Motivi:
 
-### `bmad/stories/phpstan-activity-tests-zero.story.md` — Story — PHPStan Activity tests a zero
+### `bmad/stories/0024-phpstan-activity-tests-zero.story.md` — Story — PHPStan Activity tests a zero
 
 
 # Story — PHPStan Activity tests a zero
@@ -650,7 +650,7 @@ riflettere bug di produzione: TestCase FQCN corrotto, `use` dopo il codice,
 expectation Filament obsolete, helper Pest non caricati.
 
 Supersede parziale: residui test documentati in
-`phpstan-conflict-markers-bootstrap.story.md` (~112 typing Pest/harness).
+`0025-phpstan-conflict-markers-bootstrap.story.md` (~112 typing Pest/harness).
 Link da: diario `Xot/docs/bmad/stories/phpstan-modules-swarm-random.story.md`,
 indice BMAD Activity.
 
@@ -660,7 +660,7 @@ se possibile; aggiornare docs bmad modulo + diario Xot swarm.
 ## Cosa è stato corretto
 
 
-### `bmad/stories/phpstan-conflict-markers-bootstrap.story.md` — Story — Conflict markers Activity (PHP)
+### `bmad/stories/0025-phpstan-conflict-markers-bootstrap.story.md` — Story — Conflict markers Activity (PHP)
 
 
 # Story — Conflict markers Activity (PHP)
@@ -683,7 +683,7 @@ Filament XotBase).
 ## Lock
 
 
-### `bmad/stories/phpstan-modules-zero.story.md` — Story — PHPStan Modules/Activity → 0
+### `bmad/stories/0026-phpstan-modules-zero.story.md` — Story — PHPStan Modules/Activity → 0
 
 
 # Story — PHPStan Modules/Activity → 0
@@ -698,7 +698,7 @@ Il gate PHPStan su `Modules/Activity` era a **151 file_errors** (inventario
 contratto, non silenziare PHPStan.
 
 Supersede il debito typing residuo di
-[phpstan-conflict-markers-bootstrap](phpstan-conflict-markers-bootstrap.story.md)
+[phpstan-conflict-markers-bootstrap](0025-phpstan-conflict-markers-bootstrap.story.md)
 (app già a 0).
 
 ## Acceptance criteria
@@ -706,7 +706,7 @@ Supersede il debito typing residuo di
 - [x] `php -d memory_limit=2G ./vendor/bin/phpstan analyse Modules/Activity --no-progress` → **0 errori**
 - [x] Nessun `@phpstan-ignore` / baseline
 
-### `bmad/stories/quality-gates-phpstan-swarm.story.md` — Activity — PHPStan quality gate swarm (2026-09-29)
+### `bmad/stories/0021-quality-gates-phpstan-swarm.story.md` — Activity — PHPStan quality gate swarm (2026-09-29)
 
 
 # Activity — PHPStan quality gate swarm (2026-09-29)
@@ -5113,7 +5113,7 @@ Solo `laravel/Modules/Activity/tests/Unit/**/*.php` (10 file). Nessun file di `a
 |------|----------------|-------------|
 | `Actions/ActivityActionsUnitTest.php` | contratto costruttori di `ActivityMaintenan
 
-### `stories/activity-audit.md` — Story Activity Audit Log Completo
+### `stories/0008-activity-audit.md` — Story Activity Audit Log Completo
 
 # Story Activity Audit Log Completo
 
@@ -5131,7 +5131,7 @@ Come cittadino o operatore comunale, voglio vedere la cronologia completa di una
 - **Palette**: Accento `forest #1E6B50`, neutri tintati `paper #F6F4EE`, `ink #22302A`
 - **Typography**: Testata `Spline Sans 700–800`, corpo `IBM P
 
-### `stories/activity-mixed-type-reduction.story.md` — Story: Riduzione uso di `mixed`: Activity
+### `stories/0003-activity-mixed-type-reduction.story.md` — Story: Riduzione uso di `mixed`: Activity
 
 
 # Story: Riduzione uso di `mixed`: Activity
@@ -5154,7 +5154,7 @@ La maggior parte dei `mixed` del modulo e' gia' giustificata:
   rispecchiano le firme vendor di Eloquent (`whereDate(..., mixed $value)`, ecc.) -
   narrowing rompe la generazione automatica.
 
-### `stories/audit-qualita.story.md` — Audit qualita' — modulo Activity
+### `stories/0011-audit-qualita.story.md` — Audit qualita' — modulo Activity
 
 
 # Audit qualita' — modulo Activity
@@ -5177,7 +5177,7 @@ Ambito: solo `Modules/Activity` (documentazione e `app/`).
   omonimo (contenuto unico conservato sotto "Contenuto unito da ..."), 7 rimossi perche' vuoti
   o gia' contenuti nel canonico. La data originale e' ora nel frontmatter `created:`.
 
-### `stories/consolidation-activity-docs.story.md` — Story: Activity Module Documentation Consolidation (Phase 1)
+### `stories/0009-consolidation-activity-docs.story.md` — Story: Activity Module Documentation Consolidation (Phase 1)
 
 
 # Story: Activity Module Documentation Consolidation (Phase 1)
@@ -5200,7 +5200,7 @@ Organize 41 orphaned `.md` files in Activity module into structured BMAD hierarc
 
 Activity module `docs/` contained 155 .md files with:
 
-### `stories/lang-files-pipe-corruption.story.md` — Story: file di lingua corrotti da una pipe prima di ogni carattere
+### `stories/0004-lang-files-pipe-corruption.story.md` — Story: file di lingua corrotti da una pipe prima di ogni carattere
 
 
 # Story: file di lingua corrotti da una pipe prima di ogni carattere
@@ -5223,7 +5223,7 @@ so that **l'interfaccia sia leggibile e le traduzioni del modulo servano a qualc
 E, dietro: come **agente che esegue i quality gate**, voglio che una corruzione
 **gia' committata** venga vista, perche' oggi il preflight guarda solo la dirty l
 
-### `stories/phpstan-cleanup-activity-wave.dev.md` — [DEV] PHPStan cleanup — Activity
+### `stories/0006-phpstan-cleanup-activity-wave.dev.md` — [DEV] PHPStan cleanup — Activity
 
 
 # [DEV] PHPStan cleanup — Activity
@@ -5240,7 +5240,7 @@ E, dietro: come **agente che esegue i quality gate**, voglio che una corruzione
 - `tests/Unit/CanPaginateTest.php`, `tests/Unit/Actions/RestoreActivityActionExecuteTest.php`, `tests/Unit/Filament/ListLogActivitiesPureMethodsTest.php`
 - `tests/Fixtures/RestoreActivityRecordingModel.php`, `RestoreActivityFailingUpdateModel.php`, `RestoreActivityEmptyModel.php`, `ListLogActivitiesTransl
 
-### `stories/phpstan-cleanup-activity-wave.story.md` — [STORY] PHPStan cleanup — Activity
+### `stories/0006-phpstan-cleanup-activity-wave.story.md` — [STORY] PHPStan cleanup — Activity
 
 
 # [STORY] PHPStan cleanup — Activity
@@ -5256,7 +5256,7 @@ Perimetro: segnalazioni PHPStan (level max) del modulo Activity. Errori di parte
 **Scopo del codice.** Il modulo registra e mostra l'activity log (Spatie ActivityLog) e include la pagina **Log Viewer**: elenco e albero di `storage/logs`,
 lettura della *coda* del file (finestra da 128 KB a 4 MB), parsing delle voci, filtro 
 
-### `stories/phpstan-cleanup-activity.dev.md` — [DEV] PHPStan cleanup — Activity
+### `stories/0007-phpstan-cleanup-activity.dev.md` — [DEV] PHPStan cleanup — Activity
 
 
 # [DEV] PHPStan cleanup — Activity
@@ -5273,7 +5273,7 @@ lettura della *coda* del file (finestra da 128 KB a 4 MB), parsing delle voci, f
 - `tests/Unit/CanPaginateTest.php`, `tests/Unit/Actions/RestoreActivityActionExecuteTest.php`, `tests/Unit/Filament/ListLogActivitiesPureMethodsTest.php`
 - `tests/Fixtures/RestoreActivityRecordingModel.php`, `RestoreActivityFailingUpdateModel.php`, `RestoreActivityEmptyModel.php`, `ListLogActivitiesTransl
 
-### `stories/phpstan-cleanup-activity.story.md` — [STORY] PHPStan cleanup — Activity
+### `stories/0007-phpstan-cleanup-activity.story.md` — [STORY] PHPStan cleanup — Activity
 
 
 # [STORY] PHPStan cleanup — Activity
@@ -5289,7 +5289,7 @@ Perimetro: segnalazioni PHPStan (level max) del modulo Activity. Errori di parte
 **Scopo del codice.** Il modulo registra e mostra l'activity log (Spatie ActivityLog) e include la pagina **Log Viewer**: elenco e albero di `storage/logs`,
 lettura della *coda* del file (finestra da 128 KB a 4 MB), parsing delle voci, filtro 
 
-### `stories/phpstan-log-tests-false-positives.story.md` — 227.1 Activity — 183 segnalazioni PHPStan, zero difetti
+### `stories/0013-phpstan-log-tests-false-positives.story.md` — 227.1 Activity — 183 segnalazioni PHPStan, zero difetti
 
 
 # 227.1 Activity — 183 segnalazioni PHPStan, zero difetti
@@ -5312,7 +5312,7 @@ COMPOSER_ALLOW_SUPERUSER=1 ./vendor/bin/phpstan analyse Modules/Activity Modules
 
 Pest dichiara nelle proprie `Functions.php`:
 
-### `stories/placeholder-translations-cleanup.story.md` — Via le traduzioni segnaposto dai file di lingua
+### `stories/0010-placeholder-translations-cleanup.story.md` — Via le traduzioni segnaposto dai file di lingua
 
 
 # Via le traduzioni segnaposto dai file di lingua

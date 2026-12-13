@@ -9,7 +9,7 @@ tags: [bmad, ui, merge-markers, phpstan, bootstrap, public_html]
 qmd: "ui conflict markers bootstrap phpstan php -l gitattributes theme-build public_html"
 related:
   - ./0011-git-status-fleet-merge-markers-ui.story.md
-  - ../../../../Media/docs/bmad/stories/phpstan-conflict-markers-bootstrap.story.md
+  - ../../../../Media/docs/bmad/stories/0025-phpstan-conflict-markers-bootstrap.story.md
 ---
 # phpstan-conflict-markers-bootstrap (UI)
 

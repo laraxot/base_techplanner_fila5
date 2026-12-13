@@ -7,8 +7,8 @@ updated: 2026-11-19
 tags: [seo, docs, index, canonical]
 qmd: "seo module docs index master catalogo canonico superseded duplicati stub stale pilot docs-organization"
 related:
-  - ./stories/docs-organization-pilot.story.md
-  - ./stories/docs-index-audit.story.md
+  - ./stories/0004-docs-organization-pilot.story.md
+  - ./stories/0002-docs-index-audit.story.md
   - ../../../../bmad-output/docs-organization-audit-2026-10-08.md
 issues: []
 discussions: []
@@ -24,7 +24,7 @@ Legenda `status` nel frontmatter: `active` (valido), `stub` (rimanda a un canoni
 
 Related entry points: [README.md](./README.md) (module overview), [docs/wiki/index.md](./wiki/index.md) (second-brain wiki), [docs/roadmap/README.md](./roadmap/README.md) (roadmap hub).
 
-- [stories/audit-qualita.story.md](./stories/audit-qualita.story.md) — audit qualita' (issue #64)
+- [stories/0007-audit-qualita.story.md](./stories/0007-audit-qualita.story.md) — audit qualita' (issue #64)
 
 ## Overview and getting started
 
@@ -185,15 +185,15 @@ La directory `root-md-files/` non esiste piu' al 2026-10-08. Il changelog archiv
 
 ## BMAD, stories and decision records
 
-- [stories/docs-index-audit.story.md](./stories/docs-index-audit.story.md) - first documentation-index audit (2026-09-26)
-- [stories/phpstan-cleanup-seo.story.md](stories/phpstan-cleanup-seo.story.md) and [.dev.md](stories/phpstan-cleanup-seo.dev.md) - PHPStan cleanup
+- [stories/0002-docs-index-audit.story.md](./stories/0002-docs-index-audit.story.md) - first documentation-index audit (2026-09-26)
+- [stories/0003-phpstan-cleanup-seo.story.md](stories/0003-phpstan-cleanup-seo.story.md) and [.dev.md](stories/0003-phpstan-cleanup-seo.dev.md) - PHPStan cleanup
 - [stories/phpstan-Seo-fix.md](./stories/phpstan-Seo-fix.md) - earlier PHPStan fix note
-- [stories/docs-organization-pilot.story.md](stories/docs-organization-pilot.story.md) - this reorganization pilot (frontmatter, links, superseded markers)
-- [stories/services-to-actions-seo.story.md](stories/services-to-actions-seo.story.md) - Services to Actions (removal of `MetatagService`); the docs that cite `app/Services/MetatagService.php` become stale after it
-- [stories/phpstan-cleanup-seo.story.md](./stories/phpstan-cleanup-seo.story.md) and [.dev.md](./stories/phpstan-cleanup-seo.dev.md) - PHPStan cleanup
+- [stories/0004-docs-organization-pilot.story.md](stories/0004-docs-organization-pilot.story.md) - this reorganization pilot (frontmatter, links, superseded markers)
+- [stories/0005-services-to-actions-seo.story.md](stories/0005-services-to-actions-seo.story.md) - Services to Actions (removal of `MetatagService`); the docs that cite `app/Services/MetatagService.php` become stale after it
+- [stories/0003-phpstan-cleanup-seo.story.md](./stories/0003-phpstan-cleanup-seo.story.md) and [.dev.md](./stories/0003-phpstan-cleanup-seo.dev.md) - PHPStan cleanup
 - [stories/phpstan-Seo-fix.md](./stories/phpstan-Seo-fix.md) - earlier PHPStan fix note
-- [stories/docs-organization-pilot.story.md](./stories/docs-organization-pilot.story.md) - this reorganization pilot (frontmatter, links, superseded markers)
-- [stories/services-to-actions-seo.story.md](./stories/services-to-actions-seo.story.md) - Services to Actions (removal of `MetatagService`); the docs that cite `app/Services/MetatagService.php` become stale after it
+- [stories/0004-docs-organization-pilot.story.md](./stories/0004-docs-organization-pilot.story.md) - this reorganization pilot (frontmatter, links, superseded markers)
+- [stories/0005-services-to-actions-seo.story.md](./stories/0005-services-to-actions-seo.story.md) - Services to Actions (removal of `MetatagService`); the docs that cite `app/Services/MetatagService.php` become stale after it
 - [bmad/README.md](./bmad/README.md), [bmad/bmad-dossier.md](./bmad/bmad-dossier.md), [bmad/status.md](./bmad/status.md) - BMAD dossier
 - [decision-log.md](./decision-log.md) - decision log (empty template, `draft`)
 - [investigation/investigation.md](./investigation/investigation.md) - Schema.org auto-generation investigation (placeholder, `draft`)

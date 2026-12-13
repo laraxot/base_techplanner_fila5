@@ -10,7 +10,7 @@ related:
   - ./README.md
   - ./ARCHITECTURE.md
   - ./BACKLOG_AND_ROADMAP.md
-  - ../../laravel/Modules/TechPlanner/docs/stories/device-verifications-fix.story.md
+  - ../../laravel/Modules/TechPlanner/docs/stories/0006-device-verifications-fix.story.md
 ---
 
 # Copertura funzionale di TechPlanner

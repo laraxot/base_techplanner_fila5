@@ -11,7 +11,7 @@ related:
 
 # Handoff gitattributes senza Git LFS
 
-> **Archivio legacy.** Dal 2026-09-09 `docs/chat/` non si scrive piu' (vedi `AGENTS.md`). Stato verificato, comandi di controllo e limiti vivono ora nella story [git-collision-detection-resolution-system](../stories/git-collision-detection-resolution-system.story.md), sezione «`.gitattributes` senza Git LFS». Il testo sotto resta com'era.
+> **Archivio legacy.** Dal 2026-09-09 `docs/chat/` non si scrive piu' (vedi `AGENTS.md`). Stato verificato, comandi di controllo e limiti vivono ora nella story [git-collision-detection-resolution-system](../stories/0004-git-collision-detection-resolution-system.story.md), sezione «`.gitattributes` senza Git LFS». Il testo sotto resta com'era.
 
 > La policy esiste per evitare pointer orfani e asset rotti: gli asset piccoli restano blob Git normali.
 

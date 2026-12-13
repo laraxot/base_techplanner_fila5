@@ -16,10 +16,10 @@ related:
   - ../stories/9.1.super-admin-widget.story.md
   - ../stories/9.2.admin-panel-provider-hook.story.md
   - ../stories/9.3.remove-livewire-superadmin.story.md
-  - ../stories/9.4.super-admin-widget-tests.story.md
+  - ../stories/0185-super-admin-widget-tests.story.md
   - ../stories/10.1.team-change-widget.story.md
   - ../stories/10.2.socialite-buttons-widget.story.md
-  - ../stories/10.3.retire-auth-livewire-twins.story.md
+  - ../stories/0184-retire-auth-livewire-twins.story.md
   - ../stories/10.4.retire-gdpr-profile-livewire.story.md
   - ../stories/11.1.team-change-widget.story.md
 updated: 2026-10-13

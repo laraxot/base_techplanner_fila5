@@ -12,7 +12,7 @@ updated: 2026-11-26
 tags: [sync, merge, marker-conflitto, phpstan, forward-only, swarm]
 qmd: "merge aperto MERGE_HEAD marker laraxot/dev phpstan bootstrap routes empty.php adr 0029 swarm blob antenato"
 related:
-  - ./sync-unrelated-histories-repair.story.md
+  - ./0183-sync-unrelated-histories-repair.story.md
   - ./module-sync-stale-snapshot-and-phpstan-zero.story.md
   - ../adr/0029-no-shared-empty-route-file.md
   - ../adr/0036-route-entrypoints-canonical-empty.md
@@ -79,7 +79,7 @@ Scelta: **unione semantica verificabile**, perché è l'unica che non perde cont
 
 - [x] Esiti degli agenti per modulo e `rg '^(<<<<<<<|>>>>>>>) '` a zero in `laravel/Modules` (verificato 2026-11-26
   09:36; nessun `MERGE_HEAD` aperto in moduli e temi). Resta un solo file con marker, fuori da `Modules`:
-  `Themes/Sixteen/docs/stories/front-office-full-review.story.md` (story di un altro agente, non toccata).
+  `Themes/Sixteen/docs/stories/0034-front-office-full-review.story.md` (story di un altro agente, non toccata).
 - [ ] Debito scoperto: `Xot/tests/Unit/Routing/CanonicalEmptyRouteEntrypointsTest.php` impone il `require` che l'ADR
   0029 vieta (due test si contraddicono); `Fixcity/routes/web.php` richiede ancora `empty.php`.
 - [x] PHPStan `analyse Modules`: dopo il bootstrap il primo run reale (09:12, 2m58s) ha dato **un** errore

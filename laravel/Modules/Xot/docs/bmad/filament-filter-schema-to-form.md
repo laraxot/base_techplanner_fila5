@@ -42,7 +42,7 @@ Residuo rimosso: blocco commentato `$this->schema(` in `XotBaseTernaryFilter`.
 Gate: `phpstan analyse Modules/<Mod>` → `method.deprecated` = 0 sui moduli sopra.
 
 ## Related
-- [phpstan-filterbuilder-schema.story.md](stories/phpstan-filterbuilder-schema.story.md)
+- [0227-phpstan-filterbuilder-schema.story.md](stories/0227-phpstan-filterbuilder-schema.story.md)
 - [filament-5-11-2-filter-form-naming.story.md](../stories/filament-5-11-2-filter-form-naming.story.md) — storia ping-pong vendor
 - [phpstan-modules-swarm-random.story.md](stories/phpstan-modules-swarm-random.story.md)
-- [phpstan-modules-remediation.story.md](stories/phpstan-modules-remediation.story.md)
+- [0219-phpstan-modules-remediation.story.md](stories/0219-phpstan-modules-remediation.story.md)

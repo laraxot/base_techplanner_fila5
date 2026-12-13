@@ -10,7 +10,7 @@ related:
   - ../../../../../../bashscripts/docs/prompts/00-master-prompt.md
   - ../../../../../../bashscripts/docs/prompts/11-phpstan.md
   - ../../../../../../bashscripts/docs/prompts/INDEX.md
-  - ../../stories/phpstan-merge-bootstrap.story.md
+  - ../../stories/0013-phpstan-merge-bootstrap.story.md
   - ../../stories/module-sync-stale-snapshot-and-phpstan-zero.story.md
   - ./merge-marker-spazzatura-worktree.md
 ---

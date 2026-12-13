@@ -8,8 +8,8 @@ created: 2026-11-24
 updated: 2026-11-26
 decision-makers: Gdpr module owner
 related:
-  - ../stories/dcp-445-guardia-del-cablaggio-del-banner-cookie.story.md
-  - ../stories/dcp-454-terze-parti-prima-del-consenso-gravatar-e-openstreetmap.story.md
+  - ../stories/0018-dcp-445-guardia-del-cablaggio-del-banner-cookie.story.md
+  - ../stories/0019-dcp-454-terze-parti-prima-del-consenso-gravatar-e-openstreetmap.story.md
 ---
 
 # ADR: il banner cookie è cablato dal provider del modulo, sopra il pacchetto statikbe

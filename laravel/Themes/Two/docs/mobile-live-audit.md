@@ -8,7 +8,7 @@ updated: 2026-10-29
 tags: [docs, two, mobile, accessibility, wcag, axe, measured]
 qmd: "two mobile audit misurato axe wcag 320 reflow aria-required contrast breadcrumb 404 immagini build"
 related:
-  - ./stories/mobile-ux-pass.story.md
+  - ./stories/0001-mobile-ux-pass.story.md
   - ./wiki/concepts/mobile-navigation-contract.md
   - ./wcag-audit-checklist.md
   - ../../Sixteen/docs/mobile-live-audit.md
@@ -16,7 +16,7 @@ related:
 
 # Audit mobile misurato di Two
 
-La story [mobile-ux-pass](./stories/mobile-ux-pass.story.md) e' una passata per lettura del codice (nessun server avviato). Questo
+La story [mobile-ux-pass](./stories/0001-mobile-ux-pass.story.md) e' una passata per lettura del codice (nessun server avviato). Questo
 file registra cosa si vede davvero sul sito servito, e cosa e' stato corretto dopo averlo misurato.
 
 ## Dove si misura (errore da non ripetere)

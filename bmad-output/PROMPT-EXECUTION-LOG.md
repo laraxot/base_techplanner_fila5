@@ -108,7 +108,7 @@ updated_at: '2026-09-06'
 ## Artifacts Created
 
 ### 1. Story File
-- **Path**: `laravel/Modules/Media/docs/stories/16.5.spatie-medialibrary.story.md`
+- **Path**: `laravel/Modules/Media/docs/stories/0031-spatie-medialibrary.story.md`
 - **Status**: READY_FOR_DEV
 - **GitHub**: Issue #56 linked
 - **Deliverables**: Composer.json update, ServiceProvider, Filament component, docs/RECOMMENDED_PACKAGES.md

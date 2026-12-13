@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Modules\User\Models\OauthClient;
 
 /**
- * Story user-passport-create-client-credentials-button.md, Task 6 (AC9).
+ * Story 0178-user-passport-create-client-credentials-button.md, Task 6 (AC9).
  *
  * Bonifica una tantum dei client OAuth associati a un utente prima che
  * OauthClient::booted() sincronizzasse automaticamente owner_id/owner_type

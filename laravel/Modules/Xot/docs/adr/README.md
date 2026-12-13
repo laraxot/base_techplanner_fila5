@@ -113,6 +113,7 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0050-view-per-convenzione-mai-dichiarata](0050-view-per-convenzione-mai-dichiarata.md) | accepted | La view di una pagina/campo XotBase si ricava dalla classe: mai `$view` nella sottoclasse (2026-12-09) | test: `XotBaseSubclassesDoNotDeclareViewTest.php` |
 | [0053-const-solo-come-ultima-spiaggia](0053-const-solo-come-ultima-spiaggia.md) | accepted | const solo come ultima spiaggia: enum per gli stati, config per i valori regolabili, il proprietario per il resto, `@see` su cio' che resta (2026-12-09) | test: ratchet in arrivo (story Trade 0052) |
 | [0054-docblock-di-classe-scopo-e-see-in-un-solo-blocco](0054-docblock-di-classe-scopo-e-see-in-un-solo-blocco.md) | accepted | Ogni classe: docblock con scopo e `@see` in UN solo blocco (un secondo docblock stacca `@property`/`@method`); guardia statica `ClassDocblockIsSingleTest` |
+| [0055-story-sempre-numerate-nnnn](0055-story-sempre-numerate-nnnn.md) | accepted | Ogni story (`.md` nelle cartelle di story di root, moduli e temi) comincia con `NNNN-`; supera cartelle, cifre e divieto di rinomina di 0040; gate `StoryFilenamesAreNumberedTest` |
 
 Per tema: codice e architettura 0001, 0002, 0006, 0008, 0009, 0010, 0020, 0021, 0037; test, dati e migrazioni 0003, 0004, 0007, 0013; documentazione, contratti e harness 0005, 0011, 0012, 0018, 0022.
 
@@ -141,7 +142,7 @@ Una conferma «test» o «comando» dice che un controllo esiste, non che passa:
 - **Numeri doppi** (verificato il 2026-12-08): anche 0042, 0043, 0044 e 0045 hanno due file ciascuno.
 - **Alias a cinque cifre**: `00010`, `00011` sono copie superseded di `0010` e `0011` (restano per i link storici).
 - **Numeri non usati** (nessun file): 0017, 0023, 0024, 0025, 0026, 0027, 0030, 0032, 0038.
-- **Superseded**: `00010` → `0010`, `00011` → `0011`, `0006/no` → `0008`, `0014/mixed` → `0015`, `0019` → `0020`, `0028` → `0015`, `0031` → `0004`, `0033` → `0003`, `0034` → `0007`, `0035` → `0002`, `0036` → `0029`. Per `0036` (entrypoint no-op condiviso con `require` di `empty.php`) vedi anche la [story](../stories/module-route-files-exist-in-all-modules.story.md): `routes/web.php` e `routes/api.php` esistono in ogni modulo, anche con il solo `<?php`.
+- **Superseded**: `00010` → `0010`, `00011` → `0011`, `0006/no` → `0008`, `0014/mixed` → `0015`, `0019` → `0020`, `0028` → `0015`, `0031` → `0004`, `0033` → `0003`, `0034` → `0007`, `0035` → `0002`, `0036` → `0029`. Per `0036` (entrypoint no-op condiviso con `require` di `empty.php`) vedi anche la [story](../stories/0191-module-route-files-exist-in-all-modules.story.md): `routes/web.php` e `routes/api.php` esistono in ogni modulo, anche con il solo `<?php`.
 - **Non sono decisioni** ma stanno in questa cartella: `README.md`, [index.md](index.md), [INDEX.md](INDEX.md) (puntatore storico a `index.md`). `0000-template.md` non è presente: il modello è quello remoto dell'harness. Nessun log o piano da spostare.
 
 ## Backlog conferme

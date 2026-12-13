@@ -13,7 +13,7 @@
 ])
 {{--
     Footer Design Comuni (it-footer > it-footer-main > it-footer-small-prints), runtime owner unico (docs/bmad/header-template-naming.md).
-    Riferimento: design-comuni-pagine-statiche/sito/homepage.html. Story: docs/stories/header-footer-design-comuni-markup.story.md.
+    Riferimento: design-comuni-pagine-statiche/sito/homepage.html. Story: docs/stories/0017-header-footer-design-comuni-markup.story.md.
     Dati: sections/footer.json via <x-section slug="footer" tpl="v1"> (brand, columns, contact.title/links, legal_links,
     footer_bottom_links, social_title, copyright, eu_logo). Recapiti e social dell'ente: UNICA sorgente GetEnteDataAction (DCP-289).
     Regole: solo markup + FrontofficeUrl; una voce senza URL sparisce (mai href="#"); un recapito vuoto sparisce, senza recapiti

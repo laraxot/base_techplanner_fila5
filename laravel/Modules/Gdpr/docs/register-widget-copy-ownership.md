@@ -7,7 +7,7 @@ updated: 2026-11-19
 qmd: "register widget copy ownership"
 related:
   - "register-widget.md"
-  - "stories/register-copy-project-agnostic.story.md"
+  - "stories/0021-register-copy-project-agnostic.story.md"
 ---
 
 # RegisterWidget: cosa possiede il modulo e cosa il tema

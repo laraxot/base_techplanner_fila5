@@ -8,7 +8,7 @@ decision-makers:
   - Marco
 related:
   - ../../adr/0044-ignore-node-modules-and-vendor-in-every-package.md
-  - ./0176-merge-markers-xot-cms-recovery.story.md
+  - ./0238-merge-markers-xot-cms-recovery.story.md
   - ../../stories/0177-sync-open-merges-markers-reappear.story.md
 qmd: "gitignore node_modules vendor modulo tema repo annidato ADR 0044 sensore PackagesIgnoreDependenciesTest sync git add -A"
 ---

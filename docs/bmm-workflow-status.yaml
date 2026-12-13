@@ -21,4 +21,4 @@ workflow:
       status: "defined"
       points: 8
       priority: "must-have"
-      document: "docs/stories/STORY-001-code-quality-moduli-temi.md"
+      document: "docs/stories/0003-code-quality-moduli-temi.md"

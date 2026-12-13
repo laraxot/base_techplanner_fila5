@@ -31,7 +31,7 @@ owned_scope:
   - "laravel/Themes/Zero/docs/chartjs-datalabels-filament5-implementation.md"
   - "laravel/Themes/Zero/docs/phpstan-merge-conflicts.md"
   - "laravel/Themes/Zero/docs/model-usage-in-themes.md"
-  - "laravel/Themes/Zero/docs/stories/docs-index-audit.story.md"
+  - "laravel/Themes/Zero/docs/stories/0001-docs-index-audit.story.md"
 related:
   - "./docs-index-audit.story.md"
   - "../naming-conventions.md"
@@ -209,7 +209,7 @@ git log -1 --format=%P 0d6cf4c                 # vuoto: e' il commit radice del 
   `sprint_planning.md`/`user_research.md`, dove i file canonici erano
   letteralmente vuoti (1 riga) — li' e' un bug reale, corretto in questa
   story.
-- [Source: `docs/stories/docs-index-audit.story.md`] — story precedente
+- [Source: `docs/stories/0001-docs-index-audit.story.md`] — story precedente
   (2026-09-03, status done) dichiara di aver riscritto `index.md` come indice
   "topic-organized" con sezione "Storico / da consolidare". L'`index.md` letto
   a inizio di questa sessione (179 righe, sezioni per cartella, nessuna
@@ -297,7 +297,7 @@ Claude Sonnet 5
 - `docs/phpstan-level10-theme-compliance.md` (frontmatter corretto)
 - `docs/phpstan-merge-conflicts.md` (frontmatter corretto)
 - `docs/model-usage-in-themes.md` (frontmatter corretto)
-- `docs/stories/docs-index-audit.story.md` (nota di aggiornamento aggiunta)
+- `docs/stories/0001-docs-index-audit.story.md` (nota di aggiornamento aggiunta)
 
 ## Perche' `epic`/`story_id`/`github_issue`/`github_discussion` sono `null`
 

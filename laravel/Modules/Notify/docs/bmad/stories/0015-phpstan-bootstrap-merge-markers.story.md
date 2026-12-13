@@ -17,7 +17,7 @@ related:
   - ./0016-phpstan-conflict-markers-bootstrap.story.md
   - ./0011-git-status-fleet-merge-markers-notify.story.md
   - ./0014-netfun-conflict-markers.story.md
-  - ../../../Xot/docs/bmad/stories/phpstan-modules-zero-swarm.story.md
+  - ../../../Xot/docs/bmad/stories/0231-phpstan-modules-zero-swarm.story.md
 ---
 # phpstan-bootstrap-merge-markers (Notify)
 

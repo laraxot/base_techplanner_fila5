@@ -57,12 +57,12 @@
 
 ### Stories Created
 ```
-Modules/Cms/docs/stories/6.1.resolve-git-conflicts-and-phpstan.story.md
+Modules/Cms/docs/stories/0009-resolve-git-conflicts-and-phpstan.story.md
 Modules/Activity/docs/stories/5.1.fix-phpstan-redactmodel-coverage.story.md
-Modules/Employee/docs/stories/fix-phpstan-timeclock-argument.story.md (expanded)
+Modules/Employee/docs/stories/0004-fix-phpstan-timeclock-argument.story.md (expanded)
 Modules/Xot/docs/stories/3.1.core-phpstan-audit.story.md
-Modules/User/docs/stories/2.1.profile-contract-migration.story.md
-Modules/Media/docs/stories/7.1.deprecated-gettableactions-migration.story.md
+Modules/User/docs/stories/0177-profile-contract-migration.story.md
+Modules/Media/docs/stories/0034-deprecated-gettableactions-migration.story.md
 Modules/Notify/docs/stories/9.1.psr4-duplicate-dedup.story.md
 ```
 

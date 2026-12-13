@@ -10,7 +10,7 @@ related:
   - ./README.md
   - ./FUNCTIONAL_COVERAGE.md
   - ./BACKLOG_AND_ROADMAP.md
-  - ../stories/project-audit.story.md
+  - ../stories/0007-project-audit.story.md
 ---
 
 # Architettura, moduli e dipendenze

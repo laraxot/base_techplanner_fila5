@@ -46,4 +46,4 @@ SSoT dettagliata: [audits/ui-audit.md](./audits/ui-audit.md) · scopo: [purpose.
 
 ## Seguito
 
-[epics.md](./epics.md) · [decision-log.md](./decision-log.md) · [story](./stories/module-bmad-audit.story.md) · [ECC](../ecc/ui-ecc-audit.md)
+[epics.md](./epics.md) · [decision-log.md](./decision-log.md) · [story](./stories/0032-module-bmad-audit.story.md) · [ECC](../ecc/ui-ecc-audit.md)

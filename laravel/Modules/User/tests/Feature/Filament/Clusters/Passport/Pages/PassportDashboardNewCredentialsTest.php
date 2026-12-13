@@ -17,7 +17,7 @@ use PHPUnit\Framework\Assert;
 uses(TestCase::class);
 
 /**
- * Story user-passport-create-client-credentials-button.md, AC7.
+ * Story 0178-user-passport-create-client-credentials-button.md, AC7.
  *
  * Nessun comando shell coinvolto: ClientRepository e' chiamata
  * direttamente in PHP. Il ruolo super-admin e' mockato con un

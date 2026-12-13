@@ -567,7 +567,7 @@ Non sono Action: descrivono confini del framework. Hanno `type: framework-contra
 - [contract-authoring-standard.md](contract-authoring-standard.md) — standard di authoring dei contratti, valido per ogni modulo e tema.
 - [behavioral-contract-template.md](behavioral-contract-template.md) (ID, group Pest e comando di conferma), [0000-template.md](0000-template.md) (inglese: owner, input, output, invarianti, effetti, errori, non-goals), [_template.md](_template.md) (`type: contract` con `action: <FQCN>` e le sei sezioni italiane) — modelli; gli ID segnaposto (`<OWNER>-<OPERATION>-INV-1`, `MODULE-INV-1`) non sono invarianti reali.
 - [INDEX.md](INDEX.md), [index.md](index.md) — inventario dei contratti Xot (elenco alfabetico per titolo, classe e ID delle invarianti) e puntatore storico al nome minuscolo.
-- [Story: file route in ogni modulo](../stories/module-route-files-exist-in-all-modules.story.md) — `routes/web.php` e `routes/api.php` devono esistere in tutti i moduli, anche con il solo `<?php`, senza `require` (l'[ADR degli entrypoint vuoti](../adr/0036-route-entrypoints-canonical-empty.md) è superato).
+- [Story: file route in ogni modulo](../stories/0191-module-route-files-exist-in-all-modules.story.md) — `routes/web.php` e `routes/api.php` devono esistere in tutti i moduli, anche con il solo `<?php`, senza `require` (l'[ADR degli entrypoint vuoti](../adr/0036-route-entrypoints-canonical-empty.md) è superato).
 - [Regola Action Behavioral Contract](../rules/action-behavioral-contract.md) — quando il contratto è obbligatorio.
 
 ## Backlog contract

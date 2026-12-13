@@ -10,12 +10,12 @@ qmd: "digest ceiling 100 aliases-removed"
 Rimossi 17 stub alias/superseded (consolidamento docs, lato `dev`):
 
 - `bashscripts/docs/source/docs/filament-version.md`
-- `bmad/stories/auditcoverage-guard-hardening-24.story.md`
-- `bmad/stories/gettable-methods-cleanup-independent-verification-29.story.md`
-- `bmad/stories/git-conflicts-docs-markers-24.story.md`
-- `bmad/stories/phpstan-analyse-modules-24.story.md`
-- `bmad/stories/phpstan-merge-parse-recovery-25.story.md`
-- `bmad/stories/phpstan-modules-24.story.md`
+- `bmad/stories/0202-auditcoverage-guard-hardening-24.story.md`
+- `bmad/stories/0210-gettable-methods-cleanup-independent-verification-29.story.md`
+- `bmad/stories/0203-git-conflicts-docs-markers-24.story.md`
+- `bmad/stories/0201-phpstan-analyse-modules-24.story.md`
+- `bmad/stories/0204-phpstan-merge-parse-recovery-25.story.md`
+- `bmad/stories/0205-phpstan-modules-24.story.md`
 - `bmad/stories/phpstan-zero-errors-modules.story.md`
 - `bmad/stories/st-xx-relationx-analysis-2.md`
 - `bmad/stories/story-512-test-environment-and-tracker-2.md`

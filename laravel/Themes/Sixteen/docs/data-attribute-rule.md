@@ -12,7 +12,7 @@ related:
   - ./body-class-rule.md
   - ./html-parity-workflow.md
   - ./wiki/concepts/mobile-navigation-contract.md
-  - ./stories/data-attribute-parity.story.md
+  - ./stories/0026-data-attribute-parity.story.md
   - ../../../../docs/wiki/rules/013-design-comuni-html-match.md
 status: stable
 ---

@@ -4,7 +4,7 @@ status: done
 date: 2026-12-03
 module: Notify
 related:
-  - 0110-resolve-contract-interface-conflict.story.md
+  - 0123-resolve-contract-interface-conflict.story.md
 qmd: "notify merge first conflict markers unrelated histories NotifyServiceProvider syntax error Interface Contract"
 ---
 

@@ -53,7 +53,7 @@ Regole operative:
 
 ## Conferma
 
-- Il gate di CI «Cerca <<<<<<< e >>>>>>> nei file tracciati» (`.github/workflows/ci.yml:37-42`) fallisce se un file tracciato contiene un marker; in locale, da `laravel/`: `rg -l '^(<<<<<<<|>>>>>>>) ' Modules Themes --glob '!**/vendor/**'` deve restare vuoto. Misurato il 2026-11-26: un solo file, `Themes/Sixteen/docs/stories/front-office-full-review.story.md` (è una `.md`, non codice eseguibile).
+- Il gate di CI «Cerca <<<<<<< e >>>>>>> nei file tracciati» (`.github/workflows/ci.yml:37-42`) fallisce se un file tracciato contiene un marker; in locale, da `laravel/`: `rg -l '^(<<<<<<<|>>>>>>>) ' Modules Themes --glob '!**/vendor/**'` deve restare vuoto. Misurato il 2026-11-26: un solo file, `Themes/Sixteen/docs/stories/0034-front-office-full-review.story.md` (è una `.md`, non codice eseguibile).
 - `php -l` pulito su ogni `.php` toccato da una risoluzione; `vendor/bin/phpstan analyse Modules/<Modulo>` e Pest del modulo verdi.
 - Le `.md` risolte in modo deterministico non devono contenere istruzioni operative contraddittorie: controllo manuale in review sulle pagine linkate da `@see`.
 - Nessuna conferma automatica per la regola 1 (scelta intent-first del codice): è una regola di review; proposta: un controllo CI che segnali i commit di risoluzione senza `php -l` verde.

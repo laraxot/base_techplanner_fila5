@@ -16,7 +16,7 @@ related:
   - "../wiki/rules/no-services-rule.md"
   - "../../Tenant/docs/concepts/tenant-service-to-actions-migration.md"
   - "./4.27.jobs-to-queueable-actions.story.md"
-  - "./4.28.mixed-type-reduction.story.md"
+  - "./0046-mixed-type-reduction.story.md"
 ---
 # Story 4.29 — `app/Services` -> `app/Actions` (QueueableAction)
 

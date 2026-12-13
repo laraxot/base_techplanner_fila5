@@ -12,7 +12,7 @@ issues:
   - "https://github.com/laraxot/base_techplanner_fila5/issues/427"
 related:
   - 0008-seasonal-mail-layouts-are-email-safe.md
-  - ../../../../Themes/Two/docs/stories/mail-layouts-natale-2026.story.md
+  - ../../../../Themes/Two/docs/stories/0015-mail-layouts-natale-2026.story.md
 ---
 
 # Una nuova versione di un layout email migliora, non riusa

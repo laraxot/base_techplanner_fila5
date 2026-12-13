@@ -59,7 +59,7 @@
 {{--
     Header canonico (`<x-section slug="header" tpl="v1">`, header-template-naming.md): markup Design Comuni / Bootstrap Italia
     come https://italia.github.io/design-comuni-pagine-statiche/sito/homepage.html (slim > center > navbar).
-    Story: docs/stories/header-footer-design-comuni-markup.story.md.
+    Story: docs/stories/0017-header-footer-design-comuni-markup.story.md.
     Dati: SOLO sections/header.json (brand, navigazione, etichette) + config('ente') via GetEnteDataAction (regione, social, DCP-289).
     Un dato mancante nasconde il blocco: mai segnaposto, mai href="#". Comportamenti: resources/js/app.js (data-bs-toggle).
     Partial condivisi: language-switcher, user-dropdown (stato autenticato, decision-header-auth-state), personal-area-login-cta.

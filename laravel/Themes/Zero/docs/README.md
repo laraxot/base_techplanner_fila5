@@ -76,8 +76,8 @@ File nella radice: [`CHANGELOG.md`](CHANGELOG.md) (cronologia), [`inventory.md`]
 
 ## Story
 
-- In `stories/`: [audit e organizzazione delle docs dei temi, 2026-10-20](stories/docs-temi-audit-organizzazione.story.md), [salute della docs, 2026-10-08](stories/zero-docs-health.story.md), [audit documentazione](stories/docs-theme-zero-audit.story.md), [audit indice](stories/docs-index-audit.story.md), [pulizia marker di conflitto](stories/zero-conflict-markers-cleanup.story.md), [restyling login](stories/auth-login-ui-ux-redesign.story.md).
-- In `bmad/stories/`: [gate PHPStan e swarm](bmad/stories/quality-gates-phpstan-swarm.story.md), [gate PHPStan, run themes-zero](bmad/stories/quality-gates-phpstan-swarm-gate-themes-zero-run.story.md), [dedup e frontmatter](bmad/stories/theme-docs-dedup-frontmatter.story.md), [organizzazione docs](bmad/stories/docs-organization.story.md).
+- In `stories/`: [audit e organizzazione delle docs dei temi, 2026-10-20](stories/docs-temi-audit-organizzazione.story.md), [salute della docs, 2026-10-08](stories/zero-docs-health.story.md), [audit documentazione](stories/docs-theme-zero-audit.story.md), [audit indice](stories/0001-docs-index-audit.story.md), [pulizia marker di conflitto](stories/zero-conflict-markers-cleanup.story.md), [restyling login](stories/auth-login-ui-ux-redesign.story.md).
+- In `bmad/stories/`: [gate PHPStan e swarm](bmad/stories/0021-quality-gates-phpstan-swarm.story.md), [gate PHPStan, run themes-zero](bmad/stories/quality-gates-phpstan-swarm-gate-themes-zero-run.story.md), [dedup e frontmatter](bmad/stories/theme-docs-dedup-frontmatter.story.md), [organizzazione docs](bmad/stories/docs-organization.story.md).
 
 ## Regole di manutenzione
 

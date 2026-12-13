@@ -16,6 +16,6 @@ qmd: "indice BMAD UI audit purpose piano stories"
 - [Epic e story](./epics.md)
 - [Decision log](./decision-log.md)
 - [Brainstorming](./brainstorming.md)
-- [Story audit modulo](./stories/module-bmad-audit.story.md)
+- [Story audit modulo](./stories/0032-module-bmad-audit.story.md)
 - [ECC](../ecc/00-index.md)
 - [Purpose root](../purpose.md)

@@ -10,7 +10,7 @@ related:
   - ../../../../config/local/techplanner/metatag.php
   - ../../../../Modules/Cms/app/Actions/Head/BuildHeadSchemaAction.php
   - ../../../../Modules/Seo/app/Console/Commands/WriteRobotsTxtCommand.php
-  - ../stories/seo-parole-chiave-sottana.story.md
+  - ../stories/0016-seo-parole-chiave-sottana.story.md
 ---
 
 # sottana.com: piano per il primo posto su Google

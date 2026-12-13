@@ -7,7 +7,7 @@ module: Activity
 bmad: true
 qmd: "story BMAD audit modulo Activity inventario gate pest phpstan finding P1"
 related:
-  - ../audits/activity-audit.md
+  - ../audits/0008-activity-audit.md
   - ../epics.md
   - ../piano-miglioramento.md
 ---
@@ -37,7 +37,7 @@ Audit source-first del modulo che deve garantire "chi ha cambiato cosa, quando e
 
 ## Acceptance
 
-- [x] Inventario misurato e finding con `path:line` ([audit profondo](../audits/activity-audit.md)).
+- [x] Inventario misurato e finding con `path:line` ([audit profondo](../audits/0008-activity-audit.md)).
 - [x] Sintesi + gate ([audit](../audit.md)), checklist ([ECC](../../ecc/activity-ecc-audit.md)).
 - [x] Epics reali al posto del template ([epics](../epics.md)); decision-log aggiornato.
 - [x] PHPStan `Modules/Activity`: 0 errori (2026-11-16).

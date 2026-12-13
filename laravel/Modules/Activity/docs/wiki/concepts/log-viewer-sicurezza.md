@@ -9,7 +9,7 @@ created: 2026-11-19
 updated: 2026-11-19
 tags: [activity, log, sicurezza, path-traversal, filament, folio]
 related:
-  - ../../stories/phpstan-log-tests-false-positives.story.md
+  - ../../stories/0013-phpstan-log-tests-false-positives.story.md
 issues:
   - "https://github.com/laraxot/base_quaeris_fila5/issues/227"
 qmd: "log viewer sicurezza lettura pannello come"

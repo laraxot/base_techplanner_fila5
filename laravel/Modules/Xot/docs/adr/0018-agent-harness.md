@@ -10,7 +10,7 @@ qmd: "harness agenti AGENTS.md mappa topology commands environment pitfalls conf
 related:
   - ./0034-pest-testcase-binding-per-file.md
   - ./0020-architecture-tests-pest-arch.md
-  - ../stories/sync-unrelated-histories-repair.story.md
+  - ../stories/0183-sync-unrelated-histories-repair.story.md
   - ../../tests/Unit/Harness/GuardTest.php
 ---
 

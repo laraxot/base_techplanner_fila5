@@ -51,7 +51,7 @@ modulo, e l'**indice canonico** della cartella `docs/` (`00-index.md` rimanda qu
 
 - [Indice BMAD](bmad/00-index.md) — audit, piano di miglioramento, epiche, storie in `bmad/stories/`.
 - [Indice ECC](ecc/00-index.md) — gate di verifica.
-- [Storie operative](stories/) — tra cui [audit qualità](stories/audit-qualita.story.md).
+- [Storie operative](stories/) — tra cui [audit qualità](stories/0182-audit-qualita.story.md).
 - [Decision log](decision-log.md).
 
 ## Wiki (second brain)

@@ -943,7 +943,7 @@ Artisan::call('db:seed', ['--class' => UserSeeder::class, '--no-interaction' => 
 
 - `tests/Feature/DemoUserSeederTest.pest.php` — Feature test with Pest DSL
 
-- Story operativa: [phpstan-zero-errors-user.story.md](./stories/phpstan-zero-errors-user.story.md)
+- Story operativa: [0196-phpstan-zero-errors-user.story.md](./stories/0196-phpstan-zero-errors-user.story.md)
 - Gate: `cd laravel && ./vendor/bin/phpstan analyse Modules` (neon immutabile)
 - Prompt: [11-phpstan.md](../../../../bashscripts/docs/prompts/11-phpstan.md)
 

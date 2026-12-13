@@ -25,7 +25,7 @@ Regole, skill e memorie vivono solo in `docs/wiki/`. Caricamento on-demand via Q
 - Commit degli agenti AI: ognuno cita la GitHub issue a cui appartiene (`Refs #<n>` o `Closes #<n>` nel messaggio); se non esiste, aprila prima di committare. Vale per gli agenti, non per i commit di Marco. Niente git hook nel progetto: i controlli automatici, se servono, vanno in GitHub Actions.
 - Test solo nella cartella `tests/` del modulo (`laravel/Modules/<Modulo>/tests`): mai in `laravel/tests/`
 - `public_html` è la document root (non si cancella). Asset solo via symlink relativi: `public_html/themes/<Tema>` → `../../laravel/Themes/<Tema>/public`, `public_html/assets/<modulo minuscolo>` → `../../laravel/Modules/<Modulo>/public`; link creati con `php artisan xot:module-link` / `xot:theme-link` (o da `deploy.sh`) e versionati con `git add -f`; `.gitignore` accanto con `<nome>/` (ignora le copie vere) e `<nome>`. `AssetAction` non copia: i file vanno in `Modules/<Modulo>/public`. Niente `npm run copy`. Dettagli: `laravel/Modules/Xot/docs/wiki/concepts/public-html-symlink-assets.md`
-- Stesso task multi-agente → una BMAD story canonica nell'owner corretto (`docs/stories/`, `Modules/*/docs/stories/` o `Themes/*/docs/stories/`) + lock + issue GitHub (`git remote -v`). `docs/chat/` è solo storico legacy.
+- Stesso task multi-agente → una BMAD story canonica nell'owner corretto (`docs/stories/`, `Modules/*/docs/stories/` o `Themes/*/docs/stories/`), nome `NNNN-slug.story.md` col prossimo numero libero della cartella (ADR Xot 0055) + lock + issue GitHub (`git remote -v`). `docs/chat/` è solo storico legacy.
 
 ## Condotta dell'agente (Karpathy, adattata)
 

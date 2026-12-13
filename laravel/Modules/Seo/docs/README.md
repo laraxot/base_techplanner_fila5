@@ -68,4 +68,4 @@ cd laravel
 ```
 
 Dettaglio dei gate e delle cause radice chiuse: [testing-and-quality.md](./testing-and-quality.md). Audit e lavoro in
-corso: [stories/audit-qualita.story.md](./stories/audit-qualita.story.md).
+corso: [stories/0007-audit-qualita.story.md](./stories/0007-audit-qualita.story.md).

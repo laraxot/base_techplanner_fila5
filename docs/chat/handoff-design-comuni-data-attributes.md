@@ -12,7 +12,7 @@ discussions: []
 
 # Attributi `data-*` e parità Design Comuni
 
-> **Archivio legacy.** Dal 2026-09-09 `docs/chat/` non si scrive piu' (vedi `AGENTS.md`). Decisione, causa, verifica e decisioni aperte stanno nella story [data-attribute-parity](../../laravel/Themes/Sixteen/docs/stories/data-attribute-parity.story.md), che contiene tutto questo testo e di piu'. Questo file resta per la cronologia e non si aggiorna.
+> **Archivio legacy.** Dal 2026-09-09 `docs/chat/` non si scrive piu' (vedi `AGENTS.md`). Decisione, causa, verifica e decisioni aperte stanno nella story [data-attribute-parity](../../laravel/Themes/Sixteen/docs/stories/0026-data-attribute-parity.story.md), che contiene tutto questo testo e di piu'. Questo file resta per la cronologia e non si aggiorna.
 
 ## Decisione
 

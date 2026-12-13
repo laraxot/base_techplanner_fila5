@@ -14,7 +14,7 @@ related:
   - ./language-switcher-and-flags.md
   - ./adr/0007-missing-translations-written-only-in-local.md
   - ./filament-table-architecture.md
-  - ./stories/7.4.phpstan-canonical-schemas-static-call-fix.story.md
+  - ./stories/0041-phpstan-canonical-schemas-static-call-fix.story.md
 ---
 # Editor dei file di traduzione
 

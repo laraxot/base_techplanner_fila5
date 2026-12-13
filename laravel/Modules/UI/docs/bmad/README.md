@@ -44,8 +44,8 @@ dalla regola del minuscolo
 ([docs/rules/convenzione-file-md-rule.md](../../../../../docs/rules/convenzione-file-md-rule.md)).
 
 Entrambi i file erano il prodotto di merge automatici mal risolti (vedi
-[stories/19.ui-merge-conflict-resolution.story.md](../stories/19.ui-merge-conflict-resolution.story.md)
-e [stories/ui-readme-architecture-conflict-cleanup.story.md](../stories/ui-readme-architecture-conflict-cleanup.story.md)):
+[stories/0026-ui-merge-conflict-resolution.story.md](../stories/0026-ui-merge-conflict-resolution.story.md)
+e [stories/0025-ui-readme-architecture-conflict-cleanup.story.md](../stories/0025-ui-readme-architecture-conflict-cleanup.story.md)):
 sezioni ripetute tre volte, frontmatter YAML finiti nel corpo del testo, recinti
 di codice ```` ``` ```` spariti da meta' del documento. Nell'unione le
 ripetizioni sono state eliminate una volta sola e **ogni affermazione su come

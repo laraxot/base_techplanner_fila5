@@ -15,7 +15,7 @@ related:
   - "./spatie-permission-team-model-not-configured.md"
   - "./git-merge-conflict-inventory-stato-rinominato.md"
   - "./phpstan-widget-property-types-stato-rinominato.md"
-  - "../../bmad/stories/phpstan-conflict-markers-bootstrap.story.md"
+  - "../../bmad/stories/0025-phpstan-conflict-markers-bootstrap.story.md"
   - "../../bmad/stories/committed-conflict-markers.story.md"
 status: draft
 ---
@@ -25,7 +25,7 @@ status: draft
 ## Stato 2026-11-16
 
 - Marker PHP User risolti (bootstrap `UserServiceProvider` + BaseUser/BaseTenant/Socialite/UserForm):
-  [phpstan-conflict-markers-bootstrap](../../bmad/stories/phpstan-conflict-markers-bootstrap.story.md).
+  [phpstan-conflict-markers-bootstrap](../../bmad/stories/0025-phpstan-conflict-markers-bootstrap.story.md).
 - Scan marker su `*.php` / `*.blade.php` → **NONE**.
 - Aggiorna (non sostituisce) lo storico 2026-07; link da story BMAD e `git-conflicts-resolution.md`.
 

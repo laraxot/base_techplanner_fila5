@@ -7,7 +7,7 @@ tags: [seo, test, pest, phpstan, qualita]
 qmd: "seo test pest phpstan level max assert expect internal arch sitemap ownership quality gate"
 related:
   - ./architecture.md
-  - ./stories/audit-qualita.story.md
+  - ./stories/0007-audit-qualita.story.md
 ---
 
 # Test e qualita'

@@ -88,7 +88,7 @@ Esempi:
 - `2026_11_05_100001_create_translations_table.php`: migrazione owner `Translation`, inclusa la compatibilità UUID.
 
 L'audit del naming sulle migrazioni dei moduli è documentato nella
-[story BMAD di convenzione](./bmad/stories/user-id-uuid-migration-convention.story.md):
+[story BMAD di convenzione](./bmad/stories/0048-user-id-uuid-migration-convention.story.md):
 245 file su 252 in `Modules/*/database/migrations/` rispettano il formato
 `timestamp_azione_modello-plurale_table.php`; `Themes/*/database/migrations/`
 non contiene migrazioni. Le sette eccezioni già pubblicate sono censite nella

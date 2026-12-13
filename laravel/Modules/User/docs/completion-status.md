@@ -44,22 +44,22 @@ Problemi trasversali (valgono per tutto il progetto): vedi `project-completion-s
 | review | [User: Application/ in root è duplicato morto](bmad/stories/uppercase-application-dir.story.md) |
 | review | [UserResource: clustering RelationManager, widget reali, audit action riusabili](bmad/stories/user-clustering-widgets-actions-audit.story.md) |
 | review | [User: confine Table, i18n e riuso Filament](bmad/stories/user-filament-boundary-i18n.story.md) |
-| review | [STORY: Assert::isInstanceOf contro Model concreto invece di UserContract, audit repo-wide](stories/assert-isinstanceof-usercontract-audit.story.md) |
+| review | [STORY: Assert::isInstanceOf contro Model concreto invece di UserContract, audit repo-wide](stories/0197-assert-isinstanceof-usercontract-audit.story.md) |
 | review | [Flusso di accesso FO: redirect dopo login, reset password, ritorno alla pagina](stories/auth-flow-redirects-reset-token.story.md) |
-| review | [[STORY] ForgotPasswordWidget e ResetPasswordWidget dichiaravano una vista che non esiste](stories/auth-password-widgets-view-not-found.story.md) |
-| ready-for-dev | [User: baseline BMAD e analisi completa](bmad/stories/module-bmad-audit.story.md) |
+| review | [[STORY] ForgotPasswordWidget e ResetPasswordWidget dichiaravano una vista che non esiste](stories/0199-auth-password-widgets-view-not-found.story.md) |
+| ready-for-dev | [User: baseline BMAD e analisi completa](bmad/stories/0186-module-bmad-audit.story.md) |
 | ready-for-dev | [Resource User con navigazione tradotta](bmad/stories/xot-base-resource-navigation-icon-translation.story.md) |
 | ready-for-dev | [User: contratti applicativi PHPStan](stories/7.1.phpstan-application-contracts.story.md) |
 | ready-for-dev | [USER-7.4: PHPStan: dichiarare i param type mancanti (gate typeCoverage 99 % full-tree)](stories/7.4.phpstan-paramtype-coverage.story.md) |
 | ready-for-dev | [DCP-138: limite di tentativi che funzioni davvero su login, registrazione e azioni costose](stories/dcp-138-limite-di-tentativi-su-login-registrazione-e-azioni-costose.story.md) |
-| ready-for-dev | [Password hashate solo in un'Action](stories/user-hash-password-solo-nelle-actions.story.md) |
-| ready-for-dev | [Pagine Appearance di User: implementare il salvataggio o nasconderle](stories/user-pagine-appearance-salvataggio-o-nascondi.story.md) |
-| ready-for-dev | [Stringhe UI del Filament User tradotte](stories/user-stringhe-ui-tradotte.story.md) |
-| ready-for-dev | [Tenant User: fillable, cast e colonne allineati alla migration](stories/user-tenant-fillable-cast-e-colonne.story.md) |
-| ready-for-dev | [Igiene dei test User: file non eseguiti, tautologie, stile PHPUnit](stories/user-test-igiene-phpunit-testcase-e-svuotati.story.md) |
-| ready-for-dev | [Test User senza RefreshDatabase](stories/user-test-senza-refresh-database.story.md) |
+| ready-for-dev | [Password hashate solo in un'Action](stories/0190-user-hash-password-solo-nelle-actions.story.md) |
+| ready-for-dev | [Pagine Appearance di User: implementare il salvataggio o nasconderle](stories/0191-user-pagine-appearance-salvataggio-o-nascondi.story.md) |
+| ready-for-dev | [Stringhe UI del Filament User tradotte](stories/0192-user-stringhe-ui-tradotte.story.md) |
+| ready-for-dev | [Tenant User: fillable, cast e colonne allineati alla migration](stories/0193-user-tenant-fillable-cast-e-colonne.story.md) |
+| ready-for-dev | [Igiene dei test User: file non eseguiti, tautologie, stile PHPUnit](stories/0194-user-test-igiene-phpunit-testcase-e-svuotati.story.md) |
+| ready-for-dev | [Test User senza RefreshDatabase](stories/0195-user-test-senza-refresh-database.story.md) |
 | open | [Rimuovere nomi di progetti ospiti dal codice e dalle lingue di User](stories/user-guest-project-names-removal.story.md) |
-| backlog | [Continuazione domani](bmad/stories/continuazione-domani.story.md) |
+| backlog | [Continuazione domani](bmad/stories/0022-continuazione-domani.story.md) |
 | backlog | [DCP-369: login Google, collegamento per email, consenso e sessione prima di aprirlo ai cit](bmad/stories/dcp-369-google-login-collegamento-email-consenso-e-sessione.story.md) |
 | backlog | [Fix: UserPolicy bypassa completamente l'autorizzazione (account takeover)](stories/11.1-fix-userpolicy-authorization-bypass.story.md) |
 | backlog | [Fix: nessun rate limiting sul login Filament (brute-force/credential-stuffing)](stories/11.2-login-rate-limiting.story.md) |

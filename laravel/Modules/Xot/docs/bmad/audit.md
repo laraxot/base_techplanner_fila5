@@ -47,4 +47,4 @@ SSoT dettagliata: [audits/xot-audit.md](./audits/xot-audit.md) · scopo: [purpos
 
 ## Seguito
 
-[epics.md](./epics.md) · [decision-log.md](../decision-log.md) · [story](./stories/module-bmad-audit.story.md) · [ECC](../ecc/xot-ecc-audit.md)
+[epics.md](./epics.md) · [decision-log.md](../decision-log.md) · [story](./stories/0234-module-bmad-audit.story.md) · [ECC](../ecc/xot-ecc-audit.md)
