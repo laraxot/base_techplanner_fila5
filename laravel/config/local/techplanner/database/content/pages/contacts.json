@@ -22,7 +22,7 @@
                     },
                     "secondary_cta": {
                         "label": "Invia Email",
-                        "url": "mailto:studio@sottana.net"
+                        "url": "mailto:studio@sottana.com"
                     }
                 }
             },
@@ -57,8 +57,8 @@
                             "type": "email",
                             "title": "Email",
                             "description": "Invia le tue richieste via email",
-                            "value": "studio@sottana.net",
-                            "url": "mailto:studio@sottana.net",
+                            "value": "studio@sottana.com",
+                            "url": "mailto:studio@sottana.com",
                             "hours": "",
                             "icon": "email",
                             "color": "teal"
@@ -171,7 +171,7 @@
                     },
                     "secondary_cta": {
                         "label": "Send Email",
-                        "url": "mailto:studio@sottana.net"
+                        "url": "mailto:studio@sottana.com"
                     }
                 }
             },
@@ -196,8 +196,8 @@
                             "type": "email",
                             "title": "Email",
                             "description": "Send your requests via email",
-                            "value": "studio@sottana.net",
-                            "url": "mailto:studio@sottana.net",
+                            "value": "studio@sottana.com",
+                            "url": "mailto:studio@sottana.com",
                             "hours": "",
                             "icon": "email",
                             "color": "teal"

@@ -28,6 +28,7 @@ pagina: [../seo/posizionamento-google.md](../seo/posizionamento-google.md).
 - [x] Servizio STRIMS: pagina `/it/services/strims` (fonti ISIN nel piano), card in home e servizi (sei servizi, uno per pagina), footer, catalogo schema.org; test: ogni pagina servizio è linkata da home, servizi, footer e `metatag.php`.
 - [x] Audit tecnico 2026-12-13: link 404 del blog inglese corretto; `BlogPosting` per gli articoli e `Service` per le pagine servizio (`Modules/Cms/app/Actions/Head/EnrichPageSchemaAction.php`, test `Modules/Cms/tests/Unit/Actions/Head/EnrichPageSchemaActionTest.php`); date di pubblicazione negli articoli.
 - [x] 2026-12-13: immagini dei contenuti 2-4 volte più leggere (budget 250 KB nel test); tre articoli nuovi (notifica di pratica, dosimetro personale, radioprotezione veterinaria) con fonti INAIL nel piano; link incrociati fra articoli.
+- [x] 2026-12-13: email unificata `studio@sottana.com` (contatti, contacts, faqs mostravano `studio@sottana.net`: NAP incoerente); test: ogni email del contenuto è @sottana.com, PEC a parte.
 - [ ] [ATTESA-UMANO] cache dei file statici in nginx (snippet nel piano, serve root in Ploi).
 - [x] Alt delle immagini di blog e servizi: restano `alt=""`, decorative accanto al titolo della card (non è un difetto).
 - [ ] [ATTESA-UMANO] riaccendere il 301 degli alias (`SeoServiceProvider::boot`, commentato da Marco il 2026-12-10)?

@@ -122,6 +122,19 @@ test('the social links of footer and contacts are the profiles declared in the s
     }
 });
 
+test('every email address the site shows is on the sottana.com domain, the same as the structured data', function (): void {
+    $matches = [];
+    $text = file_get_contents(dirname(__DIR__, 5).'/config/local/techplanner/metatag.php');
+    foreach (Finder::create()->files()->in(techplannerContentDir())->name('*.json') as $file) {
+        $text .= $file->getContents();
+    }
+    preg_match_all('#[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}#', $text, $matches);
+    Assert::assertNotSame([], $matches[0]);
+
+    $offenders = array_values(array_unique(array_filter($matches[0], static fn (string $email): bool => ! str_ends_with($email, '@sottana.com') && ! str_ends_with($email, '@pec.it'))));
+    Assert::assertSame([], $offenders, 'La mail di Sottana Service è studio@sottana.com (PEC a parte)');
+});
+
 test('every image the content shows stays under 250 KB, so pages load fast on mobile', function (): void {
     $laravel = dirname(__DIR__, 5);
     $matches = [];
