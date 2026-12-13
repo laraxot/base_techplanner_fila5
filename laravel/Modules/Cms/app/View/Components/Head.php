@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Cms\View\Components;
 
+use Carbon\CarbonInterface;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Str;
@@ -15,6 +16,7 @@ use Modules\Cms\Actions\GetPageMetaAction;
 use Modules\Cms\Actions\Head\BuildHeadSchemaAction;
 use Modules\Cms\Actions\Head\CollapsePathSegmentsAction;
 use Modules\Cms\Actions\Head\ComposeDocumentTitleAction;
+use Modules\Cms\Actions\Head\EnrichPageSchemaAction;
 use Modules\Cms\Actions\Head\GetCmsPageAction;
 use Modules\Cms\Actions\Head\GetHreflangAlternatesAction;
 use Modules\Cms\Actions\Head\GetPageDescriptionAction;
@@ -60,8 +62,7 @@ final class Head extends Component
         public readonly bool $panelAssets = true,
         // Entry Vite del CSS del tema: un tema può servire un foglio più leggero dove non servono i componenti Filament.
         public readonly string $stylesheet = 'resources/css/app.css',
-    ) {
-    }
+    ) {}
 
     /**
      * @see Modules/Cms/docs/bmad/head-component-adoption-plan.md
@@ -122,7 +123,7 @@ final class Head extends Component
                 HeadManager::alternates(app(GetHreflangAlternatesAction::class)->execute($writtenLocales));
             }
 
-            $this->applySchema($meta, $brand, $pageTitle, $description, $canonical, $isHome, $isHome ? $writtenLocales : null);
+            $this->applySchema($meta, $brand, $pageTitle, $description, $canonical, $isHome, $isHome ? $writtenLocales : null, $page, $image);
         }
 
         return view('cms::components.head', [
@@ -348,7 +349,7 @@ final class Head extends Component
      *
      * @see Modules/Cms/docs/bmad/head-component-adoption-plan.md
      */
-    private function applySchema(MetatagData $meta, string $brand, string $pageTitle, ?string $description, string $canonical, bool $isHome, ?array $siteLocales): void
+    private function applySchema(MetatagData $meta, string $brand, string $pageTitle, ?string $description, string $canonical, bool $isHome, ?array $siteLocales, ?Page $page = null, ?string $socialImage = null): void
     {
         $logo = $meta->getBrandLogo();
         $homeLabelKey = 'pub_theme::navigation.home';
@@ -363,7 +364,7 @@ final class Head extends Component
                 pageUrl: $canonical,
                 locale: app()->getLocale(),
                 logoUrl: $logo !== '' ? asset($logo) : null,
-                page: $isHome ? [] : $this->resolvePageEntity($meta, $name, $description, $canonical),
+                page: $isHome ? [] : $this->resolvePageEntity($meta, $name, $description, $canonical, $brand, $page, $socialImage),
                 rootUrl: $this->siteRoot(),
                 homeLabel: Lang::has($homeLabelKey) ? trim((string) __($homeLabelKey)) : '',
                 languages: $siteLocales,
@@ -406,7 +407,7 @@ final class Head extends Component
      *
      * @return array<string, mixed>
      */
-    private function resolvePageEntity(MetatagData $meta, string $name, ?string $description, string $canonical): array
+    private function resolvePageEntity(MetatagData $meta, string $name, ?string $description, string $canonical, string $brand = '', ?Page $page = null, ?string $socialImage = null): array
     {
         $route = request()->route();
         $routeParameters = [];
@@ -418,15 +419,52 @@ final class Head extends Component
             }
         }
 
-        return app(BuildPageSchemaAction::class)->execute(
+        $routeName = is_object($route) ? $route->getName() : null;
+        $entity = app(BuildPageSchemaAction::class)->execute(
             meta: $meta,
-            routeName: is_object($route) ? $route->getName() : null,
+            routeName: $routeName,
             path: request()->path(),
             routeParameters: $routeParameters,
             name: $name,
             description: $description ?? '',
             canonical: $canonical,
         );
+
+        $areaServed = $this->businessData()['areaServed'] ?? [];
+
+        return app(EnrichPageSchemaAction::class)->execute(
+            page: $entity,
+            routeName: $routeName,
+            routeParameters: $routeParameters,
+            rootUrl: $this->siteRoot(),
+            brand: $brand,
+            image: ($page instanceof Page ? $this->firstBlockImage($page) : null) ?? $socialImage,
+            published: $page instanceof Page ? $this->dateAttribute($page, 'created_at') : null,
+            modified: $page instanceof Page ? $this->dateAttribute($page, 'updated_at') : null,
+            areaServed: \is_array($areaServed) || \is_string($areaServed) ? $areaServed : [],
+        );
+    }
+
+    private function dateAttribute(Page $page, string $key): ?CarbonInterface
+    {
+        $value = $page->getAttribute($key);
+
+        return $value instanceof CarbonInterface ? $value : null;
+    }
+
+    /** Prima immagine dei blocchi della lingua corrente (la copertina dell'articolo), come URL assoluto. */
+    private function firstBlockImage(Page $page): ?string
+    {
+        $blocks = $page->getAttribute('content_blocks');
+        $blocks = \is_array($blocks) ? (array_is_list($blocks) ? $blocks : ($blocks[app()->getLocale()] ?? [])) : [];
+        foreach (\is_array($blocks) ? $blocks : [] as $block) {
+            $image = \is_array($block) && \is_array($block['data'] ?? null) ? ($block['data']['image'] ?? null) : null;
+            if (\is_string($image) && $image !== '') {
+                return str_starts_with($image, 'http') ? $image : url($image);
+            }
+        }
+
+        return null;
     }
 
     /** @see Modules/Cms/docs/bmad/head-component-adoption-plan.md */

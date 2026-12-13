@@ -101,6 +101,19 @@ queste modifiche, va verificato in produzione con `curl -I https://sottana.com/s
 Immagini di blog e servizi con `alt=""`: è giusto così. Sono decorative accanto al titolo visibile della card; un alt
 con il titolo lo farebbe leggere due volte agli screen reader e non aiuta il posizionamento.
 
+## Audit tecnico 2026-12-13 (indicizzazione)
+
+| Controllo | Esito |
+|---|---|
+| 28 URL della sitemap: 200, un solo H1, `lang`, canonical, `lastmod` | ok |
+| robots.txt 200 con `Sitemap:`; HTML compresso gzip | ok |
+| Pagine inglesi senza traduzione (servizi, articoli) | `noindex, follow`, fuori sitemap e senza hreflang: ok |
+| `/en/blog` linkava `/en/blog/safety-dental-practices` (404) | corretto: le card puntano ai cinque articoli (in italiano) |
+| Articoli con dati strutturati generici `WebPage` | ora `BlogPosting`: titolo, `datePublished` (`created_at` del JSON), `dateModified`, immagine di copertina, autore/editore = `#organization` (`Cms EnrichPageSchemaAction`) |
+| Pagine servizio `WebPage` senza entità | ora `mainEntity` `Service` con `provider` = `#organization` e `areaServed` del tenant |
+| Immagini senza `width`/`height` nelle card (servizi, blog) | aperto: rischio CLS, modifica di tema da fare a parte |
+| HTML `Cache-Control: no-store` (sessione Laravel su ogni pagina pubblica) | aperto: non blocca l'indicizzazione |
+
 ## Servizio STRIMS (2026-12-12)
 
 Nuova pagina `/it/services/strims`: registrazione al portale STRIMS dell'ISIN, inventario iniziale, comunicazioni

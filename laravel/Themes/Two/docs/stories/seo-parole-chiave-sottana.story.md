@@ -26,6 +26,7 @@ pagina: [../seo/posizionamento-google.md](../seo/posizionamento-google.md).
 - [x] Test: `Modules/TechPlanner/tests/Unit/Content/SeoContentContractTest.php` (title ≤ 62 con brand, description 50–155, link a un servizio, articolo in elenco, header senza alias, alias in `noindex_slugs`).
 - [x] IndexNow acceso, URL inviati.
 - [x] Servizio STRIMS: pagina `/it/services/strims` (fonti ISIN nel piano), card in home e servizi (sei servizi, uno per pagina), footer, catalogo schema.org; test: ogni pagina servizio è linkata da home, servizi, footer e `metatag.php`.
+- [x] Audit tecnico 2026-12-13: link 404 del blog inglese corretto; `BlogPosting` per gli articoli e `Service` per le pagine servizio (`Modules/Cms/app/Actions/Head/EnrichPageSchemaAction.php`, test `Modules/Cms/tests/Unit/Actions/Head/EnrichPageSchemaActionTest.php`); date di pubblicazione negli articoli.
 - [x] Alt delle immagini di blog e servizi: restano `alt=""`, decorative accanto al titolo della card (non è un difetto).
 - [ ] [ATTESA-UMANO] riaccendere il 301 degli alias (`SeoServiceProvider::boot`, commentato da Marco il 2026-12-10)?
 - [ ] Attività fuori dal codice di Marco: Google Business Profile, Search Console, recensioni, citazioni.
