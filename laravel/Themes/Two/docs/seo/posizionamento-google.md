@@ -212,3 +212,16 @@ una volta al mese.
 ## Link in ingresso
 
 Risorsa linkabile `/it/blog/scadenzario-radioprotezione-studio` (2026-12-13). Bersagli, testi e calendario social: [inbound-marketing.md](inbound-marketing.md), story [0017](../stories/0017-inbound-link-sottana.story.md).
+
+## Verifica dei fatti del blog (2026-12-13)
+
+Testo vigente su Normattiva (`urn:nir:stato:decreto.legislativo:2020-07-31;101~artNNN`): art. 111 c. 2 (formazione almeno
+quinquennale e comunque all'assunzione, cambio mansione, nuove attrezzature; c. 5 la tengono esperto di radioprotezione e medico
+autorizzato), art. 129 (quattro gradi: primo < 400 kV, secondo, terzo sanitario, terzo), art. 130 c. 1 lett. b (benestare
+sull'esame preventivo del progetto; prima verifica è un punto distinto), art. 131 c. 1 lett. c (valutazioni almeno annuali),
+art. 133 (esposti: 1 mSv, 15 mSv cristallino, 50 mSv pelle/estremità; cat. A: 6 / 15 / 150), art. 162 c. 4 (ECM 15% per
+odontoiatri con attività complementare, 10% per gli altri), art. 163 c. 11 (endorali ≤ 70 kV: l'esperto di radioprotezione può
+fare i controlli di qualità, previa comunicazione all'organo di vigilanza). Allegato XXVIII: prove di funzionamento «di norma
+annuali» (testo corretto dal D.Lgs 203/2022, fonte Cemirad). Elettromedicali ogni 24 mesi nei locali di gruppo 1: guida CEI di
+applicazione della CEI EN 62353 (fonti secondarie concordi: NT24, eDentist, Cervino). Camici piombati: controllo annuale da linee
+guida e letteratura (es. PMC6611844), nessuna fonte IAEA trovata → non la si cita.

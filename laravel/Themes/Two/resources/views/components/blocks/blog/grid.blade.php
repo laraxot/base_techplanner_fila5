@@ -129,8 +129,8 @@
             @endforeach
         </div>
         
-        {{-- View All Button --}}
-        @if(count($articles) > 0)
+        {{-- View All Button: non sulla pagina del blog, dove porterebbe a se stessa --}}
+        @if(count($articles) > 0 && ! request()->is('*/blog'))
             <div class="text-center mt-12">
                 <a href="/{{ app()->getLocale() }}/blog" class="inline-flex items-center justify-center bg-brand-blue hover:bg-blue-800 text-white text-lg px-8 py-4 rounded-lg font-semibold shadow-lg transition-all">
                     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

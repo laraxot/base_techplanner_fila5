@@ -10,6 +10,7 @@ use function Safe\file_get_contents;
 use function Safe\filesize;
 use function Safe\json_decode;
 use function Safe\preg_match_all;
+use function Safe\preg_split;
 
 /*
  * Regole SEO del contenuto di sottana.com (#63, story Themes/Two seo-parole-chiave-sottana).
@@ -67,6 +68,55 @@ test('the blog lists every article', function (): void {
 
     foreach (array_keys(techplannerBlogArticles()) as $slug) {
         expect($blog)->toContain("'slug'=>'".$slug."'");
+    }
+});
+
+test('every blog card tells the truth about its article: same title, publication date, image and a reading time measured on the text', function (): void {
+    $months = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+    $monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    /** @var array{content_blocks: array<string, list<array{slug: string, data: array{articles?: list<array<string, string>>}}>>} $blog */
+    $blog = json_decode(file_get_contents(techplannerContentDir().'/pages/blog.json'), true);
+    $cards = [];
+    foreach ($blog['content_blocks'] as $locale => $blocks) {
+        foreach ($blocks as $block) {
+            foreach ($block['data']['articles'] ?? [] as $card) {
+                $matches = [];
+                preg_match_all("#'slug'=>'([a-z0-9-]+)'#", $card['url'], $matches);
+                $cards[$locale][] = [$matches[1][0] ?? '', $card];
+            }
+        }
+    }
+
+    foreach (Finder::create()->files()->in(techplannerContentDir().'/pages/blog')->name('*.json') as $file) {
+        /** @var array{slug: string, title: array{it: string}, created_at: string, content_blocks: array{it: list<array{data: array<string, mixed>}>}} $page */
+        $page = json_decode($file->getContents(), true);
+        $text = '';
+        foreach ($page['content_blocks']['it'] as $block) {
+            $content = $block['data']['content'] ?? '';
+            $text .= ' '.(is_string($content) ? $content : '');
+            /** @var list<array{questions: list<array{question: string, answer: string}>}> $categories */
+            $categories = $block['data']['categories'] ?? [];
+            foreach ($categories as $category) {
+                foreach ($category['questions'] as $faq) {
+                    $text .= ' '.$faq['question'].' '.$faq['answer'];
+                }
+            }
+        }
+        $minutes = max(1, (int) ceil(count(preg_split('/\s+/u', trim(strip_tags($text)))) / 200));
+        [$year, $month, $day] = array_map(intval(...), explode('-', substr($page['created_at'], 0, 10)));
+        $image = $page['content_blocks']['it'][0]['data']['image'] ?? null;
+
+        foreach (['it' => [$months, ' min di lettura'], 'en' => [$monthsEn, ' min read']] as $locale => [$names, $unit]) {
+            $found = array_values(array_filter($cards[$locale] ?? [], static fn (array $row): bool => $row[0] === $page['slug']));
+            Assert::assertCount(1, $found, $locale.' → '.$page['slug'].' deve avere una sola card');
+            $card = $found[0][1];
+            Assert::assertSame($day.' '.$names[$month - 1].' '.$year, $card['date'], $locale.' → '.$page['slug']);
+            Assert::assertSame($minutes.$unit, $card['reading_time'], $locale.' → '.$page['slug']);
+            Assert::assertSame($image, $card['image'], $locale.' → '.$page['slug']);
+            if ($locale === 'it') {
+                Assert::assertSame($page['title']['it'], $card['title'], $page['slug']);
+            }
+        }
     }
 });
 

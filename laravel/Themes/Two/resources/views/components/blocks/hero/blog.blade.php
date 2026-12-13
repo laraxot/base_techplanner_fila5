@@ -27,7 +27,8 @@
                 </p>
             @endif
             
-            {{-- Search Bar --}}
+            {{-- Search Bar: solo se il contenuto la chiede (search_placeholder non vuoto); senza ricerca collegata un campo che non fa nulla inganna --}}
+            @if(filled($searchPlaceholder))
             <div class="max-w-2xl mx-auto mb-12">
                 <div class="relative">
                     <input
@@ -42,6 +43,7 @@
                     </svg>
                 </div>
             </div>
+            @endif
             
             {{-- Featured Categories --}}
             @if(!empty($featuredCategories))
