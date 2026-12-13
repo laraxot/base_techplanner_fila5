@@ -40,6 +40,9 @@ indicizzato, la scheda Google Business Profile e qualche recensione il primo pos
 | camici piombati conservazione / come appenderli / lavaggio / controllo | `/it/blog/camici-piombati-conservazione-controllo` → controllo RX |
 | d lgs 101 2020 cosa cambia | `/it/blog/novita-dlgs-101-2020` → radioprotezione |
 | strims registrazione, portale strims, strims isin, strims studio dentistico / veterinari | `/it/services/strims` |
+| denuncia apparecchio radiologico, denuncia inail rx, notifica di pratica art. 46, cessazione pratica | `/it/blog/notifica-preventiva-pratica-radiologica` → documentazione |
+| dosimetro personale studio dentistico, lavoratori esposti categoria A/B, dosimetro assistente | `/it/blog/dosimetro-personale-studio-dentistico` → radioprotezione |
+| radioprotezione veterinaria, clinica veterinaria raggi x obblighi, rx portatile veterinario nulla osta | `/it/blog/radioprotezione-clinica-veterinaria` → radioprotezione |
 
 Le parole chiave informative (le domande) vengono dai suggerimenti di Google (`hl=it`, 2026-12-12): sono le ricerche
 che i titolari fanno prima di cercare un fornitore. Ogni articolo risponde alla domanda nel primo paragrafo, ha le
@@ -140,7 +143,12 @@ pagina servizi, footer, radioprotezione e documentazione; offerta nel catalogo `
 Il test `SeoContentContractTest` obbliga ogni pagina in `pages/services/` a comparire in home, servizi, footer e
 `metatag.php`.
 
-Fonti dei fatti (verificate 2026-12-12):
+Fonti degli articoli del 2026-12-13: INAIL/ASL Roma 6, «La pratica radiologica nel settore odontoiatrico» (luglio 2021:
+notifica art. 46 almeno 10 giorni prima a ASL, ITL, VVF, ARPA; cessazione art. 53 30 giorni; personale «quasi sempre non
+esposto»; registri) e «… nel settore veterinario» (giugno 2022: 30 giorni; sorgenti mobili → nulla osta cat. B; cat. B
+valutabile con sorveglianza ambientale), portaleagentifisici.it; art. 133 D.Lgs 101/2020 come modificato dal D.Lgs 203/2022.
+
+Fonti dei fatti STRIMS (verificate 2026-12-12):
 - ISIN, notizia STRIMS per strutture sanitarie e studi dentistici: obbligo dal 31 marzo 2023 (art. 48 D.Lgs 101/2020),
   nuove detenzioni ogni tre mesi e cessazioni ogni anno, in forma cumulativa (D.Lgs 203/2022).
 - FAQ STRIMS (strims.isinucleare.it/faq-it): veterinari non esentati (obbligo dal 20 gennaio 2022); accesso SPID 2/CIE/CNS;
@@ -177,12 +185,12 @@ Articoli nel blog, ciascuno con link alla pagina servizio collegata:
 - ~~Esperto di radioprotezione: quando serve e cosa fa nello studio dentistico.~~ Fatto 2026-12-12.
 - ~~Formazione in radioprotezione: chi e ogni quanto.~~ Fatto 2026-12-12.
 - ~~Camici piombati: conservazione e controllo.~~ Fatto 2026-12-12.
-- Registro di sorveglianza fisica e denuncia INAIL dell'apparecchio radiologico.
+- ~~Registro di sorveglianza fisica e denuncia dell'apparecchio radiologico.~~ Fatto 2026-12-13 (notifica di pratica).
+- ~~Dosimetro personale: chi deve portarlo.~~ Fatto 2026-12-13.
+- ~~Radioprotezione nella clinica veterinaria.~~ Fatto 2026-12-13.
 - Voltura dell'autorizzazione sanitaria dello studio dentistico.
-- Dosimetro personale: chi deve portarlo nello studio.
 - Controlli di qualità sugli apparecchi RX dopo il D.Lgs 203/2022.
 - Aprire uno studio dentistico in Veneto: autorizzazione all'esercizio (L.R. 22/2002) passo per passo.
-- Radioprotezione nella clinica veterinaria: obblighi e controlli.
 
 Fonti usate per i testi delle pagine servizi: D.Lgs 101/2020 art. 130 (sorveglianza fisica almeno annuale),
 Allegato XXVIII come modificato dal D.Lgs 203/2022 (controlli di qualità «di norma annuali»), artt. 110–111

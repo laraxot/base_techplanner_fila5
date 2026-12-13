@@ -28,31 +28,31 @@
                     "subtitle": "Gli articoli più recenti",
                     "articles": [
                         {
-                            "title": "Verifiche elettromedicali: ogni quanto farle",
-                            "excerpt": "Periodicità CEI EN 62353, cosa si misura e quali verbali conservare nello studio.",
-                            "date": "12 Dicembre 2026",
-                            "category": "Elettromedicali",
-                            "image": "/themes/Two/images/medical-equipment-control.jpg",
-                            "reading_time": "7 min lettura",
-                            "url": "{{ route('blog.show',['slug'=>'sicurezza-elettromedicali']) }}"
-                        },
-                        {
-                            "title": "Esperto di radioprotezione: cosa fa",
-                            "excerpt": "Quando va nominato e cosa fa ogni anno nello studio dentistico o veterinario.",
-                            "date": "12 Dicembre 2026",
-                            "category": "Radioprotezione",
-                            "image": "/themes/Two/images/sector-dental.jpg",
+                            "title": "Notifica di pratica radiologica",
+                            "excerpt": "La vecchia «denuncia» dell'apparecchio RX: enti, termini e documenti.",
+                            "date": "13 Dicembre 2026",
+                            "category": "Normative",
+                            "image": "/themes/Two/images/service-odontoiatria.jpg",
                             "reading_time": "6 min lettura",
-                            "url": "{{ route('blog.show',['slug'=>'esperto-di-radioprotezione-cosa-fa']) }}"
+                            "url": "{{ route('blog.show',['slug'=>'notifica-preventiva-pratica-radiologica']) }}"
                         },
                         {
-                            "title": "Formazione in radioprotezione: chi e ogni quanto",
-                            "excerpt": "I due obblighi per odontoiatri e personale e le scadenze dopo il D.Lgs 203/2022.",
-                            "date": "12 Dicembre 2026",
-                            "category": "Formazione",
-                            "image": "/themes/Two/images/service-formazione-igiene.jpg",
+                            "title": "Dosimetro personale: chi deve portarlo",
+                            "excerpt": "Esposti e non esposti, categorie A e B: cosa serve davvero nello studio.",
+                            "date": "13 Dicembre 2026",
+                            "category": "Radioprotezione",
+                            "image": "/themes/Two/images/medical-equipment.jpg",
                             "reading_time": "5 min lettura",
-                            "url": "{{ route('blog.show',['slug'=>'formazione-radioprotezione-odontoiatri']) }}"
+                            "url": "{{ route('blog.show',['slug'=>'dosimetro-personale-studio-dentistico']) }}"
+                        },
+                        {
+                            "title": "Radioprotezione nella clinica veterinaria",
+                            "excerpt": "Notifica, STRIMS, portatili e come tenere fermo l'animale in sicurezza.",
+                            "date": "13 Dicembre 2026",
+                            "category": "Veterinaria",
+                            "image": "/themes/Two/images/radiologia-veterinaria.jpg",
+                            "reading_time": "6 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'radioprotezione-clinica-veterinaria']) }}"
                         }
                     ]
                 }
@@ -65,6 +65,33 @@
                     "title": "Tutti gli Articoli",
                     "subtitle": "Esplora la nostra raccolta di guide, aggiornamenti e approfondimenti",
                     "articles": [
+                        {
+                            "title": "Notifica di pratica radiologica",
+                            "excerpt": "La vecchia «denuncia» dell'apparecchio RX: enti, termini e documenti.",
+                            "date": "13 Dicembre 2026",
+                            "category": "Normative",
+                            "image": "/themes/Two/images/service-odontoiatria.jpg",
+                            "reading_time": "6 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'notifica-preventiva-pratica-radiologica']) }}"
+                        },
+                        {
+                            "title": "Dosimetro personale: chi deve portarlo",
+                            "excerpt": "Esposti e non esposti, categorie A e B: cosa serve davvero nello studio.",
+                            "date": "13 Dicembre 2026",
+                            "category": "Radioprotezione",
+                            "image": "/themes/Two/images/medical-equipment.jpg",
+                            "reading_time": "5 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'dosimetro-personale-studio-dentistico']) }}"
+                        },
+                        {
+                            "title": "Radioprotezione nella clinica veterinaria",
+                            "excerpt": "Notifica, STRIMS, portatili e come tenere fermo l'animale in sicurezza.",
+                            "date": "13 Dicembre 2026",
+                            "category": "Veterinaria",
+                            "image": "/themes/Two/images/radiologia-veterinaria.jpg",
+                            "reading_time": "6 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'radioprotezione-clinica-veterinaria']) }}"
+                        },
                         {
                             "title": "Verifiche elettromedicali: ogni quanto farle",
                             "excerpt": "Periodicità CEI EN 62353, cosa si misura e quali verbali conservare nello studio.",
@@ -133,6 +160,33 @@
                     "title": "Featured Articles",
                     "subtitle": "The latest articles",
                     "articles": [
+                        {
+                            "title": "Radiological practice notification",
+                            "excerpt": "Which authorities, deadlines and documents for an X-ray unit. (article in Italian)",
+                            "date": "13 December 2026",
+                            "category": "Normative",
+                            "image": "/themes/Two/images/service-odontoiatria.jpg",
+                            "reading_time": "6 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'notifica-preventiva-pratica-radiologica']) }}"
+                        },
+                        {
+                            "title": "Personal dosimeter: who needs it",
+                            "excerpt": "Exposed and non-exposed workers under Italian law. (article in Italian)",
+                            "date": "13 December 2026",
+                            "category": "Radioprotezione",
+                            "image": "/themes/Two/images/medical-equipment.jpg",
+                            "reading_time": "5 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'dosimetro-personale-studio-dentistico']) }}"
+                        },
+                        {
+                            "title": "Radiation protection in veterinary clinics",
+                            "excerpt": "Notification, STRIMS, portable units and animal restraint. (article in Italian)",
+                            "date": "13 December 2026",
+                            "category": "Veterinaria",
+                            "image": "/themes/Two/images/radiologia-veterinaria.jpg",
+                            "reading_time": "6 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'radioprotezione-clinica-veterinaria']) }}"
+                        },
                         {
                             "title": "Electromedical safety tests: how often",
                             "excerpt": "CEI EN 62353 intervals, measurements and records for the practice. (article in Italian)",
@@ -210,7 +264,7 @@
         }
     },
     "created_at": "2026-02-06T10:00:00.000000Z",
-    "updated_at": "2026-12-12T00:00:00.000000Z",
+    "updated_at": "2026-12-13T00:00:00.000000Z",
     "created_by": null,
     "updated_by": null
 }
