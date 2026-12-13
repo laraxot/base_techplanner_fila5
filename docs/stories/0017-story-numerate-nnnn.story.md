@@ -4,7 +4,7 @@ type: story
 status: done
 created: 2026-12-13
 updated: 2026-12-13
-issue: 63
+issue: 428
 tags: [bmad, story, naming, second-brain, adr-0055]
 qmd: "story numerate NNNN rinomina 588 story docs/stories moduli temi ADR Xot 0055 gate StoryFilenamesAreNumberedTest"
 related:
