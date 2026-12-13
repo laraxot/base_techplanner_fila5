@@ -102,6 +102,12 @@ test('every service page is reachable from home, services page and footer, and d
     }
 });
 
+test('every service page links the deadline table, the page meant to earn inbound links', function (): void {
+    foreach (Finder::create()->files()->in(techplannerContentDir().'/pages/services')->name('*.json') as $file) {
+        Assert::assertStringContainsString("'slug'=>'scadenzario-radioprotezione-studio'", $file->getContents(), $file->getBasename());
+    }
+});
+
 test('the social links of footer and contacts are the profiles declared in the structured data', function (): void {
     $dir = techplannerContentDir();
     $metatag = file_get_contents(dirname(__DIR__, 5).'/config/local/techplanner/metatag.php');

@@ -208,3 +208,7 @@ php artisan seo:robots --dry-run                  # contenuto di robots.txt
 
 Misura dei risultati: Search Console → Rendimento (query e posizione media) e Google Business Profile → Rendimento,
 una volta al mese.
+
+## Link in ingresso
+
+Risorsa linkabile `/it/blog/scadenzario-radioprotezione-studio` (2026-12-13). Bersagli, testi e calendario social: [inbound-marketing.md](inbound-marketing.md), story [0017](../stories/0017-inbound-link-sottana.story.md).

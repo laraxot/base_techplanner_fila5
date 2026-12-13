@@ -28,6 +28,15 @@
                     "subtitle": "Gli articoli più recenti",
                     "articles": [
                         {
+                            "title": "Scadenzario radioprotezione per lo studio",
+                            "excerpt": "Tutte le scadenze in una tabella: RX, elettromedicali, formazione, STRIMS.",
+                            "date": "13 Dicembre 2026",
+                            "category": "Risorse",
+                            "image": "/themes/Two/images/medical-equipment-control.jpg",
+                            "reading_time": "4 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'scadenzario-radioprotezione-studio']) }}"
+                        },
+                        {
                             "title": "Notifica di pratica radiologica",
                             "excerpt": "La vecchia «denuncia» dell'apparecchio RX: enti, termini e documenti.",
                             "date": "13 Dicembre 2026",
@@ -44,15 +53,6 @@
                             "image": "/themes/Two/images/medical-equipment.jpg",
                             "reading_time": "5 min lettura",
                             "url": "{{ route('blog.show',['slug'=>'dosimetro-personale-studio-dentistico']) }}"
-                        },
-                        {
-                            "title": "Radioprotezione nella clinica veterinaria",
-                            "excerpt": "Notifica, STRIMS, portatili e come tenere fermo l'animale in sicurezza.",
-                            "date": "13 Dicembre 2026",
-                            "category": "Veterinaria",
-                            "image": "/themes/Two/images/radiologia-veterinaria.jpg",
-                            "reading_time": "6 min lettura",
-                            "url": "{{ route('blog.show',['slug'=>'radioprotezione-clinica-veterinaria']) }}"
                         }
                     ]
                 }
@@ -65,6 +65,15 @@
                     "title": "Tutti gli Articoli",
                     "subtitle": "Esplora la nostra raccolta di guide, aggiornamenti e approfondimenti",
                     "articles": [
+                        {
+                            "title": "Scadenzario radioprotezione per lo studio",
+                            "excerpt": "Tutte le scadenze in una tabella: RX, elettromedicali, formazione, STRIMS.",
+                            "date": "13 Dicembre 2026",
+                            "category": "Risorse",
+                            "image": "/themes/Two/images/medical-equipment-control.jpg",
+                            "reading_time": "4 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'scadenzario-radioprotezione-studio']) }}"
+                        },
                         {
                             "title": "Notifica di pratica radiologica",
                             "excerpt": "La vecchia «denuncia» dell'apparecchio RX: enti, termini e documenti.",
@@ -160,6 +169,15 @@
                     "title": "Featured Articles",
                     "subtitle": "The latest articles",
                     "articles": [
+                        {
+                            "title": "Compliance deadlines for the practice",
+                            "excerpt": "Every radiation protection and device deadline in one table (article in Italian).",
+                            "date": "13 December 2026",
+                            "category": "Resources",
+                            "image": "/themes/Two/images/medical-equipment-control.jpg",
+                            "reading_time": "4 min lettura",
+                            "url": "{{ route('blog.show',['slug'=>'scadenzario-radioprotezione-studio']) }}"
+                        },
                         {
                             "title": "Radiological practice notification",
                             "excerpt": "Which authorities, deadlines and documents for an X-ray unit. (article in Italian)",
