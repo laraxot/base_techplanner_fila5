@@ -18,6 +18,7 @@ discussions:
 
 ## 2026-12-14
 
+- **Email clienti dal web, seconda tornata (TP story 0016, #429)** — swarm in ordine casuale su 208 dei 401 clienti senza email: +7 email; limite ricerche web esaurito, 262 da rifare.
 - **Eloquent Collection sempre `as EloquentCollection` (2026-12-14, #431)** — 119 file convertiti col tokenizer (533 sostituzioni), PHPStan invariato (49 errori preesistenti), gate `EloquentCollectionAliasTest`, ADR Xot 0056.
 - **Date delle ferie di Natale allineate (2026-12-14, #430)** — ferie 24/12/2026 – mercoledì 6/01/2027, rientro giovedì 7/01: layout email 1–7 rigenerati, scena v6, `chiusura-feste-2026.ics`, avviso e neve del sito (IT/EN, tenant e copia nel modulo). Prima dicevano «riapre venerdì 8».
 - **Layout «ferie» Natale 2026, revisione 2 (2026-12-14, #430)** — tolta la seconda frase con le date (restano i foglietti di calendario), aggiunto «Dai uno sguardo allo scadenzario» con un'email di prenotazione già scritta. Story Two 0024.

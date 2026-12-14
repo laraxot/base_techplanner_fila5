@@ -61,3 +61,14 @@ rilancio idempotente = 0 scritture): **23 clienti, 22 fissi, 4 cellulari, 1 What
 Da verificare a mano (esclusi dalla scrittura, motivo nella nota del jsonl): 2 fissi (fonte datata; civico diverso senza
 P.IVA), 1 WhatsApp solo da elenco; 6 clienti con un'email ufficiale del sito diversa da quella in DB (non sostituita);
 1 cliente con un dominio al posto dell'email nel campo `email`; 8 clienti senza alcuna fonte coerente.
+
+## Seconda tornata «cerca meglio» (14/12/2026, ordine casuale, swarm)
+
+Tutti i 401 clienti senza email (anche i chiusi: email accettata solo se lo stesso studio risulta attivo online), mescolati
+e divisi in 16 lotti da 26. Partiti i lotti 1–8 (208 clienti): **7 email nuove** (tutte ALTA, dal sito ufficiale), 2 fissi,
+3 cellulari, verifica cella per cella OK. Il limite di ricerche web della sessione era già esaurito e Pagine Bianche/Gialle,
+ufficiocamerale, firmania rispondono 403 ai fetch automatici: gli agenti hanno potuto usare solo siti ufficiali e MioDottore.
+
+Da fare: lotti 9–16 (192 clienti, `scratchpad/emailweb2/r2-09..16.json`) e 70 clienti dei lotti 1–8 marcati «non cercato»,
+quando il limite si ricarica (~100/h) o con `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION` più alto. Casi a mano: 2 studi
+trasferiti (email del nuovo indirizzo non scritta), 6 email già usate da un altro cliente (probabili doppioni).
