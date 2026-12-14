@@ -7,7 +7,10 @@ namespace Modules\Notify\Actions;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Notification;
 use Modules\Notify\Enums\ChannelEnum;
+use Modules\Notify\Enums\NotificationLogStatusEnum;
+use Modules\Notify\Models\NotificationLog;
 use Modules\Notify\Notifications\RecordNotification;
+use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -63,9 +66,27 @@ class SendRecordNotificationAction
             // Use Notification::route() for both standard and custom channels
             // This is the Laravel-recommended way to send notifications to specific addresses/numbers
             Notification::route($laravelChannel, $to)->notify($notification);
+            $this->logDispatched($record, $channelEnum, $mailTemplateSlug, $to);
             $queued[] = $channelEnum;
         }
 
         return $queued;
+    }
+
+    private function logDispatched(Model $record, ChannelEnum $channel, string $templateSlug, string $recipient): void
+    {
+        NotificationLog::query()->create([
+            'notifiable_type' => $record->getMorphClass(),
+            'notifiable_id' => SafeStringCastAction::cast($record->getKey()),
+            'channel' => $channel->value,
+            'status' => NotificationLogStatusEnum::PENDING->value,
+            'template_id' => $templateSlug !== '' ? $templateSlug : null,
+            'sent_at' => now(),
+            'data' => [
+                'recipient' => $recipient,
+                'template_slug' => $templateSlug,
+                'queued_at' => now()->toIso8601String(),
+            ],
+        ]);
     }
 }

@@ -66,7 +66,11 @@ return [
         'coordinates_batch_warning' => 'Actualización de coordenadas completada con errores',
         'coordinates_batch_success' => 'Coordenadas actualizadas correctamente',
     ],
-    'sections' => [        'contacts' => [
+    'sections' => [
+        'notifications' => [
+            'label' => 'Notificaciones enviadas',
+        ],
+        'contacts' => [
             'heading' => 'Contactos',
             'label' => 'Contactos',
         ],

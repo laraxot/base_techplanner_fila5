@@ -498,6 +498,9 @@ return [
         'plural' => 'Clienti',
     ],
     'sections' => [
+        'notifications' => [
+            'label' => 'Notifiche inviate',
+        ],
         'contacts' => [
             'heading' => 'contacts',
             'label' => 'Contatti',
@@ -589,4 +592,3 @@ return [
         'missing' => 'Coordinate non disponibili. Completa l’indirizzo e usa “Aggiorna da indirizzo” nella sezione Coordinate.',
     ],
 ];
-

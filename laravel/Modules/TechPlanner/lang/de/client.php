@@ -342,7 +342,11 @@ return [
         'label' => 'Kunde',
         'plural' => 'Kunden',
     ],
-    'sections' => [        'contacts' => [
+    'sections' => [
+        'notifications' => [
+            'label' => 'Gesendete Benachrichtigungen',
+        ],
+        'contacts' => [
             'heading' => 'Kontakte',
             'label' => 'Kontakte',
         ],

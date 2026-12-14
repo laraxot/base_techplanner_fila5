@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\TechPlanner\Filament\Resources\ClientResource\Schemas;
 
+use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
+use Modules\Notify\Enums\ChannelEnum;
+use Modules\TechPlanner\Models\Client;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
 
 class ClientInfolist extends XotBaseResourceInfolist
@@ -48,6 +51,21 @@ class ClientInfolist extends XotBaseResourceInfolist
                 TextEntry::make('company_office'),
                 TextEntry::make('notes'),
             ]),
+            'notifications' => Section::make(trans('techplanner::client.sections.notifications.label'))->schema([
+                RepeatableEntry::make('notificationLogs')
+                    ->label(trans('techplanner::client.sections.notifications.label'))
+                    ->schema([
+                        TextEntry::make('sent_at')->dateTime(),
+                        TextEntry::make('channel')
+                            ->badge()
+                            ->formatStateUsing(fn (string $state): string => ChannelEnum::tryFrom($state)?->getLabel() ?? $state),
+                        TextEntry::make('status')->badge(),
+                        TextEntry::make('data.recipient')->label(trans('notify::notification_log_form.fields.recipient.label')),
+                        TextEntry::make('template_id')->label(trans('notify::notification_log_form.fields.template_id.label')),
+                    ])
+                    ->columns(5)
+                    ->state(static fn (Client $record) => $record->notificationLogs()->limit(10)->get()),
+            ])->collapsible(),
         ];
     }
 }

@@ -8,12 +8,14 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Modules\Geo\Enums\AddressItemEnum;
 use Modules\Geo\Models\Address;
 use Modules\Geo\Models\Traits\GeoTrait;
 use Modules\Geo\Models\Traits\HasAddress;
+use Modules\Notify\Models\NotificationLog;
 use Modules\TechPlanner\Enums\ControlTypeEnum;
 use Modules\TechPlanner\Models\Traits\CascadesSoftDeletes;
 use Modules\Xot\Models\Traits\HasDynamicFillable;
@@ -231,6 +233,16 @@ class Client extends BaseModel
     public function controls(): HasMany
     {
         return $this->hasMany(Control::class);
+    }
+
+    /**
+     * Log delle notifiche inviate al cliente (email/sms/whatsapp).
+     *
+     * @return MorphMany<NotificationLog, $this>
+     */
+    public function notificationLogs(): MorphMany
+    {
+        return $this->morphMany(NotificationLog::class, 'notifiable')->latest('sent_at');
     }
 
     /**

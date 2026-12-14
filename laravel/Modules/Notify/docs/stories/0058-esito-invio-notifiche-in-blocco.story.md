@@ -47,5 +47,5 @@ mandate, forse anche altri strumenti che potresti suggerire.»
 
 - Anteprima nel modal prima di inviare: «Stai per inviare a N destinatari: X hanno email, Y no» (+ quota giornaliera
   del provider, vedi 0057).
-- Storico degli invii in blocco (chi, quando, template, numeri) per poter rimandare ai soli saltati o falliti.
+- ~~Storico degli invii in blocco (chi, quando, template, numeri) per poter rimandare ai soli saltati o falliti.~~ Fatto in [0059-notification-send-audit-log.story.md](0059-notification-send-audit-log.story.md) per il log sul singolo record; il rimando ai falliti resta da fare.
 - Azione «Rimanda ai falliti» che rimette in coda i job falliti di quel template.

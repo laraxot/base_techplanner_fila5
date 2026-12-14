@@ -5,7 +5,7 @@ module: Notify
 status: active
 tags: [adr, decisioni, notify]
 created: 2026-11-18
-updated: 2026-12-11
+updated: 2026-12-14
 qmd: "Notify adr architecture decision records madr formato"
 decision-makers: [team back office]
 ---
@@ -83,12 +83,13 @@ Ogni ADR ha i sei titoli sopra, in quest'ordine.
 | [0007-mailer-env-names-from-official-docs](0007-mailer-env-names-from-official-docs.md) | accepted | I nomi `.env` dei provider email vengono dalla documentazione ufficiale (`RESEND_API_KEY`, `POSTMARK_API_KEY`, `MJ_APIKEY_*`, `MAILGUN_*`); `MailerEnum::requirements()` li elenca e la diagnostica nomina la variabile, mai la chiave di config. | Sì: `ConfigReadsOfficialMailerEnvTest`, `MailerEnumTest` |
 | [0008-seasonal-mail-layouts-are-email-safe](0008-seasonal-mail-layouts-are-email-safe.md) | accepted | I layout stagionali sono email-safe: tabelle e stili inline, mascotte e icone come PNG/GIF generati da SVG versionati (niente emoji né SVG nel contenuto), unica variabile `{{{ body }}}`. | Sì: `ChristmasMailLayouts2026Test` (tema Two), `ChristmasLayoutsThroughSpatieEmailTest` |
 | [0009-new-mail-layout-versions-improve-not-reuse](0009-new-mail-layout-versions-improve-not-reuse.md) | accepted | Una nuova versione di un layout email migliora, non riusa: illustrazione ridisegnata, almeno un elemento di UX nuovo, contenuto legato al lavoro dello studio, verifiche non peggiorate. | Sì: `ChristmasMailLayouts2026Test` (calendario, mailto, quiz, GIF) |
+| [0010-notification-audit-at-dispatch](0010-notification-audit-at-dispatch.md) | accepted | Ogni canale messo in coda lascia un `NotificationLog` immediato (`PENDING`), anche se il worker non gira. | Sì: `NOTIFY-RECORD-LOG-INV-1`, `NOTIFY-RECORD-LOG-INV-2`, `ClientNotificationLogsTest` |
 
 Elenco con stato: [index.md](index.md).
 
 ## Stato di copertura
 
-ADR: 5. Con conferma automatica (test o comando eseguibile da `laravel/`): 4. ADR 0002 e 0003 hanno una sezione «Stato attuale» (scarti tra decisione, codice e test). ADR 0003 è ancora `proposed`: serve una decisione del proprietario per portarlo ad `accepted`.
+ADR: 10. Con conferma automatica (test o comando eseguibile da `laravel/`): 9. ADR 0002 e 0003 hanno una sezione «Stato attuale» (scarti tra decisione, codice e test). ADR 0003 è ancora `proposed`: serve una decisione del proprietario per portarlo ad `accepted`.
 
 ## Backlog
 

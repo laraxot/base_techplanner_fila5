@@ -4,7 +4,7 @@ type: index
 status: active
 module: Notify
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-14
 qmd: "notify index contracts"
 ---
 
@@ -24,7 +24,7 @@ ID `NOTIFY-<AREA>-INV-N`; i gruppi Pest esistono per 45 invarianti su 215
 | Invio da template multi-canale | [send-notification-action](send-notification-action.md) | `Actions\SendNotificationAction` | NOTIFY-SEND-INV-1..5 |
 | Invio a email arbitraria | [send-notification-to-recipient-action](send-notification-to-recipient-action.md) | `Actions\SendNotificationToRecipientAction` | NOTIFY-RECIPIENT-INV-1..4 |
 | Facade orchestrazione | [notification-manager](notification-manager.md) | `Actions\NotificationManager` | NOTIFY-MANAGER-INV-1..4 |
-| Notifica a un record | [send-record-notification-action](send-record-notification-action.md) | `Actions\SendRecordNotificationAction` | NOTIFY-RECORD-INV-1..4 |
+| Notifica a un record | [send-record-notification-action](send-record-notification-action.md) | `Actions\SendRecordNotificationAction` | NOTIFY-RECORD-INV-1..4, NOTIFY-RECORD-LOG-INV-1..2 |
 | Notifica bulk a record | [send-records-notification-action](send-records-notification-action.md) | `Actions\SendRecordsNotificationAction` | NOTIFY-BULK-INV-1..5 |
 | Notifica appuntamento (stub) | [send-appointment-notification-action](send-appointment-notification-action.md) | `Actions\SendAppointmentNotificationAction` | NOTIFY-APPT-INV-1..3 |
 | Substitution placeholder | [render-notification-template-string-action](render-notification-template-string-action.md) | `Actions\RenderNotificationTemplateStringAction` | NOTIFY-TPL-INV-1..6 |
