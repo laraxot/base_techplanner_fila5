@@ -279,7 +279,7 @@
                 "slug": "quick-response",
                 "data": {
                     "view": "pub_theme::components.blocks.sidebar.quick-response",
-                    "title": "Risposta Rapida Garantita",
+                    "title": "Come lavoriamo",
                     "features": [
                         {
                             "icon": "check",

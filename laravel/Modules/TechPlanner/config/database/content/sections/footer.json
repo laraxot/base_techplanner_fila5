@@ -22,7 +22,7 @@
                         "instagram": "https://www.instagram.com/sottanaservice/"
                     },
                     "normative": {
-                        "title": "Normative & Certificazioni",
+                        "title": "Normative di riferimento",
                         "items": [
                             {
                                 "label": "D.Lgs 101/2020",
@@ -94,18 +94,7 @@
                     },
                     "certifications": {
                         "title": "Certificazioni",
-                        "items": [
-                            {
-                                "name": "Esperto di Radioprotezione",
-                                "issuer": "Ministero della Salute",
-                                "validity": "2026-12-31"
-                            },
-                            {
-                                "name": "Esperto in Radioprotezione",
-                                "issuer": "Ministero della Salute",
-                                "validity": "2026-12-31"
-                            }
-                        ]
+                        "items": []
                     },
                     "map": {
                         "address": "Via Augusto Vanzo 86 A, 31021 Mogliano Veneto (TV)",
@@ -148,7 +137,7 @@
                         "instagram": "https://www.instagram.com/sottanaservice/"
                     },
                     "normative": {
-                        "title": "Regulations & Certifications",
+                        "title": "Reference regulations",
                         "items": [
                             {
                                 "label": "D.Lgs 101/2020",
@@ -203,18 +192,7 @@
                     },
                     "certifications": {
                         "title": "Certifications",
-                        "items": [
-                            {
-                                "name": "Radiation Protection Expert",
-                                "issuer": "Ministry of Health",
-                                "validity": "2026-12-31"
-                            },
-                            {
-                                "name": "Radiation Protection Expert",
-                                "issuer": "Ministry of Health",
-                                "validity": "2026-12-31"
-                            }
-                        ]
+                        "items": []
                     },
                     "legal": {
                         "copyright": "© 2026 Sottana Service - Safety and Radiation Protection Consulting. All rights reserved.",

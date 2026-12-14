@@ -122,7 +122,7 @@
                     "title": "Inizia Oggi il Tuo Percorso verso la Conformità",
                     "description": "Contattaci per una consulenza personalizzata e scopri come possiamo aiutare il tuo studio",
                     "cta_primary": {
-                        "label": "Richiedi Consulenza Gratuita",
+                        "label": "Richiedi una consulenza",
                         "url": "{{ route('container0.index',['container0'=>'contacts']) }}"
                     }
                 }
@@ -224,7 +224,7 @@
                     "title": "Start Your Journey to Compliance Today",
                     "description": "Contact us for a personalized consultation and discover how we can help your practice",
                     "cta_primary": {
-                        "label": "Request Free Consultation",
+                        "label": "Request a consultation",
                         "url": "{{ route('container0.index',['container0'=>'contacts']) }}"
                     }
                 }

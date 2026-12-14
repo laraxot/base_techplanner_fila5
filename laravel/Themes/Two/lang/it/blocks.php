@@ -6,12 +6,12 @@ return [
     'contact' => [
         'form' => [
             'title' => 'Richiedi una Consulenza',
-            'subtitle' => 'Compila il form e ti ricontatteremo entro 24 ore',
+            'subtitle' => 'Compila il form: ti ricontattiamo il prima possibile',
             'submit_label' => 'Invia Richiesta',
-            'privacy_text' => 'Inviando questo form accetti la nostra Privacy Policy.',
+            'privacy_text' => 'Ho letto l\'informativa sulla privacy.',
             'required_note' => 'I campi contrassegnati con * sono obbligatori.',
             'submit_aria' => 'Invia il form di contatto',
-            'privacy_help' => 'Devi accettare la privacy policy per inviare il form',
+            'privacy_help' => 'Per inviare il modulo conferma di aver letto l\'informativa sulla privacy',
             'privacy_link' => [
                 'label' => 'Leggi l\'informativa sulla privacy',
             ],

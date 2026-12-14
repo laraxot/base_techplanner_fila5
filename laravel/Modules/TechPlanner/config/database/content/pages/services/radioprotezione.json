@@ -108,7 +108,7 @@
                 "data": {
                     "view": "pub_theme::components.blocks.cta.simple",
                     "title": "Hai bisogno di una consulenza sulla radioprotezione?",
-                    "description": "Contattaci oggi stesso per un preventivo gratuito o per pianificare il tuo prossimo controllo.",
+                    "description": "Contattaci per un preventivo o per pianificare il tuo prossimo controllo.",
                     "primary_cta_label": "Contattaci Ora",
                     "primary_cta_url": "{{ route('container0.index',['container0'=>'contacts']) }}"
                 }

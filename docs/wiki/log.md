@@ -16,6 +16,10 @@ discussions:
 
 # TechPlanner LLM Wiki Log
 
+## 2026-12-14
+
+- **Conformità legale sottana.com (2026-12-14, #63)** — tolte IT/EN le promesse non confermate (gratuito, garantito, 24 ore, 5★ e numeri inventati), certificazioni false del footer, foto fuorvianti; modulo «ho letto l'informativa»; P.IVA/cookie/privacy/accessibilità verificati in regola. Story `laravel/Themes/Two/docs/stories/0019-conformita-legale-sito.story.md`, test `LegalContentContractTest.php`.
+
 ## 2026-12-13
 
 - **Story numerate NNNN (ADR Xot 0055, 2026-12-13)** — ordine di Marco: ogni story comincia con quattro cifre. 588 file in 35 cartelle rinominati con `git mv`, 432 file di riferimenti aggiornati, 4 numeri doppi rinumerati; gate `Modules/Xot/tests/Unit/Docs/StoryFilenamesAreNumberedTest.php`. Story `docs/stories/0017-story-numerate-nnnn.story.md` (26 copie identiche da decidere).

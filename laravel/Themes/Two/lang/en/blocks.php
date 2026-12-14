@@ -6,12 +6,12 @@ return [
     'contact' => [
         'form' => [
             'title' => 'Request a Consultation',
-            'subtitle' => 'Fill in the form and we will get back to you within 24 hours',
+            'subtitle' => 'Fill in the form: we will get back to you as soon as possible',
             'submit_label' => 'Send Request',
-            'privacy_text' => 'By submitting this form you accept our Privacy Policy.',
+            'privacy_text' => 'I have read the privacy notice.',
             'required_note' => 'Fields marked with * are required.',
             'submit_aria' => 'Submit the contact form',
-            'privacy_help' => 'You must accept the privacy policy to submit the form',
+            'privacy_help' => 'To send the form, confirm that you have read the privacy notice',
             'privacy_link' => [
                 'label' => 'Read the privacy notice',
             ],

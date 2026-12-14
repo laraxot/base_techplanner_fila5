@@ -194,7 +194,7 @@ return [
             'label' => 'Complete support',
         ],
         'feature_response' => [
-            'label' => 'Replies within 24 hours',
+            'label' => 'Replies as soon as possible',
         ],
     ],
     'newsletter' => [
