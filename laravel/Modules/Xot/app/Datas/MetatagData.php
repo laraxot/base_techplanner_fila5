@@ -59,6 +59,9 @@ use function Safe\file_get_contents;
  * @property string $color_hamburger
  * @property string $color_banner
  * @property string $favicon
+ * @property string|null $favicon_svg
+ * @property string|null $apple_touch_icon
+ * @property string|null $web_manifest
  * @property array<string, array{key?: string, color: string, hex?: string}> $colors
  *
  * @method string getBrandLogoBase64() Get the brand logo as base64 data URI for inline embedding
@@ -146,6 +149,20 @@ class MetatagData extends Data implements Wireable
     public string $color_banner = '';
 
     public string $favicon = '/favicon.ico';
+
+    /**
+     * Icone del sito dichiarate dal tenant (`config/<tenant>/metatag.php`), percorsi pubblici che iniziano con `/`.
+     * null = il tenant non le dichiara e Cms\View\Components\Head usa le icone del tema o del public root.
+     * I moduli e i temi sono condivisi fra più siti: l'identità visiva di un sito (favicon, icona per la home del telefono,
+     * manifest) si configura solo nel tenant.
+     */
+    public ?string $favicon_svg = null;
+
+    /** Icona 180×180 per la schermata home di iOS (PNG pieno, senza trasparenza). */
+    public ?string $apple_touch_icon = null;
+
+    /** Web App Manifest del sito (nome, colori, icone 192/512 e maskable). */
+    public ?string $web_manifest = null;
 
     /**
      * @var array<string, array{key?: string, color: string, hex?: string}>

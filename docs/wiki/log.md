@@ -18,6 +18,7 @@ discussions:
 
 ## 2026-12-14
 
+- **Favicon elefantino, icone dal tenant (2026-12-14, #63)** — ADR Cms 0005: `metatag.php` del tenant dichiara favicon/SVG/apple-touch/manifest, `Head` li preferisce a tema e public root. Icone in `config/local/techplanner/public/icons` (symlink `public_html/img/sottana.com/icons`). Era Iron Man; apple-touch-icon del tema corrotto (CRLF). Story `laravel/Themes/Two/docs/stories/0022-favicon-mascotte-tenant.story.md`.
 - **Report SEO posizionamento (2026-12-14, #63)** — `docs/seo/report-posizionamento-2026-12-14.md` + `docs/seo/parole-chiave.csv` (59 parole chiave servizio × città). Nessuna Search Console: posizioni Google e tendenza non misurabili; misura indicativa non-Google (brand 1°, Treviso 3° e Verona 9° con la home). Verona/Vicenza/Belluno/Rovigo assenti dal sito; NAP condiviso con MEDI.RAD/gamma.rad. Story `docs/stories/0018-report-seo-posizionamento.story.md`.
 - **Neve a cristalli SVG (2026-12-14, #63)** — fiocchi da pallini a cristalli SVG a sei bracci 10-16 px, data-URI nel CSS (nessun nodo SVG, solo transform animato, rotazione lenta). Story Themes/Two 0021, sezione aggiornamento.
 - **Neve leggera su sottana.com (2026-12-14, #63)** — blocco `seasonal.snow` nella sezione footer: 24 fiocchi CSS (12 su mobile), pulsante «Ferma la neve» (WCAG 2.2.2), niente neve con reduced-motion, sparisce l'8 gennaio; chiave localStorage `seasonal:snow` in cookie policy. Story `laravel/Themes/Two/docs/stories/0021-neve-leggera-sito.story.md`.

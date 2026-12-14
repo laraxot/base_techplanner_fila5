@@ -309,19 +309,33 @@ final class Head extends Component
         return app(GetCmsPageAction::class)->execute($path, $localeCodes, is_string($routeName) ? $routeName : null);
     }
 
-    /** @see Modules/Cms/docs/bmad/head-component-adoption-plan.md */
+    /**
+     * Icone del sito, in ordine di precedenza: quelle dichiarate dal tenant in `metatag.php` (identità del singolo sito),
+     * poi quelle del tema, poi il `favicon.ico` del public root. Ogni file è linkato solo se esiste e non è vuoto.
+     * ICO con `sizes="32x32"` e SVG con `type`: i browser moderni scelgono l'SVG, i vecchi l'ICO.
+     *
+     * @see Modules/Cms/docs/bmad/head-component-adoption-plan.md
+     * @see Modules/Cms/docs/adr/0005-tenant-site-icons.md
+     */
     private function applyIcons(MetatagData $meta): void
     {
-        // Il favicon applicativo vive nel public root; il manifest invece può essere
-        // generato dal build del tema con il nome standard Vite `manifest.json`.
-        $favicon = $this->themeAssetUrl($meta, 'favicon.ico') ?? $this->publicAssetUrl('favicon.ico');
-        $appleTouchIcon = $this->themeAssetUrl($meta, 'apple-touch-icon.png');
+        $favicon = $this->tenantPublicFileUrl($meta->favicon)
+            ?? $this->themeAssetUrl($meta, 'favicon.ico')
+            ?? $this->publicAssetUrl('favicon.ico');
+        $faviconSvg = $this->tenantPublicFileUrl($meta->favicon_svg);
+        $appleTouchIcon = $this->tenantPublicFileUrl($meta->apple_touch_icon)
+            ?? $this->themeAssetUrl($meta, 'apple-touch-icon.png');
         // Vite's manifest.json is a build index, not a Web App Manifest.
         // Never expose it through rel=manifest: browsers expect name/icons/start_url.
-        $manifest = $this->themeAssetUrl($meta, 'site.webmanifest');
+        $manifest = $this->tenantPublicFileUrl($meta->web_manifest)
+            ?? $this->themeAssetUrl($meta, 'site.webmanifest');
 
         if ($favicon !== null) {
-            HeadManager::favicon($favicon);
+            HeadManager::favicon($favicon, sizes: $faviconSvg !== null ? '32x32' : null);
+        }
+
+        if ($faviconSvg !== null) {
+            HeadManager::favicon($faviconSvg, type: 'image/svg+xml');
         }
 
         if ($appleTouchIcon !== null) {
@@ -331,6 +345,21 @@ final class Head extends Component
         if ($manifest !== null) {
             HeadManager::manifest($manifest);
         }
+    }
+
+    /**
+     * URL di un file pubblico dichiarato dal tenant: solo percorsi che iniziano con `/` (non `modulo::percorso`) e che
+     * esistono davvero sotto il public root.
+     *
+     * @see Modules/Cms/docs/adr/0005-tenant-site-icons.md
+     */
+    private function tenantPublicFileUrl(?string $path): ?string
+    {
+        if ($path === null || ! str_starts_with($path, '/') || str_contains($path, '..')) {
+            return null;
+        }
+
+        return $this->isServableFile(public_path(ltrim($path, '/'))) ? asset(ltrim($path, '/')) : null;
     }
 
     /**
