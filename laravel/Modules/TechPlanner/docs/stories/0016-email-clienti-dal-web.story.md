@@ -1,0 +1,63 @@
+---
+title: "Email mancanti dei clienti cercate sul web (sito ufficiale ed elenchi), con fonte e confidenza"
+type: story
+module: TechPlanner
+status: in-progress
+updated: 2026-12-14
+issue: 429
+related:
+  - 0015-clienti-da-export-fatturazione.story.md
+---
+
+# Email mancanti dei clienti cercate sul web
+
+## Richiesta (Marco, 14/12/2026)
+
+«Almeno la email su ogni client ci deve essere: aggiorna il campo email se vuoto su tutti i clients, e se vuoto aggiorna
+anche gli altri dati che trovi con Google.» Esempio: #945, email reperibile da una scheda online.
+
+## Metodo
+
+- Solo clienti **non chiusi** con email vuota (183 su 468 senza email). Per uno studio chiuso l'email trovata oggi sul
+  web è quasi sempre quella di chi c'è adesso a quell'indirizzo: dato sbagliato, quindi esclusi.
+- Ricerca in parallelo (agenti in sola lettura): sito ufficiale (pagina contatti) o schede d'elenco. Un'email vale solo se la
+  pagina indica lo stesso soggetto: nome compatibile **e** stesso indirizzo, telefono o P.IVA. ALTA = sito ufficiale o due
+  fonti concordi; MEDIA = una scheda aperta coerente. Escluse le email lette solo nei riassunti di ricerca.
+- Applicazione con `storage/xlsx/email-dal-web.php` (piano xlsx → `--apply`): solo campi vuoti, query builder (non
+  Eloquent: l'Updater azzererebbe `updated_by`), backup delle righe toccate, verifica cella per cella. Un'email già di un
+  altro cliente non si duplica; più sedi dello stesso studio trovate nella stessa ricerca possono condividerla.
+- Dati e risultati (con le fonti) solo in `laravel/storage/xlsx` (gitignored): `email-dal-web-<data>.xlsx`, `web/*.jsonl`.
+
+## Risultato (14/12/2026, prima tornata)
+
+| | Prima | Dopo |
+|---|---|---|
+| Email non PEC distinte nel campo `email` | 432 | 493 |
+| Email non PEC distinte, compresi i contatti aggiuntivi | 489 | 550 |
+| Clienti non chiusi senza email | 183 | 120 |
+
+Scritti su 88 clienti: 62 email, 26 telefoni, 32 cellulari, 8 PEC. Verifica cella per cella: OK.
+
+Non scritte: 7 email già usate da un altro cliente (probabili doppioni dello stesso studio, da unire a mano), 4 viste solo
+nei riassunti di ricerca (da verificare), il resto non trovato online (spesso lo studio pubblica solo il telefono).
+
+## Da fare
+
+- **36 clienti non ancora cercati**: il limite di ricerche web della sessione (200) si è esaurito. Rilanciare la ricerca
+  su quegli id quando il limite si ricarica.
+- 3 clienti nel DB senza nome né indirizzo: impossibili da cercare, da completare a mano o eliminare.
+- Decidere con Marco i 7 doppioni di email e i clienti chiusi (285 senza email).
+
+## Tornata «telefoni» (secondo agente, 14/12/2026)
+
+Divisione del lavoro col primo agente tramite `web/CLAIM-telefoni-*.txt`: il primo copre i clienti non chiusi **senza
+email**; questa tornata i **33 clienti non chiusi che hanno l'email ma non il fisso** (cercando anche cellulare, WhatsApp,
+PEC). Tre agenti in parallelo, ordine casuale; stesso schema `web/risultati-20-telefoni-*.jsonl` (+ campo `whatsapp`).
+WhatsApp solo se presentato dallo studio stesso (es. link wa.me sul sito), non da un elenco.
+
+Applicato con `storage/xlsx/telefoni-dal-web.php` (solo campi vuoti, query builder, backup, verifica cella per cella: OK;
+rilancio idempotente = 0 scritture): **23 clienti, 22 fissi, 4 cellulari, 1 WhatsApp, 1 PEC**.
+
+Da verificare a mano (esclusi dalla scrittura, motivo nella nota del jsonl): 2 fissi (fonte datata; civico diverso senza
+P.IVA), 1 WhatsApp solo da elenco; 6 clienti con un'email ufficiale del sito diversa da quella in DB (non sostituita);
+1 cliente con un dominio al posto dell'email nel campo `email`; 8 clienti senza alcuna fonte coerente.
