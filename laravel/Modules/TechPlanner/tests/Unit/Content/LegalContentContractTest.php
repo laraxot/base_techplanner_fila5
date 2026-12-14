@@ -99,10 +99,14 @@ test('the privacy notice names the processors and the legal basis of the transfe
     }
 });
 
-test('the cookie policy names every key the reserved area keeps in the browser local storage', function () use ($laravel): void {
+test('the cookie policy names every key the site keeps in the browser local storage', function () use ($laravel): void {
     $policy = file_get_contents($laravel.'/config/local/techplanner/database/content/pages/cookies.json');
     $keys = [];
-    foreach (Finder::create()->files()->in(dirname($laravel).'/public_html/js/filament')->name('*.js') as $file) {
+    $sources = Finder::create()->files()
+        ->in([dirname($laravel).'/public_html/js/filament', $laravel.'/Themes/Two/resources/views'])
+        ->name(['*.js', '*.blade.php'])
+        ->contains('localStorage.setItem');
+    foreach ($sources as $file) {
         $matches = [];
         preg_match_all('#(?:localStorage\.setItem\(|\$persist\([^)]*\)\.as\()["\']([a-z_]+[:_][a-z_]*)#i', $file->getContents(), $matches);
         foreach ($matches[1] as $key) {

@@ -119,6 +119,18 @@
                         ]
                     }
                 }
+            },
+            {
+                "type": "seasonal",
+                "slug": "seasonal-snow",
+                "data": {
+                    "view": "pub_theme::components.blocks.seasonal.snow",
+                    "visible_from": "2026-12-01",
+                    "visible_until": "2027-01-07",
+                    "flakes": 24,
+                    "stop_label": "Ferma la neve",
+                    "start_label": "Fai nevicare"
+                }
             }
         ],
         "en": [
@@ -211,6 +223,18 @@
                             }
                         ]
                     }
+                }
+            },
+            {
+                "type": "seasonal",
+                "slug": "seasonal-snow",
+                "data": {
+                    "view": "pub_theme::components.blocks.seasonal.snow",
+                    "visible_from": "2026-12-01",
+                    "visible_until": "2027-01-07",
+                    "flakes": 24,
+                    "stop_label": "Stop the snow",
+                    "start_label": "Let it snow"
                 }
             }
         ]

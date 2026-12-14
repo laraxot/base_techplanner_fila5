@@ -323,3 +323,10 @@
         </div>
     </div>
 </footer>
+
+{{-- Altri blocchi della sezione footer (per esempio la neve delle feste, blocks.seasonal.snow): ognuno con la propria vista. --}}
+@foreach($blocks as $extraBlock)
+    @if(! ($extraBlock->type === 'footer' && $extraBlock->slug === 'main-footer') && is_string($extraBlock->view ?? null) && view()->exists($extraBlock->view))
+        @include($extraBlock->view, is_array($extraBlock->data) ? $extraBlock->data : [])
+    @endif
+@endforeach
