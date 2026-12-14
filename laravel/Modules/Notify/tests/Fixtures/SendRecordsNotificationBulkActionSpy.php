@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 
 final class SendRecordsNotificationBulkActionSpy
 {
-    /** @var array{count: int, slug: string, channels: array<int, string>}|null */
+    /** @var array{count: int, keys: array<int, mixed>, slug: string, channels: array<int, string>}|null */
     public ?array $received = null;
 
     /**
@@ -20,6 +20,7 @@ final class SendRecordsNotificationBulkActionSpy
     {
         $this->received = [
             'count' => $records->count(),
+            'keys' => $records->modelKeys(),
             'slug' => $templateSlug,
             'channels' => $channels];
     }
