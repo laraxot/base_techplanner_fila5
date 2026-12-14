@@ -55,12 +55,47 @@ Campi e relazioni proposti, Fonti.
 - Ogni parser verificato rileggendo l'xlsx prodotto contro le note originali (stati, rimandi, sedi, etichette «Studio:»).
 - Province/CAP controllati sull'elenco ISTAT, non sulla maggioranza dei dati (i prefissi 330xx sono condivisi da UD e PN).
 
-## Passo 2 — confronto con il DB (da fare)
+## Passo 2 — confronto con il DB (fatto, sola lettura)
 
-Ordine: P.IVA/CF → email già presente (in `email`, `pec`, note) → stesso indirizzo normalizzato (via, civico, CAP/comune
-ISTAT) → nome simile con cautela: normalizzazione di titoli (Dott., Dr., Dott.ssa, Studio Dentistico, Srl/S.r.l./STP),
-ordine cognome/nome, accenti; somiglianza (token + Jaro-Winkler/Levenshtein) solo come *candidato*, mai unione automatica.
-Risultato in un nuovo xlsx in `storage/xlsx` con livello di confidenza e motivo per riga.
+Script `laravel/storage/xlsx/abbina-clienti-db.php` (avvia Laravel, legge `tech_planner.clients`, non scrive niente) →
+`storage/xlsx/abbinamento-clienti-db-<data>.xlsx`, fogli: Riepilogo, Email, Abbinamento, Email dal DB, Conflitti, DB non abbinati.
+
+### Cosa si è scoperto
+
+- **Nel DB una riga è uno studio (sede operativa), nel gestionale una riga è un intestatario di fattura**: 54 P.IVA compaiono
+  su 2-3 righe del DB con indirizzi diversi (lo stesso dentista in più studi), 35 di quei gruppi con sedi chiuse. Un cliente del
+  gestionale può quindi abbinarsi a più studi; l'email va sugli studi aperti.
+- Le due anagrafiche condividono solo 299 P.IVA: il DB ha 231 righe con P.IVA assente dal gestionale (168 chiuse: ex clienti),
+  il gestionale 271 P.IVA assenti dal DB. 151 clienti abbinati per email/indirizzo non hanno la P.IVA nel DB (si può completare).
+- P.IVA del DB importate come numero: zeri iniziali persi (10, 9 e 4 cifre); normalizzate a 11 cifre prima del confronto.
+- 11 P.IVA differiscono per una cifra o due cifre scambiate: il checksum dice quale è giusta (10 il gestionale, 1 il DB).
+- 18 email sono usate da due righe del gestionale (vecchia/nuova intestazione, gruppi): da sole valgono MEDIA, non ALTA.
+
+### Livelli (in ordine; il primo che risponde decide)
+
+| Livello | Confidenza |
+|---|---|
+| P.IVA (11 cifre) o codice fiscale | ALTA |
+| email già nel DB (`email`, `pec`, note) non condivisa | ALTA |
+| email già nel DB ma condivisa con un'altra intestazione | MEDIA |
+| P.IVA con un refuso + stesso indirizzo o nome | ALTA |
+| stesso indirizzo (via normalizzata + civico, anche con lettera o interno diversi, + CAP o comune) e nome simile | ALTA |
+| stesso indirizzo e una parola del nome in comune (cognome, sigla, nome compatto «Sana-Dent» = «Sanadent») | MEDIA |
+| stesso indirizzo ma altro nome (studio condiviso o subentro) | BASSA, da verificare |
+| nome uguale (token, ordine indifferente) + stesso comune/CAP | MEDIA |
+| nome contenuto o molto simile + stesso comune/CAP | MEDIA |
+| stessa via e comune, civico diverso, parola del nome in comune | BASSA, da verificare |
+| solo nome simile (Jaccard sui token, Jaro-Winkler, refusi di una lettera) | BASSA, da verificare |
+
+Nomi: via titoli e forme (Dott., Dr., Dott.ssa, Studio Dentistico, Ambulatorio, Srl/S.r.l./STP…), accenti e apostrofi.
+Ogni regola è stata rivista a mano sui casi reali: un nome di battesimo in comune non basta mai (omonimi veri esistono).
+
+### Risultato (2026-12-14)
+
+581 clienti del gestionale: 515 abbinati (ALTA 447, MEDIA 27, BASSA 41 da verificare), 66 senza abbinamento.
+Email del gestionale: 248 già nel DB, 224 mancanti → 94 da impostare come email (lo studio non ne ha), 73 da aggiungere come
+aggiuntive, 20 da verificare (abbinamento incerto), 7 su studi chiusi, 4 tolte dal gestionale a dicembre, 26 di clienti non
+trovati nel DB. 24 clienti senza email nel gestionale hanno email/PEC nel DB (si può completare il gestionale).
 
 ## Passo 3 — campi e relazioni (proposta nel foglio «Campi e relazioni proposti»)
 
