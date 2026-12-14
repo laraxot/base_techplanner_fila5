@@ -9,6 +9,12 @@ return [
         ],
     ],
     'fields' => [
+        'website' => [
+            'label' => 'Sitio web',
+            'description' => 'website',
+            'helper_text' => '',
+            'placeholder' => 'https://',
+        ],
         'latitude' => [
             'label' => 'Latitud',
         ],

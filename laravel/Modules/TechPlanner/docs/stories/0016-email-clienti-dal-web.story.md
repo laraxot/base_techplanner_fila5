@@ -72,3 +72,24 @@ ufficiocamerale, firmania rispondono 403 ai fetch automatici: gli agenti hanno p
 Da fare: lotti 9–16 (192 clienti, `scratchpad/emailweb2/r2-09..16.json`) e 70 clienti dei lotti 1–8 marcati «non cercato»,
 quando il limite si ricarica (~100/h) o con `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION` più alto. Casi a mano: 2 studi
 trasferiti (email del nuovo indirizzo non scritta), 6 email già usate da un altro cliente (probabili doppioni).
+
+## Correzione alla fonte (caso #940, segnalato da Marco)
+
+#940 aveva email, sito e P.IVA trovati dalla prima tornata, ma non è stato scritto nulla. Due errori miei:
+
+1. **Regola troppo rigida**: un'email letta solo nel riassunto di ricerca era declassata «da verificare» anche quando lo
+   stesso risultato la legava al cliente con telefono, cellulare o P.IVA identici ai nostri. Ora lo script la promuove a
+   MEDIA se c'è questo legame (controllo automatico sulle cifre, non a giudizio).
+2. **Sovrascrittura tra tornate**: la seconda tornata, che non aveva più ricerche, riscriveva il cliente con campi vuoti e
+   cancellava quello che la prima aveva trovato. Ora le tornate si **fondono**: un campo vuoto non cancella un valore
+   trovato, per l'email vince la confidenza più alta, le fonti si sommano.
+3. **Il sito non aveva dove andare**: nuova colonna `clients.website` (migrazione additiva nullable, form come URL,
+   scheda con link), test `ClientWebsiteTest`.
+
+Errori simili corretti nello stesso giro: #745, #776, #911 (stessa regola del punto 1); #248 e #229, stessi professionisti
+con lo studio trasferito (stessa situazione di #940: prima scartati perché l'indirizzo era cambiato); #673 e #776, lo
+stesso studio con lo stesso telefono (email e sito condivisi).
+
+Risultato: **8 email in più** (fra cui #940), **96 siti** salvati, 1 cellulare. Rilancio dello script = 0 scritture
+(idempotente), verifica cella per cella OK. Da verificare a mano: #943 (allo stesso indirizzo due società con email
+diverse). La PEC di #940 non è pubblicata online (solo INI-PEC, col codice fiscale).

@@ -112,6 +112,12 @@ return [
             'helper_text' => 'fiscal_code',
             'placeholder' => 'fiscal_code',
         ],
+        'website' => [
+            'label' => 'Website',
+            'description' => 'website',
+            'helper_text' => '',
+            'placeholder' => 'https://',
+        ],
         'competent_health_unit' => [
             'label' => 'Competent Health Unit',
             'description' => 'competent_health_unit',

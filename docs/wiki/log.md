@@ -18,6 +18,7 @@ discussions:
 
 ## 2026-12-14
 
+- **Email clienti: correzione alla fonte (#940, TP story 0016)** — tornate fuse invece che sovrascritte, email da riassunto promossa se legata da telefono/P.IVA, nuova colonna clients.website: +8 email, 96 siti.
 - **Login pannello con l'elefantino (TP story 0017)** — le chiavi logo_* del tenant puntavano ancora al segnaposto «SOTTANA»; marchio orizzontale chiaro/scuro in Modules/TechPlanner/public/brand, gate BrandLogoContractTest.
 - **Email clienti dal web, seconda tornata (TP story 0016, #429)** — swarm in ordine casuale su 208 dei 401 clienti senza email: +7 email; limite ricerche web esaurito, 262 da rifare.
 - **Eloquent Collection sempre `as EloquentCollection` (2026-12-14, #431)** — 119 file convertiti col tokenizer (533 sostituzioni), PHPStan invariato (49 errori preesistenti), gate `EloquentCollectionAliasTest`, ADR Xot 0056.

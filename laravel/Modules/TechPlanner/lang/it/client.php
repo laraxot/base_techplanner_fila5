@@ -267,6 +267,12 @@ return [
             'helper_text' => '',
             'placeholder' => '',
         ],
+        'website' => [
+            'label' => 'Sito internet',
+            'description' => 'website',
+            'helper_text' => '',
+            'placeholder' => 'https://',
+        ],
         'competent_health_unit' => [
             'label' => 'ASL Competente',
             'description' => 'competent_health_unit',

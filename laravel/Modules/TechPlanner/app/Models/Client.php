@@ -76,6 +76,7 @@ use function Safe\preg_replace;
  * @property string|null $email
  * @property string|null $pec
  * @property string|null $sdi_code Codice destinatario SDI (fattura elettronica)
+ * @property string|null $website Sito internet dello studio
  * @property string|null $whatsapp
  * @property string|null $city Legacy city field
  * @property string|null $province Legacy province field
@@ -170,6 +171,7 @@ class Client extends BaseModel
         'mobile',
         'pec',
         'sdi_code',
+        'website',
         'whatsapp',
         'assigned_worker_id',
         'notes',

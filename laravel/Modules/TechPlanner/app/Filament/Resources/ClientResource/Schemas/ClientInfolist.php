@@ -40,6 +40,7 @@ class ClientInfolist extends XotBaseResourceInfolist
                 TextEntry::make('pec'),
                 TextEntry::make('whatsapp'),
                 TextEntry::make('email'),
+                TextEntry::make('website')->url(fn (?string $state): ?string => $state, shouldOpenInNewTab: true),
             ]),
             'additional_info' => Section::make(trans('techplanner::client.sections.additional_info.label'))->schema([
                 TextEntry::make('competent_health_unit'),
