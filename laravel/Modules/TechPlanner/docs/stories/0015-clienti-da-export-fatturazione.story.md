@@ -97,8 +97,53 @@ Email del gestionale: 248 già nel DB, 224 mancanti → 94 da impostare come ema
 aggiuntive, 20 da verificare (abbinamento incerto), 7 su studi chiusi, 4 tolte dal gestionale a dicembre, 26 di clienti non
 trovati nel DB. 24 clienti senza email nel gestionale hanno email/PEC nel DB (si può completare il gestionale).
 
-## Passo 3 — campi e relazioni (proposta nel foglio «Campi e relazioni proposti»)
+## Passo 3 — import nel DB (fatto, 2026-12-14)
 
-`sdi_code`, `billing_status` (enum), `replaced_by_client_id` e `invoice_to_client_id` (self BelongsTo), `invoice_instructions`,
-`category` (odontoiatrico/veterinario/medico), tracciabilità dell'import; sede operativa su Geo `addresses` (type), sede legale
-su `legal_offices`, più email/telefoni con ruolo su Notify `contacts`. Da decidere con Marco prima delle migrazioni.
+Richiesta di Marco: «non devi perdere nulla della tabella clients»; importare i clienti mancanti, le email e gli altri dati mancanti.
+
+### Sicurezza
+
+- Backup prima di tutto: `storage/xlsx/backup/clients-before-<ts>.json` (clients, legal_offices, contacts) e `.sql` (mysqldump);
+  piano applicato e id dei nuovi clienti nella stessa cartella (permessi 600, gitignored).
+- Migrazione **solo additiva** `2026_12_14_000000_add_sdi_code_to_clients_table` (colonna `sdi_code` nullable), idempotente, con test
+  `ClientSdiCodeTest` (dati esistenti intatti, due esecuzioni di fila).
+- Scritture col query builder, non con Eloquent: l'`Updater` di Xot imposta `updated_by = authId()` anche quando non c'è utente e
+  avrebbe azzerato `updated_by` su 837 righe.
+- Piano prima, applicazione poi (`storage/xlsx/importa-clienti.php` e `--apply`): ogni scrittura è una riga dell'xlsx del piano con
+  valore prima/dopo, riga del gestionale e motivo; l'applicazione si ferma se un campo è cambiato dopo il piano.
+
+### Regole
+
+- Si riempiono **solo campi vuoti**; nessun valore esistente cambia (gli zeri persi della P.IVA erano previsti ma non è servito).
+- Solo righe del gestionale con anagrafica attiva; abbinamenti BASSA mai scritti; email condivise fra intestazioni mai usate.
+- P.IVA e CF solo da abbinamenti ALTA e se la P.IVA coincide o il nome ha una parola significativa in comune (fermati due casi
+  in cui una persona sarebbe finita su una società diversa).
+- Un'email già presente su un altro cliente non viene duplicata; più studi della stessa entità possono averla.
+- Email trovate nelle note del gestionale (possono essere vecchie: «studio chiuso», «mail valida?») solo come contatto aggiuntivo.
+- Email aggiuntive → Notify `contacts` (model_type Client, contact_type email, attribute_1 fonte, attribute_2 origine, attribute_3 riga).
+- Indirizzo: stesso posto (via simile, stesso civico di base, interni esclusi, stesso CAP/comune) → si completano CAP/provincia/comune;
+  studio senza via → indirizzo del gestionale; indirizzo diverso → `legal_offices` (sede legale/fiscale).
+- Clienti chiusi nel DB ma attivi nel gestionale: si riempiono i campi vuoti, restano chiusi.
+
+### Risultato
+
+| | Prima | Dopo |
+|---|---|---|
+| Clienti | 852 | 916 (+64 nuovi) |
+| Clienti con email | 313 | 443 |
+| Email distinte nel campo `email` | 315 | 432 |
+| Email distinte su email + PEC + contatti | 473 | 831 |
+| Contatti email aggiuntivi (Notify) | 0 | 71 |
+| Sedi legali (`legal_offices`) | 0 | 147 |
+
+928 campi vuoti riempiti su 452 clienti esistenti (SDI 379, PEC 174, CF 110, email 107, P.IVA 96, provincia 25, CAP 20, comune 12,
+civico/indirizzo 4, telefono 1). Verifica indipendente sul backup: 852 righe originali tutte presenti, **0 valori non vuoti cambiati**,
+nessun nuovo cliente con P.IVA già esistente.
+
+Restano da decidere a mano (foglio «Esclusi» del piano): 40 abbinamenti BASSA, 17 righe non attive (sostituito/non usare/cessato),
+P.IVA e CF fermati per nome diverso o abbinamento MEDIA, 7 abbinamenti per sola email condivisa.
+
+## Passo 4 — da fare
+
+Campi e relazioni restanti (stato anagrafica, «fatturare a», «sostituito da», categoria) e un'Action d'import ripetibile con test,
+quando Marco avrà rivisto le righe escluse.
