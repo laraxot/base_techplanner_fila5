@@ -232,6 +232,33 @@ return [
                 'parent_name' => 'Nome area livello superiore',
             ],
         ],
+        'create' => [
+            'label' => 'Nuovo',
+        ],
+        'profile' => [
+            'label' => 'Profilo',
+        ],
+        'logout' => [
+            'label' => 'Esci',
+        ],
+        'save' => [
+            'label' => 'Salva',
+        ],
+        'cancel' => [
+            'label' => 'Annulla',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Applica colonne',
+        ],
+        'openColumnManager' => [
+            'label' => 'Colonne',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Reimposta',
+        ],
+        'submit' => [
+            'label' => 'Invia',
+        ],
     ],
     'messages' => [
         'no_imports' => 'Nessuna importazione presente',

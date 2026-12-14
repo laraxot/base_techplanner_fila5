@@ -162,6 +162,18 @@ return [
                 'error' => 'Errore durante la pulizia dei jobs',
             ],
         ],
+        'create' => [
+            'label' => 'Nuovo',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'Applica colonne',
+        ],
+        'openColumnManager' => [
+            'label' => 'Colonne',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Reimposta',
+        ],
     ],
     'messages' => [
         'no_jobs' => 'Nessun job fallito trovato',

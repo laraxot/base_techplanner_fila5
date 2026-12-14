@@ -8,6 +8,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Modules\Job\Filament\Resources\ImportResource\Pages\ListImports;
 use Modules\Job\Models\Import;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Override;
@@ -48,5 +49,17 @@ class ImportResource extends XotBaseResource
     public static function getRelations(): array
     {
         return [];
+    }
+
+    /**
+     * Sola consultazione: le righe le scrive Filament (`ImportAction`) durante l'importazione; creare o modificare
+     * a mano un record di log non ha senso. Le pagine Create/Edit restano su disco ma non sono più instradate.
+     */
+    #[Override]
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListImports::route('/'),
+        ];
     }
 }

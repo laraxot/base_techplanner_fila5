@@ -144,6 +144,15 @@ return [
             'color' => 'danger',
             'tooltip' => 'Elimina l\'esportazione selezionata',
         ],
+        'applyTableColumnManager' => [
+            'label' => 'Applica colonne',
+        ],
+        'openColumnManager' => [
+            'label' => 'Colonne',
+        ],
+        'resetColumnManager' => [
+            'label' => 'Reimposta',
+        ],
     ],
     'messages' => [
         'export_queued' => 'Esportazione in coda',
