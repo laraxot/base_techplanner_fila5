@@ -426,6 +426,15 @@ return [
         'logout' => [
             'label' => 'logout',
         ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'label' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
     ],
     'messages' => [
         'created' => 'Job creato con successo',

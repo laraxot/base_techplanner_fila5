@@ -166,15 +166,24 @@ return [
         ],
         'cancel' => [
             'icon' => 'cancel',
+            'label' => 'cancel',
         ],
         'openColumnManager' => [
             'icon' => 'openColumnManager',
+            'label' => 'openColumnManager',
         ],
         'submit' => [
             'icon' => 'submit',
+            'label' => 'submit',
         ],
         'profile' => [
             'label' => 'profile',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
         ],
     ],
     'messages' => [

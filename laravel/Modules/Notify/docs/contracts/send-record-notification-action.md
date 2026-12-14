@@ -6,7 +6,7 @@ module: Notify
 status: accepted
 tags: [contract, action, notify, record, canali]
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-14
 ---
 
 # SendRecordNotificationAction
@@ -24,7 +24,8 @@ a un singolo record su piu' canali, risolvendo il destinatario da `ChannelEnum`.
 
 ## Output
 
-- `void`: nessun valore di ritorno; i fallimenti sono gestiti dentro i canali.
+- `list<ChannelEnum>`: i canali messi davvero in coda (con destinatario). Un canale scelto ma assente dalla lista
+  e' stato saltato perche' il record non ha quel recapito (story 0058).
 
 ## Invarianti
 
@@ -49,4 +50,5 @@ a un singolo record su piu' canali, risolvendo il destinatario da `ChannelEnum`.
 
 - Non itera su piu' record: e' il compito di `SendRecordsNotificationAction`.
 - Non risolve il mail template: lo fa `RecordNotification` a partire dallo slug.
-- Non ritorna esiti: il chiamante non puo' sapere quanti canali sono partiti.
+- Non sa se il provider accetta l'invio: `RecordNotification` e' in coda (`ShouldQueue`), l'esito reale e' nel worker
+  (job falliti in Job › Jobs Falliti).

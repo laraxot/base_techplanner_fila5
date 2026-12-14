@@ -48,6 +48,15 @@ return [
         'cancel' => [
             'label' => 'Cancel',
         ],
+        'resetPassword' => [
+            'label' => 'resetPassword',
+        ],
+        'showPassword' => [
+            'label' => 'showPassword',
+        ],
+        'hidePassword' => [
+            'label' => 'hidePassword',
+        ],
     ],
     'reset_password' => 'Reset Password',
     'password_reset' => 'Password Reset',

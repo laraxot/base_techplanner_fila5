@@ -232,5 +232,104 @@
         "updated_at": "2026-12-11T13:40:59.000000Z",
         "created_at": "2026-12-11T13:40:59.000000Z",
         "table_rows": 0
+    },
+    {
+        "table_schema": "techplanner_data",
+        "model_class": "Modules\\Job\\Models\\Export",
+        "table_name": "exports",
+        "created_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "updated_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "id": "23",
+        "updated_at": "2026-12-14T14:09:21.000000Z",
+        "created_at": "2026-12-14T14:09:21.000000Z",
+        "table_rows": 0
+    },
+    {
+        "table_schema": "techplanner_data",
+        "model_class": "Modules\\Job\\Models\\FailedImportRow",
+        "table_name": "failed_import_rows",
+        "created_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "updated_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "id": "24",
+        "updated_at": "2026-12-14T14:09:21.000000Z",
+        "created_at": "2026-12-14T14:09:21.000000Z",
+        "table_rows": 0
+    },
+    {
+        "table_schema": "techplanner_data",
+        "model_class": "Modules\\Job\\Models\\FailedJob",
+        "table_name": "failed_jobs",
+        "created_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "updated_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "id": "25",
+        "updated_at": "2026-12-14T14:09:21.000000Z",
+        "created_at": "2026-12-14T14:09:21.000000Z",
+        "table_rows": 1
+    },
+    {
+        "table_schema": "techplanner_data",
+        "model_class": "Modules\\Job\\Models\\Import",
+        "table_name": "imports",
+        "created_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "updated_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "id": "26",
+        "updated_at": "2026-12-14T14:09:22.000000Z",
+        "created_at": "2026-12-14T14:09:21.000000Z",
+        "table_rows": 1
+    },
+    {
+        "table_schema": "techplanner_data",
+        "model_class": "Modules\\Job\\Models\\JobBatch",
+        "table_name": "job_batches",
+        "created_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "updated_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "id": "27",
+        "updated_at": "2026-12-14T14:09:22.000000Z",
+        "created_at": "2026-12-14T14:09:22.000000Z",
+        "table_rows": 1
+    },
+    {
+        "table_schema": "techplanner_data",
+        "model_class": "Modules\\Job\\Models\\JobManager",
+        "table_name": "job_managers",
+        "created_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "updated_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "id": "28",
+        "updated_at": "2026-12-14T14:09:22.000000Z",
+        "created_at": "2026-12-14T14:09:22.000000Z",
+        "table_rows": 0
+    },
+    {
+        "table_schema": "techplanner_data",
+        "model_class": "Modules\\Job\\Models\\Job",
+        "table_name": "jobs",
+        "created_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "updated_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "id": "29",
+        "updated_at": "2026-12-14T14:09:22.000000Z",
+        "created_at": "2026-12-14T14:09:22.000000Z",
+        "table_rows": 0
+    },
+    {
+        "table_schema": "techplanner_data",
+        "model_class": "Modules\\Job\\Models\\JobsWaiting",
+        "table_name": "jobs",
+        "created_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "updated_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "id": "30",
+        "updated_at": "2026-12-14T14:09:22.000000Z",
+        "created_at": "2026-12-14T14:09:22.000000Z",
+        "table_rows": 0
+    },
+    {
+        "table_schema": "techplanner_data",
+        "model_class": "Modules\\Job\\Models\\Schedule",
+        "table_name": "schedules",
+        "created_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "updated_by": "019c864e-3055-707a-a4fb-f00c631b2d96",
+        "id": "31",
+        "updated_at": "2026-12-14T14:09:22.000000Z",
+        "created_at": "2026-12-14T14:09:22.000000Z",
+        "table_rows": 0
     }
 ]

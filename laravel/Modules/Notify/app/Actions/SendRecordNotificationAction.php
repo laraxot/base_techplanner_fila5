@@ -25,12 +25,14 @@ class SendRecordNotificationAction
      * @param  Model  $record  The model (e.g., Client) to notify.
      * @param  string  $mailTemplateSlug  the slug identifier of the mail template to use for content
      * @param  array<int, ChannelEnum|string>  $channels  an array of ChannelEnum cases for delivery
+     * @return list<ChannelEnum> i canali messi davvero in coda (con destinatario): chi chiama sa cosa e' partito
      */
     public function execute(
         Model $record,
         string $mailTemplateSlug,
         array $channels,
-    ): void {
+    ): array {
+        $queued = [];
         // Prepare the Laravel Notification instance
         $notification = new RecordNotification($record, $mailTemplateSlug);
 
@@ -52,7 +54,7 @@ class SendRecordNotificationAction
 
             // Determine recipient based on channel and record
             $to = $channelEnum->getRecipient($record);
-            dddx($to);
+
             if ($to === null || $to === '') {
                 // Log: Recipient not found for channel
                 continue;
@@ -61,6 +63,9 @@ class SendRecordNotificationAction
             // Use Notification::route() for both standard and custom channels
             // This is the Laravel-recommended way to send notifications to specific addresses/numbers
             Notification::route($laravelChannel, $to)->notify($notification);
+            $queued[] = $channelEnum;
         }
+
+        return $queued;
     }
 }

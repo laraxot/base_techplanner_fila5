@@ -97,8 +97,12 @@ return [
         'failover' => [
             'transport' => 'failover',
             'mailers' => [
+                'resend',
+                'mailtrap',
+                'postmark',
+                'mailgun',
                 'smtp',
-                'log',
+                'sendmail',
             ],
             'retry_after' => 60,
         ],

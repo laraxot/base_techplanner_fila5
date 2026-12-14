@@ -189,6 +189,18 @@ return [
         'logout' => [
             'label' => 'logout',
         ],
+        'submit' => [
+            'label' => 'submit',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'label' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
     ],
     'messages' => [
         'no_failed_jobs' => 'Nessun job fallito',
