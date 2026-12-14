@@ -160,3 +160,4 @@ it('AssertAllowedArtisanCommandAction accepts a listed command', function (): vo
 
     expect(fn () => $action->execute('queue:restart', ['queue:restart']))->not->toThrow(InvalidArgumentException::class);
 })->group('JOB-ARTISAN-INV-1');
+

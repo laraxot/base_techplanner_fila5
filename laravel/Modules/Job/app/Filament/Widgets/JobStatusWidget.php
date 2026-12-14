@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Job\Filament\Widgets;
 
-use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
@@ -53,13 +52,21 @@ class JobStatusWidget extends XotBaseWidget
         $this->out .= '<br/>['.FailedJob::count().'] Failed Jobs';
         $this->out .= '<br/>['.JobBatch::count().'] Job Batch';
 
-        $queueConn = getenv('QUEUE_CONNECTION');
-        if ($queueConn === false) {
-            throw new Exception('['.__LINE__.']['.class_basename($this).']');
-        }
+        $queueConn = $this->currentQueueConnection();
 
         $this->old_value = $queueConn;
         $this->form_data['conn'] = $queueConn;
+    }
+
+    /**
+     * Connessione della coda in uso. Dalla config, non da getenv(): con la config in cache (produzione) il .env non entra
+     * nel processo e getenv('QUEUE_CONNECTION') è false — la pagina JobMonitor andava in errore (story Job 0031).
+     */
+    protected function currentQueueConnection(): string
+    {
+        $connection = config('queue.default');
+
+        return is_string($connection) ? $connection : '';
     }
 
     /**
@@ -152,7 +159,7 @@ class JobStatusWidget extends XotBaseWidget
     protected function authorizeSuperAdmin(): void
     {
         if (! static::canAccess()) {
-            throw new AuthorizationException;
+            throw new AuthorizationException();
         }
     }
 
