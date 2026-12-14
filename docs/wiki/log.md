@@ -18,6 +18,7 @@ discussions:
 
 ## 2026-12-14
 
+- **Logo elefantino originale + migliorato (2026-12-14, #63)** — dal `logo.jpeg` di Marco: `logo-originale.svg/png` (potrace), `logo.svg/png` e `logo-bianco` ridisegnati a tratto uniforme, in `config/local/techplanner/public/brand` (symlink `public_html/img/sottana.com/brand`); favicon rigenerate dal logo vero. Story `laravel/Themes/Two/docs/stories/0023-logo-elefantino-png-svg.story.md`.
 - **Favicon elefantino, icone dal tenant (2026-12-14, #63)** — ADR Cms 0005: `metatag.php` del tenant dichiara favicon/SVG/apple-touch/manifest, `Head` li preferisce a tema e public root. Icone in `config/local/techplanner/public/icons` (symlink `public_html/img/sottana.com/icons`). Era Iron Man; apple-touch-icon del tema corrotto (CRLF). Story `laravel/Themes/Two/docs/stories/0022-favicon-mascotte-tenant.story.md`.
 - **Report SEO posizionamento (2026-12-14, #63)** — `docs/seo/report-posizionamento-2026-12-14.md` + `docs/seo/parole-chiave.csv` (59 parole chiave servizio × città). Nessuna Search Console: posizioni Google e tendenza non misurabili; misura indicativa non-Google (brand 1°, Treviso 3° e Verona 9° con la home). Verona/Vicenza/Belluno/Rovigo assenti dal sito; NAP condiviso con MEDI.RAD/gamma.rad. Story `docs/stories/0018-report-seo-posizionamento.story.md`.
 - **Neve a cristalli SVG (2026-12-14, #63)** — fiocchi da pallini a cristalli SVG a sei bracci 10-16 px, data-URI nel CSS (nessun nodo SVG, solo transform animato, rotazione lenta). Story Themes/Two 0021, sezione aggiornamento.

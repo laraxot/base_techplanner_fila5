@@ -12,7 +12,7 @@ use function Safe\simplexml_load_string;
 use function Safe\unpack;
 
 /*
- * Icone di sottana.com (ADR Cms 0005-tenant-site-icons, story Themes/Two 0022): la mascotte, dichiarata solo nel tenant.
+ * Icone e logo di sottana.com (ADR Cms 0005-tenant-site-icons, story Themes/Two 0022 e 0023): l'elefantino, dichiarato solo nel tenant.
  * Ogni file dichiarato in metatag.php esiste sotto public_html ed è un'immagine valida della misura giusta. Il PNG
  * va letto dalla firma: l'apple-touch-icon del tema era stato corrotto da una conversione CRLF→LF e nessuno se n'era accorto.
  * Test puro sui file, senza applicazione.
@@ -70,13 +70,24 @@ test('the ICO favicon holds the 16, 32 and 48 pixel images', function () use ($d
     expect($sizes)->toBe([16, 32, 48]);
 });
 
-test('the SVG favicon is a square vector image with the mascot on the brand colour', function () use ($declaredIcons, $publicFile): void {
+test('the SVG favicon is a square vector image with the logo drawn in white on the brand colour', function () use ($declaredIcons, $publicFile): void {
     $svg = simplexml_load_string(file_get_contents($publicFile($declaredIcons()['favicon_svg'])));
 
     expect((string) $svg['viewBox'])->toBe('0 0 100 100')
         ->and($svg->asXML())->toContain('fill="#0f2b46"')
-        ->and($svg->asXML())->toContain('<ellipse');
+        ->and($svg->asXML())->toContain('stroke="#fff"');
 });
+
+test('the logo exists as the faithful original and as the improved version, in SVG and transparent PNG', function (string $name) use ($publicFile): void {
+    $dir = $publicFile('/img/sottana.com/brand/');
+    $svg = simplexml_load_string(file_get_contents($dir.$name.'.svg'));
+    $png = $dir.$name.'.png';
+
+    expect((string) $svg->title)->toBe('Sottana Service')
+        ->and(file_get_contents($png, false, null, 0, 8))->toBe("\x89PNG\r\n\x1a\n")
+        ->and(getimagesize($png)[0])->toBe(1024)
+        ->and(ord(file_get_contents($png, false, null, 25, 1)))->toBe(6, $name.': PNG RGBA, sfondo trasparente');
+})->with(['logo-originale', 'logo', 'logo-bianco']);
 
 test('the web manifest names the site and lists icons that exist, including a maskable one', function () use ($declaredIcons, $publicFile): void {
     /** @var array{name: string, start_url: string, theme_color: string, icons: list<array{src: string, sizes: string, type: string, purpose?: string}>} $manifest */
@@ -91,9 +102,9 @@ test('the web manifest names the site and lists icons that exist, including a ma
     }
 });
 
-test('the icons are published through a relative symlink into the tenant folder, not copied', function () use ($laravel): void {
-    $link = dirname($laravel).'/public_html/img/sottana.com/icons';
+test('icons and logo are published through relative symlinks into the tenant folder, not copied', function (string $folder) use ($laravel): void {
+    $link = dirname($laravel).'/public_html/img/sottana.com/'.$folder;
 
     expect(is_link($link))->toBeTrue()
-        ->and(readlink($link))->toBe('../../../laravel/config/local/techplanner/public/icons');
-});
+        ->and(readlink($link))->toBe('../../../laravel/config/local/techplanner/public/'.$folder);
+})->with(['icons', 'brand']);
