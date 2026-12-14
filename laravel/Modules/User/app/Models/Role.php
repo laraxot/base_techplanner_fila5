@@ -9,7 +9,7 @@ namespace Modules\User\Models;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -36,10 +36,10 @@ use Webmozart\Assert\Assert;
  * @property Carbon|null $updated_at
  * @property string|null $updated_by
  * @property string|null $created_by
- * @property Collection<int, Permission> $permissions
+ * @property EloquentCollection<int, Permission> $permissions
  * @property int|null $permissions_count
  * @property Team|null $team
- * @property Collection<int, Model&UserContract> $users
+ * @property EloquentCollection<int, Model&UserContract> $users
  * @property int|null $users_count
  * @property PermissionRole|null $pivot
  *

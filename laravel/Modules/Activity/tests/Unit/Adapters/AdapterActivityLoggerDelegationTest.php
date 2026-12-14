@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Activity\Tests\Unit\Adapters;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
 use Mockery;
@@ -42,8 +42,8 @@ test('Adapter ActivityLogger custom delega a log', function (): void {
 });
 
 test('Adapter ActivityLogger getUserActivities delega al container', function (): void {
-    /** @var Collection<int, Activity> $expected */
-    $expected = new Collection;
+    /** @var EloquentCollection<int, Activity> $expected */
+    $expected = new EloquentCollection;
     $user = new User;
 
     $mock = Mockery::mock(GetUserActivitiesAction::class);
@@ -56,8 +56,8 @@ test('Adapter ActivityLogger getUserActivities delega al container', function ()
 });
 
 test('Adapter ActivityLogger getModelActivities delega al container', function (): void {
-    /** @var Collection<int, Activity> $expected */
-    $expected = new Collection;
+    /** @var EloquentCollection<int, Activity> $expected */
+    $expected = new EloquentCollection;
     $model = new class extends Model
     {
         protected $table = 'stub_models';
@@ -73,8 +73,8 @@ test('Adapter ActivityLogger getModelActivities delega al container', function (
 });
 
 test('Adapter ActivityLogger getByType delega al container', function (): void {
-    /** @var Collection<int, Activity> $expected */
-    $expected = new Collection;
+    /** @var EloquentCollection<int, Activity> $expected */
+    $expected = new EloquentCollection;
 
     $mock = Mockery::mock(GetActivitiesByTypeAction::class);
     TestCase::mockeryExpect($mock->shouldReceive('execute'))->once()->with('login', 5)->andReturn($expected);
@@ -86,8 +86,8 @@ test('Adapter ActivityLogger getByType delega al container', function (): void {
 });
 
 test('Adapter ActivityLogger getRecent delega al container', function (): void {
-    /** @var Collection<int, Activity> $expected */
-    $expected = new Collection;
+    /** @var EloquentCollection<int, Activity> $expected */
+    $expected = new EloquentCollection;
 
     $mock = Mockery::mock(GetRecentActivitiesAction::class);
     TestCase::mockeryExpect($mock->shouldReceive('execute'))->once()->with(50)->andReturn($expected);
@@ -132,6 +132,6 @@ test('Adapter ActivityLogger getRecent propaga InvalidArgumentException', functi
     TestCase::mockeryExpect($mock->shouldReceive('execute'))->once()->with(0)->andThrow(new InvalidArgumentException('Limit must be positive'));
     app()->instance(GetRecentActivitiesAction::class, $mock);
 
-    expect(fn (): Collection => (new ActivityLoggerAdapter)->getRecent(0))
+    expect(fn (): EloquentCollection => (new ActivityLoggerAdapter)->getRecent(0))
         ->toThrow(InvalidArgumentException::class, 'Limit must be positive');
 });

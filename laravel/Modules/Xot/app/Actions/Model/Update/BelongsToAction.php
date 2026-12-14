@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Model\Update;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Arr;
@@ -45,7 +45,7 @@ class BelongsToAction
 
             $related = $relationDTO->related->find($related_id);
             // Verifica che $related non sia una Collection, ma un singolo modello
-            if ($related instanceof Collection) {
+            if ($related instanceof EloquentCollection) {
                 $related = $related->first(); // Prendi il primo modello della collezione
             }
 

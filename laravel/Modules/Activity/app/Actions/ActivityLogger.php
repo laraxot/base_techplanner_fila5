@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Activity\Actions;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -131,9 +131,9 @@ class ActivityLogger
     /**
      * Get activities for user.
      *
-     * @return Collection<int, Activity>
+     * @return EloquentCollection<int, Activity>
      */
-    public function getUserActivities(UserContract $user, int $limit = 50): Collection
+    public function getUserActivities(UserContract $user, int $limit = 50): EloquentCollection
     {
         if ($limit <= 0) {
             throw new InvalidArgumentException('Limit must be positive');
@@ -158,9 +158,9 @@ class ActivityLogger
     /**
      * Get activities for model.
      *
-     * @return Collection<int, Activity>
+     * @return EloquentCollection<int, Activity>
      */
-    public function getModelActivities(Model $model, int $limit = 50): Collection
+    public function getModelActivities(Model $model, int $limit = 50): EloquentCollection
     {
         $query = Activity::typedQuery()
             ->with('causer')
@@ -175,9 +175,9 @@ class ActivityLogger
     /**
      * Get activities by type.
      *
-     * @return Collection<int, Activity>
+     * @return EloquentCollection<int, Activity>
      */
-    public function getByType(string $type, int $limit = 50): Collection
+    public function getByType(string $type, int $limit = 50): EloquentCollection
     {
         if ($type === '') {
             throw new InvalidArgumentException('Type cannot be empty');
@@ -198,9 +198,9 @@ class ActivityLogger
     /**
      * Get recent activities.
      *
-     * @return Collection<int, Activity>
+     * @return EloquentCollection<int, Activity>
      */
-    public function getRecent(int $limit = 50): Collection
+    public function getRecent(int $limit = 50): EloquentCollection
     {
         if ($limit <= 0) {
             throw new InvalidArgumentException('Limit must be positive');

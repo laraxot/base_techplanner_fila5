@@ -7,7 +7,7 @@ namespace Themes\Sixteen\Models\Municipal;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -72,10 +72,10 @@ use Illuminate\Support\Str;
  * @property Carbon|null $deleted_at
  * @property-read OrganizationalUnit|null $organizationalUnit
  * @property-read self|null $parentService
- * @property-read Collection<int, self> $subServices
- * @property-read Collection<int, ContactPoint> $contacts
- * @property-read Collection<int, PublicDocument> $documents
- * @property-read Collection<int, MunicipalLocation> $locations
+ * @property-read EloquentCollection<int, self> $subServices
+ * @property-read EloquentCollection<int, ContactPoint> $contacts
+ * @property-read EloquentCollection<int, PublicDocument> $documents
+ * @property-read EloquentCollection<int, MunicipalLocation> $locations
  * @property-read string $service_type_name
  * @property-read string $service_status_name
  * @property-read string $service_level_name

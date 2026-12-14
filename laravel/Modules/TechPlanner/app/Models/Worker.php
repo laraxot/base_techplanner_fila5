@@ -7,7 +7,7 @@ namespace Modules\TechPlanner\Models;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Geo\Models\Traits\GeoTrait;
@@ -71,7 +71,7 @@ use Override;
  * @property string|null $deleted_at
  * @property string|null $deleted_by
  * @property-read Profile|null $creator
- * @property-read Collection<int, Device> $devices
+ * @property-read EloquentCollection<int, Device> $devices
  * @property-read int|null $devices_count
  * @property-read Profile|null $updater
  *

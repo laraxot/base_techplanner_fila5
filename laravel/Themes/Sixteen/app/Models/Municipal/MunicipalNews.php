@@ -7,7 +7,7 @@ namespace Themes\Sixteen\Models\Municipal;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -99,7 +99,7 @@ use function Safe\parse_url;
  * @property-read OrganizationalUnit|null $organizationalUnit
  * @property-read PublicPerson|null $author
  * @property-read PublicPerson|null $editor
- * @property-read Collection<int, ContactPoint> $contacts
+ * @property-read EloquentCollection<int, ContactPoint> $contacts
  */
 class MunicipalNews extends Model
 {

@@ -6,7 +6,7 @@ namespace Modules\Seo\Actions\Sitemap;
 
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\Response;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Modules\Cms\Actions\Head\ResolveRobotsPolicyAction;
@@ -133,9 +133,9 @@ final class BuildSitemapAction
     }
 
     /**
-     * @return Collection<int, Page>
+     * @return EloquentCollection<int, Page>
      */
-    private function indexableCmsPages(): Collection
+    private function indexableCmsPages(): EloquentCollection
     {
         /** @var Builder<Page> $query */
         $query = Page::query();

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Carbon;
 use Modules\User\Models\Traits\SsoProviderRelationsTrait;
 use Modules\Xot\Contracts\ProfileContract;
@@ -31,7 +31,7 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property Carbon|null $updated_at
  * @property string|null $created_by
  * @property string|null $updated_by
- * @property Collection<int, User> $users
+ * @property EloquentCollection<int, User> $users
  * @property int|null $users_count
  *
  * @method static Builder<static>|SsoProvider newModelQuery()

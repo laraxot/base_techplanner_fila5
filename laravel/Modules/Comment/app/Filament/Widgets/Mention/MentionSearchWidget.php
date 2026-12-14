@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Comment\Filament\Widgets\Mention;
 
 use Filament\Schemas\Components\Component;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Comment\Actions\Mention\ResolveMentionsAutocompleteAction;
 use Modules\Comment\Datas\CommentConfigData;
@@ -20,8 +20,8 @@ class MentionSearchWidget extends XotBaseSchemaWidget
 
     public MentionSearchWidgetUiData $uiConfig;
 
-    /** @var Collection<int, Model> */
-    public Collection $results;
+    /** @var EloquentCollection<int, Model> */
+    public EloquentCollection $results;
 
     /** @var array<string, string> */
     protected $listeners = ['mention-search' => 'search'];
@@ -29,7 +29,7 @@ class MentionSearchWidget extends XotBaseSchemaWidget
     public function __construct()
     {
         $this->uiConfig = MentionSearchWidgetUiData::from([]);
-        $this->results = new Collection;
+        $this->results = new EloquentCollection;
         parent::__construct();
     }
 
@@ -37,7 +37,7 @@ class MentionSearchWidget extends XotBaseSchemaWidget
     {
         $this->form->fill([]);
         $this->uiConfig = MentionSearchWidgetUiData::from([]);
-        $this->results = new Collection;
+        $this->results = new EloquentCollection;
     }
 
     /**
@@ -54,7 +54,7 @@ class MentionSearchWidget extends XotBaseSchemaWidget
         $this->uiConfig->showDropdown = strlen($query) >= 2;
 
         if (! $this->uiConfig->showDropdown) {
-            $this->results = new Collection;
+            $this->results = new EloquentCollection;
 
             return;
         }

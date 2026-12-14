@@ -7,7 +7,7 @@ namespace Themes\Sixteen\Models\Municipal;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -87,10 +87,10 @@ use Themes\Sixteen\Enums\MunicipalLocationTypeEnum;
  * @property-read float|null $longitude
  * @property-read string $url
  * @property-read string $google_maps_url
- * @property-read Collection<int, ContactPoint> $contacts
- * @property-read Collection<int, OrganizationalUnit> $organizationalUnits
- * @property-read Collection<int, MunicipalService> $services
- * @property-read Collection<int, MunicipalEvent> $events
+ * @property-read EloquentCollection<int, ContactPoint> $contacts
+ * @property-read EloquentCollection<int, OrganizationalUnit> $organizationalUnits
+ * @property-read EloquentCollection<int, MunicipalService> $services
+ * @property-read EloquentCollection<int, MunicipalEvent> $events
  */
 class MunicipalLocation extends Model
 {

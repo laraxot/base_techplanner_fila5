@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Notify\Actions;
 
 use Exception;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Notify\Datas\SendNotificationBulkResultData;
 use Modules\Xot\Actions\Cast\SafeEloquentCastAction;
@@ -41,12 +41,12 @@ class SendRecordsNotificationAction
     /**
      * Process notifications for selected records.
      *
-     * @param  Collection<int, Model>  $records  Selected records (e.g., Clients).
+     * @param  EloquentCollection<int, Model>  $records  Selected records (e.g., Clients).
      * @param  array<int, string>  $channels  I canali selezionati: 'mail', 'sms', 'whatsapp'
      * @return SendNotificationBulkResultData Risultato con successCount, errorCount, errors, totalProcessed
      */
     public function execute(
-        Collection $records,
+        EloquentCollection $records,
         string $templateSlug,
         array $channels,
     ): SendNotificationBulkResultData {

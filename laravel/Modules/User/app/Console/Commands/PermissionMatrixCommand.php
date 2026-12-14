@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Console\Commands;
 
 use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Modules\User\Models\Permission;
 use Modules\User\Models\Role;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
@@ -71,11 +71,11 @@ class PermissionMatrixCommand extends Command
      * Una riga per permesso, una colonna per ruolo, `X` dove il ruolo ha il permesso.
      * `orphans` conta i permessi che nessun ruolo ha: quelli nati da `hasPermissionToOrCreate()`.
      *
-     * @param  Collection<int, Role>  $roles  con la relazione `permissions` caricata
+     * @param  EloquentCollection<int, Role>  $roles  con la relazione `permissions` caricata
      * @param  list<string>  $permissionNames
      * @return array{header: list<string>, rows: list<list<string>>, orphans: int}
      */
-    public function buildMatrix(Collection $roles, array $permissionNames): array
+    public function buildMatrix(EloquentCollection $roles, array $permissionNames): array
     {
         /** @var array<int, array<string, true>> $grants permessi concessi, per id del ruolo */
         $grants = [];
@@ -107,9 +107,9 @@ class PermissionMatrixCommand extends Command
     }
 
     /**
-     * @param  Collection<int, Role>  $roles
+     * @param  EloquentCollection<int, Role>  $roles
      */
-    private function summary(Collection $roles, int $permissions, int $orphans, string $guard): string
+    private function summary(EloquentCollection $roles, int $permissions, int $orphans, string $guard): string
     {
         $table = SafeStringCastAction::cast(config('permission.table_names.model_has_roles', 'model_has_roles'));
         // I modelli di User stanno sulla connessione `user`, non su quella di default: DB::table() guarderebbe il database sbagliato.

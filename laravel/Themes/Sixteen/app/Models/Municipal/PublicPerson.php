@@ -7,7 +7,7 @@ namespace Themes\Sixteen\Models\Municipal;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -62,9 +62,9 @@ use Themes\Sixteen\Enums\PublicPersonRoleEnum;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property Carbon|null $deleted_at
- * @property-read Collection<int, ContactPoint> $contacts
- * @property-read Collection<int, MunicipalEvent> $eventsAsSpeaker
- * @property-read Collection<int, MunicipalEvent> $eventsAsParticipant
+ * @property-read EloquentCollection<int, ContactPoint> $contacts
+ * @property-read EloquentCollection<int, MunicipalEvent> $eventsAsSpeaker
+ * @property-read EloquentCollection<int, MunicipalEvent> $eventsAsParticipant
  * @property-read string $full_name
  * @property-read string $display_name
  * @property-read string $category_name

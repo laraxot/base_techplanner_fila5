@@ -12,7 +12,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\SelectFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Modules\Comment\Actions\Comment\ApproveCommentAction;
 use Modules\Comment\Actions\Comment\RejectCommentAction;
 use Modules\Comment\Filament\Resources\CommentResource;
@@ -124,7 +124,7 @@ class CommentsTable extends XotBaseResourceTable
                     ->label(CommentResource::trans('actions.approve_bulk.label'))
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
-                    ->action(static function (Collection $records): void {
+                    ->action(static function (EloquentCollection $records): void {
                         $records
                             ->filter(static fn (mixed $record): bool => $record instanceof Comment && $record->isPending())
                             ->each(static function (Comment $comment): void {
@@ -136,7 +136,7 @@ class CommentsTable extends XotBaseResourceTable
                     ->icon('heroicon-o-x-circle')
                     ->color('danger')
                     ->requiresConfirmation()
-                    ->action(static function (Collection $records): void {
+                    ->action(static function (EloquentCollection $records): void {
                         $records
                             ->filter(static fn (mixed $record): bool => $record instanceof Comment)
                             ->each(static function (Comment $comment): void {

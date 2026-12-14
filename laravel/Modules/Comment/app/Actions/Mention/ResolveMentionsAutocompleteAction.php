@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Comment\Actions\Mention;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Comment\Datas\CommentConfigData;
 use Spatie\QueueableAction\QueueableAction;
@@ -13,20 +13,20 @@ class ResolveMentionsAutocompleteAction
 {
     use QueueableAction;
 
-    /** @return Collection<int, Model> */
-    public function execute(string $query): Collection
+    /** @return EloquentCollection<int, Model> */
+    public function execute(string $query): EloquentCollection
     {
         return $this->handle($query);
     }
 
-    /** @return Collection<int, Model> */
-    public function handle(string $query): Collection
+    /** @return EloquentCollection<int, Model> */
+    public function handle(string $query): EloquentCollection
     {
         $config = CommentConfigData::make();
         $modelClass = $config->models['commentator'] ?? null;
 
         if (! is_string($modelClass) || $modelClass === '' || ! class_exists($modelClass)) {
-            return new Collection;
+            return new EloquentCollection;
         }
 
         $nameField = $config->models['name'] ?? 'name';
@@ -34,10 +34,10 @@ class ResolveMentionsAutocompleteAction
         $instance = new $modelClass;
 
         if (! $instance instanceof Model) {
-            return new Collection;
+            return new EloquentCollection;
         }
 
-        /** @var Collection<int, Model> $results */
+        /** @var EloquentCollection<int, Model> $results */
         $results = $instance->newQuery()
             ->where($nameField, 'like', '%'.$query.'%')
             ->limit(10)

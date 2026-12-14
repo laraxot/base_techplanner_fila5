@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Activity\Tests\Unit\Actions;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
 use Mockery;
@@ -28,22 +28,22 @@ uses(TestCase::class);
 
 describe('Query Actions validation', function (): void {
     test('GetRecentActivitiesAction rifiuta limit non positivo', function (): void {
-        expect(fn (): Collection => (new GetRecentActivitiesAction)->execute(0))
+        expect(fn (): EloquentCollection => (new GetRecentActivitiesAction)->execute(0))
             ->toThrow(InvalidArgumentException::class, 'Limit must be positive');
     });
 
     test('GetUserActivitiesAction rifiuta limit non positivo', function (): void {
-        expect(fn (): Collection => (new GetUserActivitiesAction)->execute(new User, -1))
+        expect(fn (): EloquentCollection => (new GetUserActivitiesAction)->execute(new User, -1))
             ->toThrow(InvalidArgumentException::class);
     });
 
     test('GetActivitiesByTypeAction rifiuta type vuoto e limit invalido', function (): void {
         $action = new GetActivitiesByTypeAction;
 
-        expect(fn (): Collection => $action->execute(''))
+        expect(fn (): EloquentCollection => $action->execute(''))
             ->toThrow(InvalidArgumentException::class, 'Type cannot be empty');
 
-        expect(fn (): Collection => $action->execute('login', 0))
+        expect(fn (): EloquentCollection => $action->execute('login', 0))
             ->toThrow(InvalidArgumentException::class, 'Limit must be positive');
     });
 });
@@ -53,16 +53,16 @@ describe('ActivityLogger Action validation', function (): void {
         $logger = new ActivityLoggerAction;
         $user = new User;
 
-        expect(fn (): Collection => $logger->getRecent(0))
+        expect(fn (): EloquentCollection => $logger->getRecent(0))
             ->toThrow(InvalidArgumentException::class);
 
-        expect(fn (): Collection => $logger->getUserActivities($user, 0))
+        expect(fn (): EloquentCollection => $logger->getUserActivities($user, 0))
             ->toThrow(InvalidArgumentException::class);
 
-        expect(fn (): Collection => $logger->getByType('', 10))
+        expect(fn (): EloquentCollection => $logger->getByType('', 10))
             ->toThrow(InvalidArgumentException::class, 'Type cannot be empty');
 
-        expect(fn (): Collection => $logger->getByType('login', -2))
+        expect(fn (): EloquentCollection => $logger->getByType('login', -2))
             ->toThrow(InvalidArgumentException::class);
 
         expect(fn (): int => $logger->cleanOld(0))
@@ -95,7 +95,7 @@ describe('ActivityLogger Adapter validation', function (): void {
     });
 
     test('getRecent delega validazione limit', function (): void {
-        expect(fn (): Collection => (new ActivityLoggerAdapter)->getRecent(0))
+        expect(fn (): EloquentCollection => (new ActivityLoggerAdapter)->getRecent(0))
             ->toThrow(InvalidArgumentException::class);
     });
 });

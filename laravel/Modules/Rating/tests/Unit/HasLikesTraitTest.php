@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Rating\Tests\Unit;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Mockery;
@@ -37,7 +37,7 @@ describe('HasLikes', function (): void {
 
     test('likes restituisce la relazione caricata', function (): void {
         $model = new LikeableStub;
-        $collection = new Collection;
+        $collection = new EloquentCollection;
         $model->setRelation('likesRelation', $collection);
 
         $likes = $model->likes();
@@ -114,7 +114,7 @@ describe('HasLikes', function (): void {
 
         $model = new LikeableStub;
         $model->mockLikesRelation = $relation;
-        $model->setRelation('likesRelation', new Collection);
+        $model->setRelation('likesRelation', new EloquentCollection);
 
         $fire = new \ReflectionMethod(Model::class, 'fireModelEvent');
         $fire->setAccessible(true);

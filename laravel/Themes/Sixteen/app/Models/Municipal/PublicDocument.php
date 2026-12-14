@@ -7,7 +7,7 @@ namespace Themes\Sixteen\Models\Municipal;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -96,8 +96,8 @@ use function Safe\hash_file;
  * @property-read OrganizationalUnit|null $organizationalUnit
  * @property-read PublicPerson|null $author
  * @property-read MunicipalService|null $service
- * @property-read Collection<int, ContactPoint> $contacts
- * @property-read Collection<int, PublicPerson> $people
+ * @property-read EloquentCollection<int, ContactPoint> $contacts
+ * @property-read EloquentCollection<int, PublicPerson> $people
  * @property-read string $document_type_name
  * @property-read string $document_status_name
  * @property-read string $publication_status_name

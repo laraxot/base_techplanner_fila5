@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Rating\Models\Traits;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Modules\Rating\Models\Like;
 use Modules\Xot\Contracts\UserContract;
@@ -12,9 +12,9 @@ use Modules\Xot\Contracts\UserContract;
 trait HasLikes
 {
     /**
-     * @return Collection<int, Like>
+     * @return EloquentCollection<int, Like>
      */
-    public function likes(): Collection
+    public function likes(): EloquentCollection
     {
         return $this->likesRelation;
     }

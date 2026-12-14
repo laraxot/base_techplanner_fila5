@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 namespace Modules\Comment\Models\Collections;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection as SupportCollection;
 use Modules\Comment\Datas\CommentConfigData;
 use Modules\Comment\Models\Contracts\CanComment;
 use Modules\Comment\Models\Reaction;
 
 /**
- * @extends Collection<int, Reaction>
+ * @extends EloquentCollection<int, Reaction>
  */
-class ReactionCollection extends Collection
+class ReactionCollection extends EloquentCollection
 {
     /** @return SupportCollection<int, array{reaction: string, count: int, commentator_reacted: bool}> */
     public function summary(?CanComment $commentator = null): SupportCollection
     {
         $commentator ??= auth()->user();
 
-        /** @var SupportCollection<string, Collection<int, Reaction>> $grouped */
+        /** @var SupportCollection<string, EloquentCollection<int, Reaction>> $grouped */
         $grouped = SupportCollection::make($this->all())->groupBy('reaction');
 
         /** @var SupportCollection<int, array{reaction: string, count: int, commentator_reacted: bool}> */

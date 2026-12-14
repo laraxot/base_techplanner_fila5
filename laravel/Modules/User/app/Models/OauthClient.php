@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Models;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Carbon;
 use Laravel\Passport\Client as PassportClient;
 
@@ -27,11 +27,11 @@ use Laravel\Passport\Client as PassportClient;
  * @property string|null $owner_id
  * @property array<int, string> $redirect_uris
  * @property array<string, bool> $grant_types
- * @property Collection<int, OauthAuthCode> $authCodes
+ * @property EloquentCollection<int, OauthAuthCode> $authCodes
  * @property int|null $auth_codes_count
  * @property \Illuminate\Foundation\Auth\User|null $owner
  * @property string|null $plain_secret
- * @property Collection<int, OauthToken> $tokens
+ * @property EloquentCollection<int, OauthToken> $tokens
  * @property int|null $tokens_count
  *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|OauthClient existsIn(array<int, string> $haystack)

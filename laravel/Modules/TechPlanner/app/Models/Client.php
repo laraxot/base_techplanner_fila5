@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\TechPlanner\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -27,23 +27,23 @@ use function Safe\preg_replace;
  * Class Client.
  *
  * @property-read Address|null $address
- * @property-read Collection<int, Address> $addresses
+ * @property-read EloquentCollection<int, Address> $addresses
  * @property-read int|null $addresses_count
- * @property-read Collection<int, Appointment> $appointments
+ * @property-read EloquentCollection<int, Appointment> $appointments
  * @property-read int|null $appointments_count
  * @property-read Profile|null $creator
- * @property-read Collection<int, Device> $devices
+ * @property-read EloquentCollection<int, Device> $devices
  * @property-read int|null $devices_count
  * @property-read string $contacts_html
  * @property-read string $full_address
  * @property-read string|null $full_addresses
- * @property-read Collection<int, LegalOffice> $legalOffices
+ * @property-read EloquentCollection<int, LegalOffice> $legalOffices
  * @property-read int|null $legal_offices_count
- * @property-read Collection<int, LegalRepresentative> $legalRepresentatives
+ * @property-read EloquentCollection<int, LegalRepresentative> $legalRepresentatives
  * @property-read int|null $legal_representatives_count
- * @property-read Collection<int, MedicalDirector> $medicalDirectors
+ * @property-read EloquentCollection<int, MedicalDirector> $medicalDirectors
  * @property-read int|null $medical_directors_count
- * @property-read Collection<int, PhoneCall> $phoneCalls
+ * @property-read EloquentCollection<int, PhoneCall> $phoneCalls
  * @property-read int|null $phone_calls_count
  * @property-read Profile|null $updater
  *

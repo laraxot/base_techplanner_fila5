@@ -114,6 +114,7 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0053-const-solo-come-ultima-spiaggia](0053-const-solo-come-ultima-spiaggia.md) | accepted | const solo come ultima spiaggia: enum per gli stati, config per i valori regolabili, il proprietario per il resto, `@see` su cio' che resta (2026-12-09) | test: ratchet in arrivo (story Trade 0052) |
 | [0054-docblock-di-classe-scopo-e-see-in-un-solo-blocco](0054-docblock-di-classe-scopo-e-see-in-un-solo-blocco.md) | accepted | Ogni classe: docblock con scopo e `@see` in UN solo blocco (un secondo docblock stacca `@property`/`@method`); guardia statica `ClassDocblockIsSingleTest` |
 | [0055-story-sempre-numerate-nnnn](0055-story-sempre-numerate-nnnn.md) | accepted | Ogni story (`.md` nelle cartelle di story di root, moduli e temi) comincia con `NNNN-`; supera cartelle, cifre e divieto di rinomina di 0040; gate `StoryFilenamesAreNumberedTest` |
+| [0056-eloquent-collection-sempre-con-alias](0056-eloquent-collection-sempre-con-alias.md) | accepted | `Illuminate\Database\Eloquent\Collection` sempre importata `as EloquentCollection`: il nome nudo nasconde se è Support o Eloquent; gate `EloquentCollectionAliasTest` |
 
 Per tema: codice e architettura 0001, 0002, 0006, 0008, 0009, 0010, 0020, 0021, 0037; test, dati e migrazioni 0003, 0004, 0007, 0013; documentazione, contratti e harness 0005, 0011, 0012, 0018, 0022.
 

@@ -14,7 +14,7 @@ use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Pivot;
@@ -53,30 +53,30 @@ use Spatie\Permission\Models\Permission;
 /**
  * Base User Model.
  *
- * @property Collection<int, OauthClient> $clients
+ * @property EloquentCollection<int, OauthClient> $clients
  * @property int|null $clients_count
  * @property Team|null $currentTeam
- * @property Collection<int, Device> $devices
+ * @property EloquentCollection<int, Device> $devices
  * @property int|null $devices_count
  * @property string|null $full_name
  * @property DatabaseNotificationCollection<int, DatabaseNotification> $notifications
  * @property int|null $notifications_count
- * @property Collection<int, Team> $ownedTeams
+ * @property EloquentCollection<int, Team> $ownedTeams
  * @property int|null $owned_teams_count
- * @property Collection<int, Permission> $permissions
+ * @property EloquentCollection<int, Permission> $permissions
  * @property int|null $permissions_count
  * @property ProfileContract|null $profile
- * @property Collection<int, Role> $roles
+ * @property EloquentCollection<int, Role> $roles
  * @property int|null $roles_count
- * @property Collection<int, Team> $membershipTeams
+ * @property EloquentCollection<int, Team> $membershipTeams
  * @property int|null $membership_teams_count
- * @property Collection<int, Tenant> $tenants
+ * @property EloquentCollection<int, Tenant> $tenants
  * @property int|null $tenants_count
- * @property Collection<int, OauthToken> $tokens
+ * @property EloquentCollection<int, OauthToken> $tokens
  * @property int|null $tokens_count
  * @property string $last_name
  * @property string|null $facebook_id
- * @property Collection<int, SocialiteUser> $socialiteUsers
+ * @property EloquentCollection<int, SocialiteUser> $socialiteUsers
  * @property int|null $socialite_users_count
  * @property string|null $name
  * @property string|null $first_name
@@ -318,11 +318,11 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAppA
     }
 
     /**
-     * @return Collection<int, Team>
+     * @return EloquentCollection<int, Team>
      */
-    public function treeSons(): Collection
+    public function treeSons(): EloquentCollection
     {
-        return $this->membershipTeams ?? new Collection;
+        return $this->membershipTeams ?? new EloquentCollection;
     }
 
     public static function findForPassport(string $username): ?self

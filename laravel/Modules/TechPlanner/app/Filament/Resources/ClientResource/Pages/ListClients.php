@@ -9,7 +9,7 @@ use Filament\Actions\Action;
 use Filament\Actions\ImportAction;
 use Filament\Notifications\Notification;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Session;
@@ -129,8 +129,8 @@ class ListClients extends XotBaseListRecords
 
         Client::whereNull('latitude')
             ->orWhereNull('longitude')
-            ->chunk($batchSize, function (Collection $clients) use (&$totalProcessed, &$totalSuccess, &$errors): void {
-                /** @var Collection<int, Client> $clients */
+            ->chunk($batchSize, function (EloquentCollection $clients) use (&$totalProcessed, &$totalSuccess, &$errors): void {
+                /** @var EloquentCollection<int, Client> $clients */
                 $action = app(UpdateCoordinatesFromAddressAction::class);
 
                 foreach ($clients as $client) {

@@ -52,6 +52,7 @@ class SendRecordNotificationAction
 
             // Determine recipient based on channel and record
             $to = $channelEnum->getRecipient($record);
+            dddx($to);
             if ($to === null || $to === '') {
                 // Log: Recipient not found for channel
                 continue;

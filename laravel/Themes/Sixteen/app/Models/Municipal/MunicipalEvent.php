@@ -7,7 +7,7 @@ namespace Themes\Sixteen\Models\Municipal;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -99,9 +99,9 @@ use Themes\Sixteen\Enums\MunicipalEventTypeEnum;
  * @property-read string|null $duration
  * @property-read string $url
  * @property-read OrganizationalUnit|null $organizationalUnit
- * @property-read Collection<int, ContactPoint> $contacts
- * @property-read Collection<int, PublicPerson> $participants
- * @property-read Collection<int, PublicPerson> $speakers
+ * @property-read EloquentCollection<int, ContactPoint> $contacts
+ * @property-read EloquentCollection<int, PublicPerson> $participants
+ * @property-read EloquentCollection<int, PublicPerson> $speakers
  */
 class MunicipalEvent extends Model
 {

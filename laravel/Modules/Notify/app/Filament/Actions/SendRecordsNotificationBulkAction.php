@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Filament\Actions;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Notify\Actions\SendRecordsNotificationAction;
 use Modules\Notify\Filament\Forms\Components\ChannelCheckboxList;
@@ -26,8 +26,8 @@ class SendRecordsNotificationBulkAction extends XotBaseBulkAction
         $this->label(__('notify::actions.send_notification_bulk.label'))
             ->icon('heroicon-o-envelope')
             ->color('primary')
-            ->action(function (Collection $records, array $data): void {
-                /** @var Collection<int, Model> $records */
+            ->action(function (EloquentCollection $records, array $data): void {
+                /** @var EloquentCollection<int, Model> $records */
                 /** @var array<string, mixed> $data */
                 $mailTemplateSlugRaw = $data['mail_template_slug'] ?? '';
                 $mailTemplateSlug = is_scalar($mailTemplateSlugRaw) ? (string) $mailTemplateSlugRaw : '';
