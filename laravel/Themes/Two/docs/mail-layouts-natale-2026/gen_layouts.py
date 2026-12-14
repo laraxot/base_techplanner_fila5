@@ -15,7 +15,11 @@ PREHEADER = ('Auguri di buone feste! Lo studio resta chiuso da giovedì 24 dicem
 SANS = 'Arial,Helvetica,sans-serif'
 SERIF = "'Playfair Display',Georgia,'Times New Roman',serif"
 
-def head(title, css, fonts=False):
+NOTE = '''Layout natalizio 2026 di Sottana Service — generato, vedi Modules/Notify/docs/adr/0008-seasonal-mail-layouts-are-email-safe.md.
+  Chiusura: 24/12/2026 – 07/01/2027, riapertura 08/01/2027. Unica variabile Mustache: il segnaposto body con tre graffe (MailTemplate.html_template).
+  Email-safe: tabelle, stili inline, immagini PNG/GIF generate da SVG (Gmail e Outlook non mostrano SVG).'''
+
+def head(title, css, fonts=False, note=None):
     font_link = ('<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">'
                  if fonts else '')
     return f'''<!DOCTYPE html>
@@ -30,9 +34,7 @@ def head(title, css, fonts=False):
 <meta name="supported-color-schemes" content="light dark">
 <title>{title}</title>
 <!--
-  Layout natalizio 2026 di Sottana Service — generato, vedi Modules/Notify/docs/adr/0008-seasonal-mail-layouts-are-email-safe.md.
-  Chiusura: 24/12/2026 – 07/01/2027, riapertura 08/01/2027. Unica variabile Mustache: il segnaposto body con tre graffe (MailTemplate.html_template).
-  Email-safe: tabelle, stili inline, immagini PNG/GIF generate da SVG (Gmail e Outlook non mostrano SVG).
+  {note or NOTE}
 -->
 {font_link}
 <!--[if mso]>
@@ -59,14 +61,14 @@ def head(title, css, fonts=False):
 </head>
 '''
 
-def preheader(bg):
+def preheader(bg, text=None):
     pad = '&#8199;&#847; ' * 14
-    return f'''  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:{bg};opacity:0;">{PREHEADER} {pad}</div>
+    return f'''  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:{bg};opacity:0;">{text or PREHEADER} {pad}</div>
 '''
 
-def wrap_open(bg, cls='bg-page'):
+def wrap_open(bg, cls='bg-page', pre=None):
     return f'''<body class="{cls}" style="margin:0;padding:0;background-color:{bg};">
-{preheader(bg)}  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="{cls}" style="background-color:{bg};">
+{preheader(bg, pre)}  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="{cls}" style="background-color:{bg};">
     <tr>
       <td align="center" style="padding:28px 12px;">
         <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
@@ -690,7 +692,9 @@ def mascotte_raggi_x():
     return v_page('Il quiz delle feste — Sottana Service', 'Buone feste 2026', rows)
 
 
-for name, fn in [('natale-2026-1-mascotte', mascotte), ('natale-2026-2-biglietto', biglietto), ('natale-2026-3-lettera', lettera),
+# importabile: gen_ferie.py riusa gli helper senza rigenerare questi sette file
+if __name__ == '__main__':
+  for name, fn in [('natale-2026-1-mascotte', mascotte), ('natale-2026-2-biglietto', biglietto), ('natale-2026-3-lettera', lettera),
                  ('natale-2026-4-calendario', calendario), ('natale-2026-5-essenziale', essenziale),
                  ('natale-2026-6-mascotte-chiusura', mascotte_chiusura), ('natale-2026-7-mascotte-raggi-x', mascotte_raggi_x)]:
     (OUT / f'{name}.html').write_text(fn())

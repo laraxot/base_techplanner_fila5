@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sottana Service//Ferie Natale 2026//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ferie-natale-2026@sottana.com
+DTSTAMP:20261214T120000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20270107
+SUMMARY:Sottana Service in ferie
+DESCRIPTION:Sottana Service è in ferie da giovedì 24 dicembre 2026 a mercoledì 6 gennaio 2027 compresi. Ci rivediamo giovedì 7 gennaio 2027.\nPer scriverci: studio@sottana.com\, tel. 041 455552.
+LOCATION:Via Augusto Vanzo 86 A\, 31021 Mogliano Veneto (TV)
+URL:https://sottana.com
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
