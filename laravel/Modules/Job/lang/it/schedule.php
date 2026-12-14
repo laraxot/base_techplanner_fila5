@@ -268,7 +268,7 @@ return [
     'plural_label' => 'Schedule (Plurale)',
     'actions' => [
         'create' => [
-            'label' => 'Crea Schedule',
+            'label' => 'Nuova pianificazione',
         ],
         'edit' => [
             'label' => 'Modifica Schedule',
@@ -317,6 +317,15 @@ return [
         ],
         'reorder' => [
             'label' => 'reorder',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'label' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
         ],
     ],
     'crud_widget' => [

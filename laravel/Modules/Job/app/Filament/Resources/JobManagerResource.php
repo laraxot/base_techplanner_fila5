@@ -7,8 +7,6 @@ declare(strict_types=1);
 
 namespace Modules\Job\Filament\Resources;
 
-use Modules\Job\Filament\Resources\JobManagerResource\Pages\CreateJobManager;
-use Modules\Job\Filament\Resources\JobManagerResource\Pages\EditJobManager;
 use Modules\Job\Filament\Resources\JobManagerResource\Pages\ListJobManagers;
 use Modules\Job\Filament\Resources\JobManagerResource\Widgets\JobStatsOverview;
 use Modules\Job\Models\JobManager;
@@ -25,13 +23,15 @@ class JobManagerResource extends XotBaseResource
         return [];
     }
 
+    /**
+     * Solo l'elenco: ogni riga registra un'esecuzione della coda, crearla o modificarla a mano non ha senso.
+     * `Pages/CreateJobManager` ed `EditJobManager` restano nel repo ma non sono registrate.
+     */
     #[Override]
     public static function getPages(): array
     {
         return [
             'index' => ListJobManagers::route('/'),
-            'create' => CreateJobManager::route('/create'),
-            'edit' => EditJobManager::route('/{record}/edit'),
         ];
     }
 
