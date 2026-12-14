@@ -34,6 +34,17 @@ class RecordNotification extends Notification implements ShouldQueue
     }
 
     /**
+     * Attese in secondi fra i tentativi in coda. Senza attesa il worker riprova subito: con l'invio in blocco il provider
+     * (Resend: 10 richieste al secondo) respinge di nuovo e il messaggio si perde dopo 3 tentativi (14/12/2026, 6 email).
+     *
+     * @return array<int, int>
+     */
+    public function backoff(): array
+    {
+        return [10, 60, 300];
+    }
+
+    /**
      * Modello per cui è stata costruita la notifica.
      *
      * `SendRecordNotificationAction` invia sempre con

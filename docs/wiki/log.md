@@ -18,6 +18,7 @@ discussions:
 
 ## 2026-12-14
 
+- **Invio in blocco buon-2026: 327 email non partite (Notify story 0057, #439)** — quota giornaliera Resend + 10 req/s; failed_jobs con colonna «char(36)» perdeva i falliti: riparata, backoff 10/60/300 s.
 - **Email clienti: correzione alla fonte (#940, TP story 0016)** — tornate fuse invece che sovrascritte, email da riassunto promossa se legata da telefono/P.IVA, nuova colonna clients.website: +8 email, 96 siti.
 - **Login pannello con l'elefantino (TP story 0017)** — le chiavi logo_* del tenant puntavano ancora al segnaposto «SOTTANA»; marchio orizzontale chiaro/scuro in Modules/TechPlanner/public/brand, gate BrandLogoContractTest.
 - **Email clienti dal web, seconda tornata (TP story 0016, #429)** — swarm in ordine casuale su 208 dei 401 clienti senza email: +7 email; limite ricerche web esaurito, 262 da rifare.
