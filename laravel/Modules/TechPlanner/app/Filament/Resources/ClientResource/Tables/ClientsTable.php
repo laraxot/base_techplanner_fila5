@@ -22,8 +22,10 @@ use Illuminate\Support\Facades\Session;
 use Modules\Geo\Actions\UpdateCoordinatesFromAddressAction;
 use Modules\Geo\Filament\Actions\UpdateCoordinatesBulkAction;
 use Modules\Geo\Filament\Tables\Columns\AddressColumn;
+use Modules\Notify\Enums\ChannelEnum;
 use Modules\Notify\Filament\Actions\SendRecordsNotificationBulkAction;
 use Modules\Notify\Filament\Tables\Columns\ContactColumn;
+use Modules\Notify\Filament\Tables\Filters\ChannelRecipientFilter;
 use Modules\TechPlanner\Enums\ControlTypeEnum;
 use Modules\TechPlanner\Filament\Resources\ClientResource\Pages\ListClients;
 use Modules\TechPlanner\Filament\Resources\Tables\TechPlannerBaseTable;
@@ -150,6 +152,10 @@ class ClientsTable extends TechPlannerBaseTable
             'is_banned' => TernaryFilter::make('is_banned')
                 ->label(__('techplanner::client.filters.is_banned.label'))
                 ->default(false),
+            // Chi riceve davvero la notifica, per canale: stessa regola dell'invio (Notify ChannelEnum).
+            'has_email' => ChannelRecipientFilter::forChannel('has_email', ChannelEnum::Mail),
+            'has_sms' => ChannelRecipientFilter::forChannel('has_sms', ChannelEnum::Sms),
+            'has_whatsapp' => ChannelRecipientFilter::forChannel('has_whatsapp', ChannelEnum::WhatsApp),
             'activity' => SelectFilter::make('activity')->multiple()->preload()->options($activities),
             'has_controls' => TernaryFilter::make('has_controls')
                 ->label(__('techplanner::client.filters.has_controls.label'))
