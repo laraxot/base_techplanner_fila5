@@ -45,3 +45,14 @@ gli altri vanno allineati se confermate ([ATTESA-UMANO]).
 - Verifica in Chrome headless: nessun overflow a 640, 375 e 320 px; chiaro e scuro controllati a vista.
 - Test `Themes/Two/tests/Unit/FerieMailLayout2026Test.php` (5): un solo `{{{ body }}}`, email-safe, mascotte, giorni giusti,
   nessun «8 gennaio», link e `.ics` dal 24/12 al 6/01 compresi. Il layout compare in `HtmlLayoutPathSelect`.
+
+## Revisione 2 (Marco, 14/12/2026)
+
+- **Tolta la ripetizione.** Le date comparivano due volte: nei tre foglietti di calendario e nella frase «L'ufficio sarà chiuso…».
+  Restano solo i foglietti, che si leggono come «Chiuso dal giovedì 24 dicembre 2026 · Fino al mercoledì 6 gennaio 2027 ·
+  Ci rivediamo giovedì 7 gennaio 2027» anche a immagini spente e con lo screen reader. Il test vieta che la frase torni.
+- **Aggiunto lo scadenzario** dalla checklist del layout 6, «Dai uno sguardo allo scadenzario». Ha un riquadro proprio, caldo,
+  sotto le date, ed è l'unico invito all'azione della email: il pulsante «Prenota i controlli di inizio anno» apre un'email
+  già scritta (oggetto «Controlli di inizio 2027», campi studio/telefono/periodo). «Dalla riapertura» è diventato «dal rientro»,
+  per coerenza con le ferie.
+- Verificato di nuovo in Chrome: nessun overflow a 640, 375 e 320 px, chiaro e scuro. 6 test.

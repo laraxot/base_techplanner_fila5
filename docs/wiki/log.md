@@ -18,6 +18,7 @@ discussions:
 
 ## 2026-12-14
 
+- **Layout «ferie» Natale 2026, revisione 2 (2026-12-14, #430)** — tolta la seconda frase con le date (restano i foglietti di calendario), aggiunto «Dai uno sguardo allo scadenzario» con un'email di prenotazione già scritta. Story Two 0024.
 - **Layout email «ferie» Natale 2026 (2026-12-14, #430)** — `Themes/Two/resources/mail-layouts/natale-2026-8-ferie.html` da `gen_ferie.py`: mascotte che chiude lo studio (cartello «fino al 6 gennaio»), testo di christmas-sottana.html, ferie giovedì 24/12 – mercoledì 6/01, rientro giovedì 7/01. Gli altri layout, il sito e l'.ics dicono ancora «riapre l'8»: da allineare se confermato. Story Two 0024.
 - **Clienti dall'export di fatturazione, passo 3: import (2026-12-14, #429)** — backup JSON+SQL, colonna additiva `clients.sdi_code`, solo campi vuoti riempiti (928 su 452 clienti), 64 nuovi clienti, 71 email aggiuntive in Notify `contacts`, 147 `legal_offices`; verifica sul backup: 0 valori esistenti cambiati. Email distinte nel campo email 315 → 432. Attenzione: l'Updater di Xot azzera `updated_by` da CLI, per gli import usare il query builder. Story TechPlanner 0015.
 - **Clienti dall'export di fatturazione, passo 2 (2026-12-14, #429)** — abbinamento in sola lettura con `tech_planner.clients` (`storage/xlsx/abbina-clienti-db.php`): DB = studi, gestionale = intestatari; 515/581 abbinati con livello di confidenza, 224 email mancanti nel DB di cui 94 da impostare e 73 aggiuntive; P.IVA con zeri persi e refusi decisi dal checksum. Story TechPlanner 0015.

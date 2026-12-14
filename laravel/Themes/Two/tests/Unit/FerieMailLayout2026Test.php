@@ -7,6 +7,7 @@ use Carbon\CarbonImmutable;
 use function Safe\file_get_contents;
 use function Safe\filesize;
 use function Safe\preg_match_all;
+use function Safe\preg_replace;
 
 /*
  * Layout email «ferie» 2026 di Sottana Service (natale-2026-8-ferie.html, generato da docs/mail-layouts-natale-2026/gen_ferie.py).
@@ -66,20 +67,30 @@ test('the mascot on top is the closing scene whose door sign says closed until 6
         ->and(filesize(twoFerieAsset('elephant-santa-ferie.gif')))->toBeLessThan(400 * 1024);
 });
 
-test('the dates carry the right weekday and the old reopening date appears nowhere', function (): void {
-    $text = html_entity_decode(strip_tags(twoFerieLayout()));
+test('the dates carry the right weekday, are said once in the calendar sheets and the old reopening date appears nowhere', function (): void {
+    $text = preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(twoFerieLayout())));
     $days = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
     $named = static fn (string $date): string => $days[CarbonImmutable::parse($date)->dayOfWeek].' '.CarbonImmutable::parse($date)->day;
 
     expect($named('2026-12-24'))->toBe('giovedì 24')
         ->and($named('2027-01-06'))->toBe('mercoledì 6')
         ->and($named('2027-01-07'))->toBe('giovedì 7')
-        ->and($text)->toContain('giovedì 24 dicembre')
-        ->and($text)->toContain('mercoledì 6 gennaio 2027')
-        ->and($text)->toContain('giovedì 7 gennaio 2027')
+        ->and($text)->toContain('Chiuso dal giovedì 24 dicembre 2026')
+        ->and($text)->toContain('Fino al mercoledì 6 gennaio 2027')
+        ->and($text)->toContain('Ci rivediamo giovedì 7 gennaio 2027')
+        ->and($text)->not->toContain("L'ufficio sarà")
         ->and($text)->toContain('studio@sottana.com')
         ->and($text)->not->toContain('8 gennaio')
         ->and($text)->not->toContain('venerdì');
+});
+
+test('the deadline reminder opens an email already written to book the early 2027 checks', function (): void {
+    $html = twoFerieLayout();
+    $mailtos = [];
+    preg_match_all('/href="mailto:studio@sottana\.com\?subject=([^"&]+)&amp;body=[^"]+"/', $html, $mailtos);
+
+    expect(strip_tags($html))->toContain('Dai uno sguardo allo scadenzario')
+        ->and(array_map(rawurldecode(...), $mailtos[1]))->toContain('Controlli di inizio 2027');
 });
 
 test('the calendar links and the .ics file block 24 December to 6 January inclusive', function (): void {

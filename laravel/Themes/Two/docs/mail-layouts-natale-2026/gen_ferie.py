@@ -10,7 +10,7 @@ import pathlib
 import sys
 from urllib.parse import quote
 
-from gen_layouts import (ASSET, SANS, V_BLUE, V_BODY, V_CSS, V_INK, V_MUTED, V_RED, WRAP_CLOSE, body_slot, footer,
+from gen_layouts import (ASSET, SANS, V_BLUE, V_BODY, V_CSS, V_INK, V_MUTED, V_RED, WRAP_CLOSE, body_slot, button, footer, mailto,
                          head, icon, v_header, v_hero, wrap_open)
 
 OUT, ASSETS = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
@@ -99,11 +99,7 @@ def closure():
           {tile('Ci rivediamo', BACK, GREEN, 't-green')}
         </tr></table>
       </td></tr>
-      <tr><td class="t-body" align="center" style="padding:12px 24px 4px 24px;font-family:{SANS};font-size:16px;line-height:25px;color:{V_BODY};">
-        L'ufficio sarà <strong class="t-strong" style="color:{V_INK};">chiuso da {long(FROM)} a {long(TO, True)}</strong> compresi.<br>
-        Ci rivediamo <strong class="t-green" style="color:{GREEN};">{long(BACK, True)}</strong>!
-      </td></tr>
-      <tr><td class="t-muted" align="center" style="padding:10px 24px 6px 24px;font-family:{SANS};font-size:14px;line-height:21px;color:{V_MUTED};">
+      <tr><td class="t-muted" align="center" style="padding:14px 24px 6px 24px;font-family:{SANS};font-size:14px;line-height:21px;color:{V_MUTED};">
         Fino a {long(LAST_OPEN)} ci trovi al {tel}.<br>Durante le ferie scrivici a {mail}: leggiamo tutto e ti rispondiamo al rientro.
       </td></tr>
       <tr><td style="padding:10px 18px 20px 18px;">
@@ -115,6 +111,32 @@ def closure():
           </td>
         </tr></table>
       </td></tr>
+    </table>
+  </td>
+</tr>'''
+
+
+def checkup():
+    """Lo scadenzario (dalla checklist del layout 6): l'unico invito all'azione, con una email già scritta."""
+    booking = mailto('Controlli di inizio 2027',
+                     'Buongiorno,\n\nvorrei programmare i controlli in scadenza a gennaio o febbraio 2027 (RX / elettromedicali).\n\n'
+                     'Studio:\nTelefono:\nPeriodo preferito:\n\nGrazie')
+    return f'''<tr>
+  <td class="px" style="padding:22px 32px 0 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-soft" style="background-color:#fbf7ee;border:1px solid #efe2c4;border-radius:16px;">
+      <tr><td style="padding:20px 20px 4px 20px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td width="52" valign="top" style="padding:0 14px 0 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="bg-icon" style="background-color:#ffffff;border-radius:12px;padding:8px;">{icon('clock-gold', 28)}</td></tr></table>
+          </td>
+          <td valign="top" style="padding:2px 0 0 0;font-family:{SANS};">
+            <p class="t-strong" style="margin:0;font-size:17px;line-height:24px;font-weight:bold;color:{V_INK};">Dai uno sguardo allo scadenzario</p>
+            <p class="t-body" style="margin:4px 0 0 0;font-size:15px;line-height:23px;color:{V_BODY};">Verifiche RX o elettromedicali in scadenza a gennaio o febbraio? Scrivici ora: le mettiamo in agenda dal rientro, così l'anno nuovo parte senza pensieri.</p>
+          </td>
+        </tr></table>
+      </td></tr>
+      <tr><td align="center" style="padding:16px 20px 8px 20px;">{button('Prenota i controlli di inizio anno', booking, V_BLUE, width=300)}</td></tr>
+      <tr><td class="t-muted" align="center" style="padding:0 20px 18px 20px;font-family:{SANS};font-size:13px;line-height:19px;color:{V_MUTED};">Si apre una email già scritta: basta completarla.</td></tr>
     </table>
   </td>
 </tr>'''
@@ -137,6 +159,7 @@ def ferie():
         title(),
         body_slot(V_BODY, pad='20px 48px 0 48px'),
         closure(),
+        checkup(),
         signature(),
     ])
     return head('Auguri di buone feste — Sottana Service', V_CSS,
