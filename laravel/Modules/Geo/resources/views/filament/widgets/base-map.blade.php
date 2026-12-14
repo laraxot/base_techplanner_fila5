@@ -65,6 +65,8 @@ $mapId = 'geo-map-'.\Illuminate\Support\Str::random(8);
         }
         .base-map-stage {
             position: relative;
+            /* I pane di Leaflet (z-index 400–1000) restano qui dentro: i modali di Filament (40) passano sopra. */
+            isolation: isolate;
         }
         .base-map-stage.is-fullscreen-fallback {
             position: fixed;
