@@ -79,8 +79,9 @@ test('the layout states the closure and the reopening date', function (string $l
     $text = strip_tags(twoMailLayout($layout));
 
     expect($text)->toContain('24 dicembre')
+        ->and($text)->toContain('6 gennaio')
         ->and($text)->toContain('7 gennaio')
-        ->and($text)->toMatch('/8 gennaio/')
+        ->and($text)->not->toContain('8 gennaio')
         ->and($text)->toContain('studio@sottana.com');
 })->with('christmas 2026 layouts');
 
@@ -101,11 +102,11 @@ test('the engagement layout lets the client save the closure in Google, Outlook 
     $ics = file_get_contents(dirname(__DIR__, 2).'/public/images/mail/christmas-2026/chiusura-feste-2026.ics');
 
     expect($html)->toContain('calendar.google.com/calendar/render?action=TEMPLATE&amp;')
-        ->and($html)->toContain('dates=20261224/20270108')
-        ->and($html)->toContain('startdt=2026-12-24&amp;enddt=2027-01-08&amp;allday=true')
+        ->and($html)->toContain('dates=20261224/20270107')
+        ->and($html)->toContain('startdt=2026-12-24&amp;enddt=2027-01-07&amp;allday=true')
         ->and($html)->toContain('https://sottana.com/themes/Two/images/mail/christmas-2026/chiusura-feste-2026.ics')
         ->and($ics)->toContain("DTSTART;VALUE=DATE:20261224\r\n")
-        ->and($ics)->toContain("DTEND;VALUE=DATE:20270108\r\n");
+        ->and($ics)->toContain("DTEND;VALUE=DATE:20270107\r\n");
 })->with('engagement layouts');
 
 test('the main call to action opens an email already written for the client', function (string $layout, string $subject): void {
@@ -136,6 +137,6 @@ test('the calendar marks exactly the closed days and the reopening', function ()
     preg_match_all('/background-color:#c22735;color:#ffffff;font-weight:bold;">(\d+)</', $html, $closed);
     preg_match_all('/background-color:#0071b0;color:#ffffff;font-weight:bold;">(\d+)</', $html, $reopen);
 
-    expect($closed[1])->toBe(['24', '25', '26', '27', '28', '29', '30', '31', '1', '2', '3', '4', '5', '6', '7'])
-        ->and($reopen[1])->toBe(['8']);
+    expect($closed[1])->toBe(['24', '25', '26', '27', '28', '29', '30', '31', '1', '2', '3', '4', '5', '6'])
+        ->and($reopen[1])->toBe(['7']);
 });

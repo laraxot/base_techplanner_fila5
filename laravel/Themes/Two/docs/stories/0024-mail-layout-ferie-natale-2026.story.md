@@ -28,7 +28,7 @@ Un altro HTML per le email in `Themes/Two/resources/mail-layouts`: in alto la ma
 | Rientro | 07/01/2027 | giovedì |
 | Ultimo giorno aperto | 23/12/2026 | mercoledì |
 
-**Discrepanza aperta:** i layout `natale-2026-1..7`, il blocco `seasonal-notice` del sito e `chiusura-feste-2026.ics` dicono
+**Discrepanza (chiusa nella revisione 3):** i layout `natale-2026-1..7`, il blocco `seasonal-notice` del sito e `chiusura-feste-2026.ics` dicono
 «chiuso fino al 7, riapre venerdì 8» (story 0015, ipotesi su «Al 7/01»). Questo layout segue le date dette ora da Marco;
 gli altri vanno allineati se confermate ([ATTESA-UMANO]).
 
@@ -56,3 +56,9 @@ gli altri vanno allineati se confermate ([ATTESA-UMANO]).
   già scritta (oggetto «Controlli di inizio 2027», campi studio/telefono/periodo). «Dalla riapertura» è diventato «dal rientro»,
   per coerenza con le ferie.
 - Verificato di nuovo in Chrome: nessun overflow a 640, 375 e 320 px, chiaro e scuro. 6 test.
+
+## Revisione 3: date allineate ovunque (14/12/2026)
+
+Marco: «si allinea, e anche nel sito c'è lo stesso errore». La discrepanza segnalata sopra è chiusa: tutti i layout, la scena v6,
+l'`.ics` della chiusura, l'avviso e la neve del sito dicono 24/12 – 6/01, rientro giovedì 7/01. Verificato anche su sottana.com
+(home, contatti IT/EN). Dettagli nelle story 0015 e 0018.

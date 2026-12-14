@@ -51,8 +51,8 @@ test('the holiday notice shows on its first and last day and disappears outside 
     'the day before' => ['2026-11-30 23:30', false],
     'first day' => ['2026-12-01 08:00', true],
     'Christmas' => ['2026-12-25 12:00', true],
-    'last day' => ['2027-01-07 22:00', true],
-    'reopening day' => ['2027-01-08 08:00', false],
+    'last day' => ['2027-01-06 22:00', true],
+    'reopening day' => ['2027-01-07 08:00', false],
 ]);
 
 test('the closure dates in the notice are the ones in the downloadable calendar file', function (): void {
@@ -63,7 +63,7 @@ test('the closure dates in the notice are the ones in the downloadable calendar 
     preg_match('/DTSTART;VALUE=DATE:(\d{8})/', $ics, $start);
     preg_match('/DTEND;VALUE=DATE:(\d{8})/', $ics, $end);
 
-    expect($start[1] ?? null)->toBe('20261224')->and($end[1] ?? null)->toBe('20270108')
-        ->and($data['text'])->toContain('24 dicembre 2026')->toContain('7 gennaio 2027')->toContain('8 gennaio 2027')
-        ->and($data['visible_until'])->toBe('2027-01-07');
+    expect($start[1] ?? null)->toBe('20261224')->and($end[1] ?? null)->toBe('20270107')
+        ->and($data['text'])->toContain('24 dicembre 2026')->toContain('6 gennaio 2027')->toContain('7 gennaio 2027')->not->toContain('8 gennaio')
+        ->and($data['visible_until'])->toBe('2027-01-06');
 });

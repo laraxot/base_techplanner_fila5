@@ -54,8 +54,8 @@ test('the snow falls only in its window, in both languages', function (string $n
 })->with([
     'the day before' => ['2026-11-30 23:30', false],
     'first day' => ['2026-12-01 08:00', true],
-    'last day' => ['2027-01-07 22:00', true],
-    'reopening day' => ['2027-01-08 08:00', false],
+    'last day' => ['2027-01-06 22:00', true],
+    'reopening day' => ['2027-01-07 08:00', false],
 ]);
 
 test('the snow is light, invisible to screen readers, never in the way and can always be stopped', function (): void {

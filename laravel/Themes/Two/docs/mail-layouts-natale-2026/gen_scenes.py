@@ -144,7 +144,7 @@ v6_body = f'''{sky}
 <g class="fb sign"><path d="M398 190 L372 206 M398 190 L424 206" stroke="#c9a24a" stroke-width="2"/><circle cx="398" cy="190" r="2.6" fill="#c9a24a"/>
   <rect x="362" y="204" width="72" height="42" rx="6" fill="#ffffff"/><rect x="362" y="204" width="72" height="7" rx="3" fill="#d6303f"/>
   <text x="398" y="229" text-anchor="middle" font-family="{FONT}" font-size="14" font-weight="bold" fill="#0f2b46">CHIUSO</text>
-  <text x="398" y="241" text-anchor="middle" font-family="{FONT}" font-size="8" fill="#b51b2a">fino al 7 gennaio</text></g>
+  <text x="398" y="241" text-anchor="middle" font-family="{FONT}" font-size="8" fill="#b51b2a">fino al 6 gennaio</text></g>
 <rect x="458" y="160" width="58" height="18" rx="2" fill="#c9a24a"/><text x="487" y="173" text-anchor="middle" font-family="{FONT}" font-size="8" font-weight="bold" fill="#3b2a10">SOTTANA</text>
 <rect x="528" y="132" width="68" height="96" rx="3" fill="#ffffff"/>
 <g class="warm"><rect x="534" y="138" width="27" height="40" fill="#ffd98a"/><rect x="565" y="138" width="25" height="40" fill="#ffd98a"/><rect x="534" y="182" width="27" height="40" fill="#ffcf6b"/><rect x="565" y="182" width="25" height="40" fill="#ffcf6b"/></g>
@@ -158,15 +158,15 @@ v6_body = f'''{sky}
 {snow(23, 160, 14, 2.2, 3.6, .9, 'near')}'''
 (DIR / 'elephant-santa-chiusura.svg').write_text(svg(
     "L'elefante di Sottana Service chiude lo studio per le feste",
-    "Sera d'inverno a Mogliano Veneto, con il campanile e la neve. L'elefantino con il cappello da Babbo Natale gira la chiave nella porta dello studio; sulla porta una corona e il cartello «Chiuso fino al 7 gennaio».",
+    "Sera d'inverno a Mogliano Veneto, con il campanile e la neve. L'elefantino con il cappello da Babbo Natale gira la chiave nella porta dello studio; sulla porta una corona e il cartello «Chiuso fino al 6 gennaio».",
     v6_css, v6_body))
 
-# v8 «ferie»: la stessa sera, con il cartello delle date di ferie confermate da Marco il 14/12/2026
-# (chiuso fino a mercoledì 6 gennaio, si rientra giovedì 7). Usata da natale-2026-8-ferie.html (gen_ferie.py).
+# v8 «ferie»: la stessa sera della v6 (dal 14/12/2026 anche la v6 dice «fino al 6 gennaio», date confermate da Marco:
+# chiuso fino a mercoledì 6 gennaio, si rientra giovedì 7). Usata da natale-2026-8-ferie.html (gen_ferie.py).
 (DIR / 'elephant-santa-ferie.svg').write_text(svg(
     "L'elefante di Sottana Service chiude lo studio per le ferie di Natale",
     "Sera d'inverno a Mogliano Veneto, con il campanile e la neve. L'elefantino con il cappello da Babbo Natale gira la chiave nella porta dello studio; sulla porta una corona e il cartello «Chiuso fino al 6 gennaio».",
-    v6_css, v6_body.replace('fino al 7 gennaio', 'fino al 6 gennaio')))
+    v6_css, v6_body))
 
 # ------------------------------------------------------------------ v7: tutto in regola ai raggi X
 v7_css = '''.scan{animation:scan 2.4s ease-in-out infinite}

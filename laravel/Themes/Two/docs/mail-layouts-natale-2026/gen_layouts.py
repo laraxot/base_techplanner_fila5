@@ -9,14 +9,14 @@ import calendar, datetime as dt, pathlib, sys
 OUT = pathlib.Path(sys.argv[1])
 ASSET = 'https://sottana.com/themes/Two/images/mail/christmas-2026'
 ICON = ASSET + '/icons'
-CLOSE_FROM, CLOSE_TO, REOPEN = dt.date(2026, 12, 24), dt.date(2027, 1, 7), dt.date(2027, 1, 8)
-PREHEADER = ('Auguri di buone feste! Lo studio resta chiuso da giovedì 24 dicembre a giovedì 7 gennaio: '
-             'ci rivediamo venerdì 8 gennaio 2027.')
+CLOSE_FROM, CLOSE_TO, REOPEN = dt.date(2026, 12, 24), dt.date(2027, 1, 6), dt.date(2027, 1, 7)
+PREHEADER = ('Auguri di buone feste! Lo studio resta chiuso da giovedì 24 dicembre a mercoledì 6 gennaio: '
+             'ci rivediamo giovedì 7 gennaio 2027.')
 SANS = 'Arial,Helvetica,sans-serif'
 SERIF = "'Playfair Display',Georgia,'Times New Roman',serif"
 
 NOTE = '''Layout natalizio 2026 di Sottana Service — generato, vedi Modules/Notify/docs/adr/0008-seasonal-mail-layouts-are-email-safe.md.
-  Chiusura: 24/12/2026 – 07/01/2027, riapertura 08/01/2027. Unica variabile Mustache: il segnaposto body con tre graffe (MailTemplate.html_template).
+  Chiusura: 24/12/2026 – 06/01/2027, riapertura 07/01/2027. Unica variabile Mustache: il segnaposto body con tre graffe (MailTemplate.html_template).
   Email-safe: tabelle, stili inline, immagini PNG/GIF generate da SVG (Gmail e Outlook non mostrano SVG).'''
 
 def head(title, css, fonts=False, note=None):
@@ -206,13 +206,13 @@ def mascotte():
                           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;"><tr>
                             <td class="stack" width="45%" valign="top">{chip('dal', '24 dicembre', 'giovedì · 2026')}</td>
                             <td class="hide-sm t-link" width="10%" align="center" valign="middle" style="font-family:{SANS};font-size:22px;color:{blue};">&rarr;</td>
-                            <td class="stack" width="45%" valign="top">{chip('al', '7 gennaio', 'giovedì · 2027')}</td>
+                            <td class="stack" width="45%" valign="top">{chip('al', '6 gennaio', 'mercoledì · 2027')}</td>
                           </tr></table>
                         </td>
                       </tr>
                       <tr>
                         <td style="padding:8px 22px 22px 22px;font-family:{SANS};">
-                          <p class="t-body" style="margin:0;font-size:15px;line-height:23px;color:{body};"><strong class="t-strong" style="color:{ink};">Ci rivediamo venerdì 8 gennaio 2027.</strong> {WRITE_US}</p>
+                          <p class="t-body" style="margin:0;font-size:15px;line-height:23px;color:{body};"><strong class="t-strong" style="color:{ink};">Ci rivediamo giovedì 7 gennaio 2027.</strong> {WRITE_US}</p>
                         </td>
                       </tr>
                     </table>
@@ -270,8 +270,8 @@ def biglietto():
                       <tr>
                         <td align="center" style="padding:22px 18px;font-family:{SANS};">
                           <p class="t-gold" style="margin:0 0 8px 0;font-size:12px;line-height:16px;letter-spacing:3px;text-transform:uppercase;color:{gold};">Lo studio chiude per le feste</p>
-                          <p class="serif t-strong" style="margin:0;font-family:{SERIF};font-size:24px;line-height:32px;font-weight:700;color:{green};">24 dicembre 2026 &ndash; 7 gennaio 2027</p>
-                          <p class="t-body" style="margin:10px 0 0 0;font-size:15px;line-height:23px;color:{body};">Riapriamo <strong class="t-strong" style="color:{ink};">venerdì 8 gennaio</strong>. {WRITE_US}</p>
+                          <p class="serif t-strong" style="margin:0;font-family:{SERIF};font-size:24px;line-height:32px;font-weight:700;color:{green};">24 dicembre 2026 &ndash; 6 gennaio 2027</p>
+                          <p class="t-body" style="margin:10px 0 0 0;font-size:15px;line-height:23px;color:{body};">Riapriamo <strong class="t-strong" style="color:{ink};">giovedì 7 gennaio</strong>. {WRITE_US}</p>
                         </td>
                       </tr>
                     </table>
@@ -329,7 +329,7 @@ def lettera():
                       <tr>
                         <td style="padding:18px 20px;font-family:{SANS};font-size:15px;line-height:24px;color:{body};" class="t-body">
                           <strong class="t-accent" style="color:{accent};">P.S.</strong> Lo studio resta chiuso
-                          <strong class="t-strong" style="color:{ink};">da giovedì 24 dicembre 2026 a giovedì 7 gennaio 2027</strong> e riapre venerdì 8 gennaio.
+                          <strong class="t-strong" style="color:{ink};">da giovedì 24 dicembre 2026 a mercoledì 6 gennaio 2027</strong> e riapre giovedì 7 gennaio.
                           Fino a mercoledì 23 ci trovi al <a href="tel:+39041455552" class="t-link" style="color:{accent};text-decoration:none;font-weight:bold;">041 455552</a>;
                           durante la chiusura scrivici a <a href="mailto:studio@sottana.com" class="t-link" style="color:{accent};text-decoration:none;font-weight:bold;">studio@sottana.com</a>, ti risponderemo al rientro.
                         </td>
@@ -390,8 +390,8 @@ def calendario():
                       <td valign="middle" style="padding-right:10px;">{icon('snowflake-blue', 22)}</td>
                       <td valign="middle" class="t-link" style="font-size:12px;line-height:16px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{blue};">Avviso · Feste 2026</td>
                     </tr></table>
-                    <h1 class="h1 t-strong" style="margin:12px 0 0 0;font-size:32px;line-height:40px;font-weight:800;color:{ink};">Chiusi dal 24 dicembre al 7 gennaio</h1>
-                    <p class="t-body" style="margin:10px 0 0 0;font-size:17px;line-height:26px;color:{body};">Riapriamo <strong class="t-strong" style="color:{ink};">venerdì 8 gennaio 2027</strong>. Buone feste!</p>
+                    <h1 class="h1 t-strong" style="margin:12px 0 0 0;font-size:32px;line-height:40px;font-weight:800;color:{ink};">Chiusi dal 24 dicembre al 6 gennaio</h1>
+                    <p class="t-body" style="margin:10px 0 0 0;font-size:17px;line-height:26px;color:{body};">Riapriamo <strong class="t-strong" style="color:{ink};">giovedì 7 gennaio 2027</strong>. Buone feste!</p>
                   </td>
                 </tr>
                 <tr>
@@ -454,8 +454,8 @@ def essenziale():
                 <tr>
                   <td class="px" style="padding:26px 52px 6px 52px;">
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                      {item('calendar-blue', 'Chiusura', '24 dicembre 2026 &ndash; 7 gennaio 2027')}
-                      {item('clock-blue', 'Riapertura', 'Venerdì 8 gennaio 2027')}
+                      {item('calendar-blue', 'Chiusura', '24 dicembre 2026 &ndash; 6 gennaio 2027')}
+                      {item('clock-blue', 'Riapertura', 'Giovedì 7 gennaio 2027')}
                       {item('mail-blue', 'Nel frattempo', '<a href="mailto:studio@sottana.com" class="t-link" style="color:' + blue + ';text-decoration:none;font-weight:bold;">studio@sottana.com</a><br><span class="t-muted" style="font-size:14px;color:' + muted + ';">rispondiamo al rientro</span>')}
                       {item('phone-blue', 'Fino al 23/12', '<a href="tel:+39041455552" class="t-link" style="color:' + blue + ';text-decoration:none;font-weight:bold;">041 455552</a>')}
                     </table>
@@ -483,10 +483,10 @@ def mailto(subject, body):
     return f'mailto:studio@sottana.com?subject={quote(subject)}&amp;body={quote(body)}'
 
 GCAL = ('https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=' + quote('Sottana Service chiuso per le feste')
-        + '&amp;dates=20261224/20270108&amp;details=' + quote('Riapriamo venerdì 8 gennaio 2027. studio@sottana.com - 041 455552')
+        + '&amp;dates=20261224/20270107&amp;details=' + quote('Riapriamo giovedì 7 gennaio 2027. studio@sottana.com - 041 455552')
         + '&amp;location=' + quote('Mogliano Veneto (TV)'))
 OUTLOOK = ('https://outlook.live.com/calendar/0/action/compose?subject=' + quote('Sottana Service chiuso per le feste')
-           + '&amp;startdt=2026-12-24&amp;enddt=2027-01-08&amp;allday=true&amp;body=' + quote('Riapriamo venerdì 8 gennaio 2027. studio@sottana.com - 041 455552'))
+           + '&amp;startdt=2026-12-24&amp;enddt=2027-01-07&amp;allday=true&amp;body=' + quote('Riapriamo giovedì 7 gennaio 2027. studio@sottana.com - 041 455552'))
 ICS = ASSET + '/chiusura-feste-2026.ics'
 
 V_BLUE, V_INK, V_BODY, V_MUTED, V_RED, V_GREEN = '#0071b0', '#0f2537', '#334155', '#55657a', '#c22735', '#1f7a50'
@@ -545,8 +545,8 @@ def v_timeline():
   <td class="px" style="padding:22px 43px 4px 43px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
       {cell(V_GREEN, 'fino a mercoledì 23 dicembre', 'Aperti', 'ci trovi al ' + tel, 't-green')}
-      {cell(V_RED, 'da giovedì 24 dicembre<br>a giovedì 7 gennaio', 'Studio chiuso', 'scrivici: leggiamo tutto al rientro', 't-red')}
-      {cell(V_BLUE, 'da venerdì 8 gennaio 2027', 'Di nuovo in studio', 'si riparte con i controlli', 't-link')}
+      {cell(V_RED, 'da giovedì 24 dicembre<br>a mercoledì 6 gennaio', 'Studio chiuso', 'scrivici: leggiamo tutto al rientro', 't-red')}
+      {cell(V_BLUE, 'da giovedì 7 gennaio 2027', 'Di nuovo in studio', 'si riparte con i controlli', 't-link')}
     </tr></table>
   </td>
 </tr>'''
@@ -605,7 +605,7 @@ def mascotte_chiusura():
     booking = mailto('Controlli di inizio 2027',
                      'Buongiorno,\n\nvorrei programmare i controlli in scadenza a inizio 2027 (RX / elettromedicali).\n\nStudio:\nTelefono:\nPeriodo preferito:\n\nGrazie')
     rows = '\n'.join([
-        v_hero('elephant-santa-chiusura.gif', "L'elefantino di Sottana Service, con cappello da Babbo Natale e sciarpa, gira la chiave nella porta dello studio. Sul cartello: chiuso fino al 7 gennaio."),
+        v_hero('elephant-santa-chiusura.gif', "L'elefantino di Sottana Service, con cappello da Babbo Natale e sciarpa, gira la chiave nella porta dello studio. Sul cartello: chiuso fino al 6 gennaio."),
         v_title('Buone feste', 'Chiudiamo lo studio, non la nostra attenzione', "Due settimane di pausa per ricaricarci. Prima di andare, l'elefantino ha preparato una piccola checklist per il tuo studio."),
         body_slot(V_BODY, pad='18px 48px 0 48px'),
         v_section_title('Le date', 'Quando siamo chiusi'),
@@ -670,7 +670,7 @@ def mascotte_raggi_x():
         v_section_title('Il quiz delle feste', '3 domande, 30 secondi', pad='30px 48px 2px 48px'),
         *[question(n, q, o) for n, (q, o, _, _) in enumerate(QUIZ, 1)],
         f'<tr><td class="px" align="center" style="padding:18px 48px 6px 48px;">{button("Rispondi con il tuo punteggio", score, V_BLUE, width=300)}</td></tr>',
-        f'<tr><td class="px t-muted" align="center" style="padding:2px 48px 0 48px;font-family:{SANS};font-size:14px;line-height:20px;color:{V_MUTED};">Ci fa piacere leggerti: rispondiamo a tutti dall\'8 gennaio.</td></tr>',
+        f'<tr><td class="px t-muted" align="center" style="padding:2px 48px 0 48px;font-family:{SANS};font-size:14px;line-height:20px;color:{V_MUTED};">Ci fa piacere leggerti: rispondiamo a tutti dal 7 gennaio.</td></tr>',
         v_section_title('Le date', 'Lo studio va in pausa'),
         v_timeline(),
         v_calendar_links(),

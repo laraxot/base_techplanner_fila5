@@ -32,7 +32,7 @@
                 "data": {
                     "view": "pub_theme::components.blocks.seasonal.notice",
                     "title": "Buone feste da Sottana Service!",
-                    "text": "Lo studio è chiuso da giovedì 24 dicembre 2026 a giovedì 7 gennaio 2027 e riapre venerdì 8 gennaio 2027. Puoi scriverci anche durante le feste: ti rispondiamo dalla riapertura.",
+                    "text": "Lo studio è chiuso da giovedì 24 dicembre 2026 a mercoledì 6 gennaio 2027 e riapre giovedì 7 gennaio 2027. Puoi scriverci anche durante le feste: ti rispondiamo dalla riapertura.",
                     "image": "/themes/Two/images/mail/christmas-2026/elephant-santa.svg",
                     "image_alt": "L'elefante di Sottana Service con il cappello da Babbo Natale sotto la neve",
                     "calendar_url": "/themes/Two/images/mail/christmas-2026/chiusura-feste-2026.ics",
@@ -40,7 +40,7 @@
                     "contact_label": "Scrivici",
                     "contact_url": "mailto:studio@sottana.com",
                     "visible_from": "2026-12-01",
-                    "visible_until": "2027-01-07"
+                    "visible_until": "2027-01-06"
                 }
             },
             {
@@ -198,7 +198,7 @@
                 "data": {
                     "view": "pub_theme::components.blocks.seasonal.notice",
                     "title": "Happy holidays from Sottana Service!",
-                    "text": "Our office is closed from Thursday 24 December 2026 to Thursday 7 January 2027 and reopens on Friday 8 January 2027. You can still write to us: we will reply when we reopen.",
+                    "text": "Our office is closed from Thursday 24 December 2026 to Wednesday 6 January 2027 and reopens on Thursday 7 January 2027. You can still write to us: we will reply when we reopen.",
                     "image": "/themes/Two/images/mail/christmas-2026/elephant-santa.svg",
                     "image_alt": "The Sottana Service elephant wearing a Santa hat in the snow",
                     "calendar_url": "/themes/Two/images/mail/christmas-2026/chiusura-feste-2026.ics",
@@ -206,7 +206,7 @@
                     "contact_label": "Write to us",
                     "contact_url": "mailto:studio@sottana.com",
                     "visible_from": "2026-12-01",
-                    "visible_until": "2027-01-07"
+                    "visible_until": "2027-01-06"
                 }
             },
             {

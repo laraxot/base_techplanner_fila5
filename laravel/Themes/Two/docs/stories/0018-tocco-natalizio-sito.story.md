@@ -36,3 +36,10 @@ stessa mascotte, stesse date di chiusura, e un'informazione utile per chi deve c
 ## Verifica
 
 `APP_CONFIG_CACHE=<config senza cache> php artisan test Modules/TechPlanner/tests` (185 verdi).
+
+## Correzione date (14/12/2026, #430)
+
+Marco ha confermato le date: **in ferie da giovedì 24 dicembre 2026 a mercoledì 6 gennaio 2027 compresi, rientro giovedì 7 gennaio 2027**.
+L'ipotesi precedente («chiuso fino al 7, riapre venerdì 8») è stata corretta ovunque: layout `natale-2026-1..7` (rigenerati da
+`gen_layouts.py`), cartello della scena `elephant-santa-chiusura`, `chiusura-feste-2026.ics` (DTEND 20270107, SEQUENCE 1),
+avviso e neve del sito (`visible_until` 2027-01-06, IT ed EN, tenant e copia nel modulo TechPlanner) e relativi test.

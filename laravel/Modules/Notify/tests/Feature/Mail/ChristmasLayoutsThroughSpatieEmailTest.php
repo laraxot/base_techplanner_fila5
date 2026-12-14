@@ -53,6 +53,7 @@ test('SpatieEmail renders the template inside the layout', function (string $lay
 
     Assert::assertStringContainsString('Gentile cliente, grazie per quest', $html);
     Assert::assertStringContainsString('24 dicembre', $html);
-    Assert::assertStringContainsString('8 gennaio', $html);
+    Assert::assertStringContainsString('7 gennaio', $html);
+    Assert::assertStringNotContainsString('8 gennaio', $html);
     Assert::assertStringNotContainsString('{{', $html);
 })->with('christmas 2026 layouts');
