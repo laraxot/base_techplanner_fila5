@@ -12,7 +12,8 @@ use function Safe\simplexml_load_string;
 use function Safe\unpack;
 
 /*
- * Icone e logo di sottana.com (ADR Cms 0005-tenant-site-icons, story Themes/Two 0022 e 0023): l'elefantino, dichiarato solo nel tenant.
+ * Icone e logo di sottana.com (ADR Cms 0005-tenant-site-icons, story Themes/Two 0022 e 0023): l'elefantino, file nel modulo cliente TechPlanner,
+ * percorsi dichiarati nel tenant.
  * Ogni file dichiarato in metatag.php esiste sotto public_html ed è un'immagine valida della misura giusta. Il PNG
  * va letto dalla firma: l'apple-touch-icon del tema era stato corrotto da una conversione CRLF→LF e nessuno se n'era accorto.
  * Test puro sui file, senza applicazione.
@@ -34,15 +35,15 @@ $declaredIcons = static function () use ($laravel): array {
 
 $publicFile = static fn (string $path): string => dirname($laravel).'/public_html'.$path;
 
-test('every icon the tenant declares is a public path that exists and is not a module asset', function () use ($declaredIcons, $publicFile): void {
+test('every icon the tenant declares is a public file of the client module TechPlanner', function () use ($declaredIcons, $publicFile): void {
     foreach ($declaredIcons() as $key => $path) {
-        expect($path)->toStartWith('/img/sottana.com/icons/');
+        expect($path)->toStartWith('/assets/techplanner/icons/');
         Assert::assertFileExists($publicFile($path), $key);
     }
 });
 
 test('the PNG icons are real PNGs of the declared size, full-bleed for iOS', function (string $file, int $size) use ($publicFile): void {
-    $path = $publicFile('/img/sottana.com/icons/'.$file);
+    $path = $publicFile('/assets/techplanner/icons/'.$file);
     expect(file_get_contents($path, false, null, 0, 8))->toBe("\x89PNG\r\n\x1a\n");
     $info = getimagesize($path);
 
@@ -79,7 +80,7 @@ test('the SVG favicon is a square vector image with the logo drawn in white on t
 });
 
 test('the logo exists as the faithful original and as the improved version, in SVG and transparent PNG', function (string $name) use ($publicFile): void {
-    $dir = $publicFile('/img/sottana.com/brand/');
+    $dir = $publicFile('/assets/techplanner/brand/');
     $svg = simplexml_load_string(file_get_contents($dir.$name.'.svg'));
     $png = $dir.$name.'.png';
 
@@ -102,9 +103,11 @@ test('the web manifest names the site and lists icons that exist, including a ma
     }
 });
 
-test('icons and logo are published through relative symlinks into the tenant folder, not copied', function (string $folder) use ($laravel): void {
-    $link = dirname($laravel).'/public_html/img/sottana.com/'.$folder;
+test('icons and logo live in the client module TechPlanner, published by its standard relative symlink', function () use ($laravel): void {
+    $link = dirname($laravel).'/public_html/assets/techplanner';
 
     expect(is_link($link))->toBeTrue()
-        ->and(readlink($link))->toBe('../../../laravel/config/local/techplanner/public/'.$folder);
-})->with(['icons', 'brand']);
+        ->and(readlink($link))->toBe('../../laravel/Modules/TechPlanner/public')
+        ->and(is_dir($laravel.'/Modules/TechPlanner/public/icons'))->toBeTrue()
+        ->and(is_dir($laravel.'/Modules/TechPlanner/public/brand'))->toBeTrue();
+});

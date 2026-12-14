@@ -14,14 +14,14 @@ return [
     'facebook_href' => '',
     'fastlink' => false,
     /*
-     * Icone di sottana.com: la mascotte (l'elefantino dell'header) bianca su blu #0f2b46. I file stanno in
-     * config/local/techplanner/public/icons, pubblicati con il symlink public_html/img/sottana.com/icons.
+     * Icone di sottana.com: l'elefantino del logo bianco su blu #0f2b46. I file stanno nel modulo cliente TechPlanner
+     * (Modules/TechPlanner/public/icons, symlink standard public_html/assets/techplanner); logo in .../public/brand.
      * Le legge Cms\View\Components\Head (sito) e Xot ApplyMetatagToPanelAction (pannelli Filament).
      */
-    'favicon' => '/img/sottana.com/icons/favicon.ico',
-    'favicon_svg' => '/img/sottana.com/icons/favicon.svg',
-    'apple_touch_icon' => '/img/sottana.com/icons/apple-touch-icon.png',
-    'web_manifest' => '/img/sottana.com/icons/site.webmanifest',
+    'favicon' => '/assets/techplanner/icons/favicon.ico',
+    'favicon_svg' => '/assets/techplanner/icons/favicon.svg',
+    'apple_touch_icon' => '/assets/techplanner/icons/apple-touch-icon.png',
+    'web_manifest' => '/assets/techplanner/icons/site.webmanifest',
     'generator' => '',
     'hero_type' => 'with_megamenu_bottom',
     'hide_megamenu' => false,

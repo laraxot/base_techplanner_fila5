@@ -38,12 +38,11 @@ Domanda: dove si dichiara l'identità visiva di un sito?
 
 - Icone nel tema (`Themes/Two/public`): il tema è condiviso, l'elefantino comparirebbe su ogni sito che lo usa.
 - Sostituire `public_html/favicon.ico`: file tracciato e condiviso dai checkout dello stesso repository.
-- Icone in `Modules/TechPlanner/public`: anche il modulo è condiviso fra siti.
-- **Icone dichiarate dal tenant in `metatag.php`, file nella cartella del tenant pubblicati via symlink** (scelta).
+- **Icone dichiarate dal tenant in `metatag.php`, file nel modulo cliente del sito** (scelta).
 
 ## Decisione
 
-Scelta: **icone dichiarate dal tenant**, perché è l'unico posto che appartiene a un solo sito.
+Scelta: **icone dichiarate dal tenant**, perché tenant e modulo cliente sono gli unici posti che appartengono a un solo sito.
 
 
 - Il tenant dichiara le icone in `config/<tenant>/metatag.php`: `favicon` (ICO 16/32/48), `favicon_svg`,
@@ -52,14 +51,15 @@ Scelta: **icone dichiarate dal tenant**, perché è l'unico posto che appartiene
   percorso del tenant vale solo se inizia con `/`, non contiene `..` e il file esiste non vuoto sotto il public root.
   ICO con `sizes="32x32"` accanto all'SVG con `type`, così i browser moderni prendono l'SVG.
 - I pannelli Filament leggono lo stesso `metatag.favicon` (`ApplyMetatagToPanelAction`).
-- I file stanno nella cartella del tenant (`config/<tenant>/public/icons`) e si pubblicano con un symlink relativo
-  `public_html/img/<dominio>/icons`, come gli asset di temi e moduli (niente copie).
+- I file stanno nel **modulo cliente** del sito (per sottana.com `Modules/TechPlanner/public/icons`, logo in `.../public/brand`),
+  pubblicati dal symlink standard `public_html/assets/<modulo>`. Il modulo cliente è l'unico modulo di un solo sito: può avere
+  tutte le personalizzazioni; Cms, Xot, i temi e gli altri moduli servono molti progetti e restano neutri.
 - `MetatagData` legge il file del tenant a ogni richiesta (`GetTenantConfigArrayAction`): non serve `config:cache`.
 
 ## Conseguenze
 
 - Positiva: ogni sito ha la sua identità senza toccare codice condiviso; gli altri tenant non cambiano (proprietà null).
-- Negativa/debito: un tenant che dichiara icone deve versionarle con `git add -f` (`public/` è in `.gitignore`) e creare il symlink.
+- Negativa/debito: i file del modulo cliente in `public/` vanno versionati con `git add -f` (`public/` è in `.gitignore`).
 - `public_html/favicon.ico` resta raggiungibile a `/favicon.ico` per i client che non leggono i `<link>`.
 
 ## Conferma
@@ -67,4 +67,4 @@ Scelta: **icone dichiarate dal tenant**, perché è l'unico posto che appartiene
 - `Modules/Cms/tests/Feature/Head/SiteIconsTest.php`: icone del tenant linkate (SVG compreso), ripiego invariato senza,
   percorsi mancanti / `modulo::` / con `..` mai linkati.
 - `Modules/TechPlanner/tests/Unit/Content/SiteIconsContractTest.php`: file dichiarati esistenti, PNG con firma valida e misura
-  giusta, ICO 16/32/48, SVG, manifest con icone esistenti e maskable, symlink relativo.
+  giusta, ICO 16/32/48, SVG, logo, manifest con icone esistenti e maskable, file nel modulo cliente.
