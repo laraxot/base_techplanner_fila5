@@ -6,10 +6,6 @@ return [
     'send_notification_bulk' => [
         'label' => 'Invia notifiche',
         'form' => [
-            'excluded_records' => [
-                'label' => 'Escludi',
-                'placeholder' => 'Cerca per numero o nome',
-                'helper_text' => 'Riceveranno la notifica :count dei :total selezionati.'],
             'template_slug' => [
                 'label' => 'Template',
                 'placeholder' => 'Seleziona un template',
