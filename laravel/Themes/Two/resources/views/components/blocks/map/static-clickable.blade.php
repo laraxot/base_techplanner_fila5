@@ -56,6 +56,10 @@
                     </div>
                 @endif
             </a>
+            @if($hasLocalImage)
+                {{-- Licenza ODbL dei dati OpenStreetMap: l'attribuzione accompagna sempre l'immagine. --}}
+                <p class="mt-2 text-xs text-gray-600 text-right"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline">{{ __('pub_theme::footer.fields.map.attribution') }}<span class="sr-only"> {{ __('pub_theme::ui.sections.new_window.label') }}</span></a></p>
+            @endif
 
             {{-- Pulsante apertura Google Maps navigazione --}}
             <div class="mt-6 text-center">

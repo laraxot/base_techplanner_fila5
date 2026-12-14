@@ -286,6 +286,8 @@
                         </div>
                     </a>
                     <p class="text-xs text-gray-100 mt-1">{{ __('pub_theme::footer.fields.map.helper_text') }}</p>
+                    {{-- Licenza ODbL dei dati OpenStreetMap: l'attribuzione accompagna sempre l'immagine. --}}
+                    <p class="text-xs text-gray-100"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">{{ __('pub_theme::footer.fields.map.attribution') }}<span class="sr-only"> {{ __('pub_theme::ui.sections.new_window.label') }}</span></a></p>
                 </div>
                 @endif
             </div>

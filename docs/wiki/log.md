@@ -18,6 +18,7 @@ discussions:
 
 ## 2026-12-14
 
+- **Controllo legale approfondito sottana.com (2026-12-14, #63)** — informative allineate al codice (il modulo archivia, Resend/Google/Hetzner, DPF, log 52 giorni, localStorage area riservata), attribuzione OpenStreetMap, registrazione pubblica chiudibile (`auth.registration_enabled`). [ATTESA-UMANO]: APP_DEBUG=true in produzione, form contatti senza destinatario (63 messaggi mai inoltrati), retention. Story `laravel/Themes/Two/docs/stories/0020-conformita-legale-approfondita.story.md`.
 - **Conformità legale sottana.com (2026-12-14, #63)** — tolte IT/EN le promesse non confermate (gratuito, garantito, 24 ore, 5★ e numeri inventati), certificazioni false del footer, foto fuorvianti; modulo «ho letto l'informativa»; P.IVA/cookie/privacy/accessibilità verificati in regola. Story `laravel/Themes/Two/docs/stories/0019-conformita-legale-sito.story.md`, test `LegalContentContractTest.php`.
 
 ## 2026-12-13

@@ -7,6 +7,8 @@ use Symfony\Component\Finder\Finder;
 
 use function Safe\file_get_contents;
 use function Safe\preg_match;
+use function Safe\preg_match_all;
+use function Safe\preg_replace;
 
 /*
  * Regole legali del contenuto di sottana.com (#63, story Themes/Two 0019-conformita-legale-sito).
@@ -79,3 +81,53 @@ test('the contact form asks to have read the privacy notice, not to accept it', 
     'it' => ['it', 'Ho letto l\'informativa sulla privacy.'],
     'en' => ['en', 'I have read the privacy notice.'],
 ]);
+
+test('the privacy notice says the contact form archives the message, as StoreContactMessageAction does', function () use ($laravel): void {
+    Assert::assertFileExists($laravel.'/Modules/TechPlanner/app/Actions/Contact/StoreContactMessageAction.php');
+    $privacy = file_get_contents($laravel.'/config/local/techplanner/database/content/pages/privacy.json');
+
+    expect($privacy)->toContain("salva il messaggio nell'archivio del sito")
+        ->and($privacy)->toContain("saves the message in the site's archive")
+        ->and($privacy)->not->toContain('non salva il messaggio');
+});
+
+test('the privacy notice names the processors and the legal basis of the transfer to the United States', function () use ($laravel): void {
+    $privacy = file_get_contents($laravel.'/config/local/techplanner/database/content/pages/privacy.json');
+
+    foreach (['Hetzner Online GmbH', 'Google', 'Resend', 'Data Privacy Framework', 'art. 45 GDPR', 'Art. 45 GDPR'] as $required) {
+        Assert::assertStringContainsString($required, $privacy, $required);
+    }
+});
+
+test('the cookie policy names every key the reserved area keeps in the browser local storage', function () use ($laravel): void {
+    $policy = file_get_contents($laravel.'/config/local/techplanner/database/content/pages/cookies.json');
+    $keys = [];
+    foreach (Finder::create()->files()->in(dirname($laravel).'/public_html/js/filament')->name('*.js') as $file) {
+        $matches = [];
+        preg_match_all('#(?:localStorage\.setItem\(|\$persist\([^)]*\)\.as\()["\']([a-z_]+[:_][a-z_]*)#i', $file->getContents(), $matches);
+        foreach ($matches[1] as $key) {
+            $keys[] = preg_replace('#^([a-z]+:[a-z]+).*$|^([a-z]+_).*$#i', '$1$2', $key);
+        }
+    }
+    $keys = array_values(array_unique($keys));
+    Assert::assertNotSame([], $keys);
+
+    foreach ($keys as $prefix) {
+        Assert::assertStringContainsString($prefix, $policy, 'chiave localStorage non dichiarata: '.$prefix);
+    }
+});
+
+test('every view that shows the OpenStreetMap map image credits OpenStreetMap, as the ODbL licence requires', function () use ($laravel): void {
+    $views = Finder::create()->files()->in($laravel.'/Themes/Two/resources/views')->name('*.blade.php')->contains('map-via-vanzo.png');
+    Assert::assertNotCount(0, $views);
+
+    foreach ($views as $view) {
+        Assert::assertStringContainsString('https://www.openstreetmap.org/copyright', $view->getContents(), $view->getRelativePathname());
+        Assert::assertStringContainsString('footer.fields.map.attribution', $view->getContents(), $view->getRelativePathname());
+    }
+    foreach (['it', 'en'] as $locale) {
+        /** @var array{fields: array{map: array{attribution: string}}} $footer */
+        $footer = require $laravel.'/Themes/Two/lang/'.$locale.'/footer.php';
+        expect($footer['fields']['map']['attribution'])->toContain('© OpenStreetMap contributors');
+    }
+});

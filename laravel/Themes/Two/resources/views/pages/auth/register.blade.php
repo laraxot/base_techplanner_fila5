@@ -1,6 +1,14 @@
+<?php
+use Modules\User\Http\Middleware\EnsureRegistrationEnabled;
+
+use function Laravel\Folio\middleware;
+
+middleware([EnsureRegistrationEnabled::class]);
+?>
 {{--
     Registrazione con consensi: widget Gdpr (privacy, condizioni, marketing separati; limite di frequenza per IP).
     Il widget User\RegisterWidget e' il ripiego senza consensi e non va montato qui.
+    Chiusa (404) quando `auth.registration_enabled` è false: sottana.com non ha registrazione pubblica (story Themes/Two 0020).
     Vestito: pub_theme::filament.widgets.auth.register (Themes/Two/resources/views/filament/widgets/auth/register.blade.php).
 --}}
 <x-layouts.base :title="__('pub_theme::auth_forms.register.title.title')">

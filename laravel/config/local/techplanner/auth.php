@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+use Modules\User\Models\User;
 
 return [
     /*
@@ -13,6 +14,13 @@ return [
     | as required, but they're a perfect start for most applications.
     |
     */
+
+    /*
+     * sottana.com non ha registrazione pubblica: gli account dell'area riservata li crea lo studio.
+     * Letta da EnsureRegistrationEnabled (pagina /auth/register → 404). Vale dal prossimo config:cache.
+     * Chiusa se la variabile manca; phpunit.xml la apre per le suite che provano il modulo di registrazione.
+     */
+    'registration_enabled' => (bool) env('AUTH_REGISTRATION_ENABLED', false),
 
     'defaults' => [
         'guard' => 'web',
@@ -69,7 +77,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => Modules\User\Models\User::class,
+            'model' => User::class,
         ],
 
         // 'users' => [

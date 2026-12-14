@@ -61,6 +61,7 @@ return [
         'map' => [
             'alt' => 'Mappa posizione: Via Augusto Vanzo 86 A, Mogliano Veneto',
             'helper_text' => 'Clicca per aprire la mappa',
+            'attribution' => 'Mappa © OpenStreetMap contributors',
         ],
     ],
     'map' => [
