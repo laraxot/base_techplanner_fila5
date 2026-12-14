@@ -27,6 +27,10 @@ IndexNow:
 - [SubmitIndexNowAction](submit-index-now-action.md) — invia a `api.indexnow.org` solo URL dell'host, una volta, a blocchi da 10.000; spenta senza chiave valida.
 - [ServeIndexNowKeyAction](serve-index-now-key-action.md) — `/{chiave}.txt` risponde solo per la chiave configurata, 404 per tutto il resto.
 
+Agenti AI:
+
+- [SearchSiteForAgentsAction](search-site-for-agents-action.md) — `GET|QUERY /.well-known/search`: passaggi in Markdown con fonte e punteggio, solo URL della sitemap.
+
 Sitemap e robots:
 
 - [BuildSitemapAction](build-sitemap-action.md) — `/sitemap.xml`: pagine CMS e percorsi dei moduli in ogni lingua, `<lastmod>` solo con date vere, hreflang.

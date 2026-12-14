@@ -7,6 +7,7 @@ namespace Modules\Cms\View\Components;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
 use Laravel\Head\Facades\Head as HeadManager;
@@ -114,6 +115,8 @@ final class Head extends Component
             }
         }
 
+        $this->applyAgentSearch($brand);
+
         // Una pagina `noindex` non dichiara un canonical (segnale contraddittorio) né alternative linguistiche né dati strutturati.
         // Le alternative linguistiche si derivano dall'URL richiesto: su una variante non canonica (`/it/./faq`, `/index.php/it/faq`)
         // le dichiara solo la forma pulita a cui punta il canonical.
@@ -131,6 +134,24 @@ final class Head extends Component
             'panelAssets' => $this->panelAssets,
             'stylesheet' => $this->stylesheet,
         ]);
+    }
+
+    /**
+     * Annuncia agli agenti AI la ricerca del sito (`/.well-known/search` del modulo Seo), con i quattro meta della
+     * convenzione «Search for Agents» di Cloudflare. Solo se la rotta esiste: senza Seo il head non promette nulla.
+     *
+     * @see Modules/Seo/docs/adr/0004-search-for-agents-endpoint.md
+     */
+    private function applyAgentSearch(string $brand): void
+    {
+        if (! Route::has('seo.agents.search')) {
+            return;
+        }
+
+        HeadManager::meta('agent:instructions', 'Use this search API to find content across '.$brand.' with keywords or natural-language queries, instead of crawling individual pages. Results are Markdown passages with their source URL and a relevance score. Most content is in Italian.');
+        HeadManager::meta('agent:endpoint', route('seo.agents.search').'?q={query}');
+        HeadManager::meta('agent:method', 'GET');
+        HeadManager::meta('agent:documentation', 'https://developers.cloudflare.com/ai-search/how-to/search-for-agents/');
     }
 
     /** @see Modules/Cms/docs/bmad/head-component-adoption-plan.md */

@@ -65,7 +65,7 @@ Fatti da cui parte la decisione:
 4. **Verifica dei motori**: `google_site_verification`, `bing_site_verification`, `yandex_verification` nel
    `metatag` del tenant diventano i meta di verifica in home, solo se valorizzati. La verifica via DNS resta preferibile
    (copre tutto il dominio e non dipende dal codice): i meta servono quando il DNS non è sotto controllo.
-5. **Niente `llms.txt`** né altri file per l'AI: Google dichiara di non usarli e per gli altri motori non c'è uno
+5. *(2026-12-14: la ricerca per agenti `/.well-known/search` è ammessa dall'[ADR 0004](0004-search-for-agents-endpoint.md); `llms.txt` resta escluso.)* **Niente `llms.txt`** né altri file per l'AI: Google dichiara di non usarli e per gli altri motori non c'è uno
    standard. Si investe in pagine indicizzabili, veloci e con contenuto originale.
 
 ## Alternative scartate

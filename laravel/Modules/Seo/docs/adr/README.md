@@ -23,6 +23,7 @@ Le promesse delle Action stanno nei [contratti](../contracts/README.md), non qui
 
 - [Presenza nei motori di ricerca](0002-search-engine-presence.md) — sitemap dichiarata, IndexNow per le URL nuove, identità dell'entità, niente `llms.txt`.
 - [La sitemap la costruisce solo Seo, alimentata da sorgenti taggate](0003-sitemap-built-in-seo-fed-by-tagged-sources.md) — `SitemapPathsContract` + tag; stessa fonte per IndexNow (**substantive**).
+- [Ricerca per gli agenti AI su /.well-known/search](0004-search-for-agents-endpoint.md) — convenzione «Search for Agents» di Cloudflare servita da Laravel, solo URL della sitemap; meta `agent:*` dal head di Cms.
 - [robots.txt chiude solo aree già noindex nel head](0001-robots-disallow-subset-of-head-noindex.md) — `PRIVATE_SEGMENTS` ⊆ `HIDDEN_SEGMENTS`, perché un `Disallow` nasconde il `noindex`.
 
 ## Stato di copertura
