@@ -146,6 +146,10 @@ class ClientsTable extends TechPlannerBaseTable
         /** @var array<string, string> $activities */
         return [
             'business_closed' => TernaryFilter::make('business_closed')->default(false),
+            // Escluso con un clic dalla riga: spento di default, quindi «seleziona tutti» non lo prende.
+            'is_banned' => TernaryFilter::make('is_banned')
+                ->label(__('techplanner::client.filters.is_banned.label'))
+                ->default(false),
             'activity' => SelectFilter::make('activity')->multiple()->preload()->options($activities),
             'has_controls' => TernaryFilter::make('has_controls')
                 ->label(__('techplanner::client.filters.has_controls.label'))
@@ -228,6 +232,23 @@ class ClientsTable extends TechPlannerBaseTable
     {
         return [
             ...parent::getTableActions(),
+            'toggleBanned' => Action::make('toggleBanned')
+                ->iconButton()
+                ->icon(static fn (Client $record): string => $record->is_banned ? 'heroicon-o-arrow-uturn-left' : 'heroicon-o-no-symbol')
+                ->color(static fn (Client $record): string => $record->is_banned ? 'success' : 'gray')
+                ->label(static fn (Client $record): string => __('techplanner::client.actions.toggleBanned.'.($record->is_banned ? 'unban' : 'ban')))
+                ->tooltip(static fn (Client $record): string => __('techplanner::client.actions.toggleBanned.'.($record->is_banned ? 'unban' : 'ban')))
+                ->hidden(static fn (Client $record): bool => $record->trashed())
+                ->action(static function (Client $record): void {
+                    $record->update(['is_banned' => ! $record->is_banned]);
+                    $state = $record->is_banned ? 'banned' : 'unbanned';
+
+                    Notification::make()
+                        ->success()
+                        ->title(__('techplanner::client.actions.toggleBanned.'.$state.'.title', ['name' => $record->company_name ?: $record->name]))
+                        ->body(__('techplanner::client.actions.toggleBanned.'.$state.'.body'))
+                        ->send();
+                }),
             'sortByDistance' => Action::make('sortByDistance')
                 ->icon('heroicon-o-map')
                 ->hidden(static fn (Client $record): bool => $record->trashed())

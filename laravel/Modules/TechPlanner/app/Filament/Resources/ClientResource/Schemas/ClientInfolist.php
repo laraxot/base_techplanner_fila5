@@ -21,6 +21,7 @@ class ClientInfolist extends XotBaseResourceInfolist
                 TextEntry::make('company_name'),
                 TextEntry::make('activity'),
                 TextEntry::make('business_closed'),
+                TextEntry::make('is_banned'),
                 TextEntry::make('tax_code'),
                 TextEntry::make('vat_number'),
                 TextEntry::make('fiscal_code'),

@@ -83,6 +83,7 @@ use function Safe\preg_replace;
  * @property string|null $region Legacy region field
  * @property string|null $cap Legacy CAP field
  * @property bool $business_closed
+ * @property bool $is_banned Escluso: fuori dalla lista di default e da «seleziona tutti»
  * @property string|null $competent_health_unit Az ULSS competente
  * @property string|null $tax_code Codice fiscale
  * @property string|null $company_name Ragione sociale
@@ -164,6 +165,7 @@ class Client extends BaseModel
         'fiscal_code',
         // Additional fields from business context
         'business_closed',
+        'is_banned',
         'company_name',
         'competent_health_unit',
         'tax_code',
@@ -333,6 +335,7 @@ class Client extends BaseModel
     {
         return [
             'business_closed' => 'boolean',
+            'is_banned' => 'boolean',
             'longitude' => 'float',
             'latitude' => 'float',
         ];
