@@ -47,7 +47,7 @@
                     root.style.setProperty('--cookie-bar-h', fixed ? `${Math.ceil(el.getBoundingClientRect().height)}px` : '0px');
                 };
                 addEventListener('resize', apply);
-                // la barra e' iniettata prima di </body> e mostrata dal suo script: a DOMContentLoaded esiste gia'
+                // la barra e' iniettata alla fine del body e mostrata dal suo script: a DOMContentLoaded esiste gia'
                 addEventListener('DOMContentLoaded', () => {
                     const el = bar();
                     if (el) {
