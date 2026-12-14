@@ -18,6 +18,7 @@ discussions:
 
 ## 2026-12-14
 
+- **Eloquent Collection sempre `as EloquentCollection` (2026-12-14, #431)** — 119 file convertiti col tokenizer (533 sostituzioni), PHPStan invariato (49 errori preesistenti), gate `EloquentCollectionAliasTest`, ADR Xot 0056.
 - **Date delle ferie di Natale allineate (2026-12-14, #430)** — ferie 24/12/2026 – mercoledì 6/01/2027, rientro giovedì 7/01: layout email 1–7 rigenerati, scena v6, `chiusura-feste-2026.ics`, avviso e neve del sito (IT/EN, tenant e copia nel modulo). Prima dicevano «riapre venerdì 8».
 - **Layout «ferie» Natale 2026, revisione 2 (2026-12-14, #430)** — tolta la seconda frase con le date (restano i foglietti di calendario), aggiunto «Dai uno sguardo allo scadenzario» con un'email di prenotazione già scritta. Story Two 0024.
 - **Layout email «ferie» Natale 2026 (2026-12-14, #430)** — `Themes/Two/resources/mail-layouts/natale-2026-8-ferie.html` da `gen_ferie.py`: mascotte che chiude lo studio (cartello «fino al 6 gennaio»), testo di christmas-sottana.html, ferie giovedì 24/12 – mercoledì 6/01, rientro giovedì 7/01. Gli altri layout, il sito e l'.ics dicono ancora «riapre l'8»: da allineare se confermato. Story Two 0024.
