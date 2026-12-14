@@ -9,7 +9,9 @@
 {{-- Neve leggera su tutto il sito nel periodo delle feste (story Themes/Two 0021). Compare solo fra visible_from e visible_until
      (date AAAA-MM-GG, ora italiana) e poi sparisce da sola.
      Regole perché non dia fastidio:
-     - pochi fiocchi piccoli e semitrasparenti, la metà su mobile; non catturano clic né tocchi (pointer-events: none) e
+     - pochi cristalli di neve (SVG a sei bracci, 10-16 px: sotto i 10 px la forma non si legge) semitrasparenti, con un
+       contorno blu tenue per vederli anche sul bianco, che ruotano piano; la metà su mobile. L'SVG è un'immagine data-URI
+       nel CSS: il browser la rasterizza una volta, nessun nodo SVG nella pagina; non catturano clic né tocchi (pointer-events: none) e
        sono nascosti ai lettori di schermo (aria-hidden);
      - con prefers-reduced-motion non c'è neve;
      - pulsante «Ferma la neve» sempre disponibile (WCAG 2.2.2: un movimento automatico che dura più di 5 secondi si deve
@@ -25,13 +27,14 @@
     for ($i = 0; $i < $count; $i++) {
         $seed = crc32('seasonal-snow-'.$i);
         $flakeStyles[] = sprintf(
-            '--x:%d%%;--size:%dpx;--duration:%ds;--delay:-%ds;--drift:%dpx;--alpha:%.2f',
+            '--x:%d%%;--size:%dpx;--duration:%ds;--delay:-%ds;--drift:%dpx;--alpha:%.2f;--spin:%ddeg',
             $seed % 100,
-            3 + ($seed >> 7) % 5,
+            10 + ($seed >> 7) % 7,
             14 + ($seed >> 11) % 12,
             ($seed >> 15) % 26,
             (int) (($seed >> 19) % 81) - 40,
-            0.45 + (($seed >> 23) % 35) / 100,
+            0.55 + (($seed >> 23) % 30) / 100,
+            ((($seed >> 27) % 2) === 0 ? 1 : -1) * (90 + ($seed >> 3) % 120),
         );
     }
 @endphp
@@ -40,10 +43,10 @@
     @once
         <style>
             .seasonal-snow { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
-            .seasonal-snow__flake { position: absolute; top: -2vh; left: var(--x); width: var(--size); height: var(--size); border-radius: 50%;
-                background: #eaf4ff; box-shadow: 0 0 3px rgba(30, 90, 150, .45); opacity: var(--alpha); will-change: transform;
+            .seasonal-snow__flake { position: absolute; top: -2vh; left: var(--x); width: var(--size); height: var(--size);
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%231e5a96' stroke-opacity='.5' stroke-width='3.4'%3E%3Cpath transform='rotate(0)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='1.6'%3E%3Cpath transform='rotate(0)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10.5M0-7l-2.8-2.6M0-7l2.8-2.6M0-3.6l-2-1.9M0-3.6l2-1.9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; opacity: var(--alpha); will-change: transform;
                 animation: seasonal-snow-fall var(--duration) linear var(--delay) infinite; }
-            @keyframes seasonal-snow-fall { from { transform: translate3d(0, -2vh, 0); } to { transform: translate3d(var(--drift), 104vh, 0); } }
+            @keyframes seasonal-snow-fall { from { transform: translate3d(0, -2vh, 0); } to { transform: translate3d(var(--drift), 104vh, 0) rotate(var(--spin)); } }
             .seasonal-snow-toggle { position: fixed; left: 1rem; bottom: 1rem; z-index: 41; min-height: 2.75rem; padding: .5rem .9rem; border-radius: 999px;
                 border: 1px solid rgba(255, 255, 255, .6); background: rgba(15, 43, 70, .85); color: #fff; font-size: .8125rem; line-height: 1.2; cursor: pointer; }
             .seasonal-snow-toggle:hover { background: #0f2b46; }

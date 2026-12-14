@@ -45,3 +45,13 @@ Richiesta di Marco (2026-12-14): neve che cade su tutto il sito, leggera e non f
   pointer-events none, reduced-motion, pulsante, chiave localStorage; stessa finestra dell'avviso delle feste.
 - `LegalContentContractTest`: ogni chiave `localStorage.setItem` di Filament **e delle viste del tema** è nella cookie policy.
 - Screenshot desktop 1366 px e mobile 390 px: fiocchi visibili anche su fondo bianco, pulsante non copre comandi.
+
+## Aggiornamento 2026-12-14: cristalli SVG al posto dei pallini
+
+- **Valutazione**: un SVG pesa come un pallino se è un'immagine data-URI nel CSS (rasterizzata una volta, nessun nodo
+  `<svg>` in pagina) e se si anima ancora solo `transform`. Rischio vero: sotto i 10 px la forma a stella non si legge,
+  e fiocchi troppo grandi non sono più «leggeri».
+- **Decisione**: cristallo a sei bracci (bianco con contorno blu tenue, ~1,5 KB), 10-16 px, opacità 0,55-0,85,
+  rotazione lenta (90-210° in 14-25 s, verso casuale fisso). Stesso numero di fiocchi, metà su mobile.
+- Prova a 8/10/12/14/48/96 px su bianco e su blu prima di pubblicare; screenshot desktop e mobile dopo.
+- Test: il fiocco è un'immagine data-URI, nessun `<svg>` nell'HTML.

@@ -18,6 +18,7 @@ discussions:
 
 ## 2026-12-14
 
+- **Neve a cristalli SVG (2026-12-14, #63)** — fiocchi da pallini a cristalli SVG a sei bracci 10-16 px, data-URI nel CSS (nessun nodo SVG, solo transform animato, rotazione lenta). Story Themes/Two 0021, sezione aggiornamento.
 - **Neve leggera su sottana.com (2026-12-14, #63)** — blocco `seasonal.snow` nella sezione footer: 24 fiocchi CSS (12 su mobile), pulsante «Ferma la neve» (WCAG 2.2.2), niente neve con reduced-motion, sparisce l'8 gennaio; chiave localStorage `seasonal:snow` in cookie policy. Story `laravel/Themes/Two/docs/stories/0021-neve-leggera-sito.story.md`.
 - **Controllo legale approfondito sottana.com (2026-12-14, #63)** — informative allineate al codice (il modulo archivia, Resend/Google/Hetzner, DPF, log 52 giorni, localStorage area riservata), attribuzione OpenStreetMap, registrazione pubblica chiudibile (`auth.registration_enabled`). [ATTESA-UMANO]: APP_DEBUG=true in produzione, form contatti senza destinatario (63 messaggi mai inoltrati), retention. Story `laravel/Themes/Two/docs/stories/0020-conformita-legale-approfondita.story.md`.
 - **Conformità legale sottana.com (2026-12-14, #63)** — tolte IT/EN le promesse non confermate (gratuito, garantito, 24 ore, 5★ e numeri inventati), certificazioni false del footer, foto fuorvianti; modulo «ho letto l'informativa»; P.IVA/cookie/privacy/accessibilità verificati in regola. Story `laravel/Themes/Two/docs/stories/0019-conformita-legale-sito.story.md`, test `LegalContentContractTest.php`.

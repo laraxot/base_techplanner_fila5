@@ -65,6 +65,8 @@ test('the snow is light, invisible to screen readers, never in the way and can a
     expect(substr_count($html, 'class="seasonal-snow__flake"'))->toBeLessThanOrEqual(30)
         ->and($html)->toContain('class="seasonal-snow" aria-hidden="true"')
         ->and($html)->toContain('pointer-events: none')
+        ->and($html)->toContain('background: url("data:image/svg+xml,')
+        ->and($html)->not->toContain('<svg')
         ->and($html)->toContain('@media (prefers-reduced-motion: reduce) { .seasonal-snow, .seasonal-snow-toggle { display: none; } }')
         ->and($html)->toContain('<button type="button" class="seasonal-snow-toggle"')
         ->and($html)->toContain('❄ Ferma la neve')
