@@ -139,7 +139,7 @@ jobs:
           DB_DATABASE: laravelpizza_test
           DB_USERNAME: root
           DB_PASSWORD: password
-        run: php artisan test --no-interaction
+        run: php artisan test
 
   theme-build:
     name: Theme Build
@@ -157,7 +157,10 @@ jobs:
 
       - name: Install PHP dependencies for Filament CSS
         working-directory: laravel
-        run: composer install --no-interaction --no-scripts --no-progress --prefer-dist
+        # The frontend build only needs locked vendor CSS files; Composer
+        # merge plugins may invoke Laravel's service providers before a DB exists.
+        # The dedicated backend CI still tests the full integration.
+        run: composer install --no-plugins --no-scripts --no-interaction --no-progress --prefer-dist
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
