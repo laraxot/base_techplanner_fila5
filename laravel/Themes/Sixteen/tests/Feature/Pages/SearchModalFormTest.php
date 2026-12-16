@@ -3,12 +3,22 @@
 declare(strict_types=1);
 
 use Dom\HTMLDocument;
-use Modules\Fixcity\Tests\TestCase;
+
 use PHPUnit\Framework\Assert;
 
 use function Pest\Laravel\get;
 
-uses(TestCase::class);
+// Sixteen also ships with hosts that do not install the optional Fixcity module.
+// Keep the integration case visible as skipped there, without breaking Pest boot.
+uses(class_exists(\Modules\Fixcity\Tests\TestCase::class)
+    ? \Modules\Fixcity\Tests\TestCase::class
+    : \Tests\TestCase::class);
+
+beforeEach(function (): void {
+    if (! class_exists(\Modules\Fixcity\Tests\TestCase::class)) {
+        $this->markTestSkipped('Design Comuni integration requires the Fixcity host module.');
+    }
+});
 
 /**
  * DCP-288 (FO-1-01): la modale "Cerca" dell'intestazione non cercava. Dal 2026-10-26 invia `q` alla ricerca globale /{lang}/ricerca
