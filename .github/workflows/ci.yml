@@ -77,6 +77,11 @@ jobs:
   tests:
     name: Tests
     runs-on: ubuntu-latest
+    env:
+      # Cache and sessions are not available in a fresh test database during boot.
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
     services:
       mysql:
         image: mysql:8.0
@@ -121,8 +126,9 @@ jobs:
       - name: Setup Environment
         working-directory: laravel
         run: |
-          cp .env.example .env || true
-          php artisan key:generate --force || true
+          cp .env.example .env
+          touch database/database.sqlite
+          php artisan key:generate --force
 
       - name: Run Tests
         working-directory: laravel
@@ -133,13 +139,25 @@ jobs:
           DB_DATABASE: laravelpizza_test
           DB_USERNAME: root
           DB_PASSWORD: password
-        run: php artisan test --no-interaction || true
+        run: php artisan test --no-interaction
 
   theme-build:
     name: Theme Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # Meetup imports the Filament CSS shipped by Composer under laravel/vendor.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install PHP dependencies for Filament CSS
+        working-directory: laravel
+        run: composer install --no-interaction --no-scripts --no-progress --prefer-dist
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
