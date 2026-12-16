@@ -2,10 +2,20 @@
 
 declare(strict_types=1);
 
-use Modules\Fixcity\Tests\TestCase;
+
 use Modules\User\Database\Factories\UserFactory;
 
-uses(TestCase::class);
+// Sixteen also ships with hosts that do not install the optional Fixcity module.
+// Keep the integration case visible as skipped there, without breaking Pest boot.
+uses(class_exists(\Modules\Fixcity\Tests\TestCase::class)
+    ? \Modules\Fixcity\Tests\TestCase::class
+    : \Tests\TestCase::class);
+
+beforeEach(function (): void {
+    if (! class_exists(\Modules\Fixcity\Tests\TestCase::class)) {
+        $this->markTestSkipped('Design Comuni integration requires the Fixcity host module.');
+    }
+});
 
 it('renders the authenticated verification notice inside the Design Comuni shell', function (): void {
     $user = UserFactory::new()->createOne(['email_verified_at' => null]);
