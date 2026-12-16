@@ -41,7 +41,7 @@ La CI deve fornire risultati veritieri e riproducibili per PHPStan, Pest, Pint, 
 | Composer PSR-4 | log CI | **warning** per fixture User, UI, Notify, Geo; non confondere con zero PHPStan |
 | Composer audit | log CI | **avvisi**: due advisory su una dipendenza, da approfondire senza riportare credenziali |
 
-La configurazione `laravel/phpstan.neon` ha `level: max` e `ignoreErrors: []`. Include `phpstan-baseline.neon`, verificato **vuoto**. Mantiene tuttavia `treatPhpDocTypesAsCertain: false` e `reportUnmatchedIgnoredErrors: false`: questi parametri sono debito di rigore, non prova del pieno potere diagnostico. Non modificarli senza misurare e correggere i nuovi errori.
+La configurazione `laravel/phpstan.neon` ha `level: max` e `ignoreErrors: []`. L'include della baseline **vuota** è stato rimosso nel commit `b5ec7f90`. Mantiene tuttavia `treatPhpDocTypesAsCertain: false` e `reportUnmatchedIgnoredErrors: false`: questi parametri sono debito di rigore, non prova del pieno potere diagnostico. Non modificarli senza misurare e correggere i nuovi errori.
 
 ### Correzioni sorgente pubblicate in questa sessione
 
@@ -72,6 +72,16 @@ La configurazione `laravel/phpstan.neon` ha `level: max` e `ignoreErrors: []`. I
 - [ ] Valutare rimozione dell'include baseline vuota e dei flag che riducono le segnalazioni **solo con nuova esecuzione misurata** e riparazione delle cause, senza baselines.
 - [ ] Riesaminare i prompt reali nella destinazione del symlink `bashscripts` quando la repository relativa sarà disponibile. Non dichiarare auditato un percorso non accessibile.
 - [ ] Revisione critica indipendente e aggiornamento wiki, GitHub issue e checkpoint prima di dichiarare `done`.
+
+## Riverifica incrementale della CI
+
+- **PHPStan Modules**: la [CI sul commit `65411c82`](https://github.com/laraxot/base_techplanner_fila5/actions/runs/49756749837), successiva alle correzioni, conferma un altro **success** del job PHPStan. Questo precede la rimozione dell'include baseline vuota; verificare anche la nuova CI del commit `b5ec7f90`.
+- **Build Meetup**: stessa CI, job **success** dopo correzione degli import vendor e rimozione del `postcss.config.js` obsoleto. Nessun fallback PostCSS o skip build.
+- **Test globali**: i problemi di bootstrap cache e opzione CLI sono superati; il discovery Pest ha individuato due test dipendenti dal modulo `Fixcity`, assente da questo host. Ora eseguono skip esplicito solo su host senza `Fixcity`, anziché impedire l'intero discovery. Su CI `65411c82` il job Tests risultava ancora in corso all'ultima consultazione: **non dichiarare verde**.
+- **TechPlanner CI**: blocco ancora vivo durante `composer install` a causa del package `mcamara/laravel-localization v2.4.2`, che dichiara supporto Laravel 13 ma ha firma PHP incompatibile con `laravel/framework v13.46.0` (`buildRouteCacheFile`). Issue [#442](https://github.com/laraxot/base_techplanner_fila5/issues/442), necessaria soluzione upstream o sostituzione validata, non modifica temporanea al vendor.
+- **Pint**: continua a segnalare migliaia di problemi di stile ereditati; non riformattare 10.894 file contemporaneamente senza ownership per modulo. Seguire [#177](https://github.com/laraxot/base_techplanner_fila5/issues/177).
+- **NPM/Composer audit**: build del tema segnala 15 advisory npm, Composer ha segnalato advisory in dipendenza PHP. Da inventariare e verificare separatamente.
+- **Revisione avversariale**: la validità formale PHPStan non elimina il debito di configurazione `treatPhpDocTypesAsCertain: false`; misurarlo su un ambiente sicuro senza abbassare il livello o aggiungere ignores.
 
 ## Checkpoint per ripresa
 
