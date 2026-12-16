@@ -19,7 +19,7 @@ Una pipeline può essere formalmente verde pur non avendo eseguito il comportame
 - [CI globale](https://github.com/laraxot/base_techplanner_fila5/actions/runs/49338570386): il comando Pest era terminato con `|| true` pur avendo registrato errore `SQLSTATE[42S02]` per tabella `cache` mancante; il job Pint ha registrato 1.386 errori; il tema Meetup non trovava CSS Filament.
 - Al bootstrap Laravel può usare il cache store configurato `database` **prima** che sia creata la tabella `cache`; per test isolati usare `CACHE_STORE=array` e `SESSION_DRIVER=array`, senza cambiare la configurazione di produzione.
 - Il CSS del tema `Themes/Meetup/resources/css/app.css` deve raggiungere `laravel/vendor` risalendo quattro directory, e il job di build deve prima installare i package PHP necessari.
-- La configurazione PHPStan include ancora una baseline file **vuoto** e parametri di rigore ridotto. Il risultato L10 resta valido nel suo scope ma non autorizza dichiarazioni non misurate.
+- La configurazione PHPStan includeva un file baseline **vuoto**; l'include è stato rimosso dal commit `b5ec7f90`. I parametri `treatPhpDocTypesAsCertain: false` e `reportUnmatchedIgnoredErrors: false` restano debito di rigore da misurare. Il risultato L10 resta valido nel suo scope ma non autorizza dichiarazioni non misurate.
 
 ## Regola operativa
 
@@ -37,6 +37,15 @@ Prima di proclamare `done`:
 **Root cause build:** CSS richiamato dalla cartella del tema con `../../vendor` e composer non installato nel job → file mancanti. **Riparazione:** `../../../../vendor` e setup Composer nel job del tema; verificare che il package reale contenga il CSS richiamato.
 
 **Trade-off:** il file `laravel/phpstan.neon` resta immutato fino a un run di prova che misura i cambiamenti di rigore e determina le root cause. Non abbassare il livello e non creare baseline.
+
+## Diagnosi successive
+
+- I test globali non riconoscono l'opzione `--no-interaction` inoltrata da Artisan a Pest; chiamare `php artisan test` e far propagare il vero codice di uscita.
+- Il repository include test Sixteen/Fixcity per un host in cui `Modules/Fixcity` non esiste. Tenerli visibili con skip esplicito solo in quell'host; non cancellare test o simulare esecuzioni.
+- Filament CSS proviene da `laravel/vendor`; il tema Meetup utilizza già `@tailwindcss/vite`, perciò l'ulteriore configurazione PostCSS importava un plugin npm non installato e due moduli locali inesistenti. Il [job Theme Build del run 49756749837](https://github.com/laraxot/base_techplanner_fila5/actions/runs/49756749837) risulta **success** dopo aver rimosso la configurazione obsoleta.
+- `mcamara/laravel-localization v2.4.2` è formalmente compatibile via Composer con Laravel 13 ma il codice eseguito in `RouteTranslationsCacheCommand::buildRouteCacheFile` non è compatibile con la firma di Laravel 13.46.0. Trattare come **incompatibilità concreta** del package: [issue #442](https://github.com/laraxot/base_techplanner_fila5/issues/442), niente patch manuale al vendor o falsi successi.
+- GitHub Actions con `cancel-in-progress` invalida le precedenti evidenze dopo commit ravvicinati: usare solo run del commit valutato e separare `cancelled`, `failed` e `success`.
+- `bashscripts` alla root è un symlink al progetto `base_ptvx_fila5` e non è direttamente disponibile come cartella nel repository TechPlanner. Auditare i prompt solo dalla destinazione reale; non ricreare copie.
 
 ## Fonti e manutenzione
 
