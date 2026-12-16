@@ -19,6 +19,14 @@ jobs:
       run:
         working-directory: laravel
 
+    # Cache/session may be queried while Artisan boots, before any migration.
+    # Never point the CI bootstrap at a live application's database cache.
+    env:
+      APP_ENV: testing
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+
     services:
       mariadb:
         image: mariadb:10.11
@@ -54,6 +62,9 @@ jobs:
       - name: Ambiente
         run: |
           cp .env.example .env
+          # The example env defaults to SQLite. Avoid bootstrap failure if a
+          # provider inspects the connection before the MariaDB migration step.
+          touch database/database.sqlite
           php artisan key:generate
 
       - name: Migrazioni da zero su MariaDB (installazione pulita)
