@@ -26,6 +26,12 @@ use Modules\Activity\Models\BaseModel;
  */
 class TestActivityModel extends BaseModel
 {
+    /** @var string */
+    protected $table = 'test_models';
+
+    /** @var list<string> */
+    protected $fillable = ['name', 'value', 'uuid', 'published_at', 'created_by', 'updated_by', 'deleted_by'];
+
     /**
      * @use HasFactory<Factory<self>>
      *

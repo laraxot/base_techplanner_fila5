@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Blog\Tests;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Modules\Xot\Tests\Support\TransactsReachableConnections;
 use Modules\Xot\Tests\XotBaseTestCase;
 
 /**
@@ -17,8 +17,17 @@ use Modules\Xot\Tests\XotBaseTestCase;
  */
 abstract class TestCase extends XotBaseTestCase
 {
-    use DatabaseTransactions;
+    use TransactsReachableConnections;
 
     /** @var list<string> */
     protected $connectionsToTransact = ['blog', 'mariadb', 'user'];
+
+    protected function setUp(): void
+    {
+        // Prima di parent::setUp(): DatabaseTransactions apre subito la transazione su `user`, che senza
+        // DB_DATABASE_USER e' mysql verso nessun server. Il ripiego su sqlite condiviso va applicato prima.
+        $this->prepareSharedSqliteForTesting();
+
+        parent::setUp();
+    }
 }

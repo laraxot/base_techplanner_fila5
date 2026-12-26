@@ -6,6 +6,7 @@ namespace Modules\Cms\Tests;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Modules\Tenant\Actions\Config\GetTenantFilePathAction;
@@ -28,8 +29,15 @@ abstract class TestCase extends XotBaseTestCase
 {
     public static ?self $currentTest = null;
 
+    use DatabaseTransactions;
+
     protected function setUp(): void
     {
+        // I test creano utenti sulla connessione `user`: senza DB_DATABASE_USER e' mysql verso nessun server
+        // ("Connection refused"). Il ripiego su sqlite condiviso, prima di parent::setUp(), la porta sulla stessa
+        // PDO della default, cosi' DatabaseTransactions annulla anche quelle righe.
+        $this->prepareSharedSqliteForTesting();
+
         parent::setUp();
         self::$currentTest = $this;
     }

@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\Media\Tests;
 
-use Illuminate\Database\DatabaseManager;
 use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Schema;
 use Mockery\Expectation;
 use Mockery\MockInterface;
 use Modules\Media\Providers\MediaServiceProvider;
 use Modules\User\Providers\UserServiceProvider;
+use Modules\Xot\Tests\Support\TransactsReachableConnections;
 use Modules\Xot\Tests\XotBasePest;
 use Modules\Xot\Tests\XotBaseTestCase;
 use PHPUnit\Framework\Assert;
@@ -37,8 +36,6 @@ abstract class TestCase extends XotBaseTestCase
 
         parent::setUp();
     }
-
-    use DatabaseTransactions;
 
     /**
      * Le connessioni che la transazione di test deve coprire.
@@ -67,56 +64,14 @@ abstract class TestCase extends XotBaseTestCase
         'quaeris_data',
     ];
 
-    /**
-     * Le connessioni dell'elenco che questo progetto configura davvero, una sola volta per istanza.
-     *
-     * L'elenco e' condiviso fra i progetti: `quaeris_data` esiste solo in base_quaeris_fila5. Altrove
-     * `DatabaseManager::connection()` lanciava «not configured» dentro `setUp()` e ogni test del modulo
-     * moriva prima della prima asserzione. Le connessioni di modulo senza database proprio (`media`)
-     * sono alias della default (`TenantServiceProvider::aliasModuleConnectionsToDefault()`): una sola
-     * transazione per istanza, come nel TestCase del modulo User.
+    /*
+     * L'elenco e' condiviso fra i progetti: `quaeris_data` esiste solo in base_quaeris_fila5, `mysql` e' la default
+     * altrove. TransactsReachableConnections avvolge solo quelle configurate e raggiungibili, una volta per PDO
+     * (le connessioni di modulo come `media` sono alias della default).
      *
      * @see Modules/Media/docs/stories/0009-media-sync-marker-repair.story.md
-     *
-     * @return list<string>
      */
-    protected function connectionsToTransact()
-    {
-        $database = $this->app?->make('db');
-        if (! $database instanceof DatabaseManager) {
-            return $this->connectionsToTransact;
-        }
-
-        /** @var array<string, mixed> $configured */
-        $configured = config('database.connections', []);
-
-        $names = [];
-        $seen = [];
-        foreach ($this->connectionsToTransact as $name) {
-            if (! \array_key_exists($name, $configured)) {
-                continue;
-            }
-
-            $connection = $database->connection($name);
-            // `mysql` e' nell'elenco perche' altrove e' la default; qui la default e' sqlite e `mysql` punta a un
-            // server che non c'e': aprirci una transazione dava "Connection refused" a tutti i 309 test del modulo.
-            // Una connessione irraggiungibile non puo' contenere righe del test, quindi non va avvolta.
-            try {
-                $connection->getPdo();
-            } catch (\PDOException) {
-                continue;
-            }
-
-            $id = spl_object_id($connection);
-            if (isset($seen[$id])) {
-                continue;
-            }
-            $seen[$id] = true;
-            $names[] = $name;
-        }
-
-        return $names;
-    }
+    use TransactsReachableConnections;
 
     public static function mockExpectation(MockInterface $mock, string $method): Expectation
     {
