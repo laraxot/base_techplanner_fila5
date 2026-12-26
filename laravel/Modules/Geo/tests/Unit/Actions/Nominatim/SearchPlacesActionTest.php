@@ -26,7 +26,7 @@ uses(LightTestCase::class);
 function searchPlacesActionWithQueue(Response ...$queue): array
 {
     $mockHandler = new MockHandler(array_values($queue));
-    $action = new SearchPlacesAction('FixCity');
+    $action = new SearchPlacesAction('TestApp');
 
     (new \ReflectionProperty($action, 'client'))->setValue($action, new Client(['handler' => HandlerStack::create($mockHandler)]));
 
@@ -99,7 +99,7 @@ test('SearchPlacesAction forwards the country and the limit to Nominatim and ide
     $query = lastSearchQuery($mockHandler);
     Assert::assertSame('it', $query['countrycodes']);
     Assert::assertSame('3', $query['limit']);
-    Assert::assertSame('FixCity Application', $mockHandler->getLastRequest()?->getHeaderLine('User-Agent'));
+    Assert::assertSame('TestApp Application', $mockHandler->getLastRequest()?->getHeaderLine('User-Agent'));
 });
 
 test('SearchPlacesAction sends apostrophes and accents in the query intact', function (string $query): void {

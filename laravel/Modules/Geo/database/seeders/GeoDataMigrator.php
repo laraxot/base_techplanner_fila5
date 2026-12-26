@@ -11,13 +11,13 @@ use Illuminate\Support\Facades\Log;
 class GeoDataMigrator extends Seeder
 {
     /**
-     * Run the migration of geographical data from <nome progetto> to Geo module.
+     * Run the migration of geographical data from the project module to Geo module.
      *
      * This should only be run once during the migration process.
      */
     public function run(): void
     {
-        $this->info('Starting migration of geographical data from <nome progetto> to Geo module...');
+        $this->info('Starting migration of geographical data from the project module to Geo module...');
 
         try {
             DB::beginTransaction();
@@ -44,12 +44,12 @@ class GeoDataMigrator extends Seeder
     }
 
     /**
-     * Migrate regions from <nome progetto> to Geo module.
+     * Migrate regions from the project module to Geo module.
      */
     protected function migrateRegions(): void
     {
         if (! DB::getSchemaBuilder()->hasTable('regions')) {
-            $this->warn('Regions table does not exist in <nome progetto> module. Skipping...');
+            $this->warn('Regions table does not exist in the project module. Skipping...');
 
             return;
         }
@@ -75,12 +75,12 @@ class GeoDataMigrator extends Seeder
     }
 
     /**
-     * Migrate provinces from <nome progetto> to Geo module.
+     * Migrate provinces from the project module to Geo module.
      */
     protected function migrateProvinces(): void
     {
         if (! DB::getSchemaBuilder()->hasTable('provinces')) {
-            $this->warn('Provinces table does not exist in <nome progetto> module. Skipping...');
+            $this->warn('Provinces table does not exist in the project module. Skipping...');
 
             return;
         }
@@ -107,12 +107,12 @@ class GeoDataMigrator extends Seeder
     }
 
     /**
-     * Migrate cities from <nome progetto> to Geo module.
+     * Migrate cities from the project module to Geo module.
      */
     protected function migrateCities(): void
     {
         if (! DB::getSchemaBuilder()->hasTable('cities')) {
-            $this->warn('Cities table does not exist in <nome progetto> module. Skipping...');
+            $this->warn('Cities table does not exist in the project module. Skipping...');
 
             return;
         }
@@ -139,12 +139,12 @@ class GeoDataMigrator extends Seeder
     }
 
     /**
-     * Migrate CAPs from <nome progetto> to Geo module.
+     * Migrate CAPs from the project module to Geo module.
      */
     protected function migrateCaps(): void
     {
         if (! DB::getSchemaBuilder()->hasTable('caps')) {
-            $this->warn('CAPs table does not exist in <nome progetto> module. Skipping...');
+            $this->warn('CAPs table does not exist in the project module. Skipping...');
 
             return;
         }

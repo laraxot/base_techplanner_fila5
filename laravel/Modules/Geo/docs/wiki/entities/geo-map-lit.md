@@ -106,7 +106,7 @@ map.showLayer('heat');    // heatmap
     id="ticket-map"
     data-url="/data/tickets.json"
     style="height:450px;display:block;width:100%"
-    aria-label="{{ __('fixcity::segnalazione.map.image.alt') }}"
+    aria-label="{{ __('geo::geo_map_widget.sections.title.title') }}"
 ></geo-map-lit>
 
 {{-- Script Vite (bundle Geo) --}}

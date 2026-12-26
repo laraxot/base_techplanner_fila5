@@ -1,6 +1,6 @@
 {{-- Geo wizard address-field geolocation — Alpine factory + Nominatim. --}}
 {{-- Extracted partial: shallow nesting for claude-audit static gate. --}}
-{{-- Canon: Modules/Geo/docs/wiki — Fixcity segnalazione wizard address UX. --}}
+{{-- Canon: Modules/Geo/docs/wiki — UX del campo indirizzo nei wizard di segnalazione. --}}
 <script>
 (function() {
     async function reverseGeocode(lat, lng, locale) {
@@ -34,10 +34,10 @@
     window.useMyLocation = function useMyLocation() {
         const locale = @json(app()->getLocale());
         const messages = {
-            notSupported: @json(__('fixcity::segnalazione.geolocation.not_supported')),
-            notFound: @json(__('fixcity::segnalazione.geolocation.address_not_found')),
-            error: @json(__('fixcity::segnalazione.geolocation.error')),
-            permissionDenied: @json(__('fixcity::segnalazione.geolocation.permission_denied')),
+            notSupported: @json(__('geo::address.geolocation.not_supported')),
+            notFound: @json(__('geo::address.geolocation.address_not_found')),
+            error: @json(__('geo::address.geolocation.error')),
+            permissionDenied: @json(__('geo::address.geolocation.permission_denied')),
         };
 
         return {

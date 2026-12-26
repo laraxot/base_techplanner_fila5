@@ -8,7 +8,7 @@ $lng = $lng ?? null;
     data-url="/data/tickets.json"
     height="clamp(360px,58vh,560px)"
     style="height:clamp(360px,58vh,560px);display:block;width:100%"
-    aria-label="{{ __('fixcity::ticket.map.image.alt') }}"
+    aria-label="{{ __('geo::geo_map_widget.sections.title.title') }}"
     @if($lat !== null) lat="{{ $lat }}" @endif
     @if($lng !== null) lng="{{ $lng }}" @endif
   ></map-lit>

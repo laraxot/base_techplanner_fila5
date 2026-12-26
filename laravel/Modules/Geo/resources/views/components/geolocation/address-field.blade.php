@@ -7,19 +7,19 @@
     <div class="card has-bkg-grey shadow-sm p-big p-lg-4">
         <div class="card-header border-0 p-0 mb-lg-20 m-0">
             <div class="d-flex">
-                <h2 class="title-xxlarge mb-1">{{ __('fixcity::segnalazione.fields.address.label') }}</h2>
+                <h2 class="title-xxlarge mb-1">{{ __('geo::address.fields.address.label') }}</h2>
             </div>
-            <p class="subtitle-small mb-0">{{ __('fixcity::segnalazione.fields.address.placeholder') }}</p>
+            <p class="subtitle-small mb-0">{{ __('geo::address.fields.address.placeholder') }}</p>
         </div>
         <div class="card-body p-0">
             <div class="form-group bg-white p-3 mb-0 mt-3">
-                <label class="label-input d-none mb-2" for="wizard-address">{{ __('fixcity::segnalazione.fields.address.label') }} *</label>
+                <label class="label-input d-none mb-2" for="wizard-address">{{ __('geo::address.fields.address.label') }} *</label>
                 <input
                     type="text"
                     class="form-control"
                     id="wizard-address"
                     wire:model.live="data.address"
-                    placeholder="{{ __('fixcity::segnalazione.create.address.placeholder') }}"
+                    placeholder="{{ __('geo::address.fields.address.placeholder') }}"
                     required
                 >
                 <div class="link-wrapper mt-3">
@@ -29,7 +29,7 @@
                         x-data="useMyLocation()"
                         x-on:click.prevent="getLocation()"
                         :class="{ 'opacity-50 pointer-events-none': loading }"
-                        aria-label="{{ __('fixcity::segnalazione.fields.use_my_location.label') }}"
+                        aria-label="{{ __('geo::address.fields.use_my_location.label') }}"
                     >
                         <span class="list-item-title-icon-wrapper">
                             <template x-if="loading">
@@ -43,7 +43,7 @@
                                     <use href="{{ $sprite }}#it-map-marker"></use>
                                 </svg>
                             </template>
-                            <span class="list-item-title t-primary">{{ __('fixcity::segnalazione.fields.use_my_location.label') }}</span>
+                            <span class="list-item-title t-primary">{{ __('geo::address.fields.use_my_location.label') }}</span>
                         </span>
                     </a>
                 </div>
@@ -62,7 +62,7 @@ function useMyLocation() {
             this.loading = true;
 
             if (!navigator.geolocation) {
-                alert('{{ __('fixcity::segnalazione.geolocation.not_supported') }}');
+                alert('{{ __('geo::address.geolocation.not_supported') }}');
                 this.loading = false;
                 return;
             }
@@ -83,18 +83,18 @@ function useMyLocation() {
                                 }
                             }
                         } else {
-                            alert('{{ __('fixcity::segnalazione.geolocation.address_not_found') }}');
+                            alert('{{ __('geo::address.geolocation.address_not_found') }}');
                         }
                     } catch (error) {
                         console.error('Geolocation error:', error);
-                        alert('{{ __('fixcity::segnalazione.geolocation.error') }}');
+                        alert('{{ __('geo::address.geolocation.error') }}');
                     } finally {
                         this.loading = false;
                     }
                 },
                 (error) => {
                     console.error('Geolocation error:', error);
-                    alert('{{ __('fixcity::segnalazione.geolocation.permission_denied') }}');
+                    alert('{{ __('geo::address.geolocation.permission_denied') }}');
                     this.loading = false;
                 },
                 {

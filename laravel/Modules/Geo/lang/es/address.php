@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * Traducciones del componente de dirección (es).
  *
- * Usado por: AddressInput (módulo Geo), CreateTicketWizardWidget y dc-place-autocomplete (módulo Fixcity).
+ * Usado por: AddressInput (módulo Geo), y los campos de dirección de los módulos de proyecto (p. ej. un asistente de tickets).
  * Espacio de nombres: geo::address.*
  * Sin este archivo el español caía en italiano ("Usa la tua posizione"), DCP-129.
  */

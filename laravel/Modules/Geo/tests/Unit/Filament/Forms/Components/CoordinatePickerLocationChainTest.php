@@ -11,6 +11,7 @@ use Modules\Geo\Tests\UnitTestCase;
 use PHPUnit\Framework\Assert;
 
 use function Safe\file_get_contents;
+use function Safe\glob;
 
 /*
  * DCP-127: contratto della catena di centratura del picker, per i punti che non dipendono da un browser reale.
@@ -60,10 +61,9 @@ test('il codice del picker non contiene coordinate fisse, servizi IP esterni, co
         'resources/views/filament/forms/components/coordinate-picker.blade.php',
     ];
 
-    // Il modulo Geo e' condiviso: il picker di Fixcity si verifica solo dove quel modulo esiste (altri progetti non lo hanno).
-    $fixcityPicker = '../Fixcity/resources/views/filament/forms/components/dc-place-autocomplete.blade.php';
-    if (is_file(GEO_PICKER_ROOT.'/'.$fixcityPicker)) {
-        $sources[] = $fixcityPicker;
+    // Il modulo Geo e' condiviso: il picker dc-place-autocomplete di un modulo di progetto si verifica solo dove esiste.
+    foreach (glob(GEO_PICKER_ROOT.'/../*/resources/views/filament/forms/components/dc-place-autocomplete.blade.php') as $projectPicker) {
+        $sources[] = substr($projectPicker, strlen(GEO_PICKER_ROOT) + 1);
     }
 
     foreach ($sources as $source) {
