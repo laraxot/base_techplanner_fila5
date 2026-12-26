@@ -17,7 +17,7 @@ modulo `TechPlanner`; gli altri moduli sono mattoncini grandi e autonomi
 documentazione, ADR e contratti locali. Il codice applicativo vive in
 `laravel/`.
 
-La composizione è dichiarata in `gitmodules.ini`: **20 moduli e 6 temi**
+La composizione è dichiarata in `gitmodules.ini`: **20 moduli e 7 temi**
 (elencati in [Architecture](#architecture)). Fatturazione elettronica SDI e
 preventivi appartengono al brick Billing e l'anagrafica cliente al brick
 Customer: nessuno dei due è nella composizione attuale, quindi TechPlanner
@@ -45,7 +45,7 @@ configurazione pubblica in `config/`.
 
 ## Architecture
 
-Composizione da `gitmodules.ini`: 20 moduli, 6 temi, più `bashscripts`
+Composizione da `gitmodules.ini`: 20 moduli, 7 temi, più `bashscripts`
 (tooling). Ogni modulo possiede codice e documentazione propri; questa tabella
 dichiara solo il confine, il dettaglio vive nel README del modulo.
 
@@ -75,17 +75,13 @@ dichiara solo il confine, il dettaglio vive nel README del modulo.
 | Tema | Responsabilità |
 | --- | --- |
 | `laravel/Themes/Barthelemy` | Front office e asset del tema Barthelemy |
+| `laravel/Themes/Elephas` | Front office Techplanner brand Sottana Service (ADR-014, nato 2026-12-26, non ancora attivo/collaudato) |
 | `laravel/Themes/Meetup` | Front office e asset del tema Meetup |
 | `laravel/Themes/Sixteen` | Front office e asset del tema Sixteen |
 | `laravel/Themes/TwentyOne` | Front office e asset del tema TwentyOne |
 | `laravel/Themes/Two` | Front office e asset del tema Two |
 | `laravel/Themes/Zero` | Front office e asset del tema Zero |
 
-Tema in nascita (ADR-014 Accepted, Marco 2026-12-26): **Elephas**, front office
-Techplanner con brand Sottana Service come sottana.com, tema dedicato separato
-per non contaminare Two generico/condiviso. Entra in `gitmodules.ini` e in
-questa tabella quando il repo `laraxot/theme_elephas_fila5` esiste e il tema è
-montato; finché non è montato e collaudato sull'app reale non è attivo.
 
 I moduli possiedono il proprio codice e la propria documentazione. Le pagine
 front office usano Folio/Volt; l’amministrazione usa Filament tramite le classi
