@@ -657,7 +657,7 @@ git push origin feature/time-entry-validation
 ## 📚 Additional Resources
 
 ### Documentation
-- [Xot Module Documentation](../laravel/Modules/Xot/docs/)
+- [Xot Module Documentation](../../laravel/Modules/Xot/docs/)
 - [Filament v4 Upgrade Guide](../laravel/Modules/Xot/docs/filament_v4_upgrade.md)
 - [PHPStan Best Practices](../laravel/Modules/Xot/docs/phpstan-best-practices.md)
 

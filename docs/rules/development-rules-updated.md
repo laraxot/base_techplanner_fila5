@@ -90,7 +90,7 @@ class TimeEntry extends BaseModel
 
 Fonte canonica:
 
-- [Filament Extension Rules (Architecture)](architecture/filament-extension-rules.md)
+- [Filament Extension Rules (Architecture)](../architecture/filament-extension-rules.md)
 
 ### 4. **Vite Configuration Rules** 🆕
 
@@ -377,8 +377,8 @@ TextColumn::make('status')->badge()
 
 - [Webmozarts/Assert Rules](../bashscripts/prompts/webmozarts_assert_rules.txt)
 - [Filament Extension Rules](../bashscripts/prompts/filament_class.txt)
-- [PHPStan Return Type Errors](../laravel/Modules/Geo/docs/phpstan_return_type_errors.md)
-- [XotBase Documentation](../laravel/Modules/Xot/docs/)
+- [PHPStan Return Type Errors](../../laravel/Modules/Geo/docs/phpstan_return_type_errors.md)
+- [XotBase Documentation](../../laravel/Modules/Xot/docs/)
 
 ---
 

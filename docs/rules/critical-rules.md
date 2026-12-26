@@ -323,8 +323,8 @@ jobs:
 
 ## 📚 Reference
 
-- [DOCUMENTATION_INDEX.md](./DOCUMENTATION_INDEX.md) - Mappa completa documentazione
-- [DOCS_README.md](./DOCS_README.md) - Quick start documentazione
+- [DOCUMENTATION_INDEX.md](../documentation/documentation-index.md) - Mappa completa documentazione
+- [DOCS_README.md](../documentation/docs-readme-laraxot-ptvx.md) - Quick start documentazione
 - [CLAUDE.md](./CLAUDE.md) - Regole architetturali progetto
 - [Modules/_DOCS_TEMPLATE/](./Modules/_DOCS_TEMPLATE/) - Template documentazione
 
