@@ -101,10 +101,11 @@ abstract class TestCase extends XotBaseTestCase
         $class = static::class;
 
         if (property_exists($class, '__filename')) {
-            /** @var string $filename */
-            $filename = $class::$__filename;
-
-            return $filename;
+            $property = new \ReflectionProperty($class, '__filename');
+            $filename = $property->isStatic() ? $property->getValue() : null;
+            if (is_string($filename)) {
+                return $filename;
+            }
         }
 
         $file = (new \ReflectionClass($this))->getFileName();

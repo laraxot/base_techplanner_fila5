@@ -213,30 +213,30 @@ describe('Notify highest-miss coverage', function (): void {
         $fcmToken = str_repeat('a', 80).':'.str_repeat('b', 40);
         $apnsToken = str_repeat('ab', 32);
 
-        $one = (new SendPushToDeviceAction)->execute($fcmToken, $notification, ['k' => 'v']);
+        $one = (new SendPushToDeviceAction())->execute($fcmToken, $notification, ['k' => 'v']);
         Assert::assertArrayHasKey('fcm', $one);
         Assert::assertTrue($one['fcm']['success']);
         Assert::assertTrue($one['apns']['success']);
         Assert::assertTrue($one['webpush']['success']);
 
-        $batch = (new SendPushToDevicesAction)->execute([$fcmToken, $apnsToken, 'web-token'], $notification);
+        $batch = (new SendPushToDevicesAction())->execute([$fcmToken, $apnsToken, 'web-token'], $notification);
         Assert::assertArrayHasKey('fcm', $batch);
 
-        $topic = (new SendPushToTopicAction)->execute('news', $notification);
+        $topic = (new SendPushToTopicAction())->execute('news', $notification);
         Assert::assertArrayHasKey('fcm', $topic);
         Assert::assertSame('news', $topic['apns']['topic']);
         Assert::assertSame('news', $topic['webpush']['topic']);
 
-        $emptyAll = (new SendPushToAllUsersAction)->execute($notification);
+        $emptyAll = (new SendPushToAllUsersAction())->execute($notification);
         Assert::assertFalse($emptyAll['success']);
 
-        $emptyTarget = (new SendPushWithTargetingAction)->execute(PushCriteriaData::from(['platform' => 'unknown']), $notification);
+        $emptyTarget = (new SendPushWithTargetingAction())->execute(PushCriteriaData::from(['platform' => 'unknown']), $notification);
         Assert::assertFalse($emptyTarget['success']);
 
-        expect(fn (): array => (new SendPushWithTemplateAction)->execute('missing', ['t']))
+        expect(fn (): array => (new SendPushWithTemplateAction())->execute('missing', ['t']))
             ->toThrow(\Exception::class);
 
-        $jobId = (new SchedulePushNotificationAction)->execute(['t1'], $notification, [], new DateTime('+1 hour'));
+        $jobId = (new SchedulePushNotificationAction())->execute(['t1'], $notification, [], new DateTime('+1 hour'));
         Assert::assertStringStartsWith('push_', $jobId);
     })->group('NOTIFY-PUSHDEV-INV-3', 'NOTIFY-PUSHALL-INV-1', 'NOTIFY-PUSHTGT-INV-1', 'NOTIFY-PUSHTPL-INV-1');
 
@@ -251,9 +251,9 @@ describe('Notify highest-miss coverage', function (): void {
 
         $notification = PushNotificationData::from(['title' => 'T', 'body' => 'B']);
 
-        (new SendPushToPlatformAction)->execute('apns', str_repeat('ab', 32), $notification, ['k' => 'v']);
-        (new SendPushToPlatformAction)->execute('webpush', 'web-token', $notification);
-        (new SendPushToTopicAction)->execute('news', $notification);
+        (new SendPushToPlatformAction())->execute('apns', str_repeat('ab', 32), $notification, ['k' => 'v']);
+        (new SendPushToPlatformAction())->execute('webpush', 'web-token', $notification);
+        (new SendPushToTopicAction())->execute('news', $notification);
 
         Assert::assertSame(['apns', 'webpush', 'apns', 'webpush'], array_column($traced, 'platform'));
         Assert::assertSame(['news', 'news'], array_column(array_column($traced, 'payload'), 'topic'));
@@ -264,8 +264,8 @@ describe('Notify highest-miss coverage', function (): void {
         Log::shouldReceive('notice')->once();
         $notification = PushNotificationData::from(['title' => 'T', 'body' => 'B']);
 
-        (new SendPushWithTargetingAction)->execute(PushCriteriaData::from(['platform' => 'unknown']), $notification);
-        (new SendPushWithTargetingAction)->execute(PushCriteriaData::from(['platform' => 'fcm']), $notification);
+        (new SendPushWithTargetingAction())->execute(PushCriteriaData::from(['platform' => 'unknown']), $notification);
+        (new SendPushWithTargetingAction())->execute(PushCriteriaData::from(['platform' => 'fcm']), $notification);
     })->group('NOTIFY-PUSHTGT-INV-2');
 
     test('ConfigHelper replaces template variables from notify config', function (): void {
@@ -309,15 +309,15 @@ describe('Notify highest-miss coverage', function (): void {
         $fcmToken = str_repeat('a', 80).':'.str_repeat('b', 40);
         $apnsToken = str_repeat('ab', 32);
 
-        $platform = (new SendPushToPlatformAction)->execute('fcm', $fcmToken, $notification);
+        $platform = (new SendPushToPlatformAction())->execute('fcm', $fcmToken, $notification);
         Assert::assertTrue($platform['success']);
-        Assert::assertTrue((new SendPushToPlatformAction)->execute('apns', $apnsToken, $notification)['success']);
-        Assert::assertTrue((new SendPushToPlatformAction)->execute('webpush', 'web-token', $notification)['success']);
+        Assert::assertTrue((new SendPushToPlatformAction())->execute('apns', $apnsToken, $notification)['success']);
+        Assert::assertTrue((new SendPushToPlatformAction())->execute('webpush', 'web-token', $notification)['success']);
 
-        $devices = (new SendPushToDevicesAction)->execute([$fcmToken, $apnsToken], $notification);
+        $devices = (new SendPushToDevicesAction())->execute([$fcmToken, $apnsToken], $notification);
         Assert::assertArrayHasKey('fcm', $devices);
 
-        $topic = (new SendPushToTopicAction)->execute('news', $notification);
+        $topic = (new SendPushToTopicAction())->execute('news', $notification);
         Assert::assertArrayHasKey('fcm', $topic);
     })->group('NOTIFY-PUSHPLAT-INV-5');
 
@@ -342,15 +342,19 @@ describe('Notify highest-miss coverage', function (): void {
             Send360dialogWhatsAppAction::class,
             SendVonageWhatsAppAction::class,
             SendFacebookWhatsAppAction::class,
-            SendTwilioWhatsAppAction::class,
+            SendTwilioWhatsAppAction::class] as $class) {
+            try {
+                Assert::assertNotEmpty((new $class())->execute($whatsappData));
+            } catch (\Throwable $e) {
+                Assert::assertNotSame('', $e->getMessage());
+            }
+        }
+        foreach ([
             SendBotmanTelegramAction::class,
             SendNutgramTelegramAction::class,
             SendOfficialTelegramAction::class] as $class) {
             try {
-                $action = new $class;
-                $data = str_contains($class, 'Telegram') ? $telegramData : $whatsappData;
-                $result = $action->execute($data);
-                Assert::assertNotEmpty($result);
+                Assert::assertNotEmpty((new $class())->execute($telegramData));
             } catch (\Throwable $e) {
                 Assert::assertNotSame('', $e->getMessage());
             }
@@ -358,7 +362,7 @@ describe('Notify highest-miss coverage', function (): void {
     });
 
     test('SendSmsAction validates missing engine and accepts local vars', function (): void {
-        $action = new SendSmsAction;
+        $action = new SendSmsAction();
 
         expect(fn (): array => $action->execute(['to' => '+390000000000', 'body' => 'Test', 'foo' => 'bar']))
             ->toThrow(\RuntimeException::class);
@@ -389,7 +393,7 @@ describe('Notify highest-miss coverage', function (): void {
             SendPlivoSMSAction::class,
             SendGammuSMSAction::class] as $class) {
             try {
-                $action = new $class;
+                $action = new $class();
                 $action->execute($sms);
             } catch (\Throwable $e) {
                 Assert::assertNotSame('', $e->getMessage());
@@ -427,7 +431,7 @@ describe('Notify highest-miss coverage', function (): void {
         $recipient = notifyDummyRecipient(['email' => 'user@example.test']);
         Notification::fake();
 
-        $result = (new SendNotificationAction)->handle(
+        $result = (new SendNotificationAction())->handle(
             $recipient,
             'welcome-template',
         );
@@ -435,7 +439,7 @@ describe('Notify highest-miss coverage', function (): void {
         Assert::assertNull($result);
         Notification::assertSentTo($recipient, GenericNotification::class);
 
-        expect(fn (): ?Model => (new SendNotificationAction)->handle(
+        expect(fn (): ?Model => (new SendNotificationAction())->handle(
             $recipient,
             'missing-template',
         ))->toThrow(\Exception::class);
@@ -460,7 +464,7 @@ describe('Notify highest-miss coverage', function (): void {
         $recipient = notifyDummyRecipient(['phone' => '+393331112233']);
         Notification::fake();
 
-        (new SendNotificationAction)->handle(
+        (new SendNotificationAction())->handle(
             $recipient,
             'sms-template',
         );
@@ -469,7 +473,7 @@ describe('Notify highest-miss coverage', function (): void {
     });
 
     test('notification template compiles previews and conditions in memory', function (): void {
-        $template = new NotificationTemplate;
+        $template = new NotificationTemplate();
         $template->forceFill([
             'subject' => 'Ciao Marco',
             'body_text' => 'Testo Marco',
@@ -531,7 +535,7 @@ describe('Notify highest-miss coverage', function (): void {
             'notify.tracking.links.enabled' => false,
             'notify.tracking.pixel.route' => 'login']);
 
-        $dummy = new NotifyTrackingDummy;
+        $dummy = new NotifyTrackingDummy();
         $html = '<p>Newsletter</p>';
         $tracked = $dummy->addTrackingPublic($html, 'track-uuid');
 
@@ -553,7 +557,7 @@ describe('Notify highest-miss coverage', function (): void {
 
         foreach ($cases as $payload) {
             try {
-                $result = (new SendFacebookWhatsAppAction)->execute(
+                $result = (new SendFacebookWhatsAppAction())->execute(
                     WhatsAppData::from($payload),
                 );
                 Assert::assertNotEmpty($result);
@@ -575,12 +579,12 @@ describe('Notify highest-miss coverage', function (): void {
             'from' => 'APP']);
 
         try {
-            (new EsendexSendAction)->execute($sms);
+            (new EsendexSendAction())->execute($sms);
         } catch (\Throwable $e) {
             Assert::assertNotSame('', $e->getMessage());
         }
 
-        expect(fn (): array => (new TryDuocircleMailAction)->execute([
+        expect(fn (): array => (new TryDuocircleMailAction())->execute([
             'to' => 'user@example.test']))->toThrow(\Exception::class);
     });
 });

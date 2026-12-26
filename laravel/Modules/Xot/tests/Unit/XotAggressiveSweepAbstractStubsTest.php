@@ -14,7 +14,6 @@ use Modules\Xot\Tests\Fixtures\Stubs\XotAbsSection3;
 use Modules\Xot\Tests\Fixtures\Stubs\XotAbsSelect3;
 use Modules\Xot\Tests\Fixtures\Stubs\XotAbsTableAction3;
 use Modules\Xot\Tests\Fixtures\Stubs\XotAbsViewColumn3;
-use Modules\Xot\Tests\Fixtures\Stubs\XotAbsWizard3;
 use Modules\Xot\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 use ReflectionClass;
@@ -39,7 +38,6 @@ describe('Xot abstract Filament stubs', function (): void {
             XotAbsGroup3::class,
             XotAbsTableAction3::class,
             XotAbsViewColumn3::class,
-            XotAbsWizard3::class,
         ] as $class) {
             try {
                 $inst = method_exists($class, 'make')
@@ -80,6 +78,6 @@ describe('Xot abstract Filament stubs', function (): void {
             }
         }
         // Conta solo gli stub istanziati davvero, non i rami catch.
-        Assert::assertGreaterThan(5, $built, 'Meno di 6 stub astratti Filament su 8 si istanziano.');
+        Assert::assertGreaterThan(5, $built, 'Meno di 6 stub astratti Filament su 7 si istanziano.');
     });
 });

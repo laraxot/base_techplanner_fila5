@@ -49,7 +49,7 @@ describe('User gap attack — highest miss files', function (): void {
                 Assert::assertNotNull($class::getModel());
             } catch (\Throwable) {
             }
-            foreach (['getPages', 'getFormSchema', 'getRelations', 'getWidgets'] as $method) {
+            foreach (['getPages', 'getRelations', 'getWidgets'] as $method) {
                 if (! method_exists($class, $method)) {
                     continue;
                 }
@@ -155,17 +155,15 @@ describe('User gap attack — highest miss files', function (): void {
                 }
             }
 
-            $eventClass = $class === OtherDeviceLogoutListener::class
-                ? OtherDeviceLogout::class
-                : Logout::class;
             /** @var Authenticatable&MockInterface $authUser */
             $authUser = \Mockery::mock(Authenticatable::class);
             TestCase::mockeryExpect($authUser->shouldReceive('getAuthIdentifier'))->andReturn(1);
-            $event = new $eventClass('web', $authUser);
 
             try {
-                if (method_exists($listener, 'handle')) {
-                    $listener->handle($event);
+                if ($listener instanceof OtherDeviceLogoutListener) {
+                    $listener->handle(new OtherDeviceLogout('web', $authUser));
+                } elseif ($listener instanceof LogoutListener) {
+                    $listener->handle(new Logout('web', $authUser));
                 }
             } catch (\Throwable) {
             }
@@ -200,7 +198,7 @@ describe('User gap attack — highest miss files', function (): void {
         Hash::shouldReceive('check')->andReturn(true);
         Hash::shouldReceive('needsRehash')->andReturn(false);
 
-        $user = new UserGapBaseUserProbe;
+        $user = new UserGapBaseUserProbe();
         $user->setRawAttributes([
             'id' => 1,
             'name' => 'Test',

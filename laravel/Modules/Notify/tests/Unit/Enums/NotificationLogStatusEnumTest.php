@@ -27,7 +27,7 @@ test('it exposes all expected statuses', function () {
 
 test('it returns expected label color and icon', function () {
     foreach (NotificationLogStatusEnum::cases() as $case) {
-        Assert::assertIsString($case->value);
+        Assert::assertNotSame('', $case->value);
         $case->getLabel();
         $case->getColor();
         $case->getIcon();
