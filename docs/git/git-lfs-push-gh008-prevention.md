@@ -131,6 +131,6 @@ Se (1) o (3) falliscono → **non pushare** finché non si fa `git rm --cached` 
 
 ## Collegamenti
 
-- [pub_theme_namespace_rule.md](./pub_theme_namespace_rule.md) — tema FO TechPlanner
-- [theme-view-resolution-solution.md](./theme-view-resolution-solution.md)
-- [project_docs/git-conflict-resolution/README.md](./project_docs/git-conflict-resolution/README.md)
+- [pub_theme_namespace_rule.md](../themes/pub-theme-namespace-rule.md) — tema FO TechPlanner
+- [theme-view-resolution-solution.md](../themes/theme-view-resolution-solution.md)
+- [project_docs/git-conflict-resolution/README.md](../project_docs/git-conflict-resolution/README.md)

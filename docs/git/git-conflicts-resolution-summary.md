@@ -100,4 +100,4 @@ I seguenti file hanno conflitti Git ma non bloccano PHPStan per l'analisi di alt
 - [Git Conflicts Resolution](./git-conflicts-resolution-2025-01-06.md)
 *Ultimo aggiornamento: 2025-01-06*
 
-- [Module Improvement Workflow](./module-improvement-workflow.md)
+- [Module Improvement Workflow](../quality/module-improvement-workflow.md)
