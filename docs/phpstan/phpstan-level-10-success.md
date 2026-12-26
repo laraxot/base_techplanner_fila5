@@ -258,7 +258,7 @@ This achievement demonstrates:
 ## Related Documentation
 
 - [PHPStan Patterns (Xot Module)](../Modules/Xot/docs/phpstan-patterns-dec-2025.md)
-- [Filament Extension Rules](architecture/filament-extension-rules.md)
+- [Filament Extension Rules](../architecture/filament-extension-rules.md)
 - [Type Safety Best Practices](shared/type-safety-guide.md)
 - [Cast Actions Reference](../Modules/Xot/docs/cast-actions.md)
 

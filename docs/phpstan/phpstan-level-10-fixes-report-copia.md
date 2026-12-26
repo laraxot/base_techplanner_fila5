@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "phpstan-level-10-fixes-report.md"
+superseded_reason: "copia identica"
+updated: 2026-12-26
+---
+
 # PHPStan Level 10 Fixes - Report 2025-12-19
 
 **Status**: 🚧 In Progress (4/19 errori fixati)

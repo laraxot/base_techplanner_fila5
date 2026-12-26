@@ -122,8 +122,8 @@ Alcuni errori potrebbero essere ancora presenti in altri file non inclusi nella 
 
 ## Collegamenti
 
-- [Module Analysis Report](./module-analysis-report.md)
-- [Complete Analysis Summary](./complete-analysis-summary.md)
+- [Module Analysis Report](../quality/module-analysis-report.md)
+- [Complete Analysis Summary](../quality/complete-analysis-summary.md)
 - [PHPStan Level 10 Fixes](./phpstan-level10-fixes.md)
 
 

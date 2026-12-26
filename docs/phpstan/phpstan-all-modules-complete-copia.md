@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "phpstan-all-modules-complete.md"
+superseded_reason: "copia identica"
+updated: 2026-12-26
+---
+
 # PHPStan Complete Compliance 2025 - All Modules
 
 **Data**: 2025-01-27  

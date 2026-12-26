@@ -119,7 +119,7 @@ $errorMessages->push($errorMessage);
 ## Collegamenti
 
 - [Final PHPStan Fixes](./final-phpstan-fixes.md)
-- [Module Analysis Report](./module-analysis-report.md)
-- [Complete Analysis Summary](./complete-analysis-summary.md)
+- [Module Analysis Report](../quality/module-analysis-report.md)
+- [Complete Analysis Summary](../quality/complete-analysis-summary.md)
 
 
