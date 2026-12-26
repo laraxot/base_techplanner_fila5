@@ -39,6 +39,11 @@ function tpUseMemoryDatabase(TestCase $test): void
         $table->date('first_verification_date')->nullable();
         $table->timestamps();
         $table->softDeletes();
+        // Come la tabella vera: Updater ricorda per processo se la colonna esiste, e una copia senza
+        // queste colonne falliva dopo qualunque altro test che salva un Device sullo schema completo.
+        $table->char('created_by', 36)->nullable();
+        $table->char('updated_by', 36)->nullable();
+        $table->char('deleted_by', 36)->nullable();
     });
 }
 
