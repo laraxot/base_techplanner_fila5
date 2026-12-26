@@ -50,11 +50,32 @@ return new class extends XotBaseMigration
             if (! $this->hasColumn('user_id')) {
                 $table->string('user_id', 36)->index()->nullable()->after('id');
             }
+            // La tabella puo' esistere gia' in forma ridotta (Modules/Blog 2021_01_01_000008 crea solo id, user_id,
+            // nomi, email, phone, slug, extra): le colonne del blocco CREATE che mancano si aggiungono qui, prima
+            // di quelle che le usano come riferimento in after().
+            if (! $this->hasColumn('type')) {
+                $table->string('type')->index()->nullable()->after('user_id');
+            }
+            if (! $this->hasColumn('user_name')) {
+                $table->string('user_name')->nullable()->after('last_name');
+            }
             if (! $this->hasColumn('email')) {
-                $table->string('email')->nullable()->after('last_name');
+                $table->string('email')->nullable()->after('user_name');
             }
             if (! $this->hasColumn('phone')) {
                 $table->string('phone')->nullable()->after('email');
+            }
+            if (! $this->hasColumn('address')) {
+                $table->string('address')->nullable()->after('phone');
+            }
+            if (! $this->hasColumn('birth_date')) {
+                $table->date('birth_date')->nullable()->after('address');
+            }
+            if (! $this->hasColumn('gender')) {
+                $table->string('gender', 1)->nullable()->after('birth_date');
+            }
+            if (! $this->hasColumn('bio')) {
+                $table->text('bio')->nullable()->after('gender');
             }
             if (! $this->hasColumn('avatar')) {
                 $table->string('avatar')->nullable()->after('bio');
@@ -70,6 +91,9 @@ return new class extends XotBaseMigration
             }
             if (! $this->hasColumn('status')) {
                 $table->string('status')->nullable()->after('preferences');
+            }
+            if (! $this->hasColumn('is_active')) {
+                $table->boolean('is_active')->default(true)->after('status');
             }
         });
     }

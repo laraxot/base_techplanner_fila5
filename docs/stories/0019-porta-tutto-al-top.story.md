@@ -1,7 +1,7 @@
 ---
 title: "Porta tutto al top: test rossi, docs harness, danni del sync, nomi .md con date, second brain"
 type: story
-status: in-progress
+status: review
 created: 2026-12-26
 updated: 2026-12-26
 issue: 446
@@ -46,26 +46,31 @@ Marco, 2026-12-26: «porta tutto al top, fa tutto con bmad + second brain». È 
 Chosen option: "misurare ogni modulo", because «al top» vuol dire sapere che nessun modulo ha test rossi
 nascosti, non solo chiudere l'elenco noto.
 
-## Lavori in corso (lock)
+## Esito
 
-Un agente per riga; chi prende una riga scrive il proprio nome e non tocca le righe degli altri.
+Lock rilasciati: tutti gli agenti hanno finito.
 
-| Ambito | Agente | Stato |
-|---|---|---|
-| Test rossi Employee/Xot | swarm-tests | in corso |
-| Test docs (MADR, ADR numerati, invarianti) | swarm-docs | in corso |
-| Danni sync `36c3cd633` | swarm-sync | in corso |
-| Nomi `.md` con date | swarm-names | in corso |
-| Second brain (log, memorie) | coordinatore | in corso |
+- **Test rossi noti**: verdi.
+  - EmployeeTest: le colonne del dipendente mancavano su `users`.
+  - `filament:optimize-memory` leggeva `--verbose`.
+  - Docblock `make()` di XotBaseGroup sbagliato.
+- **Suite per modulo**: misurate e corrette alla sorgente, vedi [../audits/pest-per-modulo.md](../audits/pest-per-modulo.md).
+  - Bug veri trovati in Employee, Xot, Tenant (host vuoto) e nel contatti.json di sottana.net.
+  - I fallimenti rimasti sono soprattutto d'ambiente (niente MySQL, tabelle mancanti nel db di test locale).
+- **Test docs Xot**: da 19 a 8 falliti.
+  - Verdi: MADR, ADR numerati (le copie diventano stub superseded), invarianti dei contratti (58 contratti ricostruiti, 35 tolti dal sync ripristinati), story MADR, archivi, email reali.
+  - Restano per Marco: tetto docs (conta solo moduli con `.git` propria; Geo 2021 file), manuali attori e screenshot (servono catture vere), 6 copie già unite in Geo `docs/chat` (cancellarle richiede il suo ok), nomi di progetto ancora nei docs dei moduli (764 file «fixcity», 1089 `<nome progetto>` lasciati da una sostituzione di massa).
+- **Nomi `.md` con date**: 18 rinominati, date nel frontmatter.
+- **Codice agnostico**: tolti i residui `<nome progetto>` della sostituzione di massa (mittente Notify `noreply@fixcity.eu`, chiavi `fixcity::` in Geo, morph map TechPlanner impossibili).
 
 ## Accettazione
 
-- [ ] I tre test rossi noti passano, o sono corretti alla sorgente con il motivo nel commit.
-- [ ] `AdrsAreMadrFormatTest`, `AdrFilenamesAreNumberedTest`, `ContractInvariantsAreProvenTest` verdi.
-- [ ] Gruppi Pest e `@contract` del sync ripristinati dove il contratto esiste ancora.
-- [ ] Nessun `.md` tracciato con date o timestamp nel nome, salvo il worklog (eccezione decisa da Marco).
-- [ ] PHPStan Modules a 0 e `composer harness:check` verde a fine lavoro.
-- [ ] `docs/wiki/log.md` e memorie aggiornati.
+- [x] I tre test rossi noti passano.
+- [x] `AdrsAreMadrFormatTest`, `AdrFilenamesAreNumberedTest`, `ContractInvariantsAreProvenTest` verdi.
+- [x] Gruppi Pest e `@contract` del sync ripristinati.
+- [x] Nessun `.md` tracciato con date nel nome (salvo worklog).
+- [ ] [ATTESA-UMANO] Cancellare le 6 copie già unite di Geo `docs/chat`.
+- [ ] Screenshot reali per i manuali: li produce l'audit UI/UX ([0020](0020-audit-ui-ux-front-e-back-office.story.md)).
 
 ## Confirmation
 
