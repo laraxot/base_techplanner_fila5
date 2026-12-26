@@ -6,6 +6,7 @@ namespace Modules\Xot\Tests\Unit;
 
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Facades\View;
 use Mockery;
 use Modules\Xot\Tests\Fixtures\Stubs\XotAbsCheckbox3;
 use Modules\Xot\Tests\Fixtures\Stubs\XotAbsGroup3;
@@ -29,6 +30,9 @@ describe('Xot abstract Filament stubs', function (): void {
     test('make e setUp su stub concreti', function (): void {
         Http::fake();
         Process::fake();
+        // XotBaseViewColumn ricava la vista dalla classe concreta (`xot::tests.fixtures.stubs.xot-abs-view-column3`):
+        // la vista dello stub vive tra le fixture, non nelle risorse del modulo.
+        View::addNamespace('xot', dirname(__DIR__).'/Fixtures/views');
         $built = 0;
         foreach ([
             XotAbsSelect3::class,
@@ -40,9 +44,10 @@ describe('Xot abstract Filament stubs', function (): void {
             XotAbsViewColumn3::class,
         ] as $class) {
             try {
-                $inst = method_exists($class, 'make')
-                    ? $class::make('field')
-                    : (new ReflectionClass($class))->newInstanceWithoutConstructor();
+                // Group e' un contenitore: make() riceve lo schema dei figli, non il nome di un campo.
+                $inst = $class === XotAbsGroup3::class
+                    ? $class::make([])
+                    : $class::make('field');
                 Assert::assertIsObject($inst);
                 $built++;
                 $parent = (new ReflectionClass($class))->getParentClass();
@@ -78,6 +83,6 @@ describe('Xot abstract Filament stubs', function (): void {
             }
         }
         // Conta solo gli stub istanziati davvero, non i rami catch.
-        Assert::assertGreaterThan(5, $built, 'Meno di 6 stub astratti Filament su 7 si istanziano.');
+        Assert::assertSame(7, $built, 'Tutti e 7 gli stub astratti Filament devono istanziarsi.');
     });
 });
