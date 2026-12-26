@@ -8,6 +8,32 @@ epic: module-bmad-audit
 
 # Lang Module Docs Consolidation (2026-10-06)
 
+## Context and Problem Statement
+
+> Consolidate and organize 43 orphaned .md files across Lang module docs directory. Eliminate duplicates, apply BMAD structure, zero orphans.
+
+Riportato dalla sezione «Objective» del testo originale, che continua in «Starting State»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Duplicates Removed», «File Reorganization» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezioni «Next Steps», «Impact».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Verification».
+
 ## Objective
 Consolidate and organize 43 orphaned .md files across Lang module docs directory.
 Eliminate duplicates, apply BMAD structure, zero orphans.

@@ -14,6 +14,32 @@ qmd: "1 4 phpstan ui fixes story"
 
 # Story: Fix PHPStan Level 10 Errors in UI Module
 
+## Context and Problem Statement
+
+> UI module has test file errors referencing non-existent Ptv module.
+
+Riportato dalla sezione «Context» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Errors to Fix», «Implementation Notes» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Acceptance Criteria», «Definition of Done».
+
 ## Context
 UI module has test file errors referencing non-existent Ptv module.
 

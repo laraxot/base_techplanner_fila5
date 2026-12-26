@@ -20,6 +20,32 @@ phase: ricognizione
 
 # PHPStan L10 — Ptv, Incentivi, IndennitaResponsabilita swarm
 
+## Context and Problem Statement
+
+> Tre moduli dominio chiave richiedono PHPStan L10 validation: - **Ptv**: tax/payroll, relazioni complex, policy authorization - **Incentivi**: bonus/incentive logic, morphOne settlements, calculations - **IndennitaResponsabilita**: benefits schema, hasMany messages, validators
+
+Riportato dalla sezione «Contesto» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Status Update» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Merge readiness checklist».
+
 ## Contesto
 Tre moduli dominio chiave richiedono PHPStan L10 validation:
 - **Ptv**: tax/payroll, relazioni complex, policy authorization

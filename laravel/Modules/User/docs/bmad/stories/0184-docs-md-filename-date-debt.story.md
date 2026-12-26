@@ -14,6 +14,32 @@ acceptance_criteria:
 
 # Docs md filename date debt — User
 
+## Context and Problem Statement
+
+> Allineare `laravel/Modules/User/docs/**/*.md` alla regola nomi kebab senza date/timestamp. I duplicati di un canonico restano come alias `superseded`.
+
+Riportato dalla sezione «Scopo» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+Non dichiarato in forma separata nel testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «GateGuard facts (first touch)».
+
 ## GateGuard facts (first touch)
 
 1. **Does not supersede an existing User doc**: nessun `docs-md-filename-date-debt*.md` sotto `User/docs` (Glob 0). Companion diary della story Xot canonica `Modules/Xot/docs/bmad/stories/0224-docs-md-filename-date-debt.story.md`, non duplicato di contenuto business.

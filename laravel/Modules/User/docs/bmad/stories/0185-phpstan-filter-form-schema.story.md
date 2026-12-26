@@ -13,6 +13,32 @@ related:
 
 # Scopo
 
+## Context and Problem Statement
+
+> Verificare il residuale PHPStan su `RoleResource/RelationManagers/UsersRelationManager` (filtro `created_at`).
+
+Riportato dall'inizio del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Root cause» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Acceptance criteria», «Gate».
+
 Verificare il residuale PHPStan su
 `RoleResource/RelationManagers/UsersRelationManager` (filtro `created_at`).
 

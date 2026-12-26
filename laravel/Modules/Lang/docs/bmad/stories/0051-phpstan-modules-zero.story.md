@@ -13,6 +13,32 @@ updated: "2026-11-16"
 
 # Story: PHPStan zero — Lang
 
+## Context and Problem Statement
+
+> Portare `Modules/Lang` a **0 errori** PHPStan (level max progetto) senza ignore, senza `mixed` di comodo, rispettando Filament/XotBase e array PHP una chiave per riga.
+
+Riportato dalla sezione «Scopo» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Cosa e' stato fatto» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Verifica».
+
 ## Scopo
 
 Portare `Modules/Lang` a **0 errori** PHPStan (level max progetto) senza ignore, senza `mixed` di comodo, rispettando Filament/XotBase e array PHP una chiave per riga.

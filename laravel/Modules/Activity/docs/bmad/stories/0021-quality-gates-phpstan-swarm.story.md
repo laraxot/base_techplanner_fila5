@@ -16,6 +16,32 @@ references:
 qmd: "quality gates phpstan swarm story gate"
 ---
 
+## Context and Problem Statement
+
+> Uno di 3 moduli assegnati a questo agente in uno swarm parallelo (altri 3 agenti nella stessa sessione lavorano in contemporanea su Job/Lang/Media/Ptv/ UI/User, conversione Livewire→Filament Widget — fuori scope). Scope stretto: solo `laravel/Modules/Activity`, ordine random fra i 3 moduli assegnati.
+
+Riportato dalla sezione «Contesto» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Comando PHPStan e risultato», «Causa e fix», «Pest — esito e limiti riscontrati (non causati da questo fix)», «Note per l'aggiornamento centrale di sprint-status.yaml», «Addendum — root cause dei fallimenti Pest (verificato dopo, non ri-eseguito)» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Activity — PHPStan quality gate swarm (2026-09-29)», «Verifica», «Contenuto unito da 0021-quality-gates-phpstan-swarm.story.md», «quality gates phpstan swarm».
+
 # Activity — PHPStan quality gate swarm (2026-09-29)
 
 ## Contesto

@@ -18,6 +18,32 @@ discussions: []
 
 # Audit traduzioni `.navigation` — modulo Media
 
+## Context and Problem Statement
+
+> Task utente 2026-09-29: trovare tutti i file di traduzione con la sottostringa `.navigation` o una chiave `'navigation'`, completare/migliorare per ogni lingua, senza mai togliere contenuto esistente. Dettaglio completo, metodo e tabelle nel documento di sintesi cross-modulo:
+
+Riportato dall'inizio del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Esito» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Non dichiarata in forma separata nel testo originale.
+
 Task utente 2026-09-29: trovare tutti i file di traduzione con la sottostringa
 `.navigation` o una chiave `'navigation'`, completare/migliorare per ogni
 lingua, senza mai togliere contenuto esistente. Dettaglio completo, metodo e

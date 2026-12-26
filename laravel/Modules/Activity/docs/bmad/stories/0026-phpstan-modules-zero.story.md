@@ -15,6 +15,32 @@ references:
 
 # Story — PHPStan Modules/Activity → 0
 
+## Context and Problem Statement
+
+> Il gate PHPStan su `Modules/Activity` era a **151 file_errors** (inventario `/tmp/phpstan_ptvx_fila5/modules/Activity.json`). Quasi tutti nei test: import `TestCase`/`Assert` fuori posto dopo merge, Pest empty/redundant, cast `(string)` su chiavi morph dell'audit log. Scopo del modulo: audit trail Spatie
+
+Riportato dalla sezione «Perché» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Famiglie errori e decisioni (scopo)» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Acceptance criteria», «Pest gate».
+
 ## Perché
 
 Il gate PHPStan su `Modules/Activity` era a **151 file_errors** (inventario

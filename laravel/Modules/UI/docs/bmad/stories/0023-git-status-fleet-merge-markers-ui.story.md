@@ -13,6 +13,32 @@ qmd: "git-status-fleet-merge-markers-ui ui"
 
 # git-status-fleet-merge-markers-ui
 
+## Context and Problem Statement
+
+> - Branch: `dev`, up to date con `laraxot/dev`, worktree pulito (0 dirty, 0 unmerged). - `.gitattributes`: già pulito, nessun marker (nessuna copia template necessaria). - Lock: `bashscripts/lock/git-status-fleet-UI.lock` (preso dal fleet orchestrator).
+
+Riportato dalla sezione «Stato iniziale» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Risultati», «Esito verifica finale» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Nota Pest / test».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Verifica campionaria (commits_reverted più alti)».
+
 Bonifica dei marker di merge conflict committati da "laraxot" nel modulo `laravel/Modules/UI`
 (`<<<<<<<`, `=======`, `>>>>>>>`, varianti diff3 `||||||||`), secondo la strategia canonica
 della story Xot/merge-marker-fleet-residue:

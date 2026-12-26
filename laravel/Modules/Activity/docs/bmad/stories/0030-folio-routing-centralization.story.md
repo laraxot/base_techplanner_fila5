@@ -11,6 +11,32 @@ related:
 
 # Story: centralizzare il routing Folio dei moduli
 
+## Context and Problem Statement
+
+> `ActivityServiceProvider` registrava direttamente una directory Folio. Questo faceva dipendere il router globale dal provider di un singolo modulo e rendeva necessario replicare lo stesso blocco in ogni modulo con pagine `resources/views/pages`.
+
+Riportato dalla sezione «Problema» del testo originale, che continua in «Perché Folio::path in ActivityServiceProvider è sbagliato»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Decisione» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Verifica», «Acceptance criteria».
+
 ## Problema
 
 `ActivityServiceProvider` registrava direttamente una directory Folio. Questo

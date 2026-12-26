@@ -20,6 +20,32 @@ related:
 ---
 # phpstan-modules-2026-09-24
 
+## Context and Problem Statement
+
+> Richiesta: `cd laravel && ./vendor/bin/phpstan analyse Modules` e fix di tutti gli errori, swarm in parallelo in ordine random, BMAD + second brain.
+
+Riportato dalla sezione «Perche'» del testo originale, che continua in «Deep pass (richiesta «sistema le segnalazioni… a fondo»)»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Finding (inventario)», «Fix (swarm random parallelo)», «Esito» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Follow-up race (Activity markers)».
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Acceptance criteria», «Gate», «Gate finale».
+
 ## Perche'
 
 Richiesta: `cd laravel && ./vendor/bin/phpstan analyse Modules` e fix di tutti

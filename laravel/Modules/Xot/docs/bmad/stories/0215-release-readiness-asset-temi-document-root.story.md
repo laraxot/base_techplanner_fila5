@@ -21,6 +21,32 @@ qmd: "release produzione public_html hot info.php phpinfo symlink temi npm run c
 
 # Release readiness: asset temi, document root, test nei moduli
 
+## Context and Problem Statement
+
+> Richiesta utente (2026-11-11): portare il progetto pronto al rilascio in produzione, correggendo e migliorando senza attendere conferme. Indicazioni esplicite:
+
+Riportato dalla sezione «Contesto» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Note di decisione», «Esito» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Evidenze (verificate sul codice, branch dev @ 89eff7ff)», «Acceptance criteria».
+
 ## Contesto
 
 Richiesta utente (2026-11-11): portare il progetto pronto al rilascio in

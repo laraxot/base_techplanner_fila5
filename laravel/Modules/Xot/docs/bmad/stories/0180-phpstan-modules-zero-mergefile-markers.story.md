@@ -29,6 +29,26 @@ errori, senza perdere lavoro WIP non correlato (reorg docs in corso).
   pulito in storia è la risoluzione precedente riuscita.
 - PHPStan level max, nessun baseline, nessun `@phpstan-ignore`.
 
+## Considered Options
+
+Non elencate in forma separata nel testo originale; i Decision Drivers distinguono le due fonti di ogni conflitto (aggiunto il 2026-12-26 dal testo della story, senza riscriverlo):
+
+- lato "ours" di `git merge-file` (questo checkout);
+- lato "theirs" (un altro checkout `_bases/`);
+- per i marker annidati, l'ultimo blob pulito nella storia.
+
+## Decision Outcome
+
+Chosen option: "lato ours, e per i marker annidati l'ultimo blob pulito in storia", because il lato ours è il contenuto di questo checkout, quindi autorevole, e l'ultimo blob pulito è la risoluzione precedente riuscita (Decision Drivers).
+
+### Consequences
+
+Debito scoperto e dettagli: sezione «Notes».
+
+### Confirmation
+
+Criteri e misure: sezioni «Acceptance criteria» e «Giro 2026-12-01».
+
 ## Acceptance criteria
 
 - [x] Zero file `.php` con marker in `laravel/Modules` (2026-12-01).

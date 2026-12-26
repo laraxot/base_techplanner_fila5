@@ -7,6 +7,32 @@ epic: deps/composer
 qmd: "maatwebsite excel composer constraint merge revert export xls SheetsExport"
 ---
 
+## Context and Problem Statement
+
+> Export XLS su `personale2022.prov.tv.local` falliva con `Interface "Maatwebsite\Excel\Concerns\Export" not found` (`SheetsExport`). Il merge `17d66330da` ha revertito `Modules/Xot/composer.json` da `^4.0` a `^3.1`, cancellando l'allineamento del commit `c3109b9028` (excel 4.x + phpspreadsheet 5.x).
+
+Riportato dalla sezione «Context and Problem Statement» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Decision Drivers», «Decision Outcome», «Esito» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Acceptance Criteria».
+
 # Context and Problem Statement
 
 Export XLS su `personale2022.prov.tv.local` falliva con `Interface "Maatwebsite\Excel\Concerns\Export" not found` (`SheetsExport`). Il merge `17d66330da` ha revertito `Modules/Xot/composer.json` da `^4.0` a `^3.1`, cancellando l'allineamento del commit `c3109b9028` (excel 4.x + phpspreadsheet 5.x).

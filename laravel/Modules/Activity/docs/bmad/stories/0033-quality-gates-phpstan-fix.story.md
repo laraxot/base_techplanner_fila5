@@ -11,6 +11,30 @@ references:
   - ../../../../../../bashscripts/ai/wiki/memories/feedback-scan-committed-conflict-markers-first-on-bootstrap-crash.md
 ---
 
+## Context and Problem Statement
+
+Non dichiarato in forma separata nel testo originale: il titolo e le sezioni sotto descrivono il lavoro (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Contenuto unito da 0033-quality-gates-phpstan-fix.story.md», «quality gates phpstan fix» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Residui run 2026-09-29 11:40».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Acceptance criteria».
+
 # Story — PHPStan fleet remediation
 
 ## Acceptance criteria

@@ -31,6 +31,14 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 
 Scelta: **implementare**, perché i driver sopra.
 
+### Consequences
+
+Lavoro rimasto aperto e decisioni da prendere: sezioni «Riesecuzione 2026-09-28 — STOP concorrenti», «Residui run 2026-09-29 11:40» e «Da decidere (owner Xot)» (aggiunto il 2026-12-26 dal testo della story, senza riscriverlo).
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Acceptance criteria» e «Gate (reali)».
+
 ## Acceptance criteria
 
 - [x] `cd laravel && ./vendor/bin/phpstan analyse Modules` termina con exit 0.

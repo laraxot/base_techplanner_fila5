@@ -10,6 +10,34 @@ references:
   - BMAD story 0019-merge-laraxot-dev-contract-not-interface.story.md
 ---
 
+## Context and Problem Statement
+
+> Risolvere i marker di conflitto lasciati dal merge `laraxot/dev` sui contratti provider Notify: su `SendBotmanTelegramAction`, `SendNutgramTelegramAction`, `SendOfficialTelegramAction`, `Send360dialogWhatsAppAction` (e relativi `use` / `implements`) il lato HEAD usava `TelegramProviderActionInterface` / `WhatsAppProviderActionInterface`, il lato dev usava `TelegramProviderActionContract` / …
+
+Riportato dalla sezione «Obiettivo» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+Dalla frontmatter (`decision:`): tutti i contratti Notify usano il suffisso `Contract` (mai `Interface`).
+
+La via seguita e il lavoro fatto sono nella sezione «Decisione» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Rischi residui».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Gate eseguiti (da laravel/)».
+
 # Obiettivo
 
 Risolvere i marker di conflitto lasciati dal merge `laraxot/dev` sui contratti provider Notify: su `SendBotmanTelegramAction`, `SendNutgramTelegramAction`, `SendOfficialTelegramAction`, `Send360dialogWhatsAppAction` (e relativi `use` / `implements`) il lato HEAD usava `TelegramProviderActionInterface` / `WhatsAppProviderActionInterface`, il lato dev usava `TelegramProviderActionContract` / `WhatsAppProviderActionContract`.

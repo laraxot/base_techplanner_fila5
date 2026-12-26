@@ -13,6 +13,32 @@ related:
 
 # Media — marker in README/CHANGELOG a git status pulito
 
+## Context and Problem Statement
+
+> **Perché.** HEAD README era un unico hunk (frontmatter canonico vs README datato 2026-07-28). CHANGELOG: HEAD aveva `[0.0.3-dev.12]`, theirs vuoto.
+
+Riportato dall'inizio del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Scelta» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Gate».
+
 **Perché.** HEAD README era un unico hunk (frontmatter canonico vs README datato 2026-07-28). CHANGELOG: HEAD aveva `[0.0.3-dev.12]`, theirs vuoto.
 
 ## Scelta

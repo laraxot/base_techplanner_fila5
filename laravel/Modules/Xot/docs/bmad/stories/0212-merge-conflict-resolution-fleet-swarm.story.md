@@ -13,6 +13,32 @@ bmad: true
 status: active
 # Story 8.24: Risolvi merge conflict marker residui fleet-wide
 
+## Context and Problem Statement
+
+> Risolvere i merge conflict marker
+
+Riportato dalla sezione «Scopo» del testo originale, che continua in «Sfondo»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Soluzione implementata», «Risultato», «Decisioni» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Note».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Verifica pre-commit».
+
 ## Stato: done
 
 ## Scopo

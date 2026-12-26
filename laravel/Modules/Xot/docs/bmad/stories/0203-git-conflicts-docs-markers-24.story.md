@@ -19,6 +19,32 @@ related:
 ---
 # git-conflicts-docs-markers-2026-09-24
 
+## Context and Problem Statement
+
+> `git status` del parent: 138 file (tutti `.md` in `docs/` o README) con marker `<<<<<<<`/`>>>>>>>` in Media 50, Rating 40, User 26, Tenant 12, UI 8, Xot 2. Nessun file *unmerged* nell'indice: i marker sono **committati nei repo annidati** dei moduli dopo merge ripetuti con `laraxot/dev` (annidamenti diff3, lati
+
+Riportato dalla sezione «Perche'» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Task», «Esito» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Follow-up (fuori scope, segnalati dai subagent)».
+
+### Confirmation
+
+Non dichiarata in forma separata nel testo originale.
+
 ## Perche'
 
 `git status` del parent: 138 file (tutti `.md` in `docs/` o README) con marker

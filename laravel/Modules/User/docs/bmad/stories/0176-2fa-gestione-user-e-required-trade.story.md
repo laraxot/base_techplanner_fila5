@@ -57,6 +57,10 @@ Chosen: **opzione B**.
 - Bad: passaggio a `required` e' immediato per i domini che leggono `config/local/trade/xra.php`;
   utenti senza codes di recupero devono passare dal reset admin (documentato nei manuali).
 
+### Confirmation
+
+Comandi e criteri: sezioni «Verifica» e «Acceptance criteria» sotto; esito in «Resoconto (2026-12-08)» (aggiunto il 2026-12-26 dal testo della story, senza riscriverlo).
+
 ## Acceptance criteria
 
 - Given il dominio trade, when un utente senza 2FA accede a un pannello, then Filament lo manda

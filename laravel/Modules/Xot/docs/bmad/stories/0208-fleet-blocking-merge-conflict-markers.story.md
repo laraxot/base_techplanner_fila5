@@ -15,6 +15,32 @@ related:
 
 # Marker di conflitto Git irrisolti — bloccavano tutta la fleet
 
+## Context and Problem Statement
+
+> Richiesta utente: `cd laravel && ./vendor/bin/phpstan analyse Modules` e sistemare le segnalazioni. Primo tentativo: bootstrap PHPStan fallito con `Application bootstrap failed / syntax error, unexpected token "<<", expecting end of file` durante l'autoload di `Modules/Xot/.../XotBasePanelProvider.php` → discovery risorse
+
+Riportato dalla sezione «Contesto» del testo originale, che continua in «Perché ho proceduto anche sui file lockati da codex»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+Non dichiarato in forma separata nel testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Nota sui link».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Verifica».
+
 ## Contesto
 
 Richiesta utente: `cd laravel && ./vendor/bin/phpstan analyse Modules` e sistemare le

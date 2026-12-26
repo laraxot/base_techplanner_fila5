@@ -17,6 +17,32 @@ references:
 
 # Theme Three — indice docs completo e navigazione coerente
 
+## Context and Problem Statement
+
+> Rendere trovabile la documentazione esistente del tema senza spostare contenuti né perdere link. L'audit aveva trovato un indice che elencava meno della meta' dei file e un README che citava una pagina `customization.md` inesistente.
+
+Riportato dalla sezione «Scopo» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Intervento» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Verifiche».
+
 ## Scopo
 
 Rendere trovabile la documentazione esistente del tema senza spostare contenuti

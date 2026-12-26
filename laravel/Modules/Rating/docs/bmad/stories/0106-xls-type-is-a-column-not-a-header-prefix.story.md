@@ -14,6 +14,32 @@ related:
 
 # Export XLS: il type e' una colonna
 
+## Context and Problem Statement
+
+> "polizia - Importo annuale attribuito" e "dip - Livello di autonomia ..." sono sbagliate: bastava mettere il type e si capiva che tipo di dipendente fosse.
+
+Riportato dalla sezione «Richiesta utente» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Divisione del lavoro con la story 0104 (altra sessione)», «Decisione utente e implementazione (15:28-15:45)» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Verifica».
+
 ## Claim (coordinamento)
 
 claude, 15:21. Path lock: `Rating/app/Datas/RatingData.php`,

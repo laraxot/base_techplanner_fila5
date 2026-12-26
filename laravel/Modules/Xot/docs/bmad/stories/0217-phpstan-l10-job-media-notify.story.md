@@ -9,6 +9,32 @@ status: active
 ---
 # BMAD Story: PHPStan L10 Job, Media, Notify
 
+## Context and Problem Statement
+
+> Three medium-sized, integration-heavy modules require PHPStan L10 remediation: - **Job**: batch/queue logic with action contracts and queue payload type narrowing - **Media**: file operations without filesystem error ignores; preserve error handling intent - **Notify**: template + channel logic with notifiable interface validation
+
+Riportato dalla sezione «Context» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Approach per Module», «Deliverables» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezioni «Blockers», «Notes».
+
+### Confirmation
+
+Non dichiarata in forma separata nel testo originale.
+
 **Epic**: 8.26  
 **Sprint**: 2026-10-06  
 **Status**: ACTIVE  

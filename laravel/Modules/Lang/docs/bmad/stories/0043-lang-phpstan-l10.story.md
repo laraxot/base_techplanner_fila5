@@ -13,6 +13,32 @@ related:
 
 # Lang — PHPStan Level 10 fixes (2026-10-06)
 
+## Context and Problem Statement
+
+> Lang modulo: gestire traduzioni (`Translation`, `LanguageLine`), sincronizzarle tra file e DB, sincronizzazione batch via `SyncTranslationsAction`, esposizione UI (`TranslationFileResource`, `LocaleSwitcherRefresh`), auto-label componenti Blade e Filament.
+
+Riportato dalla sezione «Scopo funzionale» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Fix applicati», «Swarm swarm-lang-tenant (run 4 PHPStan, 2026-10-06): correzione» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezioni «Learning points», «Prossimi step».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Verifica».
+
 ## Scopo funzionale
 
 Lang modulo: gestire traduzioni (`Translation`, `LanguageLine`), sincronizzarle tra file e DB, sincronizzazione batch via `SyncTranslationsAction`, esposizione UI (`TranslationFileResource`, `LocaleSwitcherRefresh`), auto-label componenti Blade e Filament.

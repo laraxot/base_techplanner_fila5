@@ -15,6 +15,32 @@ bmad: true
 status: active
 # Epic — Docs ≤100 .md ricorsivi via merge (fleet-wide, 2026-10-05)
 
+## Context and Problem Statement
+
+> > Status: in-progress. Owner: sessione corrente. Metodo: BMAD + second brain + ponytail.
+
+Riportato dall'inizio del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Decisione utente (2026-10-05)» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Criteri di uscita (per area)».
+
 > Status: in-progress. Owner: sessione corrente. Metodo: BMAD + second brain + ponytail.
 
 ## Decisione utente (2026-10-05)

@@ -49,6 +49,18 @@ lasciargli il solo flusso QR nel browser.
 - C: generare il segreto a mano con Google2FA fuori dal provider Filament.
   Duplica la logica del framework. Scartata.
 
+## Decision Outcome
+
+Chosen option: "B: azione `EnableAppAuthenticationAction` + enrollment admin, segreto e codici consegnati al proprietario", because è l'opzione segnata «(scelta)» in Considered Options: riusa il provider Filament senza generare TOTP a mano e consegna al proprietario segreto e codici che il solo flusso QR non gli dava (aggiunto il 2026-12-26 dal testo della story, senza riscriverlo).
+
+### Consequences
+
+Quello che è successo dopo: sezioni «STOP (claude, 2026-12-08 20:43 UTC)», «Esito: dominio techplanner (claude, 2026-12-10)» e «Esito: «App di autenticazione disabilitata» sul profilo techplanner (claude f5, 2026-12-10)».
+
+### Confirmation
+
+Comandi e criteri: sezioni «Verifica» e «Acceptance criteria».
+
 ## Acceptance criteria
 
 - Given l'admin proprietario senza segreto, when viene eseguita l'enrollment,

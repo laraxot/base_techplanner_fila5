@@ -16,6 +16,32 @@ related:
 ---
 # Migrazioni UUID user_id e convenzione filename
 
+## Context and Problem Statement
+
+> `posts.user_id` e `translations.user_id` devono poter contenere le chiavi UUID usate dagli utenti. Le colonne legacy erano `bigint`; una conversione diretta può lasciare valori numerici non validi per il modello User. Le migrazioni convergono solo quando la colonna è già UUID o non contiene valori legacy.
+
+Riportato dalla sezione «Scopo» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Decisioni di sicurezza dati», «Esito dell'audit filename» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Convenzione verificata», «Acceptance criteria», «Verifica eseguita».
+
 ## Scopo
 
 `posts.user_id` e `translations.user_id` devono poter contenere le chiavi UUID

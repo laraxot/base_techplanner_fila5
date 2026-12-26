@@ -14,6 +14,32 @@ tags: [docs, sixteen, bmad]
 ---
 # DCP-162: affidabilità, trasparenza e sicurezza (Linee guida PA 4.2)
 
+## Context and Problem Statement
+
+> Le Linee guida PA (sezione 4.2) richiedono che il sito fornisca informazioni chiare su: - Chi è il titolare del trattamento e i contatti (DCP-112 già parzialmente coperto) - Finalità del trattamento e base giuridica (DCP-153 cookie, Gdpr config) - Diritti dell'utente (DCP-153 privacy)
+
+Riportato dalla sezione «Lacuna» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+Non dichiarato in forma separata nel testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Criteri di accettazione».
+
 ## Lacuna
 Le Linee guida PA (sezione 4.2) richiedono che il sito fornisca informazioni chiare su:
 - Chi è il titolare del trattamento e i contatti (DCP-112 già parzialmente coperto)

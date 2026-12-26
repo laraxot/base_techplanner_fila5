@@ -30,6 +30,34 @@ evidence:
 approval_required: false
 ---
 
+## Context and Problem Statement
+
+> Ordine utente (prompt Notify `docs/prompts/01.md`, righe 3-6): «chi estende una classe che inizia per XotBase non deve avere `protected string $view` / `protected static string|\BackedEnum|null $navigationIcon`».
+
+Riportato dalla sezione «Obiettivo» del testo originale, che continua in «Perché (logica)», «Stato trovato (2026-12-10)»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+Dalla frontmatter (`decision:`): chi estende una classe che inizia per XotBase non dichiara `protected string $view` ne' `protected static string|\BackedEnum|null $navigationIcon`; la base li ricava per convenzione (vista dal nome della classe, icona dalle traduzioni via NavigationLabelTrait).
+
+La via seguita e il lavoro fatto sono nella sezione «Piano» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Fuori scope (debito documentato)».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Acceptance Criteria».
+
 # Obiettivo
 
 Ordine utente (prompt Notify `docs/prompts/01.md`, righe 3-6): «chi estende una classe che inizia per XotBase non deve avere `protected string $view` / `protected static string|\BackedEnum|null $navigationIcon`».

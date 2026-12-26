@@ -10,6 +10,32 @@ status: active
 
 # BMAD Story 5.262: Consolidate docs/ structure in Modules
 
+## Context and Problem Statement
+
+> Parallel consolidation of orphan .md files across all 18 Laravel modules. Audit input: `/tmp/docs-audit-1791272257.json` showed 1,000+ orphan files total.
+
+Riportato dalla sezione «Context» del testo originale, che continua in «Execution Summary»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Status» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezioni «Optional Follow-ups», «Quality Notes».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Verification Checklist».
+
 **Date**: 2026-10-06
 **Epic**: PHPStan Fleet Remediation + Docs Quality Gates
 **Status**: COMPLETED

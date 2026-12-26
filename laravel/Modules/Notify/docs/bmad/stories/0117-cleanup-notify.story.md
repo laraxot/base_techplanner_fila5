@@ -12,6 +12,32 @@ discussions: []
 
 # Story: Cleanup Notify Module
 
+## Context and Problem Statement
+
+> - **Scale**: Feature/module (Notify) - **Impact**: Notification system, Notify agents, Notification delivery - **Quality Gates**: PHPStan, Pint, Notification delivery logic
+
+Riportato dalla sezione «BMAD Method Applied» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Tasks» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Non dichiarata in forma separata nel testo originale.
+
 ## BMAD Method Applied
 - **Scale**: Feature/module (Notify)
 - **Impact**: Notification system, Notify agents, Notification delivery

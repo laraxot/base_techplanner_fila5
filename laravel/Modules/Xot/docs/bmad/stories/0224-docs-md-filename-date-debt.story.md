@@ -21,6 +21,32 @@ related:
 
 # Docs md filename date debt
 
+## Context and Problem Statement
+
+> I nomi `.md` sono chiavi stabili per second brain e link tra story. Date/timestamp nel filename rompono la ricerca, creano duplicati e violano il master prompt. La data vive nel frontmatter (`created`/`updated`), non nel path.
+
+Riportato dalla sezione «Scopo» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Inventario 2026-11-17» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Non dichiarata in forma separata nel testo originale.
+
 ## Scopo
 
 I nomi `.md` sono chiavi stabili per second brain e link tra story. Date/timestamp

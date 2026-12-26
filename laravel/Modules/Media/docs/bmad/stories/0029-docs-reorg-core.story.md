@@ -7,6 +7,32 @@ qmd: "riorganizzazione docs core Media"
 
 # Story — riorganizzazione docs core: Media
 
+## Context and Problem Statement
+
+> - **ID:** `2026-10-09-docs-reorg-core-media` - **Status:** done - **Scope:** sola documentazione del modulo Media.
+
+Riportato dall'inizio del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Inventario», «Esito» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Acceptance criteria».
+
 - **ID:** `2026-10-09-docs-reorg-core-media`
 - **Status:** done
 - **Scope:** sola documentazione del modulo Media.

@@ -18,6 +18,32 @@ references:
 
 # PHPStan L10 User + Lang Modules Fix
 
+## Context and Problem Statement
+
+> **✅ VERIFIED CLEAN**
+
+Riportato dalla sezione «Summary» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Status: DONE», «Verification Status» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezioni «Next Phase», «Notes».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Quality Gates».
+
 ## Status: DONE
 
 Parallel subagent analysis completed with findings and partial implementation.

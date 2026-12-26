@@ -18,6 +18,32 @@ swarm:
 
 # UI — swarm cluster3 PHPStan 2026-10-06
 
+## Context and Problem Statement
+
+> UI = componenti Blade, View Component, Action di rendering, layout e asset condivisi dei pannelli Filament. Nessuna logica di dominio: solo presentazione.
+
+Riportato dalla sezione «Scopo modulo» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Skip documentati (lock / lavoro peer attivo)» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Verifiche eseguite», «Gate».
+
 ## Scopo modulo
 
 UI = componenti Blade, View Component, Action di rendering, layout e asset

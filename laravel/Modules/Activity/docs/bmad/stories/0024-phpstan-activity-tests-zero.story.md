@@ -20,6 +20,32 @@ qmd: "activity phpstan zero errors tests TestCase ActivityLogger log viewer down
 
 # Story — PHPStan Activity tests a zero
 
+## Context and Problem Statement
+
+> Activity è audit/event log (Spatie + Filament log viewer). Gli errori PHPStan (~151, quasi tutti in `tests/`) bloccavano il gate di qualità del modulo senza riflettere bug di produzione: TestCase FQCN corrotto, `use` dopo il codice, expectation Filament obsolete, helper Pest non caricati.
+
+Riportato dalla sezione «Perché» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Cosa è stato corretto» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Gate», «Aggiornamento gate Modules (2026-11-16)».
+
 ## Perché
 
 Activity è audit/event log (Spatie + Filament log viewer). Gli errori PHPStan

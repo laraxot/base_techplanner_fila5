@@ -5,6 +5,32 @@ type: note
 tags: [documentation]
 ---
 
+## Context and Problem Statement
+
+> Qualità statica e manutenzione funzionale dei moduli PTVX.
+
+Riportato dalla sezione «Epic» del testo originale, che continua in «Story»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Risultato — DONE», «Stato finale» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Key learnings captured».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Acceptance criteria».
+
 =======
 ---
 title: "Xot - phpstan-fleet-remediation-2026-10-06.story.md"

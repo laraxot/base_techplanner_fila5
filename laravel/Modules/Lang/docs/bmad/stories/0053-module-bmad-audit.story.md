@@ -14,6 +14,32 @@ related:
 
 # Story: audit BMAD profondo del modulo Lang
 
+## Context and Problem Statement
+
+> Audit source-first del modulo che deve tenere fuori dal codice ogni parola che l'utente legge ([purpose](../purpose.md)).
+
+Riportato dalla sezione «Contesto» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Task», «Esito» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Acceptance».
+
 ## Contesto
 
 Audit source-first del modulo che deve tenere fuori dal codice ogni parola che l'utente legge ([purpose](../purpose.md)).

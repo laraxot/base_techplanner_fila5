@@ -30,12 +30,12 @@ Vedi ADR Xot 0048.
 Via gli elenchi da `TradeServiceProvider`, `NotificationServiceProvider`, `AIServiceProvider` e `XotServiceProvider`;
 `$module_dir` dichiarato in AI; cache di Xot (22), AI (7) e Trade (34) rigenerate.
 
-## Consequences
+### Consequences
 
 - 421 comandi prima, tutti presenti; 7 in piu' (elenco nell'ADR 0048).
 - Aperto: le rotte API di AI puntano a un controller inesistente (ADR 0048, Conseguenze).
 
-## Confirmation
+### Confirmation
 
 - `CommandAutoregistrationTest` e `ConsoleComponentsCacheTest`: 3 verdi.
 - `php artisan list` confrontato prima e dopo: 0 comandi spariti, 7 nuovi.

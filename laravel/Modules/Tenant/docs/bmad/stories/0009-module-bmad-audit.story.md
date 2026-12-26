@@ -9,6 +9,30 @@ qmd: "story BMAD audit modulo Tenant inventario finding gate PHPStan Pest skip"
 
 # Story: audit BMAD del modulo Tenant
 
+## Context and Problem Statement
+
+Non dichiarato in forma separata nel testo originale: il titolo e le sezioni sotto descrivono il lavoro (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Esito», «Esito», «Esito» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Acceptance».
+
 ## Acceptance
 
 - [x] Inventario source-first (2026-11-16).

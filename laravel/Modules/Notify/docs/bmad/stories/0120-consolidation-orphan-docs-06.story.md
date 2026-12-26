@@ -12,6 +12,32 @@ qmd: "consolidation orphan 06 story notify document"
 
 # BMAD Story: Consolidate Orphan .md Files in Notify Docs
 
+## Context and Problem Statement
+
+> Audit showed 443+ orphan .md files in `/laravel/Modules/Notify/docs/` (root level), mostly analysis, design, brainstorming, and implementation documentation. Directory structure was chaotic with multiple index files, readme files, versioned duplicates, and empty stub files.
+
+Riportato dalla sezione «Context» del testo originale, che continua in «Execution Summary»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Deliverables» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezioni «Impact», «Next Steps (Optional Future Work)».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Validation Checklist».
+
 **Epic**: 9.1 (Module documentation cleanup)
 **Story ID**: 9.1
 **Date**: 2026-10-06

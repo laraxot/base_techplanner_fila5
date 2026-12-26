@@ -18,6 +18,32 @@ related:
 ---
 # auditcoverage-guard-hardening-2026-09-24
 
+## Context and Problem Statement
+
+> Follow-up di `Rating/auditcoverage-reinjection-2026-09-24`, su richiesta dell'utente di migliorare quello che si può migliorare. Due guasti in una sessione (scaffold reiniettato dal merge, harness Xot cancellati) che la guardia esistente non vedeva.
+
+Riportato dalla sezione «Perché» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Fatto», «Trovato, non risolto (serve decisione/rete)» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Gate».
+
 ## Perché
 
 Follow-up di `Rating/auditcoverage-reinjection-2026-09-24`, su richiesta dell'utente di

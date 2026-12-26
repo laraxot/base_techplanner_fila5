@@ -6,6 +6,32 @@ qmd: "phpstan Modules errori 23 source-first swarm BMAD"
 
 # Story: remediation PHPStan globale dei moduli
 
+## Context and Problem Statement
+
+> Portare `cd laravel && ./vendor/bin/phpstan analyse Modules` a zero errori, correggendo i contratti alla sorgente e preservando il comportamento di dominio.
+
+Riportato dalla sezione «Obiettivo» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Piano swarm», «Versione precedente — 2026-10-09 (status: review)» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Acceptance criteria», «Verifica».
+
 ## Obiettivo
 
 Portare `cd laravel && ./vendor/bin/phpstan analyse Modules` a zero errori,

@@ -12,6 +12,32 @@ tags: [bmad, phpstan, git, gitattributes, gitignore, composer, swarm, second-bra
 qmd: "gitattributes gitignore composer json merge conflict markers phpstan modules swarm"
 ---
 
+## Context and Problem Statement
+
+> Richiesta utente 2026-11-16: eseguire `phpstan analyse Modules`, sistemare tutte le segnalazioni (swarm + subagent + BMAD + second brain, ordine random, focus su scopo/perche' del codice), migliorare i prompt in `bashscripts/docs/prompts`, riorganizzare le cartelle `docs` di moduli e temi, e sistemare/migliorare tutti
+
+Riportato dalla sezione «Obiettivo» del testo originale, che continua in «Audit modulare per moduli (nuova richiesta utente)»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Esito 2026-11-16», «Esito finale PHPStan (2026-11-16)» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Stato verificato 2026-11-16 (baseline)», «Acceptance criteria», «Gate».
+
 # Obiettivo
 
 Richiesta utente 2026-11-16: eseguire `phpstan analyse Modules`, sistemare tutte

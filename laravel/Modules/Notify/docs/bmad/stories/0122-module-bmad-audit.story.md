@@ -10,6 +10,32 @@ qmd: "story BMAD audit modulo Notify inventario finding P1 gate PHPStan Pest"
 
 # Story: audit BMAD del modulo Notify
 
+## Context and Problem Statement
+
+> Notify è il canale con cui la piattaforma raggiunge le persone. Va verificato che non esponga dati dei destinatari e che nessun canale fallisca in silenzio.
+
+Riportato dalla sezione «Perché» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Esito» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Acceptance».
+
 ## Perché
 
 Notify è il canale con cui la piattaforma raggiunge le persone. Va verificato che

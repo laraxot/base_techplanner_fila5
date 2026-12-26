@@ -14,6 +14,32 @@ updated: 2026-09-23
 
 # PHPStan quality gate swarm — modulo Lang
 
+## Context and Problem Statement
+
+> Swarm di 21 subagent paralleli (uno per Module/Theme) lanciato per eseguire PHPStan su tutti i Modules/Themes del monorepo e sistemare le segnalazioni reali, con BMAD + second brain per ogni modulo. Questo agente ha lavorato esclusivamente su `laravel/Modules/Lang`.
+
+Riportato dalla sezione «Contesto» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Esito», «Cosa è stato fixato», «Cosa è stato lasciato aperto» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Nota per il second brain».
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Comando PHPStan eseguito», «Verifica reale finale».
+
 ## Contesto
 
 Swarm di 21 subagent paralleli (uno per Module/Theme) lanciato per eseguire

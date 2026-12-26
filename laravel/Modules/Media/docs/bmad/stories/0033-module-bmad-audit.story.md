@@ -14,6 +14,32 @@ related:
 
 # Story: audit BMAD profondo del modulo Media
 
+## Context and Problem Statement
+
+> Audit source-first del modulo che custodisce i file-prova e le loro conversioni ([purpose](../purpose.md)).
+
+Riportato dalla sezione «Contesto» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Esito» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Acceptance».
+
 ## Contesto
 
 Audit source-first del modulo che custodisce i file-prova e le loro conversioni ([purpose](../purpose.md)).

@@ -14,6 +14,32 @@ tags: [docs, sixteen, bmad]
 ---
 # DCP-163: semplicità di consultazione ed esperienza d’uso (Linee guida PA 4.3)
 
+## Context and Problem Statement
+
+> Le Linee guida PA (sezione 4.3) richiedono: - Utilizzo di linguaggio semplice - Flessibilità del sito (scelta di testo, design, organizzazione delle informazioni) - Accessibilità (DCP-158) e semplicità (DCP-04, DCP-13)
+
+Riportato dalla sezione «Lacuna» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+Non dichiarato in forma separata nel testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Criteri di accettazione».
+
 ## Lacuna
 Le Linee guida PA (sezione 4.3) richiedono:
 - Utilizzo di linguaggio semplice

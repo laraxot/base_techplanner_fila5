@@ -17,6 +17,32 @@ related:
 
 # PHPStan Level 10 — correzione fleet moduli
 
+## Context and Problem Statement
+
+> Eseguire `cd laravel && ./vendor/bin/phpstan analyse Modules`, correggere le cause reali preservando comportamento e contratti, quindi ripetere l'analisi fino a completamento. I marker di merge nei file preesistenti sono blocker sintattici, non il criterio funzionale del lavoro.
+
+Riportato dalla sezione «Obiettivo funzionale» del testo originale, che continua in «Stato iniziale»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Stato finale (run 5)» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Criteri di accettazione».
+
 ## Obiettivo funzionale
 
 Eseguire `cd laravel && ./vendor/bin/phpstan analyse Modules`, correggere le

@@ -67,6 +67,14 @@ Soluzione: `core.hooksPath` su `bashscripts/tools/git-hooks/`, cartella **tracci
 wrapper `pre-commit` che delega allo script esistente. `install.sh` ora imposta anche quello
 (path relativo, risolto da git dalla radice del worktree) e tiene il symlink per compatibilità.
 
+### Consequences
+
+Debito e seguito: sezioni «Debito lasciato, dichiarato» e «Follow-up» sotto (aggiunto il 2026-12-26 dal testo della story, senza riscriverlo).
+
+### Confirmation
+
+La prova dell'hook installato (commit di prova rifiutato) è nella sezione «Confirmation» sotto, dopo gli Acceptance Criteria.
+
 ## Acceptance Criteria
 
 - [x] `git config --get core.hooksPath` = `bashscripts/tools/git-hooks` (root) e

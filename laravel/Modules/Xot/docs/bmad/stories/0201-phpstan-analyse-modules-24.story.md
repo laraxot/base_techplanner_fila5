@@ -26,6 +26,32 @@ references:
 
 # PHPStan `analyse Modules` — verifica corrente e remediation swarm
 
+## Context and Problem Statement
+
+> Eseguire `cd laravel && ./vendor/bin/phpstan analyse Modules` e correggere tutte le segnalazioni in ordine random, con swarm/subagent paralleli, BMAD e second brain.
+
+Riportato dalla sezione «Richiesta» del testo originale, che continua in «Stato iniziale», «Riapertura 2026-09-24 — richiesta reiterata e run corrente»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Piano», «Esito» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Acceptance criteria».
+
 ## Richiesta
 
 Eseguire `cd laravel && ./vendor/bin/phpstan analyse Modules` e correggere tutte

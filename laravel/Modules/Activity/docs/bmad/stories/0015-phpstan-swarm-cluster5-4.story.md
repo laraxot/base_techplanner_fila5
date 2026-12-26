@@ -32,6 +32,14 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 
 Scelta: **implementare**, perché i driver sopra.
 
+### Consequences
+
+Lavoro rimasto aperto: sezione «Residuo» (aggiunto il 2026-12-26 dal testo della story, senza riscriverlo).
+
+### Confirmation
+
+Verifiche: sezioni «Gate» e «Review scopo-driven (statica, senza edit)».
+
 ## Contesto
 Cluster 5 (Performance, Activity, IndennitaCondizioniLavoro), ordine random:
 Activity, IndennitaCondizioniLavoro, Performance. Coordinatrice:

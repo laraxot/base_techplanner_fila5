@@ -19,6 +19,32 @@ related:
 
 # git-status-fleet-merge-markers-notify
 
+## Context and Problem Statement
+
+> Il processo automatico "laraxot" ha committato marker di merge conflict non risolti in file docs. Strategia canonica (story Xot `merge-marker-fleet-residue`): HEAD pulito → `git checkout HEAD -- file`; HEAD sporco → restore blob ultimo commit pulito in history.
+
+Riportato dalla sezione «Contesto» del testo originale, che continua in «Git status iniziale»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Risultati» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «MANUAL irrisolti».
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Verifica finale», «Pest».
+
 ## Contesto
 
 Il processo automatico "laraxot" ha committato marker di merge conflict non

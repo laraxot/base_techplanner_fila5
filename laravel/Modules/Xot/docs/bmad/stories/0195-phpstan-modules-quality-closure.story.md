@@ -12,6 +12,32 @@ qmd: "phpstan modules quality closure swarm bmad second brain pest internalClass
 
 # PHPStan Modules quality closure
 
+## Context and Problem Statement
+
+> Portare a zero le segnalazioni reali di `cd laravel && ./vendor/bin/phpstan analyse Modules`, mantenendo il significato funzionale del codice e correggendo la causa alla sorgente. Sono vietati ignore, baseline aggiuntive, cast cosmetici, `@var` tattici e `mixed` non motivato.
+
+Riportato dalla sezione «Obiettivo» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Piano BMAD a lane disgiunte», «Esito misurato: analyse Modules = 0 (verifica indipendente, 2026-12-10 16:43)» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezione «Criteri di accettazione».
+
 ## Obiettivo
 
 Portare a zero le segnalazioni reali di `cd laravel && ./vendor/bin/phpstan analyse Modules`, mantenendo il significato funzionale del codice e correggendo la causa alla sorgente. Sono vietati ignore, baseline aggiuntive, cast cosmetici, `@var` tattici e `mixed` non motivato.

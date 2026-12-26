@@ -12,6 +12,32 @@ related:
 
 # Direttive Filament nel layout UI
 
+## Context and Problem Statement
+
+> In alcuni progetti del portfolio (es. PTVX, solo pannello) il modulo `Cms` **non** è presente e non va introdotto: i percorsi `Modules/Cms/resources/views/components/head.blade.php` e `foot.blade.php` lì non esistono. Il contratto Filament 5 si impara dai progetti front office che hanno `Cms` (`head`/`foot`) e si applica ai layout **reali** del progetto: `UI` e `User`.
+
+Riportato dalla sezione «Contesto» del testo originale; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Regola funzionale» del testo originale.
+
+### Consequences
+
+Non dichiarate in forma separata nel testo originale.
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Verifica», «Acceptance criteria».
+
 ## Contesto
 
 In alcuni progetti del portfolio (es. PTVX, solo pannello) il modulo `Cms` **non** è

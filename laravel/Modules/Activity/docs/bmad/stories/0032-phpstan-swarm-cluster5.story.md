@@ -12,6 +12,32 @@ references:
   - bashscripts/ai/wiki/memories/phpstan-swarm-single-slot-sequencing.md
 ---
 
+## Context and Problem Statement
+
+> Cluster 5 (Performance, Activity, IndennitaCondizioniLavoro), ordine random: Activity, IndennitaCondizioniLavoro, Performance. Coordinatrice: `laravel/Modules/Xot/docs/bmad/stories/phpstan-modules-swarm-random-20261006.story.md`.
+
+Riportato dalla sezione «Contesto» del testo originale, che continua in «Review scopo-driven (statica, senza edit)»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nella sezione «Fix» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Residuo».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Gate».
+
 # PHPStan swarm cluster 5 — Activity
 
 ## Contesto

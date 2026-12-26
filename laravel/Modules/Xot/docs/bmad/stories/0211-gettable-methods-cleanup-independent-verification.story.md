@@ -17,6 +17,32 @@ related:
 
 # Verifica indipendente — hook `getTable*` nelle List page
 
+## Context and Problem Statement
+
+> Enumerare tutti i moduli/temi, trovare le `Pages/List*.php` con hook `getTable*` residui non delegati a una `Tables/<Plurale>Table.php` (SSoT), correggerle dove sicuro, documentare dove bloccato, scrivere/estendere la regola canonica.
+
+Riportato dalla sezione «Obiettivo del task ricevuto» del testo originale, che continua in «Perché la story User/user-filament-boundary-i18n-20260929.story.md diceva "0»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Cosa ho trovato lavorando in autonomia», «Regola canonica», «Esito per l'utente» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezioni «Nota operativa — working tree Ptv già sporco», «Blocco git — non risolto qui, documentato».
+
+### Confirmation
+
+Verifiche e criteri: sezioni «Verifica di merito (non fidarsi del "done" dichiarato)», «Verifica gate».
+
 ## Obiettivo del task ricevuto
 
 Enumerare tutti i moduli/temi, trovare le `Pages/List*.php` con hook `getTable*`

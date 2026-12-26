@@ -20,6 +20,32 @@ related:
 
 # PHPStan swarm 2026-09-23: verifica Modules/Media
 
+## Context and Problem Statement
+
+> Sono uno tra 21 subagent lanciati in parallelo dal coordinatore per lanciare `phpstan analyse` su ogni Modules/Themes del monorepo e sistemare le segnalazioni reali, poi fare git status + BMAD + second brain per modulo. Scope esclusivo assegnato: `laravel/Modules/Media`.
+
+Riportato dalla sezione «Fase BMAD: Measure (verifica, nessun fix necessario)» del testo originale, che continua in «Contesto»; il problema non è formulato come domanda (story portata allo scheletro MADR il 2026-12-26 senza riscriverne il contenuto).
+
+## Decision Drivers
+
+Non dichiarati in forma separata nel testo originale.
+
+## Considered Options
+
+Non dichiarate in forma separata nel testo originale: il testo riporta solo la via seguita.
+
+## Decision Outcome
+
+La via seguita e il lavoro fatto sono nelle sezioni «Comando eseguito e esito», «Cosa e' stato fixato» del testo originale.
+
+### Consequences
+
+Lavoro rimasto aperto e note: sezione «Cosa e' rimasto aperto».
+
+### Confirmation
+
+Verifiche e criteri: sezione «Verifica reale finale».
+
 ## Fase BMAD: Measure (verifica, nessun fix necessario)
 
 ## Contesto
