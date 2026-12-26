@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\Xot\Tests\Unit\Harness;
 
 use PHPUnit\Framework\Assert;
-
 use Symfony\Component\Process\Process;
 
 use function Safe\json_encode;
@@ -18,6 +17,21 @@ use function Safe\json_encode;
  * @see Modules/Xot/docs/adr/0018-agent-harness.md
  */
 
+function harnessGuardPath(): string
+{
+    return dirname(__DIR__, 6).'/.harness/bin/guard';
+}
+
+/*
+ * `.harness/` e' locale alla macchina di chi lo usa (ignorato in .gitignore, commit 6aa87eb2): in un clone pulito o
+ * in CI il guard non c'e' e non c'e' nulla da provare. Dove esiste, ogni regola resta obbligatoria.
+ */
+beforeEach(function (): void {
+    if (! is_file(harnessGuardPath())) {
+        $this->markTestSkipped('.harness/bin/guard assente in questo checkout (cartella locale, ignorata da git).');
+    }
+});
+
 /**
  * @param  array<array-key, mixed>  $input  il tool_input del payload, passato com'è a json_encode
  * @return array{0: int, 1: string}
@@ -25,7 +39,7 @@ use function Safe\json_encode;
 function runHarnessGuard(string $tool, array $input): array
 {
     $process = new Process(
-        [PHP_BINARY, dirname(__DIR__, 6).'/.harness/bin/guard'],
+        [PHP_BINARY, harnessGuardPath()],
         null,
         ['HARNESS_RUNS_DIR' => sys_get_temp_dir().'/harness-guard-test'],
         json_encode(['hook_event_name' => 'PreToolUse', 'tool_name' => $tool, 'tool_input' => $input]),
