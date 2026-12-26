@@ -29,6 +29,12 @@ const MCP_ALLOWED_REMOTE_HOSTS = [
 /** Gruppi di `kraken-mcp -s`: `market` e' pubblico, `paper` e' il simulatore. Tutto il resto puo' toccare un conto vero. */
 const MCP_KRAKEN_SAFE_GROUPS = ['market', 'paper'];
 
+/** I server di exchange (kraken, eToro, Binance, Coinbase, trade) esistono solo nei progetti con il modulo Trade. */
+function mcpProjectHasTrade(): bool
+{
+    return is_dir(dirname(__DIR__, 4).'/Trade');
+}
+
 function mcpConfigPath(): string
 {
     return dirname(__DIR__, 6).'/.mcp.json';
@@ -73,7 +79,8 @@ it('has no secrets and no machine-specific absolute paths in .mcp.json', functio
         foreach (['env', 'headers'] as $block) {
             $values = is_array($server[$block] ?? null) ? $server[$block] : [];
             foreach ($values as $key => $value) {
-                $reference = is_string($value) && preg_match('/^\$\{[A-Z0-9_]+(:-[^}]*)?\}$/', $value) === 1;
+                // Un riferimento, eventualmente seguito da un percorso relativo (`${HOME}/.cache/qmd-cache`): portabile e senza valori.
+                $reference = is_string($value) && preg_match('/^\$\{[A-Z0-9_]+(:-[^}]*)?\}(\/[A-Za-z0-9._\/-]+)?$/', $value) === 1;
                 if (! $reference && ! ($block === 'env' && $key === 'APP_ENV')) {
                     $problems[] = $name.'.'.$block.'.'.$key.' deve essere un riferimento ${VAR}, non un valore';
                 }
@@ -160,7 +167,7 @@ it('starts kraken-mcp only with the public and simulated groups', function (): v
 
     $groups = explode(',', $args[$position + 1] ?? '');
     Assert::assertSame([], array_values(array_diff($groups, MCP_KRAKEN_SAFE_GROUPS)), 'gruppi non ammessi: solo market e paper');
-})->skip(fn (): bool => ! is_file(mcpConfigPath()), '.mcp.json assente in questo checkout');
+})->skip(fn (): bool => ! is_file(mcpConfigPath()) || ! mcpProjectHasTrade(), 'solo nei progetti con il modulo Trade (server di exchange in .mcp.json)');
 
 it('covers the four exchanges and the in-repo read-only trade server', function (): void {
     $servers = mcpConfiguredServers();
@@ -171,4 +178,4 @@ it('covers the four exchanges and the in-repo read-only trade server', function 
     Assert::assertContains('mcp.public-api.etoro.com', $hosts, 'manca eToro');
     Assert::assertContains('agent.binance.com', $hosts, 'manca Binance');
     Assert::assertContains('agents.coinbase.com', $hosts, 'manca Coinbase');
-})->skip(fn (): bool => ! is_file(mcpConfigPath()), '.mcp.json assente in questo checkout');
+})->skip(fn (): bool => ! is_file(mcpConfigPath()) || ! mcpProjectHasTrade(), 'solo nei progetti con il modulo Trade (server di exchange in .mcp.json)');

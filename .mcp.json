@@ -7,23 +7,23 @@
             "env": {
                 "XDG_CACHE_HOME": "${HOME}/.cache/qmd-cache",
                 "XDG_CONFIG_HOME": "${HOME}/.cache/qmd-config",
-                "QMD_LLAMA_GPU": "off"
+                "QMD_LLAMA_GPU": "${QMD_LLAMA_GPU:-off}"
             }
         },
         "flowbite": {
             "type": "stdio",
             "command": "npx",
-            "args": ["-y", "flowbite-mcp"]
+            "args": ["-y", "flowbite-mcp@1.1.5"]
         },
         "daisyui": {
             "type": "stdio",
             "command": "npx",
-            "args": ["-y", "daisyui@latest", "mcp"]
+            "args": ["-y", "daisyui@5.8.3", "mcp"]
         },
         "a11y-accessibility": {
             "type": "stdio",
             "command": "npx",
-            "args": ["-y", "a11y-mcp-server"]
+            "args": ["-y", "a11y-mcp-server@1.1.0"]
         }
     }
 }
