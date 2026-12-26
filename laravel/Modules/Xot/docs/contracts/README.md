@@ -5,7 +5,7 @@ module: Xot
 status: active
 tags: [contracts, actions, interfaces]
 created: 2026-11-18
-updated: 2026-12-08
+updated: 2026-12-26
 qmd: "xot contratti indice behavioral contract action invarianti group pest copertura backlog"
 ---
 
@@ -49,7 +49,7 @@ rg -n "group\('<ID>'" Modules/Xot/tests                                         
 
 ## Dove sono i file dei contratti
 
-Con l'issue #151 gli stub per-Action erano stati spostati in `archive/docs-legacy/contracts/`, per il tetto di 100 file `.md` in `docs/`. Verificato il 2026-12-08: quella cartella non è più nel repository (i testi si recuperano dalla storia Git del modulo). Nelle tabelle sotto, i contratti senza file in `docs/contracts/` compaiono quindi come nome, senza link. In cartella restano i cinque contratti locali `execute-artisan-command-action`, `save-array-action`, `save-json-array-action`, `save-php-array-action` e `send-mail-by-record-action` (i loro docblock `@contract` risolvono a `docs/contracts/` e portano gli ID dimostrati dai group Pest), i due contract di framework, formato, template e standard.
+Con l'issue #151 gli stub per-Action erano stati spostati in `archive/docs-legacy/contracts/`, per il tetto di 100 file `.md` in `docs/`. Verificato il 2026-12-08: quella cartella non è più nel repository (i testi si recuperano dalla storia Git del modulo). Nelle tabelle sotto, i contratti senza file in `docs/contracts/` compaiono quindi come nome, senza link. Il 2026-12-26 sono stati ricostruiti (e collegati) i 58 contratti che portano le invarianti provate dai group Pest: testo dal digest `docs/digests/overflow-history.md` dove c'era (troncato, segnato), righe invarianti dai test; ogni file lo dice nella sezione «Provenienza». In cartella restano i cinque contratti locali `execute-artisan-command-action`, `save-array-action`, `save-json-array-action`, `save-php-array-action` e `send-mail-by-record-action` (i loro docblock `@contract` risolvono a `docs/contracts/` e portano gli ID dimostrati dai group Pest), i due contract di framework, formato, template e standard.
 
 ## Stato di copertura
 
@@ -83,18 +83,18 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 | [execute-artisan-command-action.md](execute-artisan-command-action.md) | 3 / 2 | Esegue `php artisan <cmd>` solo per comandi identici a una voce della lista chiusa dei consentiti. |
 | `execute-composer-dump-autoload-action.md` | 3 / 0 | Esegue `composer dump-autoload` e nient'altro, per rigenerare l'autoloader senza accesso SSH. |
 | `generate-pdf-action.md` | 4 / 0 | Genera un PDF da HTML con Html2Pdf, in una delle tre modalità di uscita. |
-| `get-model-by-model-type-action.md` | 3 / 1 | Restituisce un modello dal suo tipo morph e, se dato, dal suo id. |
+| [get-model-by-model-type-action.md](get-model-by-model-type-action.md) | 3 / 1 | Restituisce un modello dal suo tipo morph e, se dato, dal suo id. |
 | `get-model-class-by-model-type-action.md` | 2 / 0 | Risolve il FQCN da un tipo morph leggendo `config('morph_map')`. |
 | `get-model-type-by-model-action.md` | 1 / 0 | Restituisce il tipo di un modello come nome snake del basename della classe. |
-| `get-trans-key-action.md` | 3 / 1 | Deriva la chiave di traduzione `modulo::file` dal FQCN di una classe Filament (`Modules\AI\Filament\Pages\Dashboard` → `ai::dashboard`). La usano `TransFuncTrait`,… |
+| [get-trans-key-action.md](get-trans-key-action.md) | 3 / 1 | Deriva la chiave di traduzione `modulo::file` dal FQCN di una classe Filament (`Modules\AI\Filament\Pages\Dashboard` → `ai::dashboard`). La usano `TransFuncTrait`,… |
 | `get-view-action.md` | 4 / 0 | Risolve il nome della vista Blade da un file o dal chiamante, con priorità al tema pubblico. |
 | `get-view-by-class-action.md` | 2 / 0 | Crea una vista Blade il cui nome deriva dal basename della classe. |
 | `html-action.md` | 3 / 0 | Converte HTML in PDF con Html2Pdf, o restituisce l'HTML in modalità debug. |
-| `list-main-module-candidates-action.md` | 3 / 1 | Elenca i moduli abilitati che possono essere il modulo principale, cioè quelli con un pannello Filament. |
+| [list-main-module-candidates-action.md](list-main-module-candidates-action.md) | 3 / 1 | Elenca i moduli abilitati che possono essere il modulo principale, cioè quelli con un pannello Filament. |
 | `list-supported-locales-action.md` | 2 / 0 | Elenca le lingue supportate con il nome nativo. |
 | `module-action.md` | 3 / 0 | Oggetto con nome di modulo mutabile, singleton, che elenca i modelli di un modulo. |
 | `pa-design-colors-action.md` | 2 / 0 | Espone i colori del design system PA e la palette Filament corrispondente. |
-| `parse-print-page-string-action.md` | 3 / 1 | Converte una stringa di pagine come `1-4,6,7` in un elenco di numeri. |
+| [parse-print-page-string-action.md](parse-print-page-string-action.md) | 3 / 1 | Converte una stringa di pagine come `1-4,6,7` in un elenco di numeri. |
 | `theme-action.md` | 2 / 0 | Gestisce il nome del tema attivo con stato statico del processo. |
 | `url-action.md` | 1 / 0 | Verifica se una stringa è un URL sintatticamente valido. |
 | `xot-action.md` | 1 / 0 | Contenitore con `getTenantClass()`. |
@@ -110,9 +110,9 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `array-to-raw-js-action.md` | 4 / 2 | Converte un array PHP in un letterale JavaScript (oggetto) incapsulato in `RawJs`, pronto per attributi HTML tipo `x-data="..."`. |
+| [array-to-raw-js-action.md](array-to-raw-js-action.md) | 4 / 2 | Converte un array PHP in un letterale JavaScript (oggetto) incapsulato in `RawJs`, pronto per attributi HTML tipo `x-data="..."`. |
 | `ensure-keys-action.md` | 4 / 0 | Allinea ogni riga di un dataset alle chiavi attese dallo schema: le chiavi mancanti diventano `null`, quelle presenti sono conservate. |
-| `range-intersect-action.md` | 5 / 3 | Calcola l'intersezione tra due intervalli interi `[a0, b0]` e `[a1, b1]` con una catena di rami. |
+| [range-intersect-action.md](range-intersect-action.md) | 5 / 3 | Calcola l'intersezione tra due intervalli interi `[a0, b0]` e `[a1, b1]` con una catena di rami. |
 | [save-array-action.md](save-array-action.md) | 3 / 3 | Punto di ingresso unico per salvare un array su file PHP (default) o JSON, sovrascrivendo; usato da Lang, Tenant e Xot. |
 | [save-json-array-action.md](save-json-array-action.md) | 2 / 1 | Scrive un array come JSON formattato (pretty-print) su file, creando la cartella se manca. |
 | [save-php-array-action.md](save-php-array-action.md) | 3 / 3 | Salva un array come file PHP `return [...]` con `strict_types`, una chiave per riga, senza array annidati inline, rileggibile con `require`. |
@@ -124,7 +124,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 | `clear-artisan-debugbar-files-action.md` | 2 / 0 | Cancella i file JSON di Debugbar in `storage/debugbar` e restituisce un messaggio di esito. Sostituisce `ArtisanService::debugbarClear()`. |
 | `clear-artisan-error-log-action.md` | 2 / 0 | Cancella i file `.log` in `storage/logs` e restituisce un messaggio di esito. Sostituisce `ArtisanService::errorClear()`. |
 | `clear-artisan-session-files-action.md` | 2 / 0 | Cancella i file di sessione su disco in `storage/framework/sessions`. Sostituisce `ArtisanService::sessionClear()`. |
-| `handle-artisan-act-request-action.md` | 5 / 2 | Entrypoint unico del parametro legacy `act` (ex `ArtisanService::act()`). Traduce un `ArtisanActEnum` in una o più azioni artisan. |
+| [handle-artisan-act-request-action.md](handle-artisan-act-request-action.md) | 5 / 2 | Entrypoint unico del parametro legacy `act` (ex `ArtisanService::act()`). Traduce un `ArtisanActEnum` in una o più azioni artisan. |
 | `run-artisan-command-action.md` | 3 / 0 | Esegue un singolo comando artisan via facade e restituisce l'output avvolto in `<pre>`, oppure il messaggio dell'eccezione. Sostituisce `ArtisanService::exe()`. |
 | `show-artisan-error-log-action.md` | 4 / 0 | Prepara la vista di consultazione dei log in `storage/logs`, con il contenuto del file richiesto e l'elenco degli URL trovati nel log. Sostituisce… |
 | `show-artisan-route-list-action.md` | 2 / 0 | Renderizza in HTML l'elenco delle rotte registrate, con la vista `xot::acts.artisan.show_route_list`. Sostituisce `ArtisanService::showRouteList()`. |
@@ -140,15 +140,15 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 | Contratto | INV | Scopo |
 |---|---|---|
 | `safe-array-by-model-cast-action.md` | 2 / 0 | Converte gli attributi di un modello in array, con fallback attributo per attributo se la conversione fallisce. |
-| `safe-array-cast-action.md` | 5 / 4 | Converte un valore `mixed` in array, con default per i casi non gestiti. |
-| `safe-attribute-cast-action.md` | 4 / 1 | Legge gli attributi di un modello Eloquent con cast tipati e default. |
-| `safe-boolean-cast-action.md` | 3 / 1 | Converte un valore `mixed` in `bool` con default. |
-| `safe-eloquent-cast-action.md` | 3 / 2 | Versione Eloquent dei getter tipati, con fallback su un secondo attributo. |
-| `safe-float-cast-action.md` | 4 / 1 | Converte un valore `mixed` in `float` con default, con helper per intervallo, precisione, percentuale e valuta. |
-| `safe-int-cast-action.md` | 4 / 2 | Converte un valore `mixed` in `int` con default. |
+| [safe-array-cast-action.md](safe-array-cast-action.md) | 5 / 4 | Converte un valore `mixed` in array, con default per i casi non gestiti. |
+| [safe-attribute-cast-action.md](safe-attribute-cast-action.md) | 4 / 1 | Legge gli attributi di un modello Eloquent con cast tipati e default. |
+| [safe-boolean-cast-action.md](safe-boolean-cast-action.md) | 3 / 1 | Converte un valore `mixed` in `bool` con default. |
+| [safe-eloquent-cast-action.md](safe-eloquent-cast-action.md) | 3 / 2 | Versione Eloquent dei getter tipati, con fallback su un secondo attributo. |
+| [safe-float-cast-action.md](safe-float-cast-action.md) | 4 / 1 | Converte un valore `mixed` in `float` con default, con helper per intervallo, precisione, percentuale e valuta. |
+| [safe-int-cast-action.md](safe-int-cast-action.md) | 4 / 2 | Converte un valore `mixed` in `int` con default. |
 | `safe-nullable-string-cast-action.md` | 2 / 0 | Converte un valore in `?string`: la stringa vuota diventa null. |
-| `safe-object-cast-action.md` | 4 / 1 | Legge proprietà di un oggetto generico con controllo `isset` e default; chiama metodi in modo protetto. |
-| `safe-string-cast-action.md` | 3 / 2 | Converte un valore `mixed` in `string` senza eccezioni. |
+| [safe-object-cast-action.md](safe-object-cast-action.md) | 4 / 1 | Legge proprietà di un oggetto generico con controllo `isset` e default; chiama metodi in modo protetto. |
+| [safe-string-cast-action.md](safe-string-cast-action.md) | 3 / 2 | Converte un valore `mixed` in `string` senza eccezioni. |
 
 ### Actions/Class (1)
 
@@ -166,7 +166,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `trans-collection-action.md` | 3 / 2 | Traduce ogni elemento di una collezione tramite una chiave di traduzione, con fallback che sostituisce i punti con underscore. |
+| [trans-collection-action.md](trans-collection-action.md) | 3 / 2 | Traduce ogni elemento di una collezione tramite una chiave di traduzione, con fallback che sostituisce i punti con underscore. |
 
 ### Actions/Composer (1)
 
@@ -178,10 +178,10 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `get-tenant-config-array-action.md` | 3 / 2 | Legge il file di configurazione del tenant `{name}.php` e restituisce il suo array con sole chiavi stringa. |
+| [get-tenant-config-array-action.md](get-tenant-config-array-action.md) | 3 / 2 | Legge il file di configurazione del tenant `{name}.php` e restituisce il suo array con sole chiavi stringa. |
 | `get-tenant-config-path-action.md` | 1 / 1 | Restituisce il percorso del file di configurazione del tenant aggiungendo `.php` al nome e delegando a `Tenant`. |
-| `get-year-options-action.md` | 2 / 1 | Restituisce le opzioni anno per un filtro o select condiviso, secondo il modulo a cui appartiene la classe chiamante. |
-| `resolve-module-config-data-action.md` | 3 / 1 | Dalla classe di un modello, Resource o pagina di un modulo, risolve la sua `{Modulo}ConfigData` e ne restituisce un'istanza. |
+| [get-year-options-action.md](get-year-options-action.md) | 2 / 1 | Restituisce le opzioni anno per un filtro o select condiviso, secondo il modulo a cui appartiene la classe chiamante. |
+| [resolve-module-config-data-action.md](resolve-module-config-data-action.md) | 3 / 1 | Dalla classe di un modello, Resource o pagina di un modulo, risolve la sua `{Modulo}ConfigData` e ne restituisce un'istanza. |
 
 ### Actions/Debug (1)
 
@@ -199,7 +199,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `get-products-array-dummy-action.md` | 3 / 1 | Scarica prodotti di prova da `dummyjson.com` e ne tiene otto campi. |
+| [get-products-array-dummy-action.md](get-products-array-dummy-action.md) | 3 / 1 | Scarica prodotti di prova da `dummyjson.com` e ne tiene otto campi. |
 
 ### Actions/Export (11)
 
@@ -211,7 +211,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 | `export-xls-by-query.md` | 2 / 0 | Esporta il risultato di un Eloquent Builder in Excel, con limite opzionale applicato al builder. |
 | `export-xls-by-view.md` | 1 / 0 | Esporta una vista Blade in Excel tramite `ViewExport`. |
 | `export-xls-stream-by-lazy-collection.md` | 5 / 0 | Esporta una `LazyCollection` come CSV in streaming, con intestazione tradotta opzionale e tre righe finali di tabulazioni. |
-| `get-export-file-name-action.md` | 2 / 1 | Costruisce il nome file (senza estensione) di un export da lista: nome della pagina più i valori scalari dei filtri. |
+| [get-export-file-name-action.md](get-export-file-name-action.md) | 2 / 1 | Costruisce il nome file (senza estensione) di un export da lista: nome della pagina più i valori scalari dei filtri. |
 | `pdf-by-html-action-portrait.md` | 2 / 0 | Variante di `Export\PdfByHtmlAction` con orientamento fisso verticale (`P`) e senza parametro `orientation`. |
 | `pdf-by-model-action.md` | 3 / 0 | Genera un PDF da un modello Eloquent: risolve la vista `.show.pdf` della classe e delega il rendering a `Export\PdfByHtmlAction`. |
 | `pdf-by-view-action.md` | 1 / 0 | Renderizza una `View` Laravel e delega la conversione a `Export\PdfByHtmlAction`. |
@@ -269,18 +269,18 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 | Contratto | INV | Scopo |
 |---|---|---|
 | `add-strict-types-declaration-action.md` | 5 / 0 | Aggiunge `declare(strict_types=1);` a un file PHP che non lo ha. |
-| `asset-action.md` | 7 / 2 | Risolve l'URL pubblico di un asset, secondo namespace (modulo o tema) e presenza del file. Non copia nulla: gli asset sono serviti da symlink. |
-| `asset-path-action.md` | 3 / 1 | Restituisce il percorso su disco di un asset: sotto la document root per gli URL pubblici, sotto `resources/` del modulo per `Modulo::file`. |
+| [asset-action.md](asset-action.md) | 7 / 2 | Risolve l'URL pubblico di un asset, secondo namespace (modulo o tema) e presenza del file. Non copia nulla: gli asset sono serviti da symlink. |
+| [asset-path-action.md](asset-path-action.md) | 3 / 1 | Restituisce il percorso su disco di un asset: sotto la document root per gli URL pubblici, sotto `resources/` del modulo per `Modulo::file`. |
 | `copy-action.md` | 4 / 0 | Copia un file nella destinazione senza sovrascriverla, creando la cartella di destinazione se manca. |
 | `create-directory-for-filename-action.md` | 2 / 0 | Crea la cartella che contiene un file, se manca. |
-| `create-relative-symlink-action.md` | 4 / 1 | Crea un symlink con destinazione relativa alla cartella del link, così il progetto resta valido se cambia percorso. |
+| [create-relative-symlink-action.md](create-relative-symlink-action.md) | 4 / 1 | Crea un symlink con destinazione relativa alla cartella del link, così il progetto resta valido se cambia percorso. |
 | `download-zip-by-paths-disk-action.md` | 5 / 0 | Crea uno ZIP temporaneo con i file indicati presi da un disco e lo restituisce come download. |
-| `ensure-gitignore-entries-action.md` | 4 / 1 | Aggiunge a un `.gitignore` le due righe necessarie per un link di asset (`<nome>/` e `<nome>`), se mancano. |
-| `file-get-view-name-space-path-action.md` | 3 / 0 | Restituisce il percorso registrato per un namespace di viste, leggendo gli hint del view finder, o la cartella del tema. |
+| [ensure-gitignore-entries-action.md](ensure-gitignore-entries-action.md) | 4 / 1 | Aggiunge a un `.gitignore` le due righe necessarie per un link di asset (`<nome>/` e `<nome>`), se mancano. |
+| [file-get-view-name-space-path-action.md](file-get-view-name-space-path-action.md) | 3 / 0 | Restituisce il percorso registrato per un namespace di viste, leggendo gli hint del view finder, o la cartella del tema. |
 | `fix-path-action.md` | 1 / 0 | Sostituisce `/` e `\` con il separatore di directory del sistema. |
 | `get-class-name-by-path-action.md` | 2 / 0 | Ricava il FQCN di una classe leggendo il file PHP con regex (namespace e prima dichiarazione `class`). |
 | `get-components-action.md` | 5 / 0 | Scansiona una cartella di classi componente, ne ricava nome, classe e namespace, e li salva in `_components.json` come cache. |
-| `get-module-path-action.md` | 4 / 2 | Restituisce la cartella di un modulo, con fallback su `base_path('Modules')` se nwidart non lo trova. |
+| [get-module-path-action.md](get-module-path-action.md) | 4 / 2 | Restituisce la cartella di un modulo, con fallback su `base_path('Modules')` se nwidart non lo trova. |
 | `svg-exists-action.md` | 2 / 0 | Verifica se un'icona SVG esiste nei set registrati di BladeUI Icons. |
 | `view-copy-action.md` | 1 / 0 | Copia il file Blade di una vista in un'altra vista, risolvendo entrambi i nomi in percorsi. |
 | `view-path-action.md` | 2 / 1 | Converte un nome di vista `ns::a.b` nel percorso del file `.blade.php` usando la cartella del namespace risolta da `File\GetViewNameSpacePathAction`. |
@@ -322,11 +322,11 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 |---|---|---|
 | `create-morph-to-one-related-model-action.md` | 2 / 0 | Crea il modello correlato di una relazione morphToOne chiamando `create()` sull'oggetto relazione. |
 | `delete-table-index-by-model-class-index-name-action.md` | 2 / 0 | Elimina un indice dalla tabella di un modello, sulla connessione del modello. |
-| `destroy-action.md` | 2 / 1 | Cancella il modello passato e segnala l'esito in sessione. |
+| [destroy-action.md](destroy-action.md) | 2 / 1 | Cancella il modello passato e segnala l'esito in sessione. |
 | `filter-relations-action.md` | 2 / 0 | Indicizza un elenco di relazioni Eloquent per nome breve del modello correlato. |
 | `generate-model-by-table-action.md` | 1 / 0 | Stub: la generazione di un modello da una tabella non è implementata. |
 | `get-all-models-action.md` | 2 / 0 | Raccoglie i modelli di tutti i moduli, delegando per modulo a `GetAllModelsByModuleNameAction`. |
-| `get-all-models-by-module-name-action.md` | 4 / 1 | Elenca le classi modello di un modulo leggendo `app/Models`. |
+| [get-all-models-by-module-name-action.md](get-all-models-by-module-name-action.md) | 4 / 1 | Elenca le classi modello di un modulo leggendo `app/Models`. |
 | `get-first-model-class-by-model-name-action.md` | 2 / 0 | Risolve il FQCN di un modello per nome snake, scansionando tutti i moduli. |
 | `get-model-class-by-model-name-action.md` | 3 / 0 | Risolve il FQCN di un modello per nome, prima dal `morph_map` e poi, in mancanza, scansionando i moduli. |
 | `get-model-fields-by-model-action.md` | 1 / 0 | Restituisce i nomi delle colonne della tabella del modello. |
@@ -335,7 +335,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 | `get-table-indexes-by-model-class-action.md` | 2 / 0 | Elenca gli indici della tabella di un modello, via schema manager Doctrine. |
 | `has-column-action.md` | 1 / 0 | Verifica se la tabella del modello ha una colonna, leggendo lo schema a ogni chiamata. |
 | `model-get-trans-key-by-model-class-action.md` | 2 / 0 | Costruisce la chiave di traduzione `modulo::chiave-kebab` da un FQCN di modello. |
-| `model-has-column-action.md` | 3 / 1 | Dice se la tabella di un modello ha una colonna, con cache statica per processo. |
+| [model-has-column-action.md](model-has-column-action.md) | 3 / 1 | Dice se la tabella di un modello ha una colonna, con cache statica per processo. |
 | `model-table-exists-by-model-class-actions.md` | 3 / 0 | Dice se esiste la tabella di un modello. I modelli Sushi sono considerati sempre con tabella. |
 | `store-action.md` | 4 / 0 | Crea e salva un modello, poi applica le relazioni presenti nei dati tramite le Action `Model/Store/<Tipo>Action`. |
 | `update-action.md` | 4 / 0 | Aggiorna un modello (o ne crea/recupera uno dalla chiave) e applica le relazioni presenti nei dati tramite `Model/Update/RelationAction`. |
@@ -361,7 +361,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `custom-relation-action.md` | 3 / 1 | Aggiorna i campi delle righe di una relazione custom, senza associarle né scollegarle. |
+| [custom-relation-action.md](custom-relation-action.md) | 3 / 1 | Aggiorna i campi delle righe di una relazione custom, senza associarle né scollegarle. |
 | `relation-action.md` | 2 / 0 | Dispatcher: per ogni relazione trovata nei dati, chiama la Action `Model/Update/<TipoRelazione>Action`. |
 | `update-belongs-to-action.md` | 4 / 0 | Aggiorna la relazione `belongsTo`: associa un correlato esistente per id, oppure aggiorna/crea il correlato con i dati del form. |
 | `update-belongs-to-many-action.md` | 3 / 0 | Aggiorna una `belongsToMany`: con `to`/`from` sincronizza gli id; altrimenti aggiorna ogni correlato per chiave e ne collega gli id senza staccare gli altri. |
@@ -369,7 +369,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 | `update-has-many-deep-action.md` | 1 / 0 | Stub per l'aggiornamento di una `hasManyDeep`: non implementato. |
 | `update-has-many-through-action.md` | 1 / 0 | Stub per l'aggiornamento di una `hasManyThrough`: non implementato. |
 | `update-has-one-action.md` | 4 / 0 | Aggiorna il correlato di una `hasOne` o ne crea uno nuovo. |
-| `update-morph-many-action.md` | 3 / 1 | Aggiorna i figli di una `morphMany` e li riassocia al padre con `saveMany()`. |
+| [update-morph-many-action.md](update-morph-many-action.md) | 3 / 1 | Aggiorna i figli di una `morphMany` e li riassocia al padre con `saveMany()`. |
 | `update-morph-one-action.md` | 3 / 0 | Aggiorna o crea il figlio di una `morphOne`, impostando `lang` e scartando i valori `null`. |
 | `update-morph-to-many-action.md` | 3 / 0 | Aggiorna una `morphToMany`: con lista di id fa `sync`, con dati pivot fa `syncWithoutDetaching`. |
 | `update-morph-to-one-action.md` | 3 / 0 | Gestisce una `morphToOne` nel flusso di aggiornamento. |
@@ -380,7 +380,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `count-action.md` | 2 / 1 | Restituisce il numero di record di un modello dal contatore memorizzato in `InformationSchemaTable`. |
+| [count-action.md](count-action.md) | 2 / 1 | Restituisce il numero di record di un modello dal contatore memorizzato in `InformationSchemaTable`. |
 | `fake-seeder-action.md` | 4 / 0 | Inserisce record fittizi generati dalla factory del modello, a blocchi, con limite per chiamata e rinvio in coda del resto. |
 | `get-method-body-action.md` | 2 / 0 | Restituisce il sorgente di un metodo di classe leggendo le righe dal file. |
 | `guess-morph-pivot-action.md` | 2 / 0 | Individua e istanzia la classe pivot morph per una relazione, con nome `{Related}Morph`. |
@@ -389,16 +389,16 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 | `model-class-copy-from-last-year-action.md` | 3 / 0 | Copia i record dell'anno precedente in quello corrente, cambiando il campo anno. |
 | `model-class-table-exists-by-model-class-actions.md` | 3 / 0 | Dice se la tabella del modello esiste nel database; per i modelli Sushi risponde sempre `true`. |
 | `select-action.md` | 1 / 0 | Esegue una query SQL grezza sulla connessione del modello indicato. |
-| `update-count-action.md` | 2 / 2 | Scrive nel contatore `InformationSchemaTable` il numero di record indicato per un modello. |
+| [update-count-action.md](update-count-action.md) | 2 / 2 | Scrive nel contatore `InformationSchemaTable` il numero di record indicato per un modello. |
 
 ### Actions/Module (5)
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `get-module-config-action.md` | 3 / 2 | Carica il file di configurazione `{config}.php` della cartella `config` di un modulo e restituisce il suo array con sole chiavi stringa. |
-| `get-module-name-by-class-action.md` | 2 / 1 | Estrae il nome del modulo da un FQCN di modello, come il segmento tra `Modules\` e `\Models\`. |
+| [get-module-config-action.md](get-module-config-action.md) | 3 / 2 | Carica il file di configurazione `{config}.php` della cartella `config` di un modulo e restituisce il suo array con sole chiavi stringa. |
+| [get-module-name-by-class-action.md](get-module-name-by-class-action.md) | 2 / 1 | Estrae il nome del modulo da un FQCN di modello, come il segmento tra `Modules\` e `\Models\`. |
 | `get-module-name-by-model-action.md` | 1 / 0 | Dato un modello Eloquent, restituisce il nome del modulo a cui appartiene la sua classe. |
-| `get-module-name-by-model-class-action.md` | 2 / 1 | Estrae il nome del modulo da un FQCN di modello, come il segmento tra `Modules\` e `\Models\`. È usata da `GetViewByModelClassAction`. |
+| [get-module-name-by-model-class-action.md](get-module-name-by-model-class-action.md) | 2 / 1 | Estrae il nome del modulo da un FQCN di modello, come il segmento tra `Modules\` e `\Models\`. È usata da `GetViewByModelClassAction`. |
 | `get-module-path-by-generator-action.md` | 3 / 0 | Restituisce il percorso di una cartella di un modulo, risolto dalla chiave `modules.paths.generator.{generatorPath}.path` della configurazione nwidart. |
 
 ### Actions/Panel (2)
@@ -414,7 +414,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 |---|---|---|
 | `content-pdf-action.md` | 4 / 0 | Genera il contenuto binario di un PDF da HTML diretto o da una vista Blade, per allegati email. |
 | `download-pdf-by-view-action.md` | 2 / 0 | Genera un PDF da una vista Blade e restituisce la risposta di download, delegando a `StreamDownloadPdfAction`. |
-| `get-pdf-content-by-record-action.md` | 5 / 1 | Genera il contenuto binario di un PDF da un record Eloquent, risolvendo la vista per convenzione `modulo::modello.show.pdf`. |
+| [get-pdf-content-by-record-action.md](get-pdf-content-by-record-action.md) | 5 / 1 | Genera il contenuto binario di un PDF da un record Eloquent, risolvendo la vista per convenzione `modulo::modello.show.pdf`. |
 | `make-pdf-spatie-test-action.md` | 3 / 0 | Costruisce una risposta di download PDF di prova con `spatie/laravel-pdf` (Browsershot) da una vista di test. |
 | `pdf-engine-enum.md` | 1 / 0 | Enum stub con il solo engine `SPIPU`, duplicato dell'enum `Modules\Xot\Enums\PdfEngineEnum`. Non è una Action. |
 | `pdf-pdf-by-html-action.md` | 2 / 0 | Converte HTML in PDF tramite `PdfData` e restituisce download o percorso. Namespace `Pdf` (duplicato di `Export\PdfByHtmlAction`). |
@@ -431,7 +431,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `create-table-index-by-model-class-columns-action.md` | 5 / 5 | Crea un indice su una tabella di modello, saltandolo se esiste già per nome. |
+| [create-table-index-by-model-class-columns-action.md](create-table-index-by-model-class-columns-action.md) | 5 / 5 | Crea un indice su una tabella di modello, saltandolo se esiste già per nome. |
 | `get-fieldnames-by-tablename-action.md` | 4 / 0 | Restituisce i nomi delle colonne di una tabella su una connessione indicata. |
 | `start-query-log-action.md` | 2 / 0 | Registra un listener che scrive ogni query SQL su un file di log dedicato. |
 
@@ -439,15 +439,15 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `build-action-url-action.md` | 3 / 2 | Costruisce l'URL di un'azione sulla route corrente, sostituendo l'ultimo segmento del nome route con l'azione richiesta. |
-| `build-language-url-action.md` | 1 / 1 | Dovrebbe costruire l'URL di cambio lingua. Nel codice restituisce sempre un placeholder. |
-| `build-nested-route-name-action.md` | 3 / 1 | Costruisce il nome di una route annidata: `[admin.]container0...containerN.azione`. |
-| `get-current-route-action-name-action.md` | 1 / 1 | Restituisce il nome del metodo del controller della route corrente, in snake_case. |
-| `get-current-route-controller-name-action.md` | 1 / 1 | Restituisce il nome del controller della route corrente, senza namespace fino a `Http\Controllers\` e senza suffisso `Controller`. |
-| `get-current-route-handler-action.md` | 2 / 1 | Restituisce la stringa `Classe@metodo` della route corrente. |
-| `get-current-route-module-name-action.md` | 1 / 1 | Restituisce il nome del modulo a cui appartiene il controller della route corrente. |
-| `get-current-route-view-action.md` | 3 / 1 | Costruisce un nome di vista in notazione puntata dal controller della route corrente, sostituendo i segmenti con i parametri della route. |
-| `get-route-method-action.md` | 2 / 1 | Restituisce i metodi HTTP per una definizione di route dinamica. |
+| [build-action-url-action.md](build-action-url-action.md) | 3 / 2 | Costruisce l'URL di un'azione sulla route corrente, sostituendo l'ultimo segmento del nome route con l'azione richiesta. |
+| [build-language-url-action.md](build-language-url-action.md) | 1 / 1 | Dovrebbe costruire l'URL di cambio lingua. Nel codice restituisce sempre un placeholder. |
+| [build-nested-route-name-action.md](build-nested-route-name-action.md) | 3 / 1 | Costruisce il nome di una route annidata: `[admin.]container0...containerN.azione`. |
+| [get-current-route-action-name-action.md](get-current-route-action-name-action.md) | 1 / 1 | Restituisce il nome del metodo del controller della route corrente, in snake_case. |
+| [get-current-route-controller-name-action.md](get-current-route-controller-name-action.md) | 1 / 1 | Restituisce il nome del controller della route corrente, senza namespace fino a `Http\Controllers\` e senza suffisso `Controller`. |
+| [get-current-route-handler-action.md](get-current-route-handler-action.md) | 2 / 1 | Restituisce la stringa `Classe@metodo` della route corrente. |
+| [get-current-route-module-name-action.md](get-current-route-module-name-action.md) | 1 / 1 | Restituisce il nome del modulo a cui appartiene il controller della route corrente. |
+| [get-current-route-view-action.md](get-current-route-view-action.md) | 3 / 1 | Costruisce un nome di vista in notazione puntata dal controller della route corrente, sostituendo i segmenti con i parametri della route. |
+| [get-route-method-action.md](get-route-method-action.md) | 2 / 1 | Restituisce i metodi HTTP per una definizione di route dinamica. |
 | `get-route-parameters-action.md` | 2 / 0 | Restituisce i parametri della route corrente come array associativo. |
 | `is-admin-route-action.md` | 3 / 0 | Stabilisce se la richiesta corrente è una rotta di amministrazione. |
 | `register-dynamic-routes-action.md` | 5 / 0 | Registra nel router le route descritte da un array di definizioni: risorsa, azioni extra e sotto-definizioni annidate. |
@@ -456,11 +456,11 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `fix-double-encoded-utf8-action.md` | 4 / 3 | Ripara il testo UTF-8 codificato due volte (es. `SÃ¬` → `Sì`) passando per Windows-1252. |
-| `get-pronounceable-password-action.md` | 3 / 2 | Genera una password pronunciabile con lettere, una cifra e un simbolo, con sorgente CSPRNG. |
-| `get-str-between-starts-with-action.md` | 3 / 1 | Estrae da `$body` il blocco che inizia alla prima occorrenza di `$start` e si chiude quando il numero di `$open` eguaglia quello di `$close`. |
-| `normalize-driver-name-action.md` | 2 / 2 | Riduce il nome di un driver a soli caratteri `[a-z0-9]` in minuscolo. |
-| `sanitize-action.md` | 2 / 2 | Rimuove i tag HTML, decodifica le entità e applica `trim`. |
+| [fix-double-encoded-utf8-action.md](fix-double-encoded-utf8-action.md) | 4 / 3 | Ripara il testo UTF-8 codificato due volte (es. `SÃ¬` → `Sì`) passando per Windows-1252. |
+| [get-pronounceable-password-action.md](get-pronounceable-password-action.md) | 3 / 2 | Genera una password pronunciabile con lettere, una cifra e un simbolo, con sorgente CSPRNG. |
+| [get-str-between-starts-with-action.md](get-str-between-starts-with-action.md) | 3 / 1 | Estrae da `$body` il blocco che inizia alla prima occorrenza di `$start` e si chiude quando il numero di `$open` eguaglia quello di `$close`. |
+| [normalize-driver-name-action.md](normalize-driver-name-action.md) | 2 / 2 | Riduce il nome di un driver a soli caratteri `[a-z0-9]` in minuscolo. |
+| [sanitize-action.md](sanitize-action.md) | 2 / 2 | Rimuove i tag HTML, decodifica le entità e applica `trim`. |
 
 ### Actions/Testing (1)
 
@@ -472,11 +472,11 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `get-theme-action.md` | 2 / 1 | Restituisce il nome del tema attivo letto da `config('theme.active')`. |
+| [get-theme-action.md](get-theme-action.md) | 2 / 1 | Restituisce il nome del tema attivo letto da `config('theme.active')`. |
 | `get-theme-context-action.md` | 5 / 0 | Restituisce il contesto tematico della data corrente (natale, pasqua, estate, halloween, default). |
-| `get-theme-path-action.md` | 2 / 1 | Restituisce il percorso della cartella del tema attivo sotto `resources/themes`. |
-| `is-theme-action.md` | 2 / 1 | Dice se il tema passato è quello attivo. |
-| `set-theme-action.md` | 2 / 1 | Imposta il tema attivo in memoria, cambiando `config('theme.active')`. |
+| [get-theme-path-action.md](get-theme-path-action.md) | 2 / 1 | Restituisce il percorso della cartella del tema attivo sotto `resources/themes`. |
+| [is-theme-action.md](is-theme-action.md) | 2 / 1 | Dice se il tema passato è quello attivo. |
+| [set-theme-action.md](set-theme-action.md) | 2 / 1 | Imposta il tema attivo in memoria, cambiando `config('theme.active')`. |
 
 ### Actions/Trans (2)
 
@@ -530,7 +530,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| `is-valid-url-action.md` | 1 / 1 | Verifica sintatticamente una stringa come URL con `filter_var`. |
+| [is-valid-url-action.md](is-valid-url-action.md) | 1 / 1 | Verifica sintatticamente una stringa come URL con `filter_var`. |
 
 ### Actions/Utilities (2)
 
