@@ -55,8 +55,8 @@ composer require webbingbrasil/filament-maps
 ```
 
 ## Collegamenti Moduli
-- [Modulo Geo: Google Maps Error](../laravel/Modules/Geo/docs/google-maps-service-provider-error.md)
-- [Modulo Geo: Filament Integration](../laravel/Modules/Geo/docs/filament-integration.md)
+- [Modulo Geo: Google Maps Error](../../laravel/Modules/Geo/docs/google-maps-service-provider-error.md)
+- [Modulo Geo: Filament Integration](../../laravel/Modules/Geo/docs/filament-integration.md)
 
 ## Best Practices
 1. **Sempre installare pacchetti prima di usarli**

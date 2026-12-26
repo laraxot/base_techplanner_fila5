@@ -417,11 +417,11 @@ return [
 
 ## Collegamenti e Riferimenti
 
-- [Employee Language Standards](employee_language_standards.md)
-- [SVG Icon System Standards](svg_icon_system_standards.md)
-- [Documentazione Lingue Centralizzata](../laravel/Modules/Lang/docs/)
+- [Employee Language Standards](employee-language-standards.md)
+- [SVG Icon System Standards](svg-icon-system-standards.md)
+- [Documentazione Lingue Centralizzata](../../laravel/Modules/Lang/docs/)
 - [Convenzioni Laraxot](../laravel/Modules/Xot/docs/conventions.md)
-- [Standard Traduzioni](../laravel/Modules/Lang/docs/translation_file_syntax.md)
+- [Standard Traduzioni](../../laravel/Modules/Lang/docs/translation_file_syntax.md)
 
 ## Riepilogo File Tradotti
 

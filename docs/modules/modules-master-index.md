@@ -8,7 +8,7 @@
 
 ### Critical Frontend Rules
 **Status**: ✅ OBBLIGATORIO  
-**Path**: [critical-frontend-rules.md](./critical-frontend-rules.md)
+**Path**: [critical-frontend-rules.md](../rules/critical-frontend-rules.md)
 
 Regole fondamentali per sviluppo frontend:
 - NO Controllers per frontend - Folio + Volt OBBLIGATORIO
@@ -25,7 +25,7 @@ Regole fondamentali per sviluppo frontend:
 
 ### Continuous Improvement Lessons
 **Status**: 📚 IN CONTINUOUS UPDATE  
-**Path**: [continuous-improvement-lessons.md](./continuous-improvement-lessons.md)
+**Path**: [continuous-improvement-lessons.md](../session-reports/continuous-improvement-lessons.md)
 
 Lezioni apprese dai miei errori:
 - Frontend development lessons
@@ -246,7 +246,7 @@ Ottimizzazione SEO, meta tags, structured data.
 
 ### Per Sviluppatori
 1. Leggi [Xot/docs/critical-architecture-rules.md](../Modules/Xot/docs/critical-architecture-rules.md)
-2. Studia [phpstan_level_10_victory_dec_2025.md](./phpstan_level_10_victory_dec_2025.md)
+2. Studia [phpstan_level_10_victory_dec_2025.md](../phpstan/phpstan-level-10-victory.md)
 3. Consulta modulo specifico per funzionalità
 
 ### Per Nuove Funzionalità
@@ -273,7 +273,7 @@ Ottimizzazione SEO, meta tags, structured data.
 
 ## 📚 Global Resources
 
-- [PHPStan Victory Report](./phpstan_level_10_victory_dec_2025.md)
+- [PHPStan Victory Report](../phpstan/phpstan-level-10-victory.md)
 - [Xot Patterns](../Modules/Xot/docs/phpstan-patterns-dec-2025.md)
 - [Critical Rules](../Modules/Xot/docs/critical-architecture-rules.md)
 

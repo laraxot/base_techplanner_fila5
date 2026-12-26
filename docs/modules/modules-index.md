@@ -9,9 +9,9 @@
 
 ## Quick Links
 
-- [PHPStan Level 10 Success Story](phpstan-level-10-success.md) - Complete compliance achievement
-- [Filament Extension Rules](architecture/filament-extension-rules.md) - Critical XotBase patterns
-- [Development Rules](development_rules_updated.md) - Project-wide guidelines
+- [PHPStan Level 10 Success Story](../phpstan/phpstan-level-10-success.md) - Complete compliance achievement
+- [Filament Extension Rules](../architecture/filament-extension-rules.md) - Critical XotBase patterns
+- [Development Rules](../rules/development-rules-updated.md) - Project-wide guidelines
 
 ---
 
@@ -271,7 +271,7 @@
 **Always use relative links**:
 ```markdown
 ✅ [Xot Module](../Modules/Xot/docs/README.md)
-✅ [PHPStan Success](phpstan-level-10-success.md)
+✅ [PHPStan Success](../phpstan/phpstan-level-10-success.md)
 
 ❌ [Xot Module](/var/www/.../Modules/Xot/docs/README.md)
 ❌ [PHPStan](http://localhost/docs/phpstan.md)
@@ -357,8 +357,8 @@ Document:
 
 | Need | Go To |
 |------|-------|
-| Filament patterns | [filament-extension-rules.md](architecture/filament-extension-rules.md) |
-| PHPStan compliance | [phpstan-level-10-success.md](phpstan-level-10-success.md) |
+| Filament patterns | [filament-extension-rules.md](../architecture/filament-extension-rules.md) |
+| PHPStan compliance | [phpstan-level-10-success.md](../phpstan/phpstan-level-10-success.md) |
 | Base classes | [Xot Module README](../Modules/Xot/docs/README.md) |
 | Development workflow | [Xot Development Workflow](../Modules/Xot/docs/development-workflow-detailed.md) |
 | Testing | [CLAUDE.md](../../CLAUDE.md) Testing section |

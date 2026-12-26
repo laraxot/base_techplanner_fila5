@@ -184,8 +184,8 @@
 3. `laravel/Modules/TechPlanner/lang/de/appointment.php`
 
 ### Documentazione
-1. `docs/techplanner_appointment_resource_analysis.md`
-2. `docs/techplanner_appointment_resource_implementation_summary.md`
+1. `docs/modules/techplanner-appointment-resource-analysis.md`
+2. `docs/modules/techplanner-appointment-resource-implementation-summary.md`
 
 ## Conclusione
 

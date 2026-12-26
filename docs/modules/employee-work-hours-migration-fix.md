@@ -131,7 +131,7 @@ CREATE TABLE `work_hours` (
 
 ## Collegamenti Correlati
 
-- [Employee Module Documentation](../laravel/Modules/Employee/docs/)
+- [Employee Module Documentation](../../laravel/Modules/Employee/docs/)
 - [Database Migration Standards](../laravel/Modules/Xot/docs/MIGRATION_STANDARDS.md)
 - [UUID vs Auto-increment Guidelines](../laravel/Modules/User/docs/UUID_GUIDELINES.md)
 

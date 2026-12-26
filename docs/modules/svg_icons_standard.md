@@ -372,8 +372,8 @@ protected static ?string $navigationIcon = 'employee-icon';
 
 ## Collegamenti
 
-- [Theme Components](../theme_components.md)
-- [CMS System](../cms_system.md)
+- [Theme Components](../themes/theme-components.md)
+- [CMS System](cms-system.md)
 - [Development Strategy](../development/testing_strategy.md)
 - [Filament Best Practices](../filament/)
 

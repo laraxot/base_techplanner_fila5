@@ -195,9 +195,9 @@ return [
 
 ## Collegamenti
 
-- [TechPlanner Translation Standards](techplanner_translation_standards.md)
-- [Employee Language Standards](employee_language_standards.md)
-- [SVG Icon System Standards](svg_icon_system_standards.md)
+- [TechPlanner Translation Standards](techplanner-translation-standards.md)
+- [Employee Language Standards](employee-language-standards.md)
+- [SVG Icon System Standards](svg-icon-system-standards.md)
 
 ---
 

@@ -84,8 +84,8 @@
 ## 📚 Documentazione Correlata
 
 - [Standard SVG Icons](./svg_icons_standard.md) - Documentazione completa
-- [Theme Components](../theme_components.md) - Integrazione temi
-- [CMS System](../cms_system.md) - Sistema CMS
+- [Theme Components](../themes/theme-components.md) - Integrazione temi
+- [CMS System](cms-system.md) - Sistema CMS
 
 ---
 

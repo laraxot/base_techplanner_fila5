@@ -635,9 +635,9 @@ laravel/Modules/Employee/lang/
 ## Collegamenti e Riferimenti
 
 - [Best Practices Employee Module](../laravel/Modules/Employee/docs/language_best_practices.md)
-- [Documentazione Lingue Centralizzata](../laravel/Modules/Lang/docs/)
+- [Documentazione Lingue Centralizzata](../../laravel/Modules/Lang/docs/)
 - [Convenzioni Laraxot](../laravel/Modules/Xot/docs/conventions.md)
-- [Standard Traduzioni](../laravel/Modules/Lang/docs/translation_file_syntax.md)
+- [Standard Traduzioni](../../laravel/Modules/Lang/docs/translation_file_syntax.md)
 
 ---
 

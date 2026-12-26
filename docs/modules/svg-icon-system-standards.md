@@ -263,9 +263,9 @@ laravel/Modules/{ModuleName}/resources/svg/
 ## Collegamenti e Riferimenti
 
 ### Documentazione Interna
-- [Employee Module](../laravel/Modules/Employee/docs/)
-- [Xot Module](../laravel/Modules/Xot/docs/)
-- [User Module](../laravel/Modules/User/docs/)
+- [Employee Module](../../laravel/Modules/Employee/docs/)
+- [Xot Module](../../laravel/Modules/Xot/docs/)
+- [User Module](../../laravel/Modules/User/docs/)
 - [Icon System Implementation](../laravel/Modules/Employee/docs/custom_icon_implementation.md)
 
 ### Risorse Esterne
