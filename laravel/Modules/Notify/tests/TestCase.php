@@ -29,7 +29,7 @@ use function Safe\json_decode;
  * Lo schema (migrate) e i seeder del DB di test si eseguono una volta dall'esterno
  * (`php artisan migrate --env=testing`): `loadLaravelMigrations()` e' di Testbench,
  * non di `Illuminate\Foundation\Testing\TestCase`, e non esiste qui.
- * Mai RefreshDatabase: wipea il MariaDB `*_test` condiviso con Fixcity.
+ * Mai RefreshDatabase: wipea il MariaDB `*_test` condiviso con il progetto ospite.
  */
 abstract class TestCase extends XotBaseTestCase
 {
@@ -45,8 +45,8 @@ abstract class TestCase extends XotBaseTestCase
     }
 
     /**
-     * Connessioni da riportare indietro dopo ogni test. Prima elencava `fixcity`, la connessione di
-     * un altro progetto: in ogni altro progetto ogni test falliva con «connection [fixcity] not configured».
+     * Connessioni da riportare indietro dopo ogni test. Prima elencava la connessione del
+     * modulo di un altro progetto: in ogni altro progetto ogni test falliva con «connection [...] not configured».
      *
      * Il metodo del trait DatabaseTransactions non dichiara un tipo di ritorno nativo, quindi
      * aggiungere `: array` qui e' covariante e lecito.

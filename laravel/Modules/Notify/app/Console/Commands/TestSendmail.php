@@ -47,7 +47,7 @@ class TestSendmail extends Command
 
         try {
             Mail::mailer($mailer)->raw($body, static function (Message $message) use ($to): void {
-                $message->to($to)->subject('Test email from FixCity server');
+                $message->to($to)->subject('Test email from the server');
             });
         } catch (Throwable $e) {
             $this->error("Invio fallito con '{$mailer}': {$e->getMessage()}");

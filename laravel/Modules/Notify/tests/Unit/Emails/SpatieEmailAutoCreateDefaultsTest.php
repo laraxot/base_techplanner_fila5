@@ -12,7 +12,7 @@ use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
 /**
- * Story <nome progetto>-send-invite-migrate-to-record-notification.md, Difetto 16
+ * Story send-invite-migrate-to-record-notification.md (story del progetto ospite), Difetto 16
  * (2026-09-15): `SpatieEmail::__construct()` crea un `MailTemplate` al volo
  * (`firstOrCreate()`) per uno slug non ancora esistente, ma i default di
  * creazione non valorizzavano `html_layout_path` — `getHtmlLayout()` lo
@@ -31,7 +31,7 @@ uses(TestCase::class);
 it('sets html_layout_path on a freshly auto-created MailTemplate (Difetto 16)', function (): void {
     $slug = 'pest-spatie-email-auto-create-'.uniqid();
 
-    $record = new class extends Model
+    $record = new class() extends Model
     {
         protected $guarded = [];
     };
@@ -61,7 +61,7 @@ it('does not overwrite html_layout_path on a MailTemplate that already exists', 
         'html_layout_path' => 'base.html',
     ]);
 
-    $record = new class extends Model
+    $record = new class() extends Model
     {
         protected $guarded = [];
     };

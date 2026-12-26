@@ -144,7 +144,7 @@ class SpatieEmail extends TemplateMailable
      */
     public function envelope(): Envelope
     {
-        $envelope = new Envelope;
+        $envelope = new Envelope();
 
         // Set the recipient if available
         if ($this->recipient) {
@@ -307,7 +307,7 @@ class SpatieEmail extends TemplateMailable
     /**
      * Mittente dell'SMS per questo template.
      *
-     * Story <nome progetto>-send-invite-migrate-to-record-notification.md, Difetto 9:
+     * Story send-invite-migrate-to-record-notification.md (story del progetto ospite), Difetto 9:
      * prima `RecordNotification::toSms()` scriveva il letterale 'Xot'. Catena:
      * `MailTemplate.sms_from` (per-survey, es. "VIVASERVIZI") → `config('sms.from')`
      * (globale) → `null` (il gateway usa il default del suo account).

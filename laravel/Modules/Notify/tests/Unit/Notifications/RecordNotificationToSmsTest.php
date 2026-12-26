@@ -14,7 +14,7 @@ use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
 /**
- * Story <nome progetto>-send-invite-migrate-to-record-notification.md, Difetto 17
+ * Story send-invite-migrate-to-record-notification.md (story del progetto ospite), Difetto 17
  * (2026-09-15): un survey senza `sms_template` configurato non lanciava
  * eccezioni, ma faceva costruire un `SmsData` con corpo vuoto — che
  * `SmsChannel::send()` avrebbe spedito per davvero al gateway. Chiamato qui
@@ -50,7 +50,7 @@ it('returns null when the resolved MailTemplate has no sms_template (Difetto 17)
         'sms_template' => null,
     ]);
 
-    $record = new class extends Model
+    $record = new class() extends Model
     {
         protected $guarded = [];
     };
@@ -74,7 +74,7 @@ it('returns a SmsData with a real body when the resolved MailTemplate has sms_te
         'sms_template' => 'Ciao {{ first_name }}, il tuo invito e\' pronto.',
     ]);
 
-    $record = new class extends Model
+    $record = new class() extends Model
     {
         protected $guarded = [];
     };
@@ -90,7 +90,7 @@ it('returns a SmsData with a real body when the resolved MailTemplate has sms_te
 it('returns null when there is no phone to route to', function (): void {
     $slug = 'pest-record-notification-no-phone-'.uniqid();
 
-    $record = new class extends Model
+    $record = new class() extends Model
     {
         protected $guarded = [];
     };

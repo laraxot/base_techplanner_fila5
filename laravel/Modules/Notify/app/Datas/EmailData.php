@@ -46,7 +46,7 @@ class EmailData extends Data
         }
         $this->from = $from;
         if (! is_string($from_email)) {
-            Assert::string($from_email = config('mail.from.address', 'noreply@fixcity.eu'));
+            Assert::string($from_email = config('mail.from.address', 'noreply@localhost'));
         }
         $this->from_email = $from_email;
 
@@ -65,7 +65,7 @@ class EmailData extends Data
             $this->from = $from;
         }
         if (! isset($this->from_email)) {
-            Assert::string($from_email = config('mail.from.address', 'noreply@fixcity.eu'));
+            Assert::string($from_email = config('mail.from.address', 'noreply@localhost'));
             $this->from_email = $from_email;
         }
 
@@ -78,7 +78,7 @@ class EmailData extends Data
             $this->body = strip_tags($this->body_html);
         }
 
-        $email = (new MimeEmail)
+        $email = (new MimeEmail())
             ->from($this->getFrom())
             ->to($this->recipient)
             ->subject(strip_tags($this->subject))

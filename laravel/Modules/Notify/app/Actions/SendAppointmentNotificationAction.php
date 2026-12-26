@@ -1,15 +1,15 @@
 <?php
 
 declare(strict_types=1);
-// This file references <nome progetto> models that do not exist in this project
+// This file references project models (Appointment, Patient) that do not exist in this module
 
 namespace Modules\Notify\Actions;
 
 use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
-// use Modules\<nome progetto>\Models\Appointment;
-// use Modules\<nome progetto>\Models\Patient;
+// use Modules\<Progetto>\Models\Appointment;
+// use Modules\<Progetto>\Models\Patient;
 use Spatie\QueueableAction\QueueableAction;
 
 /**

@@ -49,15 +49,15 @@ final class SendTestMail extends Command
             return self::FAILURE;
         }
 
-        $email = new MailtrapEmail;
+        $email = new MailtrapEmail();
         $email->from(new Address(
-            $this->configString('mail.from.address', 'noreply@fixcity.eu'),
-            $this->configString('mail.from.name', 'FixCity'),
+            $this->configString('mail.from.address', 'noreply@localhost'),
+            $this->configString('mail.from.name', 'Laravel'),
         ));
         $email->to(new Address($recipient));
-        $email->subject($this->textInput($this->option('subject')) ?: 'FixCity test email');
+        $email->subject($this->textInput($this->option('subject')) ?: 'Notify test email');
         $email->category('Integration Test');
-        $email->text('Test email sent by FixCity (notify:test-mail).');
+        $email->text('Test email sent by notify:test-mail.');
 
         try {
             $client = MailtrapClient::initSendingEmails(

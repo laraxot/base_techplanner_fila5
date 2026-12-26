@@ -13,7 +13,7 @@ use stdClass;
 
 uses(TestCase::class);
 /**
- * Story <nome progetto>-send-invite-migrate-to-record-notification.md, Difetto 17
+ * Story send-invite-migrate-to-record-notification.md (story del progetto ospite), Difetto 17
  * (2026-09-15): `toSms()` e' tipizzato `?SmsData` proprio per poter dire
  * "niente da inviare" (nessun destinatario, o corpo vuoto) senza che sia un
  * errore di programmazione — refactoring Zen Delegation, dicembre 2025
@@ -50,7 +50,7 @@ it('returns null without throwing when toSms() returns null (Difetto 17)', funct
     $channel = app(SmsChannel::class);
     $notification = notificationStubReturningFromToSms(null);
 
-    $result = $channel->send(new stdClass, $notification);
+    $result = $channel->send(new stdClass(), $notification);
 
     Assert::assertNull($result);
 });
@@ -59,14 +59,14 @@ it('still throws when toSms() returns something that is neither SmsData nor null
     $channel = app(SmsChannel::class);
     $notification = notificationStubReturningFromToSms('not-sms-data');
 
-    expect(fn () => $channel->send(new stdClass, $notification))
+    expect(fn () => $channel->send(new stdClass(), $notification))
         ->toThrow(Exception::class, 'toSms method must return an instance of SmsData');
 });
 
 it('still throws when the notification has no toSms method at all', function (): void {
     $channel = app(SmsChannel::class);
-    $notification = new class extends Notification {};
+    $notification = new class() extends Notification {};
 
-    expect(fn () => $channel->send(new stdClass, $notification))
+    expect(fn () => $channel->send(new stdClass(), $notification))
         ->toThrow(Exception::class, 'Notification does not have toSms method');
 });

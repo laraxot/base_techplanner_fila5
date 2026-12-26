@@ -48,7 +48,7 @@ return [
         'notification_clicked' => '{{webhook_base}}/webhooks/notification-clicked',
     ],
     'email' => [
-        // Prima 'noreply@fixcity.eu' per tutti i progetti: un'altra installazione avrebbe spedito a nome di FixCity.
+        // Prima l'indirizzo di un progetto per tutti i progetti: un'altra installazione avrebbe spedito a suo nome.
         'default_from_address' => Env::get('MAIL_FROM_ADDRESS', 'noreply@localhost'),
         'default_from_name' => '{{company_name}}',
         'default_admin_email' => 'admin@{{company_name}}.com',

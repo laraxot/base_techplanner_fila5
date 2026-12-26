@@ -31,8 +31,8 @@ class ChristmasGreetingMailable extends Mailable
      */
     public function envelope(): Envelope
     {
-        $fromAddress = config('mail.from.address', 'noreply@fixcity.eu');
-        $fromAddress = is_string($fromAddress) ? $fromAddress : 'noreply@fixcity.eu';
+        $fromAddress = config('mail.from.address', 'noreply@localhost');
+        $fromAddress = is_string($fromAddress) ? $fromAddress : 'noreply@localhost';
 
         return new Envelope(
             from: new Address($fromAddress, $this->senderName),

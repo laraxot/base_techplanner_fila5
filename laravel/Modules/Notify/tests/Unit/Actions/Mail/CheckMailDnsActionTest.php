@@ -30,10 +30,10 @@ const MAIL_DNS_EXPECTED_CNAMES = [
 ];
 
 it('passes when every CNAME and a DMARC record are published with the exact target', function (): void {
-    $results = app(CheckMailDnsAction::class)->execute('fixcity.eu', MAIL_DNS_EXPECTED_CNAMES, fakeDnsResolver([
-        'CNAME mt78.fixcity.eu' => ['smtp.mailtrap.live.'],
-        'CNAME rwmt1._domainkey.fixcity.eu' => ['RWMT1.dkim.smtp.mailtrap.live'],
-        'TXT _dmarc.fixcity.eu' => ['v=DMARC1; p=none; rua=mailto:dmarc@reports.mailtrap.io'],
+    $results = app(CheckMailDnsAction::class)->execute('example.org', MAIL_DNS_EXPECTED_CNAMES, fakeDnsResolver([
+        'CNAME mt78.example.org' => ['smtp.mailtrap.live.'],
+        'CNAME rwmt1._domainkey.example.org' => ['RWMT1.dkim.smtp.mailtrap.live'],
+        'TXT _dmarc.example.org' => ['v=DMARC1; p=none; rua=mailto:dmarc@reports.mailtrap.io'],
     ]));
 
     Assert::assertCount(3, $results);
@@ -44,10 +44,10 @@ it('passes when every CNAME and a DMARC record are published with the exact targ
 })->group('NOTIFY-DNS-INV-1');
 
 it('flags a CNAME target completed with the zone origin as a missing trailing dot', function (): void {
-    $results = app(CheckMailDnsAction::class)->execute('fixcity.eu', MAIL_DNS_EXPECTED_CNAMES, fakeDnsResolver([
-        'CNAME mt78.fixcity.eu' => ['smtp.mailtrap.live.fixCity.eu.'],
-        'CNAME rwmt1._domainkey.fixcity.eu' => ['rwmt1.dkim.smtp.mailtrap.live.fixcity.eu'],
-        'TXT _dmarc.fixcity.eu' => ['v=DMARC1; p=none'],
+    $results = app(CheckMailDnsAction::class)->execute('example.org', MAIL_DNS_EXPECTED_CNAMES, fakeDnsResolver([
+        'CNAME mt78.example.org' => ['smtp.mailtrap.live.example.org.'],
+        'CNAME rwmt1._domainkey.example.org' => ['rwmt1.dkim.smtp.mailtrap.live.example.org'],
+        'TXT _dmarc.example.org' => ['v=DMARC1; p=none'],
     ]));
 
     Assert::assertFalse($results[0]['ok']);
@@ -57,12 +57,12 @@ it('flags a CNAME target completed with the zone origin as a missing trailing do
 })->group('NOTIFY-DNS-INV-2');
 
 it('reports a record that does not exist and a wrong target distinctly', function (): void {
-    $results = app(CheckMailDnsAction::class)->execute('fixcity.eu', MAIL_DNS_EXPECTED_CNAMES, fakeDnsResolver([
-        'CNAME rwmt1._domainkey.fixcity.eu' => ['something.else.example.'],
+    $results = app(CheckMailDnsAction::class)->execute('example.org', MAIL_DNS_EXPECTED_CNAMES, fakeDnsResolver([
+        'CNAME rwmt1._domainkey.example.org' => ['something.else.example.'],
     ]));
 
     Assert::assertSame('missing', $results[0]['hint']);
     Assert::assertSame('wrong-target', $results[1]['hint']);
     Assert::assertSame('missing', $results[2]['hint']);
-    Assert::assertSame('_dmarc.fixcity.eu', $results[2]['record']);
+    Assert::assertSame('_dmarc.example.org', $results[2]['record']);
 })->group('NOTIFY-DNS-INV-3');

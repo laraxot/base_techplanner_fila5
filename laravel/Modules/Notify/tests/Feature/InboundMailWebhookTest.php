@@ -16,7 +16,7 @@ test('inbound webhook rejects requests without valid token', function (): void {
     $this->postJson('/api/inbound/postmark/wrong-token', [
         'MessageID' => 'abc@postmarkapp.com',
         'From' => 'sender@example.com',
-        'To' => 'noreply@fixcity.eu',
+        'To' => 'noreply@example.org',
         'Subject' => 'Test',
     ])->assertUnauthorized();
 })->group('NOTIFY-INBOUND-INV-1');
@@ -34,7 +34,7 @@ test('inbound webhook stores postmark payload', function (): void {
     $response = $this->postJson('/api/inbound/postmark/test-secret-token', [
         'MessageID' => 'msg-123@postmarkapp.com',
         'From' => 'Mario Rossi <mario@example.com>',
-        'To' => 'noreply@fixcity.eu',
+        'To' => 'noreply@example.org',
         'Subject' => 'Segnalazione guasto',
         'TextBody' => 'Testo della segnalazione',
         'HtmlBody' => '<p>Testo della segnalazione</p>',
@@ -53,7 +53,7 @@ test('inbound webhook stores postmark payload', function (): void {
     Assert::assertInstanceOf(InboundEmail::class, $email);
     expect($email->from_email)->toBe('mario@example.com')
         ->and($email->from_name)->toBe('Mario Rossi')
-        ->and($email->to_email)->toBe('noreply@fixcity.eu')
+        ->and($email->to_email)->toBe('noreply@example.org')
         ->and($email->subject)->toBe('Segnalazione guasto')
         ->and($email->text_body)->toBe('Testo della segnalazione')
         ->and($email->status)->toBe('received');

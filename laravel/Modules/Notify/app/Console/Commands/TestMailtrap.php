@@ -44,12 +44,12 @@ class TestMailtrap extends Command
             return self::FAILURE;
         }
 
-        $fromAddress = config('mail.from.address', 'noreply@fixcity.eu');
-        $fromName = config('mail.from.name', 'FixCity');
+        $fromAddress = config('mail.from.address', 'noreply@localhost');
+        $fromName = config('mail.from.name', 'Laravel');
         Assert::string($fromAddress);
         Assert::string($fromName);
 
-        $email = new MailtrapEmail;
+        $email = new MailtrapEmail();
         $email->from(new Address($fromAddress, $fromName));
         $email->to(new Address($recipient));
         $email->subject('You are awesome!');
