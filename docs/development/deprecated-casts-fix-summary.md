@@ -141,7 +141,7 @@ protected function casts(): array
 ### Documentazione Correlata
 - [Regola: Proprietà $casts Deprecata](../.cursor/rules/deprecated-casts-property.md)
 - [Memoria: Errore Proprietà $casts Deprecata](../.cursor/memories/deprecated-casts-error.md)
-- [Correzione Modulo Geo](../laravel/Modules/Geo/docs/model-casting-fix.md)
+- [Correzione Modulo Geo](../../laravel/Modules/Geo/docs/model-casting-fix.md)
 
 ### File Correlati
 - `laravel/Modules/Geo/app/Models/Address.php` - **CORRETTO**

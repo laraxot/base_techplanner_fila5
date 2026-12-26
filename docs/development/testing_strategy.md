@@ -210,8 +210,8 @@ php artisan test --coverage
 ## Collegamenti
 
 - [Bug Fixes](../bug-fixes/)
-- [CMS System](../cms_system.md)
-- [Theme Components](../theme_components.md)
+- [CMS System](../modules/cms-system.md)
+- [Theme Components](../themes/theme-components.md)
 - [Modules Documentation](../modules/)
 
 *Ultimo aggiornamento: Gennaio 2025*

@@ -232,7 +232,7 @@ php -l path/to/test/file.php
 - [Pest PHP 官方文档](https://pestphp.com/docs)
 - [Pest 迁移指南](https://pestphp.com/docs/migrating-from-phpunit)
 - [项目 Pest 规则](./critical_rules/pest-testing-rules.md)
-- [Laraxot 测试哲学](../IFLOW.md#filosofia-laraxot-tests)
+- [Laraxot 测试哲学](../../IFLOW.md#filosofia-laraxot-tests)
 
 ## 结论
 
