@@ -70,7 +70,42 @@ class EmployeeFactory extends Factory
                 'payment_frequency' => $this->faker->randomElement(['monthly', 'bi-weekly', 'weekly']),
                 'benefits' => $this->faker->optional()->words(3, false),
             ],
+            'first_name' => fn (array $attributes): ?string => $this->personalField($attributes, 'first_name'),
+            'last_name' => fn (array $attributes): ?string => $this->personalField($attributes, 'last_name'),
+            'name' => fn (array $attributes): string => trim(
+                ($this->personalField($attributes, 'first_name') ?? '').' '.($this->personalField($attributes, 'last_name') ?? '')
+            ),
+            'email' => fn (array $attributes): string => $this->contactEmail($attributes),
         ];
+    }
+
+    /**
+     * Il dipendente e' una riga di `users` (ADR Employee 0002): `users.email` e' obbligatoria e unica, quindi la
+     * factory la riempie con la stessa email di `contact_data`, cosi' le due fonti non divergono.
+     *
+     * @param  array<array-key, mixed>  $attributes
+     */
+    private function contactEmail(array $attributes): string
+    {
+        $contact = $attributes['contact_data'] ?? null;
+        if (is_array($contact) && is_string($contact['email'] ?? null) && $contact['email'] !== '') {
+            return $contact['email'];
+        }
+
+        return $this->faker->unique()->safeEmail();
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $attributes
+     */
+    private function personalField(array $attributes, string $key): ?string
+    {
+        $personal = $attributes['personal_data'] ?? null;
+        if (! is_array($personal) || ! is_string($personal[$key] ?? null)) {
+            return null;
+        }
+
+        return $personal[$key];
     }
 
     /**

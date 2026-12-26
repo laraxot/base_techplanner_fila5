@@ -37,7 +37,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * Class Employee.
  *
  * @property string $id
- * @property int|null $user_id
+ * @property string|null $user_id
  * @property string $employee_code
  * @property array<string, mixed> $personal_data
  * @property array<string, mixed> $contact_data
@@ -46,7 +46,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  * @property string|null $photo_url
  * @property string $status
  * @property int|null $department_id
- * @property int|null $manager_id
+ * @property string|null $manager_id
  * @property int|null $position_id
  * @property array<string, mixed> $salary_data
  * @property Carbon|null $created_at
