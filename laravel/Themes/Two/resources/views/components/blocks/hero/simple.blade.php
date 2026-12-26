@@ -33,7 +33,8 @@
     <div @class(['container mx-auto px-4 relative z-10', 'pb-16' => !empty($stats)])>
         <div class="max-w-4xl">
             @if($title)
-                <h1 @class(['font-bold text-white mb-4 leading-tight break-words', 'text-3xl md:text-4xl lg:text-5xl' => $compact, 'text-3xl min-[480px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl sm:mb-6' => ! $compact])>{{ $title }}</h1>
+                {{-- Massimo text-6xl (60px): con lg:text-7xl il titolo SEO di ~77 caratteri andava su 4 righe e occupava il 43% dello schermo a 1440 (impeccable oversized-h1, audit #447). --}}
+                <h1 @class(['font-bold text-white mb-4 leading-tight break-words', 'text-3xl md:text-4xl lg:text-5xl' => $compact, 'text-3xl min-[480px]:text-4xl sm:text-5xl md:text-6xl sm:mb-6' => ! $compact])>{{ $title }}</h1>
             @endif
 
             @if($subtitle)

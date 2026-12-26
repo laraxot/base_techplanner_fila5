@@ -4,11 +4,11 @@
 
 {{-- Testo ricco da CMS (privacy, cookie, termini, articoli): il preflight Tailwind azzera titoli, liste e link e il plugin @tailwindcss/typography
      non e' nel CSS compilato, quindi `prose` non fa nulla. Stile scritto a mano, con ambito .fo-prose, in un solo blocco per pagina.
-     Colonna 70ch, interlinea 1.7, h2 1.5rem / h3 1.25rem, liste con punti e rientro, link sottolineati (brand-blue su bianco 7,5:1), tabelle che scorrono. --}}
+     Colonna 58ch (circa 75-80 caratteri reali a 17px: con 70ch le righe arrivavano a ~95, audit UI/UX #447), interlinea 1.7, h2 1.5rem / h3 1.25rem, liste con punti e rientro, link sottolineati (brand-blue su bianco 7,5:1), tabelle che scorrono. --}}
 @once
     @push('styles')
         <style>
-            .fo-prose { --fo-fg: #374151; --fo-head: #111827; --fo-link: var(--color-brand-blue, #1c548c); --fo-rule: #d1d5db; max-width: 70ch; margin-inline: auto; min-width: 0; color: var(--fo-fg); font-size: 1.0625rem; line-height: 1.7; overflow-wrap: break-word; }
+            .fo-prose { --fo-fg: #374151; --fo-head: #111827; --fo-link: var(--color-brand-blue, #1c548c); --fo-rule: #d1d5db; max-width: 58ch; margin-inline: auto; min-width: 0; color: var(--fo-fg); font-size: 1.0625rem; line-height: 1.7; overflow-wrap: break-word; }
             .fo-prose > :first-child { margin-top: 0; }
             .fo-prose h1, .fo-prose h2, .fo-prose h3, .fo-prose h4 { color: var(--fo-head); font-weight: 700; line-height: 1.25; margin: 2.25rem 0 .75rem; scroll-margin-top: calc(var(--site-header-h, 5rem) + 1rem); }
             .fo-prose h1 { font-size: 2rem; }

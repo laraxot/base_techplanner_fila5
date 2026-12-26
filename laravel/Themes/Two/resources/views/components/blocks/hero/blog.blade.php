@@ -10,7 +10,7 @@
     $featuredCategories = $featured_categories;
 @endphp
 
-<section class="relative bg-gradient-to-br from-purple-900 via-purple-800 to-purple-900 py-12 sm:py-20 lg:py-28">
+<section class="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 py-12 sm:py-20 lg:py-28">
     <div class="absolute inset-0 bg-black/30"></div>
     
     <div class="container mx-auto px-4 relative z-10">
@@ -22,7 +22,7 @@
             
             {{-- Subtitle --}}
             @if(!empty($subtitle))
-                <p class="text-xl text-purple-100 mb-8">
+                <p class="text-xl text-blue-100 mb-8">
                     {{ $subtitle }}
                 </p>
             @endif
@@ -49,7 +49,7 @@
             @if(!empty($featuredCategories))
                 <div class="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
                     @foreach($featuredCategories as $category)
-                        <span class="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-medium border border-white/30 hover:bg-white/30 transition-all cursor-pointer">
+                        <span class="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-medium border border-white/30">
                             <span class="w-2 h-2 rounded-full bg-{{ $category['color'] ?? 'blue' }}-400 mr-2"></span>
                             {{ $category['name'] ?? '' }}
                             <span class="ml-2 text-xs opacity-75">({{ $category['count'] ?? 0 }})</span>

@@ -25,7 +25,8 @@
         'tipo' => ['kind' => 'select', 'type' => 'select', 'autocomplete' => 'off', 'lang' => 'type'],
         'messaggio' => ['kind' => 'textarea', 'type' => 'textarea', 'autocomplete' => 'off', 'lang' => 'message'],
     ];
-    $inputClass = 'w-full px-4 py-3 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E5A96] focus:border-transparent transition-colors';
+    // placeholder:text-gray-500 = 4,8:1 su bianco: il grigio predefinito del browser (#8c8c8d) era 3,4:1 (impeccable low-contrast, audit #447).
+    $inputClass = 'w-full px-4 py-3 border border-gray-700 rounded-lg placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#1E5A96] focus:border-transparent transition-colors';
 @endphp
 
 @if($formAvailable)

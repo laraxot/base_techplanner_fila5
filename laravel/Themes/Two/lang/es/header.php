@@ -40,7 +40,7 @@ return [
         'italian' => 'Italiano',
         'english' => 'Inglés',
         'switch' => [
-            'aria_label' => 'Cambiar idioma (actual: :locale)',
+            'aria_label' => ':LOCALE, cambiar idioma',
         ],
         'select' => [
             'aria_label' => 'Seleccionar idioma',

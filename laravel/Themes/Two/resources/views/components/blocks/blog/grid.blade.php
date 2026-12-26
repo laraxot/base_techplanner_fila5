@@ -49,7 +49,7 @@
                         'green' => 'bg-green-50 text-green-800',
                         'orange' => 'bg-orange-50 text-orange-700',
                         'purple' => 'bg-purple-50 text-purple-600',
-                        'teal' => 'bg-teal-50 text-teal-600',
+                        'teal' => 'bg-teal-50 text-teal-700',
                         default => 'bg-blue-50 text-[#1E5A96]',
                     };
                 @endphp
@@ -58,8 +58,8 @@
                     {{-- Article Image --}}
                     @if(!empty($article['image']))
                         <div class="relative h-56 overflow-hidden">
-                            <img 
-                                src="{{ $article['image'] }}" 
+                            <img
+                                src="{{ $article['image'] }}"
                                 alt=""
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 loading="lazy"
