@@ -95,16 +95,16 @@ Quando si usa `updateTimestamps()` di XotBaseMigration, non chiamare anche `$tab
 - `docs/troubleshooting.md` - Pattern di risoluzione problemi
 
 ### Modulo Xot
-- `docs/phpstan-level10-fixes.md` - Correzioni PHPStan
+- `docs/phpstan/phpstan-level10-fixes.md` - Correzioni PHPStan
 
 ### Root Docs
-- `docs/phpstan-level10-fixes.md` - Riepilogo generale
-- `docs/server-setup-and-fixes.md` - Questo documento
+- `docs/phpstan/phpstan-level10-fixes.md` - Riepilogo generale
+- `docs/deployment/server-setup-and-fixes.md` - Questo documento
 
 ## Collegamenti
 
 - [Notify Module PHPStan Analysis](../Modules/Notify/docs/phpstan-level10-analysis.md)
 - [Xot Module PHPStan Fixes](../Modules/Xot/docs/phpstan-level10-fixes.md)
-- [PHPStan Level 10 Fixes](./phpstan-level10-fixes.md)
+- [PHPStan Level 10 Fixes](../phpstan/phpstan-level10-fixes.md)
 
 

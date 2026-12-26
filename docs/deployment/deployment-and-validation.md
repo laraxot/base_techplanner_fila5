@@ -82,7 +82,7 @@ La verifica browser autenticata del 2026-11-06 su `/techplanner/admin/medical-di
 Validare le pagine frontoffice con [PageSpeed Insights](https://pagespeed.web.dev/). Elenco URL e procedura in:
 
 - [Themes/Two/docs/pagespeed-frontoffice-validation.md](laravel/Themes/Two/docs/pagespeed-frontoffice-validation.md)
-- Elenco URL: [docs/pagespeed-frontoffice-urls.txt](pagespeed-frontoffice-urls.txt)
+- Elenco URL: [docs/pagespeed-frontoffice-urls.txt](../pagespeed-frontoffice-urls.txt)
 
 ## SSL prima del go-live HTTPS
 
