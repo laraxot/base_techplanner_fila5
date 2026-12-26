@@ -46,6 +46,12 @@ Marco, 2026-12-26: «porta tutto al top, fa tutto con bmad + second brain». È 
 Chosen option: "misurare ogni modulo", because «al top» vuol dire sapere che nessun modulo ha test rossi
 nascosti, non solo chiudere l'elenco noto.
 
+## Lock
+
+| Ambito | Agente | Stato |
+|---|---|---|
+| Docs radice | swarm-docs-root | in corso |
+
 ## Esito
 
 Lock rilasciati: tutti gli agenti hanno finito.
