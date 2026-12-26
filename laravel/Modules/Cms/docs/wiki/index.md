@@ -63,7 +63,7 @@ related:
 - [comparisons/](./comparisons/): Alternative implementations.
 - [decisions/](./decisions/): ADL (Architectural Decision Log).
 - [troubleshooting/](./troubleshooting/): Known issues and solutions.
-- [_archive/](./_archive/): Legacy documentation.
+- Documentazione superata: nella storia Git, nessuna cartella di archivio (ADR Xot 0041).
 - [_templates/](./_templates/): Standard templates.
 
 ## Compiled Pages

@@ -1,10 +1,10 @@
 ---
-title: "README"
+title: "Strategia di backup"
 type: note
 tags: [documentation]
 created: 2026-09-26
 updated: 2026-09-26
-qmd: "README"
+qmd: "strategia backup database file spatie backup"
 issues: []
 discussions: []
 ---
@@ -227,7 +227,7 @@ php artisan backup:verify
 * [README.md](docs/tecnico/laraxot/README.md)
 * [README.md](docs/modules/README.md)
 * [README.md](docs/conventions/README.md)
-* [README.md](docs/amministrazione/backup/README.md)
+* [README.md](docs/amministrazione/strategia-backup.md)
 * [README.md](docs/amministrazione/monitoraggio/README.md)
 * [README.md](docs/amministrazione/deployment/README.md)
 * [README.md](docs/translations/README.md)

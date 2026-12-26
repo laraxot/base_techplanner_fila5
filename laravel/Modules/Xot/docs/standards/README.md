@@ -40,7 +40,7 @@ Questi standard si applicano a tutti i moduli del progetto e devono essere segui
 * [README.md](docs/tecnico/laraxot/README.md)
 * [README.md](docs/modules/README.md)
 * [README.md](docs/conventions/README.md)
-* [README.md](docs/amministrazione/backup/README.md)
+* [README.md](docs/amministrazione/strategia-backup.md)
 * [README.md](docs/amministrazione/monitoraggio/README.md)
 * [README.md](docs/amministrazione/deployment/README.md)
 * [README.md](docs/translations/README.md)

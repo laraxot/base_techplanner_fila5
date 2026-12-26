@@ -113,7 +113,7 @@ iFlow CLI è un assistente AI per terminale sviluppato da team affiliato Alibaba
 
 ## Backup il progetto
 
-_Fonte: `amministrazione/backup/README.md`_
+_Fonte: `amministrazione/strategia-backup.md`_
 
 # Backup il progetto
 

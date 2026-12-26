@@ -2454,7 +2454,7 @@ Indice generato automaticamente da file markdown in cartelle docs (esclusi vendo
 - `laravel/Modules/Geo/docs/advanced-features.md` — Funzionalità Avanzate del Modulo Geo
 - `laravel/Modules/Geo/docs/advanced_features.md` — Funzionalità Avanzate del Modulo Geo
 - `laravel/Modules/Geo/docs/advanced_features_backup.md` — Funzionalità Avanzate del Modulo Geo
-- `laravel/Modules/Geo/docs/amministrazione/backup/README.md` — Backup il progetto
+- `laravel/Modules/Geo/docs/amministrazione/strategia-backup.md` — Backup il progetto
 - `laravel/Modules/Geo/docs/analisi-completa-modelli-factory-seeder.md` — Analisi Completa Modelli, Factory e Seeder - Sistema <nome progetto>
 - `laravel/Modules/Geo/docs/analisi-moduli-completata.md` — ✅ ANALISI MODULI COMPLETATA - Report Finale
 - `laravel/Modules/Geo/docs/analisi-moduli-ottimizzazioni.md` — Analisi Completa Moduli - Ottimizzazioni e Miglioramenti

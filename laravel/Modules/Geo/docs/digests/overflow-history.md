@@ -78,7 +78,7 @@ discussions: []
 
 iFlow CLI è un assistente AI per terminale sviluppato da team affiliato Alibaba. Supporta Qwen3-Coder, Kimi K2, DeepSeek v3 direttamente da command line. Questa guida descrive come configurare e utilizzare iFlow CLI al meglio per lo sviluppo del progetto PTVX.
 
-### `amministrazione/backup/README.md` — Backup il progetto
+### `amministrazione/strategia-backup.md` — Backup il progetto
 
 
 # Backup il progetto
