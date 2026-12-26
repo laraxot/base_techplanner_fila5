@@ -8,10 +8,20 @@
 [![PHPStan level 10](https://img.shields.io/badge/PHPStan-level%2010-4CAF50.svg)](https://phpstan.org/)
 [![Architecture](https://img.shields.io/badge/Architecture-Laraxot%20modular-6F42C1.svg)](#architecture)
 
-TechPlanner è una piattaforma Laravel modulare per pianificazione operativa,
-gestione tenant, persone, attività, notifiche, contenuti e integrazioni AI.
-Il codice applicativo vive in `laravel/`; moduli e temi sono pacchetti autonomi,
-con documentazione, ADR e contratti locali.
+TechPlanner è la piattaforma Laravel modulare per pianificare e tenere sotto
+controllo le verifiche periodiche di dispositivi e apparecchiature: clienti e
+sedi, dispositivi, controlli eseguiti, scadenze calcolate, appuntamenti dei
+tecnici e promemoria prima della scadenza. Il dominio principale vive nel
+modulo `TechPlanner`; gli altri moduli sono mattoncini grandi e autonomi
+(tenant, persone, notifiche, media, contenuti, AI), ciascuno con
+documentazione, ADR e contratti locali. Il codice applicativo vive in
+`laravel/`.
+
+La composizione è dichiarata in `gitmodules.ini`: **20 moduli e 6 temi**
+(elencati in [Architecture](#architecture)). Fatturazione elettronica SDI e
+preventivi appartengono al brick Billing e l'anagrafica cliente al brick
+Customer: nessuno dei due è nella composizione attuale, quindi TechPlanner
+non li duplica e dichiara il confine finché non vengono montati.
 
 ## Per iniziare
 
@@ -35,16 +45,47 @@ configurazione pubblica in `config/`.
 
 ## Architecture
 
-| Area | Responsabilità |
+Composizione da `gitmodules.ini`: 20 moduli, 6 temi, più `bashscripts`
+(tooling). Ogni modulo possiede codice e documentazione propri; questa tabella
+dichiara solo il confine, il dettaglio vive nel README del modulo.
+
+| Modulo | Responsabilità |
 | --- | --- |
+| `laravel/Modules/TechPlanner` | Dominio controlli/scadenze: clienti e sedi, dispositivi, controlli ed esiti, scadenze, appuntamenti, telefonate |
 | `laravel/Modules/Xot` | Fondazioni Laraxot, XotBase, convenzioni e infrastruttura condivisa |
 | `laravel/Modules/User` | Identità, autenticazione, ruoli e profili |
 | `laravel/Modules/Tenant` | Isolamento e configurazione dei tenant |
-| `laravel/Modules/TechPlanner` | Dominio principale della piattaforma |
+| `laravel/Modules/Employee` | Personale: anagrafica dipendenti e assenze |
+| `laravel/Modules/Notify` | Notifiche su tutti i canali (email, WhatsApp, in-app): template, invii, esiti |
+| `laravel/Modules/Media` | Documenti, allegati e firme |
 | `laravel/Modules/Activity` | Audit e tracciamento delle attività |
 | `laravel/Modules/Geo` | Geografia, indirizzi e geocoding |
 | `laravel/Modules/AI` | Agenti, provider LLM e proposte assistite |
-| `laravel/Themes/*` | Front office e asset dei temi |
+| `laravel/Modules/Blog` | Articoli e contenuti editoriali |
+| `laravel/Modules/Cms` | Pagine e contenuti del front office |
+| `laravel/Modules/Comment` | Commenti |
+| `laravel/Modules/DbForge` | Strumenti di amministrazione e manutenzione del database |
+| `laravel/Modules/Gdpr` | Privacy: consensi e adempimenti GDPR |
+| `laravel/Modules/Job` | Lavori in coda e loro monitoraggio |
+| `laravel/Modules/Lang` | Traduzioni e localizzazione |
+| `laravel/Modules/Rating` | Valutazioni e recensioni |
+| `laravel/Modules/Seo` | Metadati e strumenti SEO |
+| `laravel/Modules/UI` | Componenti e primitive di interfaccia condivise |
+
+| Tema | Responsabilità |
+| --- | --- |
+| `laravel/Themes/Barthelemy` | Front office e asset del tema Barthelemy |
+| `laravel/Themes/Meetup` | Front office e asset del tema Meetup |
+| `laravel/Themes/Sixteen` | Front office e asset del tema Sixteen |
+| `laravel/Themes/TwentyOne` | Front office e asset del tema TwentyOne |
+| `laravel/Themes/Two` | Front office e asset del tema Two |
+| `laravel/Themes/Zero` | Front office e asset del tema Zero |
+
+Tema in nascita (ADR-014 Accepted, Marco 2026-12-26): **Elephas**, front office
+Techplanner con brand Sottana Service come sottana.com, tema dedicato separato
+per non contaminare Two generico/condiviso. Entra in `gitmodules.ini` e in
+questa tabella quando il repo `laraxot/theme_elephas_fila5` esiste e il tema è
+montato; finché non è montato e collaudato sull'app reale non è attivo.
 
 I moduli possiedono il proprio codice e la propria documentazione. Le pagine
 front office usano Folio/Volt; l’amministrazione usa Filament tramite le classi
