@@ -210,9 +210,9 @@ Dopo aver implementato una classe Filament, verificare SEMPRE:
 
 ## Riferimenti e Collegamenti
 
-- [Guida Metodi Astratti Filament](filament_abstract_methods_guide.md)
-- [Errori Route Page Filament](filament_page_route_errors.md)
-- [Best Practices Modelli](model_inheritance_best_practices.md)
+- [Guida Metodi Astratti Filament](../filament/filament-abstract-methods-guide.md)
+- [Errori Route Page Filament](../filament/filament-page-route-errors.md)
+- [Best Practices Modelli](model-inheritance-best-practices.md)
 - [Regole Employee Module](../laravel/Modules/Employee/docs/xotbase_extension_rules.md)
 
 ---
