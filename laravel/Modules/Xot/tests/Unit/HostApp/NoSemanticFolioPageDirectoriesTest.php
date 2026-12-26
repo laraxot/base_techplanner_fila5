@@ -6,7 +6,7 @@ use PHPUnit\Framework\Assert;
 
 /**
  * ptvx: Themes One/Zero — niente directory semantiche sotto pages/.
- * Contratto studiato da <nome progetto> Sixteen (forward-only); qui non si richiede [container0].
+ * Contratto studiato sul tema Sixteen (forward-only); qui non si richiede [container0].
  *
  * PHPUnit Assert (non Pest expect) → PHPStan L10 senza method.internalClass.
  *

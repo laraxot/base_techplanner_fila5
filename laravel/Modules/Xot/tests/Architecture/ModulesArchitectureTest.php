@@ -47,7 +47,7 @@ function archKnownModuleCycles(): array
     return [
         'Activity<->User',
         'Lang<->Xot',
-        'Limesurvey<-><nome progetto>',
+        'Limesurvey<->Quaeris',
         'Media<->User',
         'Media<->Xot',
         'Notify<->User',
@@ -71,7 +71,7 @@ function archGlob(string $pattern, int $flags = 0): array
 
 function archModuleFiles(): Finder
 {
-    return (new Finder)->files()->in(archGlob(archModulesRoot().'/*/app'))->name('*.php');
+    return (new Finder())->files()->in(archGlob(archModulesRoot().'/*/app'))->name('*.php');
 }
 
 /**
@@ -219,7 +219,7 @@ it('has no PHP classes under app/Console (commands live in Modules/*/app/Console
     $offenders = [];
 
     if (is_dir($consoleDir)) {
-        foreach ((new Finder)->files()->in($consoleDir)->name('*.php') as $file) {
+        foreach ((new Finder())->files()->in($consoleDir)->name('*.php') as $file) {
             $offenders[] = $file->getPathname();
         }
     }

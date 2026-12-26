@@ -129,7 +129,7 @@ return [
         ],
         'mail_from_name' => [
             'label' => 'Mittente: nome',
-            'placeholder' => '<nome progetto>',
+            'placeholder' => 'La mia applicazione',
             'helper_text' => 'Valore corrente di MAIL_FROM_NAME nel .env — nome che compare accanto all\'indirizzo mittente. Se nel .env vale ${APP_NAME} qui vedi il nome già risolto: lasciandolo invariato la riga non viene riscritta.',
             'description' => '',
         ],

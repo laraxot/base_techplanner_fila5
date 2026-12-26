@@ -26,7 +26,7 @@ uses(TestCase::class);
  * Roots: `Modules/<M>/app`, `Themes/<T>/app`, `Themes/<T>/src` (albero storico) e `app/` di laravel.
  * Fuori dal controllo: `tests/` (una cartella di test non e' codice di produzione) e le viste (`views/services`
  * e' una pagina del sito, in minuscolo). Allowlist: nessuna, volutamente vuota. Ogni riesumazione da merge
- * (e' gia' successo: Geo, Notify, Xot, Fixcity) fa fallire questo test invece di passare in silenzio.
+ * (e' gia' successo: Geo, Notify, Xot e un modulo di progetto) fa fallire questo test invece di passare in silenzio.
  */
 
 /**

@@ -178,7 +178,7 @@ abstract class XotBaseTestCase extends BaseTestCase
     /**
      * Dati sacri: nessun TestCase modulo puo' lanciare migrate:fresh.
      * I figli che `use RefreshDatabase` lo riattivano — quel trait e' vietato
-     * (vedi Fixcity REGOLA_DATI_SACRI / TestDatabaseGuard).
+     * (vedi ADR Xot 0013 dati sacri / TestDatabaseGuard).
      */
     protected function refreshDatabase(): void {}
 
@@ -200,7 +200,7 @@ abstract class XotBaseTestCase extends BaseTestCase
         if (! $this->app->bound('translator')) {
             $this->app->singleton('translator', function (Application $app) {
                 return new Translator(
-                    new ArrayLoader,
+                    new ArrayLoader(),
                     'en'
                 );
             });

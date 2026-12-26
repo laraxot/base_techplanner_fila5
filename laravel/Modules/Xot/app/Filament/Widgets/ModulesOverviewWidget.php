@@ -97,13 +97,6 @@ class ModulesOverviewWidget extends XotBaseWidget
                 'icon' => 'heroicon-o-users',
                 'description' => $this->getModuleDescription('User'),
             ],
-            [
-                'name' => '<main module>',
-                'name_lower' => '<nome progetto>',
-                'url' => '/<nome progetto>/admin',
-                'icon' => 'heroicon-o-clipboard-document-list',
-                'description' => $this->getModuleDescription('<main module>'),
-            ],
         ];
     }
 

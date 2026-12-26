@@ -91,7 +91,7 @@ afterEach(function (): void {
 it('persists a changed field to the env file when the form is submitted', function (): void {
     $marker = 'pest-test-'.uniqid('', true);
 
-    $widget = new EnvWidget;
+    $widget = new EnvWidget();
     $widget->mount();
     $widget->data['telegram_bot_token'] = $marker;
     $widget->submit();
@@ -108,7 +108,7 @@ it('does not rewrite a field that was not changed in the form', function (): voi
     $appUrlLineBefore = collect(explode("\n", $this->originalEnvContent))
         ->first(fn (string $line): bool => str_starts_with($line, 'APP_URL='));
 
-    $widget = new EnvWidget;
+    $widget = new EnvWidget();
     $widget->mount();
     $widget->data['telegram_bot_token'] = 'pest-test-'.uniqid('', true);
     $widget->submit();
@@ -120,7 +120,7 @@ it('does not rewrite a field that was not changed in the form', function (): voi
 });
 
 it('mounts with the mail and sms fields pre-filled from the current .env, not empty', function (): void {
-    $widget = new EnvWidget;
+    $widget = new EnvWidget();
     $widget->mount();
 
     expect($widget->data)->not->toBeNull();
@@ -138,7 +138,7 @@ it('mounts with the mail and sms fields pre-filled from the current .env, not em
 it('persists mail_from_address and mail_from_name to the env file when changed', function (): void {
     $marker = uniqid('', true);
 
-    $widget = new EnvWidget;
+    $widget = new EnvWidget();
     $widget->mount();
     $widget->data['mail_from_address'] = 'pest-'.$marker.'@example.test';
     $widget->data['mail_from_name'] = 'Pest '.$marker;
@@ -154,7 +154,7 @@ it('does not rewrite MAIL_FROM_NAME when the form leaves it unchanged, so a ${AP
     $fromNameLineBefore = collect(explode("\n", $this->originalEnvContent))
         ->first(fn (string $line): bool => str_starts_with($line, 'MAIL_FROM_NAME='));
 
-    $widget = new EnvWidget;
+    $widget = new EnvWidget();
     $widget->mount();
     $widget->data['telegram_bot_token'] = 'pest-test-'.uniqid('', true);
     $widget->submit();
@@ -166,7 +166,7 @@ it('does not rewrite MAIL_FROM_NAME when the form leaves it unchanged, so a ${AP
 });
 
 it('groups fields into General/SMS/Mail sections and keeps every selected field visible', function (): void {
-    $widget = new EnvWidget;
+    $widget = new EnvWidget();
     $widget->only = [
         'debugbar_enabled', 'telegram_bot_token',
         'sms_driver', 'netfun_token',
@@ -183,7 +183,7 @@ it('groups fields into General/SMS/Mail sections and keeps every selected field 
 });
 
 it('does not drop a field that is selected but missing from the GROUPS map', function (): void {
-    $widget = new EnvWidget;
+    $widget = new EnvWidget();
     $widget->only = ['app_url'];
 
     $schema = $widget->getFormSchema();
@@ -199,7 +199,7 @@ it('does not drop a field that is selected but missing from the GROUPS map', fun
 it('refuses to write the env file for a user who is not super-admin', function (): void {
     envWidgetLoginAs(false);
 
-    $widget = new EnvWidget;
+    $widget = new EnvWidget();
     $widget->mount();
     $widget->data['telegram_bot_token'] = 'pest-test-'.uniqid('', true);
 
@@ -208,7 +208,7 @@ it('refuses to write the env file for a user who is not super-admin', function (
 });
 
 it('does not write a key that EnvData does not declare, even if the client adds it to the state', function (): void {
-    $widget = new EnvWidget;
+    $widget = new EnvWidget();
     $widget->mount();
     $widget->data['app_debug'] = 'true';
     $widget->data['telegram_bot_token'] = 'pest-test-'.uniqid('', true);
@@ -233,7 +233,7 @@ it('resolves field labels and section headings from the translation file, not fr
 });
 
 /*
- * module_<nome progetto>_fila5#47. Scrivere nel .env non basta: con la configurazione
+ * Issue #47 del repository di un progetto ospite. Scrivere nel .env non basta: con la configurazione
  * in cache (`php artisan config:cache`, la norma in produzione) Laravel legge
  * i valori da bootstrap/cache/config.php e il .env nuovo viene ignorato.
  * Senza la pulizia, l'utente cambiava MAIL_HOST dal pannello, non succedeva
@@ -245,7 +245,7 @@ it('clears the config cache after writing, otherwise a cached config keeps the o
     // funziona a runtime (la facade la inoltra allo spy), ma per PHPStan non esiste.
     $artisan = Artisan::spy();
 
-    $widget = new EnvWidget;
+    $widget = new EnvWidget();
     $widget->mount();
     $widget->data['mail_host'] = 'pest-test-'.uniqid('', true);
     $widget->submit();

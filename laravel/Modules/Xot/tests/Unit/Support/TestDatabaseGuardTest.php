@@ -9,7 +9,7 @@ uses(TestCase::class);
 
 it('accepts a testing environment with _test databases, sqlite and the documented exceptions', function (): void {
     $assert = static fn () => TestDatabaseGuard::assert('testing', [
-        'mariadb' => ['driver' => 'mariadb', 'database' => 'fixcity_data_test'],
+        'mariadb' => ['driver' => 'mariadb', 'database' => 'app_data_test'],
         'sqlite' => ['driver' => 'sqlite', 'database' => ':memory:'],
         'liveuser_general' => ['driver' => 'mariadb', 'database' => 'forge13'],
     ]);
@@ -25,7 +25,7 @@ it('refuses an environment that is not testing', function (): void {
 
 it('refuses a connection whose database does not end with _test', function (): void {
     $assert = static fn () => TestDatabaseGuard::assert('testing', [
-        'mariadb' => ['driver' => 'mariadb', 'database' => '<nome progetto>_data'],
+        'mariadb' => ['driver' => 'mariadb', 'database' => 'app_data'],
     ]);
 
     expect($assert)->toThrow(RuntimeException::class);
@@ -36,7 +36,7 @@ it('reads driver and database from the connection url, like the runtime does', f
         'sqlite' => [
             'driver' => 'sqlite',
             'database' => ':memory:',
-            'url' => 'mysql://user:secret@localhost/<nome progetto>_data',
+            'url' => 'mysql://user:secret@localhost/app_data',
         ],
     ]);
 
@@ -55,13 +55,13 @@ it('lets a DB_URL override the connection and never prints its password', functi
 
     try {
         TestDatabaseGuard::assert('testing', [
-            'sqlite' => ['driver' => 'sqlite', 'database' => ':memory:', 'url' => 'mysql://marco:segreto@127.0.0.1/<nome progetto>_data'],
+            'sqlite' => ['driver' => 'sqlite', 'database' => ':memory:', 'url' => 'mysql://marco:segreto@127.0.0.1/app_data'],
         ]);
     } catch (RuntimeException $exception) {
         $message = $exception->getMessage();
     }
 
-    expect($message)->toContain('"sqlite" (mysql) -> database "<nome progetto>_data"')
+    expect($message)->toContain('"sqlite" (mysql) -> database "app_data"')
         ->and($message)->not->toContain('segreto');
 });
 

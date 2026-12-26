@@ -26,7 +26,7 @@ uses(TestCase::class);
  * TernaryFilter`, `WorkerTypeFilter extends Filter`. Nessuna delle tre dava errore.
  *
  * Debito storico residuo: 0 file (wave 2026-10-22: tutti i componenti
- * Notify, Blog, Fixcity, UI, Xot mock bonificati a XotBase*).
+ * Notify, Blog, un modulo di progetto, UI, Xot mock bonificati a XotBase*).
  * Tetto decrescente: la guardia non pretende zero, impedisce che il numero salga.
  *
  * @see bashscripts/ai/wiki/rules/11-forms/fundamental-xotbase-rule.md

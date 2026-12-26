@@ -12,17 +12,17 @@ class PathHelper
     /**
      * Percorso base del progetto.
      */
-    public static string $projectBasePath = '/var/www/html/<nome progetto>';
+    public static string $projectBasePath = '/var/www/html/project';
 
     /**
      * Percorso base di Laravel.
      */
-    public static string $laravelBasePath = '/var/www/html/<nome progetto>/laravel';
+    public static string $laravelBasePath = '/var/www/html/project/laravel';
 
     /**
      * Percorso base dei moduli.
      */
-    public static string $modulesBasePath = '/var/www/html/<nome progetto>/laravel/Modules';
+    public static string $modulesBasePath = '/var/www/html/project/laravel/Modules';
 
     /**
      * Ottiene il percorso completo di un modulo.
@@ -136,7 +136,7 @@ class PathHelper
      */
     public static function correctPath(string $path): string
     {
-        // Corregge /var/www/html/Modules/ in /var/www/html/<nome progetto>/laravel/Modules/
+        // Corregge /var/www/html/Modules/ nel percorso dei moduli ($modulesBasePath)
         if (Str::contains($path, '/var/www/html/Modules/')) {
             $path = Str::replace('/var/www/html/Modules/', self::$modulesBasePath.'/', $path);
         }

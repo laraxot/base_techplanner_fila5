@@ -14,7 +14,7 @@ uses(TestCase::class);
 it('does not carry a Filament tenant into the public registration Livewire cycle', function (): void {
     URL::defaults(['tenant' => 'stale-panel-tenant']);
 
-    $middleware = new SetDefaultTenantForUrlsMiddleware;
+    $middleware = new SetDefaultTenantForUrlsMiddleware();
     $request = Request::create('/it/auth/register', 'GET');
     $response = $middleware->handle($request, static fn (): Response => new Response('ok'));
 
@@ -26,9 +26,9 @@ it('does not carry a Filament tenant into the public registration Livewire cycle
 it('recognises the registration page as the origin of its Livewire update', function (): void {
     URL::defaults(['tenant' => 'stale-panel-tenant']);
 
-    $middleware = new SetDefaultTenantForUrlsMiddleware;
+    $middleware = new SetDefaultTenantForUrlsMiddleware();
     $request = Request::create('/livewire/update', 'POST', [], [], [], [
-        'HTTP_REFERER' => 'https://fixcity.test/it/auth/register',
+        'HTTP_REFERER' => 'https://app.test/it/auth/register',
     ]);
     $response = $middleware->handle($request, static fn (): Response => new Response('ok'));
 
