@@ -94,7 +94,7 @@ test('ogni middleware dichiarato in un JSON di pagina è un alias CMS o un middl
     }
 });
 
-test('la guardia legge i JSON del tenant e delle copie nel modulo Fixcity', function (): void {
+test('la guardia legge i JSON del tenant e delle copie nel modulo di progetto', function (): void {
     $files = dcp283PageJsonFiles();
 
     Assert::assertGreaterThan(100, count($files));

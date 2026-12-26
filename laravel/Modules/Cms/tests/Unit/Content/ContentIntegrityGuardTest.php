@@ -300,7 +300,7 @@ it('has no zero byte file under design-comuni assets', function (): void {
     contentGuardAssertNone($empty, 'File da 0 byte (ripristinare dalla sorgente, non rilanciare `npm run copy` alla cieca):');
 });
 
-// (d) manifest design-comuni-pages.txt <-> JSON `tests.*` (tenant local/fixcity e modulo Fixcity).
+// (d) manifest design-comuni-pages.txt <-> JSON `tests.*` (tenant e modulo di progetto).
 it('has a tests JSON in tenant and module for every manifest row', function (): void {
     if (contentGuardManifest() === []) {
         Assert::markTestSkipped('Manifest Design Comuni assente: il tema attivo non è Sixteen.');

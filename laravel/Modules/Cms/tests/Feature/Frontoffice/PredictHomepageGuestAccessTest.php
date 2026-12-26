@@ -19,7 +19,7 @@ uses(TestCase::class);
 
 beforeEach(function (): void {
     /* @var \Modules\Cms\Tests\TestCase $this */
-    cmsSkipTest('Predict.local homepage tests not applicable to fixcity install.');
+    cmsSkipTest('Predict.local homepage tests not applicable to this install.');
 });
 
 describe('Predict Homepage Guest Access', function (): void {

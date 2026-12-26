@@ -67,7 +67,7 @@ final class ResolveRobotsPolicyAction
         }
 
         // Prefissi di percorso senza lingua (`tickets/create`, `tests/...`): il tenant li dichiara in
-        // `config/{tenant}/fixcity/head.php` → `noindex_paths`, senza toccare il codice del modulo (D-3).
+        // `config/{tenant}/head.php` → `noindex_paths`, senza toccare il codice del modulo (D-3).
         $pathKey = implode('/', $segments);
         foreach ($this->headStrings('noindex_paths') as $private) {
             if ($pathKey === $private || str_starts_with($pathKey, $private.'/')) {
@@ -105,7 +105,7 @@ final class ResolveRobotsPolicyAction
      */
     public function pathSegments(string $path, array $localeCodes): array
     {
-        $segments = (new CollapsePathSegmentsAction)->segments(mb_strtolower(rawurldecode($path)));
+        $segments = (new CollapsePathSegmentsAction())->segments(mb_strtolower(rawurldecode($path)));
 
         $locales = array_map(mb_strtolower(...), $localeCodes);
         if (isset($segments[0]) && in_array($segments[0], $locales, true)) {

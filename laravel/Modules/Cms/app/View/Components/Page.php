@@ -122,7 +122,7 @@ final class Page extends Component
 
         // Un dettaglio ticket numerico usa il CMS come contenitore del blocco,
         // ma l'identificativo non è uno slug CMS: la visibilità è verificata
-        // dal componente ticket-detail tramite l'Action del modulo Fixcity.
+        // dal componente ticket-detail tramite l'Action del modulo di progetto.
         if ($isDynamicTicket) {
             return;
         }

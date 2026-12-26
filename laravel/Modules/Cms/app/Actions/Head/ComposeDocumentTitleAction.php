@@ -8,8 +8,6 @@ use Illuminate\Support\Str;
 use Modules\Tenant\Actions\Config\GetTenantConfigArrayAction;
 use Spatie\QueueableAction\QueueableAction;
 
-use function Safe\preg_replace;
-
 /**
  * Titolo del documento: «Pagina — Brand», con un solo separatore e il brand una sola volta.
  *
@@ -43,7 +41,7 @@ final class ComposeDocumentTitleAction
     }
 
     /**
-     * Separatore fra titolo e brand: il tenant lo dichiara in `config/{tenant}/fixcity/head.php`
+     * Separatore fra titolo e brand: il tenant lo dichiara in `config/{tenant}/head.php`
      * (`title_separator`, default ` — `). Sixteen usa ` | ` per parita' con il front office storico (D-2).
      */
     private function separator(): string

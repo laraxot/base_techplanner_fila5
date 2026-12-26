@@ -16,7 +16,7 @@ uses(TestCase::class);
 
 beforeEach(function (): void {
     /* @var \Modules\Cms\Tests\TestCase $this */
-    cmsSkipTest('Homepage governance tests target predict JSON fixtures, not fixcity.');
+    cmsSkipTest('Homepage governance tests target the JSON fixtures of another project.');
 });
 
 test('there is exactly one canonical home page slug in json content', function (): void {

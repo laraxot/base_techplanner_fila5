@@ -116,7 +116,7 @@ trait HasBlocks
 
     /**
      * Unico PHP ammesso nei blocchi: `route(...)` Folio (es. container0.view).
-     * Vietato `LaravelLocalization::localizeURL` (religione FO — Fixcity
+     * Vietato `LaravelLocalization::localizeURL` (religione FO —
      * frontoffice-link-conventions). Ogni altra espressione resta testo
      * (Filament Blueprint C-3).
      */
