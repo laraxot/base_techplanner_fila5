@@ -41,6 +41,6 @@ class EnsureCommentRateLimitAction
             ]);
         }
 
-        RateLimiter::hit($key, self::DECAY_SECONDS);
+        RateLimiter::increment($key, self::DECAY_SECONDS);
     }
 }

@@ -32,7 +32,7 @@ abstract class PasswordRequestComponent extends Component
 
             return;
         }
-        RateLimiter::hit($key, 60);
+        RateLimiter::increment($key, 60);
 
         try {
             $status = Password::broker()->sendResetLink(['email' => $this->email]);

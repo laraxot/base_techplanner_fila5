@@ -38,7 +38,7 @@ abstract class LoginComponent extends Component
         }
 
         if (! Auth::attempt(['email' => $this->email, 'password' => $this->password], $this->remember)) {
-            RateLimiter::hit($key, 60);
+            RateLimiter::increment($key, 60);
             $this->addError('email', __('auth.failed'));
 
             return null;
