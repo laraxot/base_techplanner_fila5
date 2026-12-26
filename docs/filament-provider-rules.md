@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament/filament-provider-rules.md"
+superseded_reason: "stessa pagina di filament/, differisce solo per percorsi assoluti e spazi"
+updated: 2026-12-26
+---
+
 # Filament Provider Rules - CRITICAL ARCHITECTURAL REQUIREMENTS
 
 ## LAW: AdminPanelProvider Extension Rule
@@ -47,9 +54,9 @@ grep -n "XotBaseMainPanelProvider" /var/www/html/_bases/base_techplanner_fila5/l
 ```
 
 ### Related Documentation
-- [Laraxot Architecture Rules](./laraxot.md)
+- [Laraxot Architecture Rules](./architecture/laraxot.md)
 - [Provider Documentation](./development_rules.md)
-- [Filament Integration Guidelines](./filament_resources.md)
+- [Filament Integration Guidelines](./filament/filament-resources.md)
 
 ### Anti-Patterns (FORBIDDEN)
 ```php

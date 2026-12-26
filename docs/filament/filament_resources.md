@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament-resources.md"
+superseded_reason: "copia identica"
+updated: 2026-12-26
+---
+
 # Filament Resources Guidelines
 
 ## Resource Class Structure

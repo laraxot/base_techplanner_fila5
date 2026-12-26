@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament/filament-widgets-vs-livewire-critical-error.md"
+superseded_reason: "stessa pagina di filament/, differisce solo per percorsi assoluti e spazi"
+updated: 2026-12-26
+---
+
 # ERRORE CRITICO: Livewire Components Deprecati per Auth - Solo Filament Widgets
 
 ## 🚨 GRAVITÀ DELL'ERRORE

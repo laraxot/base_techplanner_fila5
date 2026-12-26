@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament/filament-contact-columns-best-practices.md"
+superseded_reason: "copia identica di filament/"
+updated: 2026-12-26
+---
+
 # Filament Contact Columns - Best Practices e Implementazione
 
 ## 🎯 OBIETTIVO

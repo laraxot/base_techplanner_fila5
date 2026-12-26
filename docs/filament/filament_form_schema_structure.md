@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament-form-schema-structure.md"
+superseded_reason: "copia identica"
+updated: 2026-12-26
+---
+
 # Struttura Form Schema in Filament Resources
 
 ## getFormSchema() Method

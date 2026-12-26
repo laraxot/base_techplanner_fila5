@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament-navigation-management.md"
+superseded_reason: "copia identica"
+updated: 2026-12-26
+---
+
 # Gestione della Navigazione in Filament
 
 ## XotBasePage e XotBaseResource

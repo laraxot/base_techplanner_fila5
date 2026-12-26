@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament/filament-column-implementation-critical-errors.md"
+superseded_reason: "copia identica di filament/"
+updated: 2026-12-26
+---
+
 # Errori Critici nell'Implementazione di Colonne Filament - Lessons Learned
 
 ## 🚨 **ERRORI GRAVISSIMI COMMESSI (2025-08-01)**

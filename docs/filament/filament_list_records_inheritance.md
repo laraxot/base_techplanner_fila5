@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament-list-records-inheritance.md"
+superseded_reason: "copia identica"
+updated: 2026-12-26
+---
+
 # Ereditarietà delle List Pages in Filament
 
 ## XotBaseListRecords vs ListRecords

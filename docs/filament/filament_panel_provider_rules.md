@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament-panel-provider-rules.md"
+superseded_reason: "copia identica"
+updated: 2026-12-26
+---
+
 # Regole per Panel Provider di Filament in Laraxot
 
 ## Regola Fondamentale: Ereditarietà Panel Provider

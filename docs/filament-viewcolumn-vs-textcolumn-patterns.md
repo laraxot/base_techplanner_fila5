@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament/filament-viewcolumn-vs-textcolumn-patterns.md"
+superseded_reason: "copia identica di filament/"
+updated: 2026-12-26
+---
+
 # Filament ViewColumn vs TextColumn - Pattern e Best Practices
 
 ## Panoramica

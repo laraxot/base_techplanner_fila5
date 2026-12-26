@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament-table-columns-structure.md"
+superseded_reason: "copia identica"
+updated: 2026-12-26
+---
+
 # Struttura delle Colonne nelle Tabelle Filament
 
 ## getListTableColumns() Method

@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament-resources-structure.md"
+superseded_reason: "copia identica"
+updated: 2026-12-26
+---
+
 # Struttura delle Filament Resources
 
 ## XotBaseResource e XotBaseListRecords

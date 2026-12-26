@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament-page-route-errors.md"
+superseded_reason: "stessa pagina, differisce solo per i link corretti"
+updated: 2026-12-26
+---
+
 # Guida agli Errori Page Route nelle Classi Filament XotBase
 
 ## ⚠️ PROBLEMA CRITICO IDENTIFICATO

@@ -1,3 +1,10 @@
+---
+status: superseded
+superseded_by: "filament-abstract-methods-guide.md"
+superseded_reason: "stessa pagina, differisce solo per i link corretti"
+updated: 2026-12-26
+---
+
 # Guida Completa per Metodi Astratti in Filament XotBase
 
 ## PROBLEMA CRITICO IDENTIFICATO
