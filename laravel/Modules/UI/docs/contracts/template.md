@@ -1,5 +1,5 @@
 ---
-type: contract
+type: template
 status: proposed
 action: <FQCN>
 qmd: "template operazione contratto comportamentale"

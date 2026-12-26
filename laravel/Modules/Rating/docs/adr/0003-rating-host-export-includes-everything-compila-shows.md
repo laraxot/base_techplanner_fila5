@@ -30,6 +30,27 @@ catalogo rating era filtrato per `type = classToAlias(getModel())`, che sul mode
 STI e' il FQCN. Nessun errore, colonne sparite. Ogni modulo che scriveva da se' il proprio
 filtro poteva rifare lo stesso errore.
 
+## Driver della decisione
+
+Ricavati dal Contesto di questo ADR:
+
+- L'utente usa l'Excel della lista per controllare e pagare: ogni valore che `/compila` mostra, sola lettura compresa, deve
+  essere nell'export.
+- L'errore del 2026-11-25 era muto (nessun errore, colonne sparite): serve una guardia che lo faccia fallire.
+- Ogni modulo che scriveva da sé il proprio filtro poteva rifare lo stesso errore: il catalogo e il filtro vanno scritti una
+  volta sola.
+
+## Alternative scartate
+
+Le scelte che questo ADR stesso registra come abbandonate:
+
+- **Lista di colonne rating scritta nella Resource di ogni modulo**: è ciò che ha prodotto l'export senza valutazioni; ogni
+  modulo può sbagliare il filtro.
+- **Filtrare il catalogo per `classToAlias(getModel())`**: sul modello base STI l'alias è il FQCN e il catalogo risulta vuoto.
+- **Prefissare le intestazioni con il tipo (`dip -`, `polizia -`)** per distinguere omonimi su lista mista: scelta e poi
+  corretta il 2026-11-25 (sezione «Correzione prefisso tipo»), perché il tipo è un attributo della riga, non del nome colonna.
+- **Un test di guardia per ogni modulo**: sostituito da una guardia automatica che scopre le Resource da sola.
+
 ## Decisione
 
 1. **Catalogo unico.** Le colonne rating di un export arrivano solo da `RatingData`

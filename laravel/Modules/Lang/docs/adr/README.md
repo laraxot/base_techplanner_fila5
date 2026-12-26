@@ -60,6 +60,7 @@ Indice machine-readable con stato: [index.md](index.md) ([INDEX.md](INDEX.md) è
 | [0005-lang-owns-localization-data](0005-lang-owns-localization-data.md) | Lang possiede i dati di localizzazione | test (`LangServiceProviderTest`, `LangConfigDataTest`) + regola di revisione |
 | [0006-language-switcher-standalone-view](0006-language-switcher-standalone-view.md) | vista language switcher standalone con URL precomputati | test (`LangCoverageBoostTest`), resa Folio non provata |
 | [0007-missing-translations-written-only-in-local](0007-missing-translations-written-only-in-local.md) | chiavi mancanti scritte solo in locale | test (`SaveTransAction*Test`) |
+| [0008-voci-di-traduzione-non-si-cancellano](0008-voci-di-traduzione-non-si-cancellano.md) | le voci dei file di traduzione non si cancellano: AutoLabel le crea, si migliorano | ripristino verificato il 2026-12-09 (vedi Confirmation), nessun test dedicato |
 | [0002-cambio-lingua-con-url-localizzato](0001-cambio-lingua-con-url-localizzato.md) | `superseded by 0001-cambio-lingua-con-url-localizzato.md` | — |
 
 Copie con path senza numero, tenute per non rompere i link storici (verificato il 2026-12-08: tutte con `status: accepted`):

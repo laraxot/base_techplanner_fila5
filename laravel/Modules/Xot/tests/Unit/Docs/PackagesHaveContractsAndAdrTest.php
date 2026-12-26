@@ -237,12 +237,21 @@ it('gives every module and theme at least one substantive ADR', function (): voi
             }
 
             $contents = file_get_contents($path);
-            if (str_contains($contents, '## Contesto')
+            // Intestazioni italiane oppure le equivalenti MADR 4.0.0 inglesi, obbligatorie per gli ADR datati
+            // dal 2026-12-09 (Xot ADR 0049, AdrsAreMadrFormatTest): stesse sei sezioni, in una delle due lingue.
+            $italian = str_contains($contents, '## Contesto')
                 && (str_contains($contents, '## Driver della decisione') || str_contains($contents, '## Driver'))
                 && str_contains($contents, '## Alternative scartate')
                 && str_contains($contents, '## Decisione')
                 && str_contains($contents, '## Conseguenze')
-                && str_contains($contents, '## Conferma')) {
+                && str_contains($contents, '## Conferma');
+            $madr = str_contains($contents, "\n## Context and Problem Statement\n")
+                && str_contains($contents, "\n## Decision Drivers\n")
+                && str_contains($contents, "\n## Considered Options\n")
+                && str_contains($contents, "\n## Decision Outcome\n")
+                && str_contains($contents, "\n### Consequences\n")
+                && str_contains($contents, "\n### Confirmation\n");
+            if ($italian || $madr) {
                 $substantive = true;
 
                 break;

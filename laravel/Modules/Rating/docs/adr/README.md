@@ -2,7 +2,7 @@
 title: "ADR — Rating"
 type: index
 owner: Rating
-updated: 2026-11-26
+updated: 2026-12-26
 qmd: "Rating ADR architecture decision record MADR formato valutazioni polimorfiche"
 ---
 
@@ -19,13 +19,24 @@ Sezioni substantive (workshop laravelday / MADR FixCity): `## Contesto`, `## Dri
 
 ## ADR presenti
 
-Elenco con stato: [INDEX.md](index.md). Nessun ADR nuovo in questa passata: la scelta dimostrabile dal codice (relazione `morphToMany` e lettura di entrambe le forme di `model_type` in `HasRatingsTrait`) è già in [rating-is-polymorphic](rating-is-polymorphic.md) e [rating-is-domain-feedback](rating-is-domain-feedback.md).
+Elenco con stato: [index.md](index.md).
+
+- [0001-model-contracts-live-in-models-contracts](0001-model-contracts-live-in-models-contracts.md) — i contratti implementabili solo da un model stanno in `app/Models/Contracts` (accepted).
+- [0002-rating-morph-options-and-votes-same-pivot](0002-rating-morph-options-and-votes-same-pivot.md) — opzioni e voti nella stessa pivot `rating_morph`, distinti da `user_id` nullo (accepted).
+- [0003-rating-host-export-includes-everything-compila-shows](0003-rating-host-export-includes-everything-compila-shows.md) — l'export di una lista di schede valutate contiene tutto quello che mostra `/compila` (accepted).
+- [0004-xls-one-sheet-per-worker-type](0004-xls-one-sheet-per-worker-type.md) — export XLS di una lista mista: un foglio per `type` (accepted).
+- [0005-xls-fields-grouped-by-type](0005-xls-fields-grouped-by-type.md) — `getXlsFieldsGroupedByType`, catalogo multi-tipo (superseded by ADR-0003).
+- [0006-rating-morph-model-type-dual-form-permanent](0006-rating-morph-model-type-dual-form-permanent.md) — `model_type` doppio (alias e FQCN) in `rating_morph`: permanente, mai normalizzare (accepted).
+- [0007-form-extra-attributes-si-uniscono](0007-form-extra-attributes-si-uniscono.md) — il form di un rating unisce `extra_attributes` a quelli salvati, non li sostituisce (accepted).
+
+`rating-is-polymorphic` e `rating-is-domain-feedback`, citati in versioni precedenti di questo indice, non hanno un file
+in questa cartella (verificato il 2026-12-26).
 
 Policy dati/test: [0013-dati-sacri-migrazioni-e-test](../../../Xot/docs/adr/0013-dati-sacri-migrazioni-e-test.md).
 
 ## Stato di copertura
 
-Aggiornato il 2026-11-26: 2 ADR, entrambi con le sei sezioni e la «Conferma» e con una sezione «Stato attuale» perche' il codice contraddice in parte la Decisione. `0000-template.md` e `index.md` non sono decisioni.
+Aggiornato il 2026-11-26, prima dell'arrivo di 0003-0007 (non ricontati qui): 2 ADR, entrambi con le sei sezioni e la «Conferma» e con una sezione «Stato attuale» perche' il codice contraddice in parte la Decisione. `0000-template.md` e `index.md` non sono decisioni.
 
 | ADR | Conferma automatica oggi | Stato attuale |
 |---|---|---|

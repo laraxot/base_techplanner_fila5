@@ -23,6 +23,18 @@ related:
 
 Domanda: chi registra i percorsi Folio e Volt?
 
+## Driver della decisione
+
+Riportati dalla versione numerata [0003-folio-volt-sole-owner](0003-folio-volt-sole-owner.md), che registra la stessa decisione.
+
+- Un solo posto per ordine di registrazione, locali e middleware: Folio registra una rotta catch-all `fallback` e Laravel, tra
+  più fallback, sceglie la prima registrata; il provider rimanda la registrazione a `booted()` perché la fallback di Folio
+  finisca in coda (commento a `FolioVoltServiceProvider.php:42-50`, caso della home di un pannello Filament multi-tenant).
+- Le pagine sono montate una volta per lingua con `SetFolioLocale` e il gruppo `web`: un secondo montaggio senza questi
+  middleware serve le stesse pagine in modo diverso. È già successo: il vecchio `App\Providers\FolioServiceProvider`
+  rimontava le pagine del tema senza il gruppo `web` ed è stato rimosso dal commit `1205c31d49` (2026-11-11).
+- Il Cms deve restare l'unico modulo che sa come si monta il front office (le pagine dei moduli sono solo cartelle).
+
 ## Decisione
 
 - Solo `Modules\Cms\Providers\FolioVoltServiceProvider` (`app/Providers/FolioVoltServiceProvider.php`), registrato dal

@@ -3,14 +3,14 @@ type: contract
 status: accepted
 action: Modules\Geo\Actions\Geolocation\RecordGeolocationReportAction
 created: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 # Esito anonimo di una richiesta di posizione — contratto comportamentale
 
 Classe o superficie: `Modules\Geo\Actions\Geolocation\RecordGeolocationReportAction`, esposta da
 `POST /api/geo/location-reports` (`GeolocationReportController`, gruppo `api`, `throttle:20,1`).
-Riferimento nel codice: `@see ../../../docs/contracts/record-geolocation-report-action.md`.
+Riferimento nel codice: `@contract docs/contracts/record-geolocation-report-action.md` (e `@see ../../../docs/contracts/record-geolocation-report-action.md`).
 Perche': [ADR 0006](../adr/0006-mobile-geolocation-strategy.md), punto «sapere quali telefoni falliscono».
 
 ## Input
@@ -31,11 +31,11 @@ Perche': [ADR 0006](../adr/0006-mobile-geolocation-strategy.md), punto «sapere 
 
 ## Invarianti
 
-| ID | Regola | Verifica |
-|---|---|---|
-| `GEO-REPORT-INV-1` | Mai coordinate, IP o utente nel log: solo i campi elencati. | `GeolocationReportTest` «scrive nel log…» |
-| `GEO-REPORT-INV-2` | Valori fuori elenco o fuori limite diventano `null` o `false`; user agent al massimo 300 caratteri. | «ignora un esito sconosciuto…» |
-| `GEO-REPORT-INV-3` | Precisione arrotondata a due cifre significative sopra 100 m; `error_code` solo con `outcome = error`. | «tiene il codice d'errore…» |
+| ID | Regola | Test (`tests/Feature/GeolocationReportTest.php`) | Group Pest |
+|---|---|---|---|
+| `GEO-REPORT-INV-1` | Mai coordinate, IP o utente nel log: solo i campi elencati. | «scrive nel log…» | `GEO-REPORT-INV-1` |
+| `GEO-REPORT-INV-2` | Valori fuori elenco o fuori limite diventano `null` o `false`; user agent al massimo 300 caratteri. | «ignora un esito sconosciuto…» | `GEO-REPORT-INV-2` |
+| `GEO-REPORT-INV-3` | Precisione arrotondata a due cifre significative sopra 100 m; `error_code` solo con `outcome = error`. | «tiene il codice d'errore…» | `GEO-REPORT-INV-3` |
 
 ## Effetti collaterali
 

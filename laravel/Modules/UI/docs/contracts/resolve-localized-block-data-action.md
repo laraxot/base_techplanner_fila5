@@ -1,19 +1,22 @@
 ---
-title: "Contratto — GetLocalizedBlockDataAction (UI)"
+title: "Contratto — ResolveLocalizedBlockDataAction (UI)"
 type: contract
-action: "Modules\\UI\\Actions\\Block\\GetLocalizedBlockDataAction"
+action: "Modules\\UI\\Actions\\Block\\ResolveLocalizedBlockDataAction"
 module: UI
 status: accepted
 tags: [contract, action, blocks, cms, localization]
 created: 2026-11-24
-updated: 2026-11-26
+updated: 2026-12-26
 qmd: "GetLocalizedBlockDataAction ResolveLocalizedBlockDataAction Cms class_exists delega blocchi localizzati"
 ---
 
-# GetLocalizedBlockDataAction (UI)
+# ResolveLocalizedBlockDataAction (UI)
 
-Sorgente: `app/Actions/Block/GetLocalizedBlockDataAction.php` (il file del contract mantiene il nome storico
-`resolve-localized-…`, perché i `@contract` lo citano). Delega a `Modules\Cms\Actions\ResolveLocalizedBlockDataAction`.
+Sorgente: `app/Actions/Block/ResolveLocalizedBlockDataAction.php`, il cui docblock porta
+`@contract docs/contracts/resolve-localized-block-data-action.md`. Delega a `Modules\Cms\Actions\ResolveLocalizedBlockDataAction`.
+Ha una gemella, `app/Actions/Block/GetLocalizedBlockDataAction.php` (contratto [get-localized-block-data-action](get-localized-block-data-action.md)):
+stesso codice, cambia solo il nome stringa del resolver di Cms (`GetLocalizedBlockDataAction`). Verificato il 2026-12-26
+con `diff` dei due file; prima di questa data la frontmatter di questo contratto indicava per errore la gemella.
 Perché è fatta così:
 [ADR delega opzionale a Cms](../adr/0004-optional-cms-delegation-for-block-data.md). Chiamante: `View/Components/Render/Block.php::render()`.
 
@@ -35,7 +38,7 @@ Perché è fatta così:
 | UI-BLOCKDATA-INV-3 | Le chiavi dell'output sono sempre stringhe (diventano variabili della vista). | `UI-BLOCKDATA-INV-3` |
 | UI-BLOCKDATA-INV-4 | Nessun file di `UI/app` importa una classe `Modules\Cms\`: Cms è raggiunto solo per nome stringa. | `UI-BLOCKDATA-INV-4` |
 
-Test: `tests/Unit/Actions/Block/GetLocalizedBlockDataActionTest.php` (il resolver di Cms è sostituito nel container: si prova la delega, non la localizzazione).
+Test: `tests/Unit/Actions/Block/GetLocalizedBlockDataActionTest.php` (il resolver di Cms è sostituito nel container: si prova la delega, non la localizzazione). I group sono dimostrati sulla gemella `GetLocalizedBlockDataAction`, non su questa classe: per `ResolveLocalizedBlockDataAction` valgono per identità del codice, non per un test proprio.
 
 ## Effetti collaterali
 
@@ -55,8 +58,8 @@ Test: `tests/Unit/Actions/Block/GetLocalizedBlockDataActionTest.php` (il resolve
 
 ## Limiti noti
 
-- Nome del file legacy: la classe è `GetLocalizedBlockDataAction`, il file resta `resolve-localized-block-data-action.md` perché il `@contract` del docblock, i commenti dei test e gli ADR lo citano. Rinominarlo richiede `git mv` e l'aggiornamento di quei riferimenti.
-- Il nome del resolver di Cms è una stringa nel codice (`GetLocalizedBlockDataAction.php`, variabile `$cmsAction`): una rinomina in Cms lo spegne senza errori. Lo segnala solo il test `names a Cms resolver class that really exists` (saltato se Cms non è installato).
+- Due classi UI quasi identiche (`GetLocalizedBlockDataAction` e `ResolveLocalizedBlockDataAction`), come in Cms: quale delle due resta è una decisione non presa.
+- Il nome del resolver di Cms è una stringa nel codice (`ResolveLocalizedBlockDataAction.php`, variabile `$cmsAction`): una rinomina in Cms lo spegne senza errori. Il test `names a Cms resolver class that really exists` controlla solo la stringa della gemella (`Modules\Cms\Actions\GetLocalizedBlockDataAction`): per questa classe nessun test lo segnala.
 
 ## Riconciliazione documentale (2026-11-27)
 

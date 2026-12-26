@@ -17,6 +17,16 @@ Le rotte di `Modules/Geo/routes/api.php` sono registrate dal provider del
 modulo; una cache delle rotte generata prima della registrazione del provider
 nasconde `/api/geo/tiles/osm/...` e restituisce il fallback HTML 404.
 
+## Driver della decisione
+
+Riportati dalla versione numerata [0005-route-cache-includes-proxy](0005-route-cache-includes-proxy.md), che registra la stessa decisione.
+
+- Il proxy OSM esiste solo se la rotta e' registrata: con una cache delle rotte vecchia le tile rispondono 404 HTML, sintomo facile da
+  scambiare per una tile fuori griglia.
+- Con `mcamara/laravel-localization` il `route:cache` semplice non copre le rotte tradotte: serve `route:trans:cache`.
+- Una sola fonte per l'API: nessuna rotta o alias duplicati nel tema per compensare una cache obsoleta.
+- La cache delle rotte resta attiva in produzione (prestazioni e prevedibilita').
+
 ## Decisione
 
 Il deploy rigenera la cache con `php artisan route:trans:cache`, con fallback a

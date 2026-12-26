@@ -9,7 +9,7 @@ issue: https://github.com/laraxot/module_quaeris_fila5/issues/145
 
 # Validità temporale del catalogo geografico (REQ-12, issue #145)
 
-## Contesto
+## Context and Problem Statement
 
 ARERA può cambiare perimetri e livelli di rendicontazione durante il contratto; i comuni
 cambiano da soli (fusioni, passaggi di provincia). Oggi `Region`/`Province`/`Locality`
@@ -18,7 +18,28 @@ il file riscrive anche il passato, e nessuna riga dichiara la versione del catal
 Nessun export cita la versione (`AnswersAggregatedExport::headings()` ha 4 colonne).
 Un report rifatto a distanza di tempo deve dare lo stesso numero, oppure dire perché no.
 
-## Decisione proposta
+## Decision Drivers
+
+Ricavati dal Context and Problem Statement di questo ADR:
+
+- Riproducibilità: un report rifatto a distanza di tempo deve dare lo stesso numero, oppure dire perché no.
+- Il catalogo cambia durante il contratto (perimetri e livelli ARERA, fusioni di comuni, passaggi di provincia).
+- Cambiare il file JSON del catalogo oggi riscrive anche il passato.
+- Tracciabilità: oggi nessuna riga e nessun export dichiara la versione del catalogo usata.
+
+## Considered Options
+
+- Registro delle versioni e validità temporale sui livelli (punti 1–5 sotto): l'unica opzione descritta.
+- Alternative scartate: non documentate al momento della decisione. Restano aperte, non scartate, le scelte elencate in
+  «Decisioni aperte» (dove vivono versione e validità: payload JSON Sushi o tabelle relazionali).
+
+## Decision Outcome
+
+Stato: **proposta** (`status: proposed`), non ancora approvata; nessuna migrazione è stata creata.
+
+Chosen option: "registro delle versioni e validità temporale sui livelli", because un report rifatto a distanza di tempo deve dare lo stesso numero, oppure dire perché no.
+
+### Decisione proposta
 
 1. **Registro delle versioni**: nuova tabella `geo_catalog_versions`
    (`id`, `version` stringa es. `ISTAT-2026-01`, `source_url`, `checksum`,
@@ -38,6 +59,17 @@ Un report rifatto a distanza di tempo deve dare lo stesso numero, oppure dire pe
 5. **Correzioni retroattive**: una correzione storica è una **nuova versione** con validità
    retroattiva esplicita e nota in `notes`; mai un update silenzioso della versione
    già citata in un report emesso.
+
+### Consequences
+
+Quelle che seguono dai punti 1–5, come li descrive questo ADR; costi e rischi ulteriori non sono documentati:
+
+- Servono una tabella nuova (`geo_catalog_versions`) e i campi di validità sui livelli e sui pivot, con il backfill della
+  versione corrente (sezione seguente).
+- Le aggregazioni territoriali devono ricevere una data di riferimento (default: oggi).
+- Gli export territoriali portano una colonna in più, `catalog_version` (in coordinamento con #126 in Quaeris).
+- Una correzione storica non aggiorna la versione già citata: crea una versione nuova.
+- Finché le «Decisioni aperte» non sono chiuse la proposta non si può implementare.
 
 ## Migrazioni proposte (NON create in questa ondata)
 

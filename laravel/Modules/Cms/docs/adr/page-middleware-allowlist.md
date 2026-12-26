@@ -24,6 +24,18 @@ related:
 
 Domanda: come lasciare ai JSON la scelta della protezione senza dar loro il potere di eseguire codice arbitrario?
 
+## Driver della decisione
+
+Riportati dalla versione numerata [0004-page-middleware-allowlist](0004-page-middleware-allowlist.md), che registra la stessa decisione.
+
+- Un dato modificabile non deve poter nominare codice da eseguire (stessa famiglia di DCP-283 C-04, vedi
+  [0002](0002-container0-model-allowlist.md)).
+- Un errore su una pagina protetta deve chiudere la pagina, mai aprirla: un refuso (`auht`) non rende pubblica una pagina
+  pensata per `auth`.
+- Nessuna risposta 500 con dettagli per una protezione incerta; il log non deve contenere dati personali.
+- Il Cms non conosce i domini applicativi: i moduli aggiungono i propri middleware da configurazione, non da codice del Cms
+  ([0001](0001-cms-owns-page-resolution.md)).
+
 ## Decisione
 
 - `ValidatePageMiddlewareAction` confronta il nome prima dei due punti con `cms.config.page_middleware_allowlist`

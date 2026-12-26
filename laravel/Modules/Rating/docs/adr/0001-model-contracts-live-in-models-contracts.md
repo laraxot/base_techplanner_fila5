@@ -22,6 +22,16 @@ consumato da più moduli, ciascuno con la propria classe concreta su una conness
 lo implementa una Page di Filament. Un agente che aggiunge un'interfaccia sceglie la cartella del file più vicino,
 e un nome di namespace che mente ("Models" su qualcosa che non è un model) viene copiato. Dove si mette un'interfaccia nuova?
 
+## Driver della decisione
+
+Ricavati dal Contesto e dalle Alternative di questo ADR:
+
+- Il namespace deve dire, prima di aprire il file, se l'interfaccia è implementabile solo da un model.
+- Un agente copia la cartella e il nome di namespace del file più vicino: un namespace che mente («Models» su qualcosa che
+  non è un model) si propaga.
+- `RatingContract` è consumato da più moduli, ciascuno con la propria classe concreta: il vincolo
+  `@phpstan-require-extends Model` deve restare riconoscibile.
+
 ## Decisione
 
 - Un'interfaccia che porta `@phpstan-require-extends Model` (implementabile solo da un model) sta in

@@ -43,12 +43,6 @@ Gli ID sono stabili: ogni test Pest li usa come `group` (`--group=UI-USERDATA-IN
 
 - Nessuna scrittura, evento o coda. Legge ruoli e permessi tramite Spatie Permission (`getRoleNames()`,
   `getAllPermissions()`), che può interrogare il database se le relazioni non sono caricate.
-| UI-USERDATA-INV-4 | `role` è il primo ruolo, `permissions` sono nomi (stringhe). | — |
-
-## Effetti collaterali
-
-- Nessuna scrittura. Legge ruoli e permessi tramite Spatie Permission (`getRoleNames()`, `getAllPermissions()`), che
-  può interrogare il database se le relazioni non sono caricate.
 
 ## Errori
 

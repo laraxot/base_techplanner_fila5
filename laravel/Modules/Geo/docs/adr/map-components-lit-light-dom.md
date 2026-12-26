@@ -26,6 +26,14 @@ related:
 
 Domanda: come rendere stabili le mappe Leaflet dentro componenti Lit montati e ridisegnati da Livewire?
 
+## Driver della decisione
+
+Riportati dalla versione numerata [0001-map-components-lit-light-dom](0001-map-components-lit-light-dom.md), che registra la stessa decisione.
+
+- La mappa deve sopravvivere a step, tab e ridisegni Livewire senza perdersi o restare grigia.
+- Il CSS di Leaflet e del tema deve applicarsi senza workaround di stile iniettato.
+- Nessuna dipendenza JavaScript obbligatoria per il rendering della mappa.
+
 ## Decisione
 
 - Light DOM: i componenti mappa definiscono `createRenderRoot() { return this; }`, così CSS di Leaflet e del tema si

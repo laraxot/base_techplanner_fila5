@@ -50,3 +50,12 @@ Nessuno: sola lettura, nessuna sessione né cookie.
 ## Errori
 
 Corpo JSON non valido → trattato come query vuota (400).
+
+## Non fa
+
+Ricavato dal codice di `app/Actions/Agents/SearchSiteForAgentsAction.php` (letto il 2026-12-26):
+
+- Non genera risposte: restituisce solo passaggi del contenuto con fonte e punteggio (docblock della classe).
+- Non cerca fuori dalle URL della sitemap né in contenuti che non siano pagine CMS (`documents()`).
+- Non scrive nulla e non mette in cache lato server: la cache è solo l'intestazione `Cache-Control` per i client.
+- Non fa ricerca semantica: il punteggio è lessicale (radice grezza delle parole e peso IDF, `terms()` e `weights()`).

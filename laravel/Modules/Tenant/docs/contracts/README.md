@@ -46,7 +46,7 @@ da `@contract` nel codice); il testo di quei contratti non è in cartella e si r
 - `CreateJsonFileByRecordAction` (`create-json-file-by-record-action.md`) — aggiunge al JSON del tenant la riga di un record Sushi in creazione (3 invarianti, 2 dimostrate).
 - `UpdateJsonFileByRecordAction` (`update-json-file-by-record-action.md`) — sostituisce nel JSON del tenant la riga di un record Sushi in aggiornamento (4 invarianti, 1 dimostrate).
 - `DeleteJsonFileByRecordAction` (`delete-json-file-by-record-action.md`) — rimuove dal JSON del tenant la riga di un record Sushi in cancellazione (3 invarianti, 0 dimostrate).
-- `GetEnteDataAction` (`get-ente-data-action.md`) — legge `config('ente')` e restituisce i dati dell'ente già normalizzati e validati per il front office (6 invarianti, 6 dimostrate).
+- [GetEnteDataAction](get-ente-data-action.md) — legge `config('ente')` e restituisce i dati dell'ente già normalizzati e validati per il front office (7 invarianti, tutte con group Pest; conteggio ricontato il 2026-12-26, prima l'indice diceva 6).
 - [GetTenantConfigValueAction](get-tenant-config-value-action.md) — valore di config con i valori del tenant sovrapposti a quelli base (4 invarianti, 3 dimostrate).
 - [GetTenantModelClassAction](get-tenant-model-class-action.md) — risolve la classe di un model dal nome, usando la morph map del tenant e persistendola se manca (5 invarianti, 3 dimostrate).
 - [GetTenantModelInstanceAction](get-tenant-model-instance-action.md) — istanza nuova del model risolto dal nome (2 invarianti, 0 dimostrate).

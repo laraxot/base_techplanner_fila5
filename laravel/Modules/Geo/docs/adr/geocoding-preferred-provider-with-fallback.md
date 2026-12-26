@@ -28,6 +28,14 @@ related:
 
 Domanda: come scegliere il provider per installazione, senza deploy, mantenendo il codice tipizzato?
 
+## Driver della decisione
+
+Riportati dalla versione numerata [0002-geocoding-preferred-provider-with-fallback](0002-geocoding-preferred-provider-with-fallback.md), che registra la stessa decisione.
+
+- La scelta del provider è per installazione (solo l'ambiente sa quali chiavi esistono): non deve richiedere un deploy.
+- Il codice deve restare tipizzato per PHPStan livello max.
+- Ogni provider ha una API e una risposta diversa: nessuna astrazione può appiattirle senza costo.
+
 ## Decisione
 
 - Chiave `geo.driver` (`GEO_DRIVER`, default `google_maps`) in `config/config.php`.

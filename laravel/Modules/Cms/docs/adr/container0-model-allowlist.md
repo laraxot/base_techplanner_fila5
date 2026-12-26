@@ -23,6 +23,16 @@ related:
 
 Domanda: quali modelli puo' raggiungere un URL pubblico, e a quali condizioni?
 
+## Driver della decisione
+
+Riportati dalla versione numerata [0002-container0-model-allowlist](0002-container0-model-allowlist.md), che registra la stessa decisione.
+
+- Un URL pubblico non deve poter nominare un modello qualsiasi dell'applicazione (superficie esplicita, default negato).
+- Nessun oracolo di esistenza: un record vietato deve essere indistinguibile da uno inesistente.
+- Gli scope globali e la policy `view` del modello devono continuare a valere: l'Action non ne reimplementa la logica.
+- Il Cms è condiviso con altri progetti: la mappa contenitore -> modello è configurazione del progetto ospite, non codice del
+  Cms.
+
 ## Decisione
 
 In `app/Actions/GetPageAction.php`:

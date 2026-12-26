@@ -31,6 +31,17 @@ related:
   al massimo 1 richiesta al secondo per l'intera applicazione.
 - La mappa e' il cuore del servizio (dove sta il problema): non puo' sparire finche' il cittadino non accetta.
 
+## Driver della decisione
+
+Riportati dalla versione numerata [0003-osm-proxy-tile-nominatim](0003-osm-proxy-tile-nominatim.md), che registra la stessa decisione.
+
+- Privacy: zero richieste a domini terzi prima di una scelta del cittadino (DCP-454, issue theme_sixteen_fila5#106).
+- Policy di OSMF: User-Agent identificabile con contatto, cache di almeno 7 giorni con richieste condizionali, nessun
+  pre-scaricamento, 1 richiesta al secondo a Nominatim per tutta l'applicazione, niente autocompletamento.
+- La mappa deve restare disponibile anche a chi non accetta i cookie (e' il modo di indicare dove sta il problema).
+- Costo e manutenzione proporzionati al traffico di un Comune: niente infrastruttura di tile da gestire per ogni installazione.
+- Il geocoding deve potersi spegnere senza deploy, come chiede la Nominatim Usage Policy.
+
 ## Decisione
 
 - Tile e Nominatim passano da rotte API del modulo Geo (`/api/geo/tiles/osm/...`, `/api/geo/nominatim/{search,reverse}`),

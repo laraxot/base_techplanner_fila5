@@ -172,4 +172,4 @@ I contratti di **module_notify_fila5** restano accanto alle Action, interfacce o
 
 I seguenti file **esistono nel repository su `dev`** e non erano tutti collegati nel ramo d'indice più recente. Sono preservati come puntatori documentali; il loro stato di approvazione, la copertura e l'eventuale sostituzione con ADR numerati devono essere verificati nell'owner. Nessuna prova di esecuzione è implicita.
 
-- [HandleMailjetEventsAction](./handle-mailjet-events-action.md)
+- [HandleMailjetEventsAction](handle-mailjet-events-action.md)

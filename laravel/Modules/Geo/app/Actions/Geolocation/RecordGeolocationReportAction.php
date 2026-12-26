@@ -18,6 +18,8 @@ use Modules\Geo\Enums\GeolocationStageEnum;
  *
  * @see ../../../docs/contracts/record-geolocation-report-action.md
  * @see ../../../docs/adr/0006-mobile-geolocation-strategy.md
+ *
+ * @contract docs/contracts/record-geolocation-report-action.md
  */
 final class RecordGeolocationReportAction
 {

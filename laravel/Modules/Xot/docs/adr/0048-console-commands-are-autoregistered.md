@@ -38,7 +38,7 @@ Gli elenchi a mano erano il rattoppo di una cache vecchia, e intanto la nasconde
 - Un comando mancante deve far fallire un test, non sparire in silenzio.
 - Xot e' condiviso fra progetti: niente cambi di comportamento a runtime non necessari.
 
-## Opzioni considerate
+## Alternative considerate
 
 - **Tenere gli elenchi a mano** — scartata: duplicano la scoperta, e restano indietro quanto la cache.
 - **Togliere la cache e scandire a ogni avvio** — scartata per ora: cambia l'avvio di tutti i progetti.

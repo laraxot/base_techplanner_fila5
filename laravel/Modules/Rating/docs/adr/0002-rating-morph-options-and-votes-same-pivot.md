@@ -31,6 +31,15 @@ Il codice che legge lo dà per scontato ovunque: `GetRatingOptsByModelAction` e 
 `wherePivot('user_id', null)`; `GetSumByModelRatingIdAction`, `GetCountByModelRatingIdAction`,
 `HasRating::getBettingUsers()`, `getVolumeCredit()` filtrano `user_id != null`. Come si distingue un'opzione da un voto?
 
+## Driver della decisione
+
+Ricavati dal Contesto e dalle Alternative di questo ADR:
+
+- Continuità: nessuna migrazione dei dati di tutti i moduli che usano Rating su connessioni diverse.
+- Il codice che legge `rating_morph` usa già questa distinzione ovunque (Action `HasRating/*`, `StatsOverview`, metodi di
+  `HasRating`).
+- Somme, conteggi e percentuali dei voti non devono includere le righe-opzione.
+
 ## Decisione
 
 - In `rating_morph`, `user_id IS NULL` = l'opzione (il criterio è attivo su quel model); `user_id IS NOT NULL` = un voto.
