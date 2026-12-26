@@ -33,7 +33,7 @@ uses(TestCase::class);
  * @var array<string, int>
  */
 const DOCS_CHAT_MARKDOWN_CEILING = [
-    'docs/chat' => 338,
+    'docs/chat' => 105,
     'laravel/Modules/Comment/docs/chat' => 1,
     'laravel/Modules/Geo/docs/chat' => 68,
     'laravel/Modules/Rating/docs/chat' => 4,
