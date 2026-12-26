@@ -11,37 +11,20 @@ use Illuminate\Support\Carbon;
 use Modules\TechPlanner\Database\Factories\EventFactory;
 
 /**
+ * Evento in agenda. Colonne reali della tabella `events` (migrazione 2024_12_26_225356): nessun timestamp.
+ * Il modello oggi non è usato da risorse né da pagine (audit TPL-009): resta allineato allo schema.
+ *
  * @property int $id
- * @property string|null $treatment_id
- * @property string|null $consent_id
- * @property string $subject_id
- * @property string $ip
- * @property string $action
- * @property string $payload
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property string|null $updated_by
- * @property string|null $created_by
- * @property string|null $deleted_at
- * @property string|null $deleted_by
+ * @property string $name
+ * @property string|null $description
+ * @property Carbon $start_at
+ * @property Carbon $end_at
+ * @property string|null $status
  *
  * @method static EventFactory factory($count = null, $state = [])
  * @method static Builder<static>|Event newModelQuery()
  * @method static Builder<static>|Event newQuery()
  * @method static Builder<static>|Event query()
- * @method static Builder<static>|Event whereAction($value)
- * @method static Builder<static>|Event whereConsentId($value)
- * @method static Builder<static>|Event whereCreatedAt($value)
- * @method static Builder<static>|Event whereCreatedBy($value)
- * @method static Builder<static>|Event whereDeletedAt($value)
- * @method static Builder<static>|Event whereDeletedBy($value)
- * @method static Builder<static>|Event whereId($value)
- * @method static Builder<static>|Event whereIp($value)
- * @method static Builder<static>|Event wherePayload($value)
- * @method static Builder<static>|Event whereSubjectId($value)
- * @method static Builder<static>|Event whereTreatmentId($value)
- * @method static Builder<static>|Event whereUpdatedAt($value)
- * @method static Builder<static>|Event whereUpdatedBy($value)
  *
  * @mixin \Eloquent
  */
@@ -50,14 +33,18 @@ class Event extends Model
     /** @use HasFactory<EventFactory> */
     use HasFactory;
 
+    /** La tabella `events` non ha `created_at`/`updated_at`. */
+    public $timestamps = false;
+
     /**
      * The attributes that are mass assignable.
      */
     protected $fillable = [
-        'title',
+        'name',
         'description',
-        'start_date',
-        'end_date',
+        'start_at',
+        'end_at',
+        'status',
     ];
 
     /**
@@ -68,8 +55,8 @@ class Event extends Model
     protected function casts(): array
     {
         return array_merge(parent::casts(), [
-            'start_date' => 'datetime',
-            'end_date' => 'datetime',
+            'start_at' => 'datetime',
+            'end_at' => 'datetime',
         ]);
     }
 

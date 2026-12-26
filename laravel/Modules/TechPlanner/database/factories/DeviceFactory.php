@@ -13,20 +13,25 @@ class DeviceFactory extends Factory
 {
     protected $model = Device::class;
 
+    /**
+     * Colonne reali della tabella `machines` (vedi migrazioni 2019 e 2026_11_05 del modulo).
+     *
+     * @return array<string, mixed>
+     */
     public function definition(): array
     {
         return [
-            // 'client_id' => Client::factory(),
-            'client_id' => 1, // Placeholder
-            'device_type' => $this->faker->randomElement(['X-Ray', 'MRI', 'CT', 'Ultrasound']),
-            'brand' => $this->faker->company(),
-            'model' => $this->faker->word().' '.$this->faker->numberBetween(1000, 9999),
-            'headset_serial' => $this->faker->unique()->ean8(),
-            'tube_serial' => $this->faker->unique()->ean8(),
-            'power_kv' => $this->faker->numberBetween(40, 150).' kV',
-            'current_ma' => $this->faker->numberBetween(100, 500).' mA',
-            'first_verification_date' => $this->faker->date(),
-            'notes' => $this->faker->optional()->paragraph(),
+            'client_id' => Client::factory(),
+            'type' => $this->faker->randomElement(['Endorale', 'Panoramico (OPT)', 'Cone beam (CBCT)', 'Telecomandato']),
+            'brand' => $this->faker->randomElement(['Carestream', 'Planmeca', 'Vatech', 'Durr Dental', 'Cefla MyRay']),
+            'model' => strtoupper($this->faker->bothify('??-####')),
+            'headset_serial' => $this->faker->unique()->numerify('CF########'),
+            'tube_serial' => $this->faker->unique()->numerify('TB########'),
+            'kv' => $this->faker->randomFloat(2, 60, 90),
+            'ma' => $this->faker->randomFloat(2, 4, 16),
+            'serial_number' => $this->faker->unique()->numerify('SN########'),
+            'first_verification_date' => $this->faker->dateTimeBetween('-5 years', '-1 year')->format('Y-m-d'),
+            'notes' => $this->faker->optional()->sentence(),
         ];
     }
 }

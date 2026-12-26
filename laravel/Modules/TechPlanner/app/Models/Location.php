@@ -68,10 +68,14 @@ class Location extends Model
      */
     protected $fillable = [
         'name',
-        'address',
+        'street',
         'city',
-        'postal_code',
-        'country',
+        'state',
+        'zip',
+        'formatted_address',
+        'lat',
+        'lng',
+        'description',
     ];
 
     protected static function newFactory(): LocationFactory
