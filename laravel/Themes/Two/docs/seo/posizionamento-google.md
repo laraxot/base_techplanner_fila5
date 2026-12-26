@@ -3,7 +3,7 @@ title: "sottana.com: piano per il primo posto su Google"
 type: plan
 status: active
 created: 2026-11-19
-updated: 2026-12-12
+updated: 2026-12-26
 tags: [seo, google, local-seo, sottana.com, tema-two, techplanner]
 qmd: "sottana.com seo google primo posto ricerca locale radioprotezione elettromedicali Treviso"
 related:
@@ -114,7 +114,7 @@ con il titolo lo farebbe leggere due volte agli screen reader e non aiuta il pos
 | `/en/blog` linkava `/en/blog/safety-dental-practices` (404) | corretto: le card puntano ai cinque articoli (in italiano) |
 | Articoli con dati strutturati generici `WebPage` | ora `BlogPosting`: titolo, `datePublished` (`created_at` del JSON), `dateModified`, immagine di copertina, autore/editore = `#organization` (`Cms EnrichPageSchemaAction`) |
 | Pagine servizio `WebPage` senza entità | ora `mainEntity` `Service` con `provider` = `#organization` e `areaServed` del tenant |
-| Immagini senza `width`/`height` nelle card (servizi, blog) | aperto: rischio CLS, modifica di tema da fare a parte |
+| Immagini senza `width`/`height` nelle card (servizi, blog) | verificato 2026-12-26 (audit UI/UX #447): le card fissano altezza e larghezza via CSS (`h-48`/`h-56`/`h-80` + `w-full`, `object-cover`), CLS misurato 0 con la barra cookie già chiusa; lo spostamento al primo accesso viene dalla barra cookie, vedi `docs/audits/ui-ux-front-office.md` |
 | HTML `Cache-Control: no-store` (sessione Laravel su ogni pagina pubblica) | aperto: non blocca l'indicizzazione |
 
 ## Velocità (2026-12-13)

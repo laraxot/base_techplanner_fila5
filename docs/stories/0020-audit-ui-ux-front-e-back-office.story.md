@@ -55,7 +55,7 @@ chiesti tutti.
 
 | Ambito | Agente | Stato |
 |---|---|---|
-| Front office (tema Two, pagine Folio) | swarm-fo | in corso |
+| Front office (tema Two, pagine Folio) | swarm-fo | fatto |
 | Back office (pannelli Filament, TechPlanner BaseModel, factory, Filament 5.12.7) | swarm-bo | in corso |
 | Coordinamento, second brain | coordinatore | in corso |
 
@@ -71,3 +71,12 @@ chiesti tutti.
 
 `npx impeccable detect` sul tema e sulle pagine renderizzate senza P0/P1, screenshot a 375/768/1024/1440 senza
 testo tagliato o immagini mancanti, test Pest dei pannelli e delle pagine.
+
+## Esito
+
+- Front office (swarm-fo, 2026-12-26): [report](../audits/ui-ux-front-office.md). Rilievi P0/P1/P2/P3 prima 0/2/9/8,
+  dopo 0/0/1/7; axe da 3 regole violate (36 nodi) a 0; Impeccable sulle pagine da 98 a 66 rilievi (solo P3). Corretti:
+  nome accessibile del selettore lingua, contrasto etichetta blog, ordine dei titoli, icone dei blocchi (componente
+  `ui.icon`), Esc del menu mobile, placeholder, bersagli del footer, hero blog viola, colonna dei testi, H1 della home.
+  Resta il CLS al primo accesso causato dalla barra cookie di `Modules/Gdpr` (fuori dal tema). Commit 87d948344,
+  9dc7e81ff, 5d00117a1; test `Modules/TechPlanner/tests/Feature/FrontOfficeAccessibilityTest.php`.

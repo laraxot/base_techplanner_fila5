@@ -1,0 +1,509 @@
+{
+  "tool": "Playwright 1.63 + Chrome, tolto il laravel-debugbar locale dal DOM",
+  "shots": [
+    {
+      "name": "home-375",
+      "path": "/it",
+      "viewport": "375px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:18:46.475Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 64 colori, 375x11957",
+        "bytes": 254416,
+        "sha256": "86de2a47efaffc0f6d9cac987ea04402273d81a47d60b8344d9cc08b639dd7f3"
+      }
+    },
+    {
+      "name": "home-1440",
+      "path": "/it",
+      "viewport": "1440px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:18:55.959Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it",
+        "commit": "5d00117a1",
+        "postprocess": "scala 0.5, palette 256 colori, 720x2980",
+        "bytes": 279637,
+        "sha256": "be90af3e8d2e241f3b3c69b92044e1b10f289dffe97322edb9ad0002e96831cf"
+      }
+    },
+    {
+      "name": "chi-siamo-375",
+      "path": "/it/chi-siamo",
+      "viewport": "375px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:18:59.696Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/chi-siamo",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 375x7309",
+        "bytes": 251151,
+        "sha256": "61798508b739e597917793c42a3cc7bd911d104bb8d5aea795190e8ceec5e80d"
+      }
+    },
+    {
+      "name": "chi-siamo-1440",
+      "path": "/it/chi-siamo",
+      "viewport": "1440px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:19:05.854Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/chi-siamo",
+        "commit": "5d00117a1",
+        "postprocess": "scala 0.75, palette 64 colori, 1080x3113",
+        "bytes": 249978,
+        "sha256": "cfe902efa02253d507ee93801677d17a1b79d5ff1624be1b640685822cac1175"
+      }
+    },
+    {
+      "name": "servizi-375",
+      "path": "/it/services",
+      "viewport": "375px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:19:10.851Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/services",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 64 colori, 375x8646",
+        "bytes": 263892,
+        "sha256": "46b2b1e88902182295fb4e57910a562e4c8a5fbeaa085c36a2806d1ddecf3f09"
+      }
+    },
+    {
+      "name": "servizi-1440",
+      "path": "/it/services",
+      "viewport": "1440px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:19:18.112Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/services",
+        "commit": "5d00117a1",
+        "postprocess": "scala 0.75, palette 64 colori, 1080x3414",
+        "bytes": 293645,
+        "sha256": "6b9518b5bb8059b5b3d50b847d3f0edcad873b6a043ee3bd6f6a1175e64b4bcc"
+      }
+    },
+    {
+      "name": "servizio-radioprotezione-375",
+      "path": "/it/services/radioprotezione",
+      "viewport": "375px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:19:22.053Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/services/radioprotezione",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 375x8281",
+        "bytes": 276363,
+        "sha256": "8fb0f57f36018dc0c26bc093add7a841073b7594818b08e842d70ba9f237085e"
+      }
+    },
+    {
+      "name": "servizio-radioprotezione-1440",
+      "path": "/it/services/radioprotezione",
+      "viewport": "1440px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:19:27.217Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/services/radioprotezione",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 64 colori, 1440x4971",
+        "bytes": 258268,
+        "sha256": "c0c77c63fb6c93cfc75d359b08b37dfaac6f6572cd42007b216446c624e57bb9"
+      }
+    },
+    {
+      "name": "servizio-controllo-rx-375",
+      "path": "/it/services/controllo-apparecchiature-radiografiche",
+      "viewport": "375px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:19:31.826Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/services/controllo-apparecchiature-radiografiche",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 128 colori, 375x9264",
+        "bytes": 273331,
+        "sha256": "9d8d735252a59835a230a7cb4e5339d162547e8ec1b7d9448356727d08fb3c97"
+      }
+    },
+    {
+      "name": "servizio-controllo-rx-1440",
+      "path": "/it/services/controllo-apparecchiature-radiografiche",
+      "viewport": "1440px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:19:37.614Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/services/controllo-apparecchiature-radiografiche",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 64 colori, 1440x5429",
+        "bytes": 298720,
+        "sha256": "34d0644785f2fdf98d55a8f1058526a15bda4c6afaf88baf07c29594b417ea49"
+      }
+    },
+    {
+      "name": "blog-375",
+      "path": "/it/blog",
+      "viewport": "375px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:19:42.974Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/blog",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 64 colori, 375x6823",
+        "bytes": 250217,
+        "sha256": "c34747165b02f0a3ccfcea3600976e78c882dd962e4943b8e88cba190fe2a69a"
+      }
+    },
+    {
+      "name": "blog-1440",
+      "path": "/it/blog",
+      "viewport": "1440px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:19:49.483Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/blog",
+        "commit": "5d00117a1",
+        "postprocess": "scala 0.75, palette 64 colori, 1080x2911",
+        "bytes": 255757,
+        "sha256": "25f2505bf63f69a8b5b0454e02a3e947c39e46eb547ccb6f78e3baebe4f3a2b0"
+      }
+    },
+    {
+      "name": "articolo-elettromedicali-375",
+      "path": "/it/blog/sicurezza-elettromedicali",
+      "viewport": "375px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:19:53.060Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/blog/sicurezza-elettromedicali",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 375x7934",
+        "bytes": 287038,
+        "sha256": "1d617852107993f1cec1a866fadc16eb7f142b34b45eff5cdd8e03581541021f"
+      }
+    },
+    {
+      "name": "articolo-elettromedicali-1440",
+      "path": "/it/blog/sicurezza-elettromedicali",
+      "viewport": "1440px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:19:57.804Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/blog/sicurezza-elettromedicali",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 64 colori, 1440x4920",
+        "bytes": 267201,
+        "sha256": "32858f4f4675fb7dd92ee9f26347759a78d68143454ff2d3d27511dbf11e3cdd"
+      }
+    },
+    {
+      "name": "faq-375",
+      "path": "/it/faq",
+      "viewport": "375px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:20:01.236Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/faq",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 375x6148",
+        "bytes": 181261,
+        "sha256": "9a8920129c747008276d894cf11777d8129ff7f8aeb91c0cab0744842bd7c87a"
+      }
+    },
+    {
+      "name": "faq-1440",
+      "path": "/it/faq",
+      "viewport": "1440px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:20:04.893Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/faq",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 1440x3779",
+        "bytes": 224923,
+        "sha256": "7e26aeb38ba3b29ec1963ba65b90528beb1475ca98646ba0275fc92a7ba4dc99"
+      }
+    },
+    {
+      "name": "contatti-375",
+      "path": "/it/contacts",
+      "viewport": "375px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:20:08.433Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/contacts",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 375x5833",
+        "bytes": 154714,
+        "sha256": "b760e0c3a8416f90f4d7748ec765c9747c62e0b601178294d1f2a9aac7f322a8"
+      }
+    },
+    {
+      "name": "contatti-1440",
+      "path": "/it/contacts",
+      "viewport": "1440px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:20:12.088Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/contacts",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 1440x3564",
+        "bytes": 179723,
+        "sha256": "c54a6fd7c654320b24a4cd38ae7d5a94c7106412957a6d421ff2e6c24cf3a5c8"
+      }
+    },
+    {
+      "name": "privacy-375",
+      "path": "/it/privacy",
+      "viewport": "375px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:20:15.595Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/privacy",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 375x6728",
+        "bytes": 261881,
+        "sha256": "3cbe70b9f3fd8a6cbbbc340811c9a2fa638ccd7d424ff436cd3311a4b848207e"
+      }
+    },
+    {
+      "name": "privacy-1440",
+      "path": "/it/privacy",
+      "viewport": "1440px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:20:19.762Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/privacy",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 128 colori, 1440x4267",
+        "bytes": 294651,
+        "sha256": "a47fc1680964361ff776a85184b4fe692baaf7f6bfa9a8b95053ba85eab5d3d6"
+      }
+    },
+    {
+      "name": "pagina-404-375",
+      "path": "/it/pagina-inesistente",
+      "viewport": "375px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:20:22.182Z",
+        "status": 404,
+        "url": "http://techplanner.local:8000/it/pagina-inesistente",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 375x2585",
+        "bytes": 93654,
+        "sha256": "fd416fee80b27c2c19de0548008c161f6ac273ad31f477d0bd5af88b92d99007"
+      }
+    },
+    {
+      "name": "pagina-404-1440",
+      "path": "/it/pagina-inesistente",
+      "viewport": "1440px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:20:24.655Z",
+        "status": 404,
+        "url": "http://techplanner.local:8000/it/pagina-inesistente",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 1440x1682",
+        "bytes": 110144,
+        "sha256": "04385a01881dde533265a02a7ced82f8e67b1c5c0beeca4dddbb43c0a6d5f46b"
+      }
+    },
+    {
+      "name": "home-768",
+      "path": "/it",
+      "viewport": "768px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:20:32.634Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it",
+        "commit": "5d00117a1",
+        "postprocess": "scala 0.5, palette 256 colori, 384x4008",
+        "bytes": 250966,
+        "sha256": "a314b58bc8e51fb6f60c18547608cc0edc6e0c3fa621257015e8483020521e63"
+      }
+    },
+    {
+      "name": "home-1024",
+      "path": "/it",
+      "viewport": "1024px",
+      "fullPage": true,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:20:40.793Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it",
+        "commit": "5d00117a1",
+        "postprocess": "scala 0.5, palette 256 colori, 512x3158",
+        "bytes": 251092,
+        "sha256": "7da0ece381ecd988afe68174e3648b4bd5dc453cd97d134a19844712a39246cc"
+      }
+    },
+    {
+      "name": "primo-accesso-barra-cookie-375",
+      "path": "/it",
+      "viewport": "375px",
+      "fullPage": false,
+      "user": "ospite non autenticato",
+      "cookieConsent": "primo accesso",
+      "action": null,
+      "captured": {
+        "at": "2026-12-26T17:20:43.309Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 375x812",
+        "bytes": 97675,
+        "sha256": "7a1a39cc4d1fe2cada409620ae25ea1ef8739f0e92949180203d93434387ebad"
+      }
+    },
+    {
+      "name": "menu-mobile-aperto-375",
+      "path": "/it",
+      "viewport": "375px",
+      "fullPage": false,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": "menu",
+      "captured": {
+        "at": "2026-12-26T17:20:45.513Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 375x812",
+        "bytes": 24724,
+        "sha256": "5af6d01267f859c76987ae15b73ea7d547c19ebad41ab02705021f54ea8524ac"
+      }
+    },
+    {
+      "name": "skip-link-focus-1440",
+      "path": "/it",
+      "viewport": "1440px",
+      "fullPage": false,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": "tab",
+      "captured": {
+        "at": "2026-12-26T17:20:49.136Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 64 colori, 1440x900",
+        "bytes": 235202,
+        "sha256": "83d9482c65e7a5452be889b6ce82a70c222062ece475d7ca8b7e20f3c84dd55f"
+      }
+    },
+    {
+      "name": "contatti-errori-375",
+      "path": "/it/contacts",
+      "viewport": "375px",
+      "fullPage": false,
+      "user": "ospite non autenticato",
+      "cookieConsent": "gia' dato (barra cookie chiusa)",
+      "action": "errors",
+      "captured": {
+        "at": "2026-12-26T17:20:53.116Z",
+        "status": 200,
+        "url": "http://techplanner.local:8000/it/contacts",
+        "commit": "5d00117a1",
+        "postprocess": "scala 1.0, palette 256 colori, 375x812",
+        "bytes": 20062,
+        "sha256": "0cea2500dc99b57c7bd0358b08256726e6af9fc4a9b089ed76d223f2b34c77fe"
+      }
+    }
+  ]
+}
