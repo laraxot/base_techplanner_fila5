@@ -42,6 +42,7 @@ class GetTenantNameAction
         /** @var Collection<int, string> $parts */
         $parts = collect(explode('.', $server_name))
             ->map(fn (string $part): string => Str::slug($part))
+            ->reject(fn (string $part): bool => $part === '')
             ->reverse()
             ->values();
 
@@ -55,6 +56,12 @@ class GetTenantNameAction
      */
     private function resolveFromParts(Collection $parts): ?string
     {
+        // Host vuoto (o di soli punti): config_path('') e' la radice di config/, che esiste sempre, e il nome
+        // tenant diventava '' (TENANT-NAME-INV-1: senza cartella dell'host il risultato e' `localhost`).
+        if ($parts->isEmpty()) {
+            return null;
+        }
+
         $path = $this->buildConfigPath($parts);
         if (file_exists($path)) {
             return $this->tenantNameFromPath($path);

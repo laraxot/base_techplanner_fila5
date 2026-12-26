@@ -6,8 +6,11 @@ namespace Modules\Tenant\Tests\Unit\Actions\Ente;
 
 use Modules\Tenant\Actions\Ente\GetEnteDataAction;
 use Modules\Tenant\Datas\EnteData;
+use Modules\Tenant\Tests\TestCase;
 
 use function Safe\glob;
+
+uses(TestCase::class);
 
 /*
  * DCP-289: i dati dell'ente (nome, regione, recapiti, DPO, social, orari) hanno UNA sorgente, `config('ente')` del tenant, e UNA Action che li
