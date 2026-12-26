@@ -1,0 +1,73 @@
+---
+title: "Audit UI/UX di front office e back office con ui-ux-pro-max, Taste e Impeccable; Filament 5 al massimo"
+type: story
+status: in-progress
+created: 2026-12-26
+updated: 2026-12-26
+issue: 447
+tags: [bmad, ui, ux, audit, filament, accessibilita, front-office, back-office, impeccable, taste-skill, ui-ux-pro-max]
+qmd: "audit ui ux front office back office sottana tema Two pannelli Filament 5 impeccable detect taste-skill ui-ux-pro-max accessibilita contrasto focus responsive"
+related:
+  - 0019-porta-tutto-al-top.story.md
+  - ../audits/pest-per-modulo.md
+---
+
+# Audit UI/UX di front office e back office
+
+## Context and Problem Statement
+
+Marco, 2026-12-26: «utilizza ui-ux-pro-max-skill + tasteskill.dev + impeccable per fare un audit sia del front office
+che del backoffice e porta tutto al top possibile ricordandoti che vogliamo utilizzare filament ultima versione al
+massimo della potenza, fa tutto con bmad + second brain».
+
+- Front office: sottana.com, tema `Two` (Folio + Volt, contenuti JSON in `config/local/techplanner/database/content`).
+- Back office: pannelli Filament per modulo (`/<modulo>/admin`), Filament 5.12.5 (disponibile 5.12.7), Livewire 4.
+- In locale: host `techplanner.local:8000`, MariaDB `techplanner_local` con utenti demo (`DemoUserSeeder`), mai dati di
+  produzione.
+
+Emersi preparando l'ambiente:
+- Su un database nuovo la migrazione `profiles` di User si fermava (corretto in 7080c8e4a).
+- `TechPlanner\Models\BaseModel` estende `Model` invece di `XotBaseModel` (unico su 18 moduli): niente `factory()`.
+- Factory di `Event` e `Location` non allineate alle migrazioni.
+- Il login del pannello Employee è quello di Filament, non quello Xot.
+
+## Decision Drivers
+
+* Gli strumenti scelti da Marco:
+  - [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): design system, checklist pre-consegna;
+  - [Taste Skill](https://www.tasteskill.dev/): controllo nel browser a desktop e mobile;
+  - [Impeccable](https://github.com/pbakaus/impeccable): `detect` con 63 regole, `audit` P0–P3, `critique`.
+* Filament 5 usato fino in fondo, sempre tramite XotBase (mai estendere Filament direttamente).
+* Screenshot veri, riusabili nei manuali attori. Niente invenzioni.
+
+## Considered Options
+
+* Audit con un solo strumento.
+* I tre strumenti insieme: detector deterministico (Impeccable), checklist e design system (ui-ux-pro-max), verifica
+  visiva multi-larghezza (Taste), più revisione delle funzioni di Filament 5.
+
+## Decision Outcome
+
+Chosen option: "i tre strumenti insieme", because coprono livelli diversi (codice, regole, resa visiva) e Marco li ha
+chiesti tutti.
+
+## Lavori in corso (lock)
+
+| Ambito | Agente | Stato |
+|---|---|---|
+| Front office (tema Two, pagine Folio) | swarm-fo | in corso |
+| Back office (pannelli Filament, TechPlanner BaseModel, factory, Filament 5.12.7) | swarm-bo | in corso |
+| Coordinamento, second brain | coordinatore | in corso |
+
+## Accettazione
+
+- [ ] Report [../audits/ui-ux-front-office.md](../audits/ui-ux-front-office.md) e
+  [../audits/ui-ux-back-office.md](../audits/ui-ux-back-office.md), problemi P0–P3 con screenshot.
+- [ ] P0 e P1 corretti con test; P2/P3 corretti o motivati.
+- [ ] Filament all'ultima patch; funzioni di Filament 5 adottate dove servono, tramite XotBase.
+- [ ] PHPStan Modules a 0, `composer harness:check` verde, Pest dei moduli toccati senza nuovi fallimenti.
+
+## Confirmation
+
+`npx impeccable detect` sul tema e sulle pagine renderizzate senza P0/P1, screenshot a 375/768/1024/1440 senza
+testo tagliato o immagini mancanti, test Pest dei pannelli e delle pagine.
