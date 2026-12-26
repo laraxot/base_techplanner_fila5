@@ -18,7 +18,7 @@ class DomainsSeeder extends Seeder
     {
         $domains = [
             [
-                'domain' => '<nome progetto>.localhost',
+                'domain' => 'app.localhost',
                 'is_primary' => true,
                 'is_ssl_enabled' => false,
                 'is_active' => true,
@@ -30,7 +30,7 @@ class DomainsSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'domain' => 'demo.<nome progetto>.it',
+                'domain' => 'demo.example.org',
                 'is_primary' => false,
                 'is_ssl_enabled' => true,
                 'is_active' => false,

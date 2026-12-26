@@ -93,7 +93,7 @@ class TestSushiModel extends BaseModel implements HasSushiToJson
     ];
 
     /**
-     * Override del path JSON in ambiente di test per NON toccare config/local/<nome progetto>/.
+     * Override del path JSON in ambiente di test per NON toccare config/<tenant>/.
      */
     public function getJsonFile(): string
     {

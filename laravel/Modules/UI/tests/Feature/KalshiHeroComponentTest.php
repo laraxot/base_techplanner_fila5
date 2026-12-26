@@ -37,7 +37,7 @@ test('kalshi inspired hero component renders without errors', function () {
         Assert::markTestSkipped('pub_theme kalshi hero view is not available in this install.');
     }
     $componentData = [
-        'title' => 'Test <nome progetto>ion Platform',
+        'title' => 'Test Prediction Platform',
         'subtitle' => 'Trade on real events with confidence',
         'cta_text' => 'Start Trading',
         'cta_link' => '/markets',
@@ -50,7 +50,7 @@ test('kalshi inspired hero component renders without errors', function () {
     $view = View::make(kalshiHeroViewName(), $componentData);
 
     $html = $view->render();
-    Assert::assertStringContainsString((string) 'Test <nome progetto>ion Platform', (string) $html);
+    Assert::assertStringContainsString((string) 'Test Prediction Platform', (string) $html);
     Assert::assertStringContainsString((string) 'Trade on real events with confidence', (string) $html);
     Assert::assertStringContainsString((string) 'Start Trading', (string) $html);
     Assert::assertStringContainsString((string) 'View Markets', (string) $html);
@@ -65,7 +65,7 @@ test('kalshi hero shows statistics when enabled', function () {
     Assert::assertStringContainsString((string) '250+', (string) $html);
     Assert::assertStringContainsString((string) 'Active Markets', (string) $html);
     Assert::assertStringContainsString((string) '50K+', (string) $html);
-    Assert::assertStringContainsString((string) 'Total <nome progetto>ions', (string) $html);
+    Assert::assertStringContainsString((string) 'Total Predictions', (string) $html);
     Assert::assertStringContainsString((string) '89%', (string) $html);
     Assert::assertStringContainsString((string) 'Accuracy Rate', (string) $html);
     Assert::assertStringContainsString((string) '5K+', (string) $html);
@@ -79,7 +79,7 @@ test('kalshi hero hides statistics when disabled', function () {
 
     $html = $view->render();
     Assert::assertStringNotContainsString('Active Markets', $html);
-    Assert::assertStringNotContainsString('Total <nome progetto>ions', $html);
+    Assert::assertStringNotContainsString('Total Predictions', $html);
 });
 
 test('kalshi hero shows categories when enabled', function () {

@@ -25,8 +25,8 @@ use Modules\Xot\Tests\XotBaseTestCase;
 /**
  * Base test case for Activity module.
  *
- * Uses shared fixcity_data.sqlite (no RefreshDatabase / migrate:fresh).
- * prepareSharedFixcitySqliteForTesting() runs before transactions begin.
+ * Uses the shared test sqlite, XotBaseTestCase::sharedSqlitePath() (no RefreshDatabase / migrate:fresh).
+ * prepareSharedSqliteForTesting() runs before transactions begin.
  *
  * @property ListLogActivities|null $page
  */
@@ -156,7 +156,7 @@ abstract class TestCase extends XotBaseTestCase
      */
     public static function makeListLogActivitiesPage(): ListLogActivities
     {
-        return new class extends ListLogActivities
+        return new class() extends ListLogActivities
         {
             public static function getResource(): string
             {

@@ -24,7 +24,7 @@ use Modules\User\Models\User;
  * risposte dai cittadini demo (DemoUsersSeeder, creati se mancano), solo se l'articolo non ne ha ancora; l'ultimo thread
  * resta in moderazione, cosi' la demo mostra entrambi gli stati. Nessuna categoria: la tabella `categories` e' condivisa
  * con le categorie delle segnalazioni, e una categoria del blog comparirebbe tra quelle dei ticket.
- * Fuori da local/testing/demo non scrive niente, come FixcityDemoSeeder.
+ * Fuori da local/testing/demo non scrive niente, come i seeder demo dei progetti.
  */
 class DemoContentSeeder extends Seeder
 {

@@ -30,7 +30,7 @@ class CommentsWidget extends XotBaseSchemaWidget
 
     protected static bool $isDiscovered = false;
 
-    // Callers: Themes/Sixteen blog/detail + events/detail + Fixcity ticket-comments
+    // Callers: Themes/Sixteen blog/detail + events/detail + i commenti ai ticket del modulo di progetto
     // (@livewire CommentsWidget). Unique FO comments UI; schema Comment morph.
     // User: «al posto di aggiungere i commenti non si vede piu' il contenuto».
 

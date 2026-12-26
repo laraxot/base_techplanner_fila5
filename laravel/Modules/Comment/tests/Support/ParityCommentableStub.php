@@ -11,7 +11,7 @@ use Modules\Comment\Models\Contracts\CanComment;
 use Modules\Comment\Models\Contracts\Commentable;
 
 /**
- * Commentable stub per test unitari — nessuna dipendenza da Fixcity.
+ * Commentable stub per test unitari — nessuna dipendenza da un modulo di progetto.
  */
 final class ParityCommentableStub extends Model implements Commentable
 {

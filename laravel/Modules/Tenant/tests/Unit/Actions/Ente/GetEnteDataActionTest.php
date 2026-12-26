@@ -7,6 +7,8 @@ namespace Modules\Tenant\Tests\Unit\Actions\Ente;
 use Modules\Tenant\Actions\Ente\GetEnteDataAction;
 use Modules\Tenant\Datas\EnteData;
 
+use function Safe\glob;
+
 /*
  * DCP-289: i dati dell'ente (nome, regione, recapiti, DPO, social, orari) hanno UNA sorgente, `config('ente')` del tenant, e UNA Action che li
  * restituisce gia' normalizzati. Un valore non valido vale "manca": non si mostra e non si linka mai. I valori di prova sono sintetici
@@ -183,22 +185,27 @@ it('chooses the contact for the exercise of data rights: dpo email, then pec, th
 });
 
 it('declares every EnteData field in the tenant file and never ships a placeholder value', function (): void {
-    $path = base_path('config/local/fixcity/ente.php');
-    expect($path)->toBeFile();
+    // Il modulo Tenant e' condiviso: ogni progetto ha i propri tenant, quindi si controllano tutti i file ente.php presenti.
+    $paths = glob(base_path('config/*/*/ente.php'));
+    if ($paths === []) {
+        $this->markTestSkipped('Nessun tenant con config/<dominio>/<tenant>/ente.php in questo progetto.');
+    }
 
-    /** @var array<string, mixed> $config */
-    $config = require $path;
     $fields = array_map(
         static fn (\ReflectionProperty $property): string => $property->getName(),
         (new \ReflectionClass(EnteData::class))->getProperties(\ReflectionProperty::IS_PUBLIC),
     );
+    expect($fields)->not->toBe([]);
 
-    expect($fields)->not->toBe([])
-        ->and(array_diff($fields, array_keys($config)))->toBe([]);
+    foreach ($paths as $path) {
+        /** @var array<string, mixed> $config */
+        $config = require $path;
+        expect(array_diff($fields, array_keys($config)))->toBe([], $path);
 
-    $encoded = json_encode($config, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
-    foreach (['05 0505', '050505', 'Demo', 'Name of the Region', 'Nome della Regione', 'Nome Comune', 'info@comune.it', 'comune@pec.it', '000-0000000'] as $placeholder) {
-        expect($encoded)->not->toContain($placeholder);
+        $encoded = json_encode($config, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+        foreach (['05 0505', '050505', 'Demo', 'Name of the Region', 'Nome della Regione', 'Nome Comune', 'info@comune.it', 'comune@pec.it', '000-0000000'] as $placeholder) {
+            expect($encoded)->not->toContain($placeholder);
+        }
     }
 });
 

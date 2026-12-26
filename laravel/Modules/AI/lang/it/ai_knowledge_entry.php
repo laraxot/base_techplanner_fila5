@@ -20,7 +20,7 @@ return [
         ],
         'collection' => [
             'label' => 'Raccolta',
-            'helper_text' => 'Identifica il progetto o il cliente (es. fixcity-faq).',
+            'helper_text' => 'Identifica il progetto o il cliente (es. portale-faq).',
         ],
         'question' => [
             'label' => 'Domanda tipo',

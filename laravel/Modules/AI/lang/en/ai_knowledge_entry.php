@@ -9,7 +9,7 @@ return [
     'fields' => [
         'id' => ['label' => 'ID'],
         'section' => ['label' => 'Question and answer'],
-        'collection' => ['label' => 'Collection', 'helper_text' => 'Identifies the project or customer (e.g. fixcity-faq).'],
+        'collection' => ['label' => 'Collection', 'helper_text' => 'Identifies the project or customer (e.g. portal-faq).'],
         'question' => ['label' => 'Typical question'],
         'answer' => ['label' => 'Official answer', 'helper_text' => 'The assistant answers only with this information: keep it up to date.'],
         'tags' => ['label' => 'Keywords'],

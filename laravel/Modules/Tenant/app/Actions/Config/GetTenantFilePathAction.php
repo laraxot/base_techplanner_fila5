@@ -54,7 +54,7 @@ class GetTenantFilePathAction
 
     /**
      * La copia usa-e-getta dei contenuti va riempita: senza, nei test non esisteva nessuna pagina CMS (privacy, note legali,
-     * area personale, conferma...) e 210 test Fixcity rispondevano 404. Una volta per processo si riparte dai JSON versionati,
+     * area personale, conferma...) e 210 test di un progetto rispondevano 404. Una volta per processo si riparte dai JSON versionati,
      * cosi' le scritture di un'esecuzione precedente non restano.
      */
     private static function prepareTestingContent(string $tenantName): void

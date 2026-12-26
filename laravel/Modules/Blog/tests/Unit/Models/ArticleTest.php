@@ -30,19 +30,19 @@ class ArticleTest extends TestCase
     use WithFaker;
 
     /**
-     * Article vive su `blog` (stesso MariaDB di Fixcity in testing).
+     * Article vive su `blog` (stesso MariaDB del progetto ospite in testing).
      * Isolamento: DatabaseTransactions sul TestCase root — mai RefreshDatabase.
      *
      * @var list<string>
      */
-    protected array $connectionsToTransact = ['blog', 'fixcity', 'mariadb'];
+    protected array $connectionsToTransact = ['blog', 'mariadb'];
 
     protected Article $article;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->article = new Article;
+        $this->article = new Article();
     }
 
     /**

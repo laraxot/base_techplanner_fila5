@@ -63,13 +63,13 @@ it('collapses nested directory structure into dot notation', function (): void {
  */
 it('lists only the tenant config folders as domains', function (): void {
     $root = sys_get_temp_dir().'/tenant-domains-'.uniqid();
-    foreach (['local/restaurant/database/content/pages', 'local/restaurant/lang/it', 'localhost/database', 'eu/fixcity', 'empty/leaf', 'media.php'] as $dir) {
+    foreach (['local/restaurant/database/content/pages', 'local/restaurant/lang/it', 'localhost/database', 'eu/portale', 'empty/leaf', 'media.php'] as $dir) {
         File::ensureDirectoryExists($root.'/'.$dir);
     }
     File::put($root.'/local/restaurant/xra.php', '');
     File::put($root.'/local/restaurant/database/content/pages/home.json', '');
     File::put($root.'/localhost/app.php', '');
-    File::put($root.'/eu/fixcity/xra.php', '');
+    File::put($root.'/eu/portale/xra.php', '');
     File::put($root.'/media.php/config.php', '');
 
     try {
@@ -77,7 +77,7 @@ it('lists only the tenant config folders as domains', function (): void {
         $names = $action->collapse($action->recurse($root));
         sort($names);
 
-        Assert::assertSame(['fixcity.eu', 'localhost', 'restaurant.local'], $names);
+        Assert::assertSame(['localhost', 'portale.eu', 'restaurant.local'], $names);
     } finally {
         File::deleteDirectory($root);
     }

@@ -16,7 +16,7 @@ use function Safe\realpath;
  * Ricava il nome tenant dall'host (SERVER_NAME / app.url).
  *
  * Pattern: dominio invertito e slugato (`foo.example.com` → `com/example/foo`), poi lookup
- * in `config/<path>`. Se l'host è un symlink (es. `eu/fixcity` → `local/fixcity`), la chiave
+ * in `config/<path>`. Se l'host è un symlink (es. `eu/portale` → `local/portale`), la chiave
  * di config deve usare il path reale, non l'alias — altrimenti Laravel non trova i file.
  *
  * @see docs/contracts/get-tenant-name-action.md
@@ -89,7 +89,7 @@ class GetTenantNameAction
 
     /**
      * Un host può essere un symlink verso la config già caricata da Laravel.
-     * La chiave di config usa il path reale (`local/fixcity`), non l'alias (`eu/fixcity`).
+     * La chiave di config usa il path reale (`local/portale`), non l'alias (`eu/portale`).
      */
     private function tenantNameFromPath(string $path): string
     {

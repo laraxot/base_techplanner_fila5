@@ -23,8 +23,8 @@ final class DemoArticleCatalog
                 'title' => ['it' => 'Piano asfaltature d\'autunno: 14 strade rinnovate', 'en' => 'Autumn resurfacing plan: 14 streets renewed'],
                 'summary' => 'Da lunedì partono i lavori su 14 strade indicate dalle segnalazioni dei cittadini, con chiusure a fasce orarie.',
                 'body' => [
-                    'it' => ['Il piano nasce dalle segnalazioni arrivate su FixCity: le buche più segnalate sono state verificate dagli uffici tecnici e inserite in un calendario unico.', 'I cantieri lavoreranno dalle 9 alle 16 per ridurre i disagi nelle ore di punta. Le strade interessate e le date sono pubblicate nella sezione Segnalazioni.', 'Chi ha inviato una segnalazione riceverà una notifica quando il tratto sarà chiuso.'],
-                    'en' => ['The plan comes from reports sent through FixCity: the most reported potholes were checked by the technical office and put in a single schedule.', 'Work runs from 9am to 4pm to limit rush-hour disruption. Streets and dates are listed in the Reports section.', 'Everyone who sent a report will be notified when their stretch is closed.'],
+                    'it' => ['Il piano nasce dalle segnalazioni arrivate dal portale: le buche più segnalate sono state verificate dagli uffici tecnici e inserite in un calendario unico.', 'I cantieri lavoreranno dalle 9 alle 16 per ridurre i disagi nelle ore di punta. Le strade interessate e le date sono pubblicate nella sezione Segnalazioni.', 'Chi ha inviato una segnalazione riceverà una notifica quando il tratto sarà chiuso.'],
+                    'en' => ['The plan comes from reports sent through the portal: the most reported potholes were checked by the technical office and put in a single schedule.', 'Work runs from 9am to 4pm to limit rush-hour disruption. Streets and dates are listed in the Reports section.', 'Everyone who sent a report will be notified when their stretch is closed.'],
                 ],
             ],
             [
@@ -82,8 +82,8 @@ final class DemoArticleCatalog
                 ],
             ],
             [
-                'slug' => 'fixcity-un-anno-di-segnalazioni', 'image' => 'image-disservizio.png', 'featured' => false, 'days_ago' => 33,
-                'title' => ['it' => 'FixCity, un anno di segnalazioni: cosa abbiamo risolto', 'en' => 'FixCity, one year of reports: what we fixed'],
+                'slug' => 'un-anno-di-segnalazioni', 'image' => 'image-disservizio.png', 'featured' => false, 'days_ago' => 33,
+                'title' => ['it' => 'Un anno di segnalazioni: cosa abbiamo risolto', 'en' => 'One year of reports: what we fixed'],
                 'summary' => 'Oltre 500 segnalazioni gestite, tempi medi di presa in carico scesi a 3 giorni.',
                 'body' => [
                     'it' => ['In dodici mesi i cittadini hanno inviato segnalazioni su strade, illuminazione, rifiuti e verde pubblico. Ogni segnalazione ha un codice e uno stato consultabile.', 'Il prossimo passo è pubblicare i dati aperti mese per mese, così chiunque potrà verificare i tempi di risposta.'],

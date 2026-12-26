@@ -15,7 +15,7 @@ uses(TestCase::class);
 
 /*
  * Proprieta' della sitemap (DCP-273): chi costruisce la sitemap e' Seo, e Seo non conosce chi gli fornisce gli URL.
- * Gli errori che questo test impedisce, entrambi gia' commessi: la classe che costruisce la sitemap messa in Fixcity (DCP-272),
+ * Gli errori che questo test impedisce, entrambi gia' commessi: la classe che costruisce la sitemap messa nel modulo di un progetto (DCP-272),
  * e la sitemap di Seo che importa i modelli di Blog per elencare gli articoli (bozza della sessione parallela, DCP-273).
  * Un modulo che ha URL di dettaglio implementa `Seo\Contracts\SitemapPathsContract` e si registra con il tag
  * `SitemapPathsContract::TAG` nel proprio provider. Doc: Modules/Seo/docs/bmad/architecture-sitemap-ownership.md.

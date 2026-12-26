@@ -17,7 +17,7 @@ class BlogDatabaseSeeder extends Seeder
             $this->command->info('BlogDatabaseSeeder: entity seeders…');
         }
 
-        // FixCity / Design Comuni: DemoContentSeeder = SSoT demo (testi civici,
+        // Design Comuni: DemoContentSeeder = SSoT demo (testi civici,
         // foto locali, Comment morph). ArticleSeeder+CommentSeeder legacy
         // inquinano le liste FO — solo se BLOG_SEED_LEGACY=1.
         $this->call([
