@@ -121,7 +121,7 @@
                         {
                             "title": "Responsabilità Legale",
                             "description": "L'esercente è legalmente responsabile. Una gestione corretta è l'unica tutela in caso di contenziosi.",
-                            "icon": "heroicon-o-gavel"
+                            "icon": "heroicon-o-scale"
                         }
                     ]
                 }
@@ -183,17 +183,17 @@
                         {
                             "title": "Apparecchiature Radiologiche",
                             "description": "Controllo di costanza, tensione, corrente e tempi di esposizione dei generatori.",
-                            "icon": "heroicono-cpu-chip"
+                            "icon": "heroicon-o-cpu-chip"
                         },
                         {
                             "title": "Sistemi di Protezione",
                             "description": "Verifica e test funzionali su sistemi di sicurezza, interblocchi e segnaletica obbligatoria per zone controllate e sorvegliate.",
-                            "icon": "heroicono-light-bulb"
+                            "icon": "heroicon-o-light-bulb"
                         },
                         {
                             "title": "Documentazione e Registri",
                             "description": "Audit sulla corretta tenuta della documentazione obbligatoria.",
-                            "icon": "heroicono-document-check"
+                            "icon": "heroicon-o-document-check"
                         }
                     ]
                 }

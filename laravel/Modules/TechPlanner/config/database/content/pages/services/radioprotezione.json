@@ -40,7 +40,7 @@
                         {
                             "title": "Nomina Esperto di Radioprotezione",
                             "description": "Assunzione dell'incarico obbligatorio e gestione dei rapporti con gli organi di vigilanza (INAIL, ARPA, ASL).",
-                            "icon": "heroicon-o-user-badge",
+                            "icon": "heroicon-o-identification",
                             "url": "{{ route('container0.view',['container0'=>'services','slug0'=>'radioprotezione']) }}"
                         },
                         {
