@@ -84,12 +84,12 @@ class DemoContentSeeder extends Seeder
      */
     private function citizens(): array
     {
-        $query = User::query()->where('email', 'like', '%@fixcity.demo')->orderBy('email')->limit(12);
+        $query = User::query()->where('email', 'like', '%@demo.example.org')->orderBy('email')->limit(12);
         if (! $query->exists()) {
             UserFactory::new()
                 ->count(12)
                 ->state(new Sequence(static fn (Sequence $sequence): array => [
-                    'email' => 'citizen'.($sequence->index + 1).'@fixcity.demo',
+                    'email' => 'citizen'.($sequence->index + 1).'@demo.example.org',
                 ]))
                 ->create();
         }
