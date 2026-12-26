@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use BladeUI\Icons\Exceptions\SvgNotFound;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Str;
 use Modules\TechPlanner\Tests\TestCase;
 
 use function Safe\file_get_contents;
@@ -137,4 +138,19 @@ it('does not paint the blog hero in the off-brand purple gradient', function ():
     $html = Blade::render('<x-pub_theme::blocks.hero.blog title="Blog" subtitle="Guide" search_placeholder="" />');
 
     expect($html)->toContain('from-blue-900')->not->toContain('purple');
+});
+
+it('returns focus to the menu button when Escape closes the mobile menu (WCAG 2.4.3)', function (): void {
+    $html = (string) $this->get('/it')->getContent();
+    $xpath = frontOfficeDom($html);
+    $toggle = frontOfficeNodes($xpath, '//button[@data-mobile-nav-toggle]');
+    $panel = frontOfficeNodes($xpath, '//nav[@id="mobile-menu"]');
+    // DOMDocument scarta gli attributi Alpine con "@": il gestore di Esc si legge dal tag di apertura del pannello
+    $panelTag = Str::before(Str::after($html, 'id="mobile-menu"'), '>');
+
+    expect($toggle)->toHaveCount(1)
+        ->and($toggle[0]->getAttribute('x-ref'))->toBe('mobileToggle')
+        ->and($toggle[0]->getAttribute('aria-controls'))->toBe('mobile-menu')
+        ->and($panel)->toHaveCount(1)
+        ->and($panelTag)->toContain('@keydown.escape.window="if (mobileOpen) { mobileOpen = false; $refs.mobileToggle.focus(); }"');
 });

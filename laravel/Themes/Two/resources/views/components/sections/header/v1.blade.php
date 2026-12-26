@@ -307,6 +307,7 @@
 
                 {{-- Hamburger --}}
                 <button
+                    x-ref="mobileToggle"
                     @click="mobileOpen = !mobileOpen"
                     data-mobile-nav-toggle
                     data-mobile-nav-target="#mobile-menu"
@@ -344,7 +345,8 @@
     <nav
         id="mobile-menu"
         data-mobile-nav-panel
-        @keydown.escape.window="mobileOpen = false"
+        {{-- Esc chiude e riporta il focus sul pulsante: prima restava su un link nascosto e cadeva sul body (WCAG 2.4.3, audit #447). --}}
+        @keydown.escape.window="if (mobileOpen) { mobileOpen = false; $refs.mobileToggle.focus(); }"
         x-show="mobileOpen"
         x-transition:enter="transition ease-out duration-200"
         x-transition:enter-start="opacity-0 -translate-y-2"
