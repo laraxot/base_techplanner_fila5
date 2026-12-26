@@ -29,6 +29,16 @@ scrivere un'Action simile (che invece di imitare il codice dovrebbe riusarle).
   cambio, le due trappole note (`registerConfig()` non ricorsiva, `tableUpdate()` che crea la tabella) e come si
   verifica una modifica che le tocca.
 
+## Contratti di framework e guardie (2026-12-26)
+
+Scritti dai test che portavano già un group `<ID>-INV-<N>` senza un contratto che lo definisse:
+
+- [ApplyMultiFactorAuthenticationToPanelAction](apply-multi-factor-authentication-to-panel-action.md) — modalità MFA del
+  dominio applicata al pannello (`XOT-MFA-MODE-INV-1..4`, ADR 0047).
+- [MFA del pannello principale e del profilo](main-panel-multi-factor-authentication.md) — `XOT-MFA-OPTIONAL-INV-1..4`.
+- [Guardie statiche di Xot](framework-guards.md) — docblock unico, suffisso `Contract`, `$navigationIcon`, file delle
+  pagine impostazioni, `SheetsExport` su maatwebsite 3/4, retention dei log.
+
 ## Formato e verifica
 
 Un contratto descrive cosa **promette** un'Action di Xot (input, output, invarianti con ID stabile, effetti collaterali, errori, cosa non fa), senza trasformare ogni metodo interno in un contratto, e distingue il **promesso** dal **dimostrato**: la colonna `Group Pest` contiene l'ID quando esiste un test con `->group('<ID>')`, altrimenti `— (non dimostrato)`.

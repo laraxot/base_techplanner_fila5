@@ -188,6 +188,8 @@ Per le bozze ereditate, gli ID senza group sono elencati nella tabella `Invarian
 
 ## Altri file della cartella
 
+- [Stato dell'app di autenticazione nel profilo](edit-profile-app-authentication-state.md): contratto di framework
+  (`USER-PROFILE-APP-AUTH-STATE-INV-1`, 2026-12-26).
 - [INDEX](INDEX.md): inventario machine-readable di tutti i contratti. [index](index.md): registro operativo di tutti i contratti con invarianti e comandi per i group. L'elenco storico `archive/docs-legacy/contracts/INDEX.md` non è più nel repository (verificato il 2026-12-08).
 - [HasTeamsAndUserContract](hasteamsandusercontract.md) e [TeamContract](teamcontract.md): appunti sulle due interfacce, `type: concept` e senza invarianti: non sono contratti di Action e l'audit li segnala. Proposta: spostarli in `docs/models/` (non spostati).
 

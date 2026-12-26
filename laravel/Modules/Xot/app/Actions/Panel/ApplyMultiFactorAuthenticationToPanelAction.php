@@ -16,6 +16,8 @@ use Spatie\QueueableAction\QueueableAction;
  *
  * @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
  * @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
+ *
+ * @contract docs/contracts/apply-multi-factor-authentication-to-panel-action.md
  */
 final class ApplyMultiFactorAuthenticationToPanelAction
 {

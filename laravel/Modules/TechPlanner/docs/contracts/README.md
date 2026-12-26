@@ -40,6 +40,13 @@ Inventario machine-readable: [INDEX.md](INDEX.md); tabella di lavoro: [index.md]
 - [PurgeExpiredContactMessagesAction](purge-expired-contact-messages-action.md) — cancella i messaggi scaduti; inerte senza retention.
 - [UpdateAllClientCoordinatesAction](update-all-client-coordinates-action.md) — geocodifica con Google i clienti senza coordinate.
 
+## Contratti di framework (2026-12-26)
+
+- [Migrazioni che allineano le tabelle legacy](legacy-tables-migrations.md) — `device_verifications` e `medical_directors`
+  nella forma vecchia ricevono le colonne mancanti senza perdere nulla (`TECHPLANNER-*-LEGACY-INV-1..4`).
+- [MFA facoltativa nel dominio TechPlanner](multi-factor-authentication.md) — `TECHPLANNER-MFA-OPTIONAL-INV-1..2`,
+  `TECHPLANNER-MFA-PROFILE-LINK-INV-1`.
+
 ## Harness minimo: ownership, evidenza e recupero (2026-11-27)
 
 I contratti di **module_techplanner_fila5** restano accanto alle Action, interfacce o superfici di questo package; root e Xot definiscono lo standard, non copiano le promesse. Un contratto comportamentale esplicita **Input, Output, Invarianti, Effetti collaterali, Errori, Non fa**; ogni ID di invariante punta a un group Pest effettivo oppure segnala `non dimostrata`. Se esiste la classe, il docblock deve rimandare al file con `@contract` e `@see`; per temi senza classi PHP non inventare Action/contratti.

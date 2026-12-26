@@ -54,7 +54,8 @@ contratto nello stesso commit.
 ## Contratti
 
 54 contratti, uno per Action referenziata da un docblock `@contract`. L'inventario completo con classe e invarianti
-e' in [INDEX.md](INDEX.md); l'elenco file in [index.md](index.md). Riepilogo per area:
+e' in [INDEX.md](INDEX.md); l'elenco file in [index.md](index.md). Contratto di framework: [i contratti usano il suffisso
+`Contract`](contracts-naming.md) (`NOTIFY-CONTRACT-NAMING-INV-1`, 2026-12-26). Riepilogo per area:
 
 - **Orchestrazione e template** (11): `SendNotificationAction`, `SendNotificationToRecipientAction`, `NotificationManager`,
   `SendRecordNotificationAction`, `SendRecordsNotificationAction`, `SendAppointmentNotificationAction` (stub),
