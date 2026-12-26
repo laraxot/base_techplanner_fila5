@@ -15,9 +15,9 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  *
  * Prove: audit statico del 2026-11-04, nessun `EXPLAIN` su volumi di produzione.
  *
- * @see ../../../<nome progetto>/docs/stories/<nome progetto>-query-lente-e-indici.story.md
+ * Story di origine: query-lente-e-indici, nel repository del progetto ospite che l'ha richiesta.
  */
-return new class extends XotBaseMigration
+return new class() extends XotBaseMigration
 {
     protected ?string $model_class = AuthenticationLog::class;
 
@@ -35,18 +35,18 @@ return new class extends XotBaseMigration
     {
         return [
             // RecentLoginsWidget, UserOverview, UsersChartWidget: filtro/ordine su login_at e login_successful.
-            (new AuthenticationLog)->getTable() => [
+            (new AuthenticationLog())->getTable() => [
                 'authentication_logs_login_at_successful_index' => ['login_at', 'login_successful'],
                 // Il model:prune cancella per created_at (AuthenticationLog::prunable, 365 giorni).
                 'authentication_logs_created_at_index' => ['created_at'],
             ],
             // RetrieveSocialiteUserAction: provider + provider_id a ogni accesso SSO, user_id + provider per i collegamenti.
-            (new SocialiteUser)->getTable() => [
+            (new SocialiteUser())->getTable() => [
                 'socialite_users_provider_index' => ['provider', 'provider_id'],
                 'socialite_users_user_id_index' => ['user_id'],
             ],
             // Ricostruzione della cache Spatie: role_id = ? e permission_id IN (...). Oggi la tabella ha solo la PK.
-            (new RoleHasPermission)->getTable() => [
+            (new RoleHasPermission())->getTable() => [
                 'role_has_permission_role_permission_index' => ['role_id', 'permission_id'],
                 'role_has_permission_permission_role_index' => ['permission_id', 'role_id'],
             ],

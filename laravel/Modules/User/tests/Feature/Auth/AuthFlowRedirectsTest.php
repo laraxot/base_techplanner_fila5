@@ -85,24 +85,24 @@ test('login goes back to the intended url', function (): void {
 
 test('the login page remembers a same-host return url', function (string $source, string $value, string $expected): void {
     $request = $source === 'query'
-        ? Request::create('http://fixcity.local/it/auth/login', 'GET', ['redirect' => $value])
-        : Request::create('http://fixcity.local/it/auth/login', 'GET', [], [], [], ['HTTP_REFERER' => $value]);
+        ? Request::create('http://app.local/it/auth/login', 'GET', ['redirect' => $value])
+        : Request::create('http://app.local/it/auth/login', 'GET', [], [], [], ['HTTP_REFERER' => $value]);
     session()->forget('url.intended');
 
     app(RememberLoginReturnUrlAction::class)->execute($request);
 
     expect(session('url.intended'))->toBe($expected);
 })->with([
-    'referer ticket' => ['referer', 'http://fixcity.local/it/tickets/42', 'http://fixcity.local/it/tickets/42'],
-    'referer blog' => ['referer', 'http://fixcity.local/it/blog/una-notizia?x=1', 'http://fixcity.local/it/blog/una-notizia?x=1'],
-    'query relative event' => ['query', '/it/events/festa', 'http://fixcity.local/it/events/festa'],
-    'query absolute same host' => ['query', 'http://fixcity.local/it/events/festa', 'http://fixcity.local/it/events/festa'],
+    'referer ticket' => ['referer', 'http://app.local/it/tickets/42', 'http://app.local/it/tickets/42'],
+    'referer blog' => ['referer', 'http://app.local/it/blog/una-notizia?x=1', 'http://app.local/it/blog/una-notizia?x=1'],
+    'query relative event' => ['query', '/it/events/festa', 'http://app.local/it/events/festa'],
+    'query absolute same host' => ['query', 'http://app.local/it/events/festa', 'http://app.local/it/events/festa'],
 ]);
 
 test('the login page refuses an unsafe return url', function (string $source, string $value): void {
     $request = $source === 'query'
-        ? Request::create('http://fixcity.local/it/auth/login', 'GET', ['redirect' => $value])
-        : Request::create('http://fixcity.local/it/auth/login', 'GET', [], [], [], ['HTTP_REFERER' => $value]);
+        ? Request::create('http://app.local/it/auth/login', 'GET', ['redirect' => $value])
+        : Request::create('http://app.local/it/auth/login', 'GET', [], [], [], ['HTTP_REFERER' => $value]);
     session()->forget('url.intended');
 
     app(RememberLoginReturnUrlAction::class)->execute($request);
@@ -114,7 +114,7 @@ test('the login page refuses an unsafe return url', function (string $source, st
     'backslash' => ['query', '/\\evil.example'],
     'javascript scheme' => ['query', 'javascript:alert(1)'],
     'referer other host' => ['referer', 'https://evil.example/it/blog/x'],
-    'referer auth page' => ['referer', 'http://fixcity.local/it/auth/register'],
+    'referer auth page' => ['referer', 'http://app.local/it/auth/register'],
     'query auth page' => ['query', '/it/auth/login'],
     'empty' => ['query', ''],
 ]);
@@ -135,12 +135,12 @@ test('opening the login page from another site remembers nothing', function (): 
 });
 
 test('the referer does not replace an url saved by the auth middleware', function (): void {
-    session()->put('url.intended', 'http://fixcity.local/it/tickets/create');
-    $request = Request::create('http://fixcity.local/it/auth/login', 'GET', [], [], [], ['HTTP_REFERER' => 'http://fixcity.local/it/tickets']);
+    session()->put('url.intended', 'http://app.local/it/tickets/create');
+    $request = Request::create('http://app.local/it/auth/login', 'GET', [], [], [], ['HTTP_REFERER' => 'http://app.local/it/tickets']);
 
     app(RememberLoginReturnUrlAction::class)->execute($request);
 
-    expect(session('url.intended'))->toBe('http://fixcity.local/it/tickets/create');
+    expect(session('url.intended'))->toBe('http://app.local/it/tickets/create');
 });
 
 test('the reset link page mounts the reset widget with the token', function (): void {

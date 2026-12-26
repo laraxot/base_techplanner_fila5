@@ -8,9 +8,9 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
 
 /**
  * Owner migration for authentication_logs on connection `user`
- * (DB_DATABASE_USER / fixcity_user). Never create this table on fixcity_data.
+ * (DB_DATABASE_USER, e.g. <project>_user). Never create this table on the project data database.
  */
-return new class extends XotBaseMigration
+return new class() extends XotBaseMigration
 {
     protected ?string $model_class = AuthenticationLog::class;
 

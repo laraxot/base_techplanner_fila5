@@ -12,7 +12,7 @@ use Modules\User\Contracts\UserContract;
 use Modules\User\Models\AuthenticationLog;
 
 /**
- * Persist an authentication_logs row on the User connection (`user` / fixcity_user).
+ * Persist an authentication_logs row on the User connection (`user`, database DB_DATABASE_USER).
  *
  * Skips safely when the table is missing so a misconfigured deploy cannot turn
  * a failed/successful login into a 500 (BMAD: audit must not break auth UX).
@@ -32,7 +32,7 @@ final class RecordAuthenticationLogAction
      */
     public function execute(UserContract&HasAuthentications $user, array $attributes): void
     {
-        $log = new AuthenticationLog;
+        $log = new AuthenticationLog();
         $connection = $log->getConnectionName() ?? 'user';
         $table = $log->getTable();
 

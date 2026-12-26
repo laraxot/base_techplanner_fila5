@@ -12,7 +12,7 @@ uses(TestCase::class);
  * 1. Behaviour: AuthenticationLog connection ownership + action source contract
  *    (Modules\User\Actions\Auth\RecordAuthenticationLogAction).
  * 2. Existing: HasAuthenticationLogTraitTest, UserAuthenticationTest — no action unit.
- * 3. User: «authentication_logs e' giusto che sia dentro fixcity_user».
+ * 3. User: «authentication_logs e' giusto che sia dentro il db user».
  */
 test('authentication log model declares user connection', function (): void {
     $source = file_get_contents(

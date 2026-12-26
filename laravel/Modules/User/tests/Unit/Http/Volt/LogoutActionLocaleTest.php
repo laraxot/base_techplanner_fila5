@@ -24,7 +24,7 @@ function logoutRedirectPath(?string $referer): string
     app()->instance('request', Request::create('/logout', 'POST', [], [], [], $server));
     app()->setLocale('it');
 
-    $path = parse_url((new LogoutAction)()->getTargetUrl(), PHP_URL_PATH);
+    $path = parse_url((new LogoutAction())()->getTargetUrl(), PHP_URL_PATH);
     Assert::assertIsString($path);
 
     return $path;
@@ -33,16 +33,16 @@ function logoutRedirectPath(?string $referer): string
 it('goes back to the home of the language the user was browsing', function (string $referer, string $expected): void {
     Assert::assertSame($expected, logoutRedirectPath($referer));
 })->with([
-    'german' => ['http://fixcity.test/de/blog', '/de'],
-    'spanish' => ['http://fixcity.test/es/area-personale/pratiche', '/es'],
-    'english home' => ['http://fixcity.test/en', '/en'],
+    'german' => ['http://app.test/de/blog', '/de'],
+    'spanish' => ['http://app.test/es/area-personale/pratiche', '/es'],
+    'english home' => ['http://app.test/en', '/en'],
 ]);
 
 it('keeps the application language when the referer says nothing usable', function (?string $referer): void {
     Assert::assertSame('/it', logoutRedirectPath($referer));
 })->with([
-    'invented language' => ['http://fixcity.test/xx/blog'],
-    'no language prefix' => ['http://fixcity.test/blog'],
+    'invented language' => ['http://app.test/xx/blog'],
+    'no language prefix' => ['http://app.test/blog'],
     'no referer' => [null],
-    'host smuggled in the path' => ['http://fixcity.test//evil.com/de'],
+    'host smuggled in the path' => ['http://app.test//evil.com/de'],
 ]);

@@ -106,7 +106,7 @@ abstract class TestCase extends XotBaseTestCase
      * Su MariaDB (CI e sviluppo) lo schema del database `*_test` non viene costruito da
      * `xot:build-test-sqlite`, che popola solo lo SQLite condiviso: senza questo passo i test
      * che girano prima del primo `Tests\TestCase` (che lancia `migrate`) muoiono con
-     * "Table 'fixcity_user_test.users' doesn't exist". `migrate` e' additivo (mai `fresh`)
+     * "Table '<progetto>_user_test.users' doesn't exist". `migrate` e' additivo (mai `fresh`)
      * e la `TestDatabaseGuard` garantisce che ogni connessione punti a un database `_test`.
      * Va fatto prima di aprire le transazioni: in MySQL ogni DDL fa commit implicito.
      *
@@ -188,10 +188,10 @@ abstract class TestCase extends XotBaseTestCase
      * Come `Tests\TestCase`: anche `mariadb` (default in CI) va in transazione, altrimenti le
      * righe scritte dai test restano nel DB `_test`.
      *
-     * Qui NON si elencano connessioni di progetto. `fixcity` era in questo elenco: e' il nome
-     * del modulo-progetto di `base_fixcity_fila5`, da cui questa TestCase e' stata copiata, e in
+     * Qui NON si elencano connessioni di progetto. In questo elenco c'era la connessione del
+     * modulo-progetto del repository da cui questa TestCase e' stata copiata, e in
      * `base_quaeris_fila5` non esiste nessuna connessione con quel nome. Effetto misurato:
-     * `InvalidArgumentException: Database connection [fixcity] not configured.` in `setUp()`,
+     * `InvalidArgumentException: Database connection [<progetto>] not configured.` in `setUp()`,
      * cioe' OGNI test del modulo User rosso prima di eseguire una sola asserzione.
      * Il modulo User e' condiviso fra i progetti: la connessione del Profile la aggiunge il
      * progetto, non il modulo. `connectionsToTransact()` scarta comunque i nomi non configurati.
@@ -655,7 +655,7 @@ abstract class TestCase extends XotBaseTestCase
             'role' => 'member',
         ], $attributes);
 
-        $invitation = new TeamInvitation;
+        $invitation = new TeamInvitation();
         $invitation->forceFill($payload);
         $invitation->save();
 
@@ -665,15 +665,15 @@ abstract class TestCase extends XotBaseTestCase
     /**
      * Una transazione di test per ogni ISTANZA di connessione, non per ogni nome.
      *
-     * `TenantServiceProvider::aliasModuleConnectionsToDefault()` risolve le connessioni di modulo senza database proprio (`fixcity`,
+     * `TenantServiceProvider::aliasModuleConnectionsToDefault()` risolve le connessioni di modulo senza database proprio (quella del modulo di progetto,
      * `comment`, `media`, `blog`) sulla stessa istanza `Connection` della default. Con i cinque nomi il trait apriva quattro livelli
      * sulla stessa connessione: un'Action con `transaction()` committava al livello 4, mai a 1, e il DatabaseTransactionsManager di test
      * non eseguiva piu' i callback "dopo il commit" (observer `ShouldHandleEventsAfterCommit`, eventi `ShouldDispatchAfterCommit`).
      * Effetto in CI su MariaDB: nessuna notifica di approvazione, scarto o chiusura (TicketLifecycleNotificationTest, area personale).
      * Lo skip del manager conta i nomi restituiti qui, quindi ogni nome deve corrispondere a una sola transazione aperta.
      *
-     * I nomi senza configurazione si saltano: la lista e' condivisa tra i progetti del monorepo e `fixcity` esiste solo
-     * dove il modulo Fixcity e' attivo; altrove `connection('fixcity')` lanciava «not configured» e nessun test partiva.
+     * I nomi senza configurazione si saltano: la lista e' condivisa tra i progetti del monorepo e la connessione di un modulo di
+     * progetto esiste solo dove quel modulo e' attivo; altrove `connection('<progetto>')` lanciava «not configured» e nessun test partiva.
      *
      * @return list<string>
      */

@@ -1,10 +1,12 @@
 <?php
 
 declare(strict_types=1);
+use Illuminate\Support\Str;
 use Modules\User\Models\Permission;
 use Modules\User\Models\Role;
 use Modules\User\Models\Team;
 use Modules\User\Tests\TestCase;
+use Modules\Xot\Datas\XotData;
 use PHPUnit\Framework\Assert;
 use Spatie\Permission\PermissionRegistrar;
 use Spatie\Permission\Support\Config as PermissionConfig;
@@ -22,10 +24,10 @@ test('spatie permission registrar uses user module models for teams', function (
     Assert::assertSame(Team::class, $registrar->getTeamClass());
     Assert::assertSame(Team::class, PermissionConfig::teamModel());
     Assert::assertTrue(config('permission.teams'));
-    Assert::assertSame('user', (new Permission)->getConnectionName());
-    Assert::assertSame('user', (new Role)->getConnectionName());
+    Assert::assertSame('user', (new Permission())->getConnectionName());
+    Assert::assertSame('user', (new Role())->getConnectionName());
     Assert::assertNotSame(
         config('database.connections.user.database'),
-        config('database.connections.fixcity.database'),
+        config('database.connections.'.Str::lower(XotData::make()->main_module).'.database'),
     );
 });

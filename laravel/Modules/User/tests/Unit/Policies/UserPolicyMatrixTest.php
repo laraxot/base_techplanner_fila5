@@ -28,7 +28,7 @@ const DCP285_ADMIN_ROLES = ['super-admin', 'admin', 'user::admin'];
 /**
  * Ruoli che esistono nel progetto ma non amministrano gli utenti. `null` = cittadino senza ruoli.
  */
-const DCP285_NON_ADMIN_ROLES = [null, 'user', 'operator', 'moderator', 'fixcity::admin', 'restaurant::admin'];
+const DCP285_NON_ADMIN_ROLES = [null, 'user', 'operator', 'moderator', 'portale::admin', 'restaurant::admin'];
 
 /**
  * @param  class-string<Model&UserContract>  $class
@@ -36,7 +36,7 @@ const DCP285_NON_ADMIN_ROLES = [null, 'user', 'operator', 'moderator', 'fixcity:
 function dcp285User(?string $role = null, ?string $class = null): UserContract&Model
 {
     $class ??= User::class;
-    // forceCreate: la factory di Modules\Fixcity\Models\User valorizza solo il nome (email vuota, unica) e perderebbe gli attributi.
+    // forceCreate: la factory dell'utente di un modulo di progetto valorizza solo il nome (email vuota, unica) e perderebbe gli attributi.
     $user = $class::query()->forceCreate(UserFactory::new()->makeOne()->getAttributes());
 
     if ($role !== null) {

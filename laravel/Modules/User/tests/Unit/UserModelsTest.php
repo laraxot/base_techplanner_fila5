@@ -39,10 +39,10 @@ it('can create a user with profile', function () {
         'email' => $email,
     ]);
 
-    // $user->profile usa la classe Profile del progetto (XotData::getProfileClass(), es. Fixcity su
+    // $user->profile usa la classe Profile del progetto (XotData::getProfileClass(), es. il modulo di progetto su
     // un'altra connessione): il profilo va creato con quella, non con Modules\User\Models\Profile.
     $profileClass = XotData::make()->getProfileClass();
-    $profile = new $profileClass;
+    $profile = new $profileClass();
     $profile->setAttribute('user_id', $user->id);
     $profile->save();
 

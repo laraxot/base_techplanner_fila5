@@ -9,9 +9,9 @@ uses(TestCase::class);
 
 /**
  * Gate facts:
- * 1. Behaviour: Permission/Role live on connection `user` (`fixcity_user`).
+ * 1. Behaviour: Permission/Role live on connection `user` (database DB_DATABASE_USER).
  * 2. Existing: PermissionTest — no connection ownership contract.
- * 3. User: «permissions deve stare dentro il db fixcity_user».
+ * 3. User: «permissions deve stare dentro il db user».
  */
 test('permission and role models declare user connection', function (): void {
     $permission = file_get_contents(
