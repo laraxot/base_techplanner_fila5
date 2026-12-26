@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Schema;
 use Modules\Employee\Enums\WorkHourTypeEnum;
 use Modules\Employee\Models\WorkHour;
 use Modules\Employee\Tests\TestCase;
+use Modules\User\Models\User;
 use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
@@ -16,6 +17,7 @@ uses(TestCase::class);
 /*
  * `type` e' castato a WorkHourTypeEnum: i confronti con la stringa `->value` erano sempre falsi,
  * quindi isClockIn() & co. davano false, getNextAction() rispondeva sempre clock_in e il conteggio ore era 0.
+ * Gli id utente sono UUID: le funzioni accettano stringhe (con int il dashboard andava in TypeError).
  */
 
 it('recognises each entry type through its helper', function (WorkHourTypeEnum $type, string $helper): void {
@@ -39,9 +41,8 @@ it('follows the clock-in, break, clock-out cycle and counts worked hours', funct
         $this->markTestSkipped('Tabella work_hours assente nel database di test.');
     }
 
-    $employeeId = 987654;
+    $employeeId = User::factory()->createOne()->id;
     $day = Carbon::parse('2026-03-02');
-    WorkHour::query()->where('employee_id', $employeeId)->delete();
 
     $record = static function (WorkHourTypeEnum $type, string $time) use ($employeeId, $day): void {
         WorkHour::query()->create([

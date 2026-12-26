@@ -36,7 +36,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
 /**
  * Class Employee.
  *
- * @property int $id
+ * @property string $id
  * @property int|null $user_id
  * @property string $employee_code
  * @property array<string, mixed> $personal_data

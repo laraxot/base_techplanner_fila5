@@ -46,7 +46,6 @@ use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
  *
  * Admin user type using Single Table Inheritance with Parental package.
  * Child class of User model for administrative users.
- * @property int $id
  * @property string $name
  * @property string $email
  * @property string $password

@@ -41,7 +41,7 @@ use Spatie\ModelStates\HasStatesContract;
  * Extends BaseUser with Single Table Inheritance for Employee module.
  * Parent class for Admin and Employee models using Parental STI.
  *
- * @property int $id
+ * @property string $id
  * @property string $name
  * @property string $email
  * @property string $password

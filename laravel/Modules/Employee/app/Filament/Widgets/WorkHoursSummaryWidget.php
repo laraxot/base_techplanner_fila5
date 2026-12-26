@@ -18,14 +18,12 @@ class WorkHoursSummaryWidget extends XotBaseSchemaWidget
 
     protected int|string|array $columnSpan = 1;
 
-
     public function getViewData(): array
     {
         $startOfWeek = now()->startOfWeek();
         $endOfWeek = now()->endOfWeek();
 
-        /** @var int $employeeId */
-        $employeeId = (int) (Auth::id() ?? 0);
+        $employeeId = (string) Auth::id();
 
         $workHours = WorkHour::query()
             ->where('employee_id', $employeeId)

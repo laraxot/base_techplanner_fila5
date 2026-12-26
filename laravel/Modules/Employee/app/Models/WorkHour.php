@@ -18,7 +18,7 @@ use Modules\User\Models\User;
  * Class WorkHour.
  *
  * @property int $id
- * @property int $employee_id
+ * @property string $employee_id
  * @property WorkHourTypeEnum $type
  * @property Carbon $timestamp
  * @property float|null $location_lat
@@ -41,7 +41,7 @@ use Modules\User\Models\User;
  * @property-read Profile|null $updater
  *
  * @method static Builder<static>|WorkHour forDate(\Carbon\Carbon $date)
- * @method static Builder<static>|WorkHour forEmployee(int $employeeId)
+ * @method static Builder<static>|WorkHour forEmployee(string $employeeId)
  * @method static Builder<static>|WorkHour newModelQuery()
  * @method static Builder<static>|WorkHour newQuery()
  * @method static Builder<static>|WorkHour ofType(string $type)
@@ -167,7 +167,7 @@ class WorkHour extends BaseModel
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeForEmployee(Builder $query, int $employeeId): Builder
+    public function scopeForEmployee(Builder $query, string $employeeId): Builder
     {
         return $query->where('employee_id', $employeeId);
     }
@@ -264,7 +264,7 @@ class WorkHour extends BaseModel
     /**
      * Get the last work hour entry for an employee on a specific date.
      */
-    public static function getLastEntryForEmployee(int $employeeId, ?Carbon $date = null): ?WorkHour
+    public static function getLastEntryForEmployee(string $employeeId, ?Carbon $date = null): ?WorkHour
     {
         $date ??= Carbon::today();
 
@@ -280,7 +280,7 @@ class WorkHour extends BaseModel
     /**
      * Get the next expected action for an employee based on their last entry.
      */
-    public static function getNextAction(int $employeeId, ?Carbon $date = null): string
+    public static function getNextAction(string $employeeId, ?Carbon $date = null): string
     {
         $lastEntry = static::getLastEntryForEmployee($employeeId, $date);
 
@@ -293,14 +293,13 @@ class WorkHour extends BaseModel
             WorkHourTypeEnum::BREAK_START => WorkHourTypeEnum::BREAK_END->value,
             WorkHourTypeEnum::BREAK_END => WorkHourTypeEnum::CLOCK_OUT->value,
             WorkHourTypeEnum::CLOCK_OUT => WorkHourTypeEnum::CLOCK_IN->value,
-            default => WorkHourTypeEnum::CLOCK_IN->value,
         };
     }
 
     /**
      * Validate if a new entry is allowed based on the last entry.
      */
-    public static function isValidNextEntry(int $employeeId, string $type, ?Carbon $date = null): bool
+    public static function isValidNextEntry(string $employeeId, string $type, ?Carbon $date = null): bool
     {
         $expectedAction = static::getNextAction($employeeId, $date);
 
@@ -313,7 +312,7 @@ class WorkHour extends BaseModel
      * @return EloquentCollection<int, WorkHour>
      */
     public static function getTodayEntries(
-        int $employeeId,
+        string $employeeId,
         ?Carbon $date = null,
     ): EloquentCollection {
         $date ??= Carbon::today();
@@ -333,7 +332,7 @@ class WorkHour extends BaseModel
      *
      * @return float Hours worked
      */
-    public static function calculateWorkedHours(int $employeeId, ?Carbon $date = null): float
+    public static function calculateWorkedHours(string $employeeId, ?Carbon $date = null): float
     {
         $entries = static::getTodayEntries($employeeId, $date);
 
@@ -380,7 +379,7 @@ class WorkHour extends BaseModel
     /**
      * Get the current status for an employee.
      */
-    public static function getCurrentStatus(int $employeeId, ?Carbon $date = null): string
+    public static function getCurrentStatus(string $employeeId, ?Carbon $date = null): string
     {
         $lastEntry = static::getLastEntryForEmployee($employeeId, $date);
 
@@ -393,7 +392,6 @@ class WorkHour extends BaseModel
             WorkHourTypeEnum::BREAK_START => 'on_break',
             WorkHourTypeEnum::BREAK_END => 'clocked_in',
             WorkHourTypeEnum::CLOCK_OUT => 'clocked_out',
-            default => 'not_clocked_in',
         };
     }
 }

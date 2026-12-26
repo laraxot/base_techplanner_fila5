@@ -242,7 +242,6 @@ class TimeClockPage extends XotBasePage implements HasTable
             WorkHourTypeEnum::CLOCK_OUT => 'clocked_out',
             WorkHourTypeEnum::BREAK_START => 'on_break',
             WorkHourTypeEnum::BREAK_END => 'working',
-            default => 'unknown',
         };
     }
 }
