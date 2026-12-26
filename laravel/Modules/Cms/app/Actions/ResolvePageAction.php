@@ -21,6 +21,10 @@ use Spatie\QueueableAction\QueueableAction;
  * 2. Verifica se esiste una pagina CMS con slug esatto (container.slug).
  * 3. Fallback a una pagina CMS generica (container.view).
  *
+ * Deprecata: gemella di {@see GetPageAction} con lo stesso codice; il prefisso Resolve e' vietato dall'ADR Xot 0016.
+ * Il codice nuovo usa GetPageAction. Niente tag deprecated finche' test e pagine Folio dei temi la chiamano:
+ * phpstan-deprecation-rules segnalerebbe ogni chiamata.
+ *
  * @contract docs/contracts/page-resolution-action.md
  * @contract docs/contracts/resolve-page-action.md
  *

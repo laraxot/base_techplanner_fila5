@@ -37,9 +37,8 @@ Regole: [regola canonica](../../../Xot/docs/rules/action-behavioral-contract.md)
 
 ## Contratti
 
-- [GetPageAction](get-page-action.md) — modello solo da elenco e con policy `view`, poi pagina CMS esatta o generica (versione con tabella invarianti e ADR dell'allowlist).
-- [ResolvePageAction](resolve-page-action.md) — stesso contratto di `get-page-action.md` per `ResolvePageAction`, che oggi ha lo stesso codice di `GetPageAction` (verificato il 2026-12-26 con `diff`: cambia solo il nome della classe); quale delle due resta non è deciso.
-- [GetPageAction, contratto di risoluzione Folio](page-resolution-action.md) — la stessa Action vista dalle rotte `[container0]/[slug0]`: `renderMode`, `item`, `pageSlug`; un contenitore fuori allowlist non carica modelli dall'URL.
+- [GetPageAction, contratto di risoluzione Folio](page-resolution-action.md) (canonico; [get-page-action.md](get-page-action.md) è solo un rimando dal 2026-12-26) — le rotte `[container0]/[slug0]`: `renderMode`, `item`, `pageSlug`; un contenitore fuori allowlist non carica modelli dall'URL (`CMS-RESOLVE-PAGE-INV-1..7`).
+- [ResolvePageAction](resolve-page-action.md) — deprecata (ADR Xot 0016): stesso codice di `GetPageAction`, nessuna invariante propria; resta per le pagine Folio dei temi che la chiamano ancora.
 - [GetPageMetaAction](page-meta-resolution-action.md) — titolo e descrizione della pagina in rendering: priorità modello poi blocchi, descrizioni da 160 caratteri al massimo, valore già registrato non sovrascritto.
 - [ValidatePageMiddlewareAction](validate-page-middleware-action.md) — allowlist dei middleware dichiarati nel JSON di pagina.
 - [Contratto `PageSlugMiddleware`](page-slug-middleware.md) — esegue i middleware dichiarati dal contenuto CMS e risponde 404 alle route legacy di profilo non risolvibili, 503 fail-closed se lo slug non è determinabile.

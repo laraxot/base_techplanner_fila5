@@ -4,7 +4,7 @@ type: contract
 action: "Modules\Cms\Actions\ResolvePageAction"
 tags: [contract, action, cms, folio, sicurezza]
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 # ResolvePageAction
@@ -24,13 +24,13 @@ Chiamante: pagina Folio del tema `[container0]/[slug0]`.
 
 ## Invarianti
 
-| ID | Regola | Group Pest |
-|---|---|---|
-| CMS-RESOLVE-PAGE-INV-1 | Un contenitore non elencato in `cms.config.container0_models` (ne' `blog`/`events`) non carica alcun modello: niente euristiche sul nome. | `CMS-RESOLVE-PAGE-INV-1` |
-| CMS-RESOLVE-PAGE-INV-2 | Un modello elencato e' esposto solo se `Gate::allows('view')` per chi guarda; negato o senza policy e' indistinguibile da non trovato. | `CMS-RESOLVE-PAGE-INV-2` |
-| CMS-RESOLVE-PAGE-INV-3 | Il record si legge con `resolveRouteBinding()`: gli scope globali del modello valgono. | `CMS-RESOLVE-PAGE-INV-3` |
-| CMS-RESOLVE-PAGE-INV-4 | Una voce di config che non e' una sottoclasse di `Model` e' ignorata. | `CMS-RESOLVE-PAGE-INV-4` |
-| CMS-RESOLVE-PAGE-INV-5 | `blog` ed `events` passano solo dai finder Blog dei contenuti pubblicati, del tipo giusto (un post non e' un evento). | `CMS-RESOLVE-PAGE-INV-5` |
+`ResolvePageAction` e' **deprecata**: ha lo stesso codice di `GetPageAction` (verificato con `diff` il 2026-12-26: cambiano
+solo il nome della classe e il docblock) e il prefisso `Resolve*` e' vietato dall'[ADR Xot 0016](../../../Xot/docs/adr/0016-action-names-get-not-resolve.md).
+Le invarianti `CMS-RESOLVE-PAGE-INV-1` ... `-INV-7` sono definite una volta sola, nel contratto canonico
+[page-resolution-action.md](page-resolution-action.md): un ID in due contratti farebbe provare a `--group=<ID>` due promesse
+(`ContractInvariantsAreProvenTest`). Per questa classe valgono per identita' del codice, non per un test proprio.
+Chiamanti rimasti (2026-12-26): le pagine Folio `[container0]/[slug0]` dei temi Meetup, Sixteen e TwentyOne; vanno portati a
+`GetPageAction`.
 
 ## Effetti collaterali
 

@@ -4,7 +4,7 @@ type: contract
 action: "Modules\Activity\Actions\Log\ResolveLogFilePathAction"
 tags: [contract, action, log-viewer, security, filesystem]
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-26
 related:
   - ../adr/0003-log-viewer-single-path-resolver.md
   - ../../app/Actions/Log/ResolveLogFilePathAction.php
@@ -33,13 +33,13 @@ Test: `cd laravel && vendor/bin/pest Modules/Activity/tests/Unit/Actions/Log/Res
 
 ## Invarianti
 
-| ID | Regola | Group Pest |
-|---|---|---|
-| ACTIVITY-LOGFILE-INV-1 | Il file risolto sta **dentro** la cartella base: `..` e percorsi assoluti che ne escono sono rifiutati, anche se puntano a un `.log` reale. | `ACTIVITY-LOGFILE-INV-1` |
-| ACTIVITY-LOGFILE-INV-2 | Solo estensione `.log`, controllata sia sull'input sia sul file risolto (un link `x.log` verso un file non `.log` è rifiutato); percorsi vuoti, con byte nullo o inesistenti sono rifiutati. | `ACTIVITY-LOGFILE-INV-2` |
-| ACTIVITY-LOGFILE-INV-3 | `realpath()` risolve i link simbolici: un link dentro la cartella che punta fuori è rifiutato. | `ACTIVITY-LOGFILE-INV-3` |
-| ACTIVITY-LOGFILE-INV-4 | Un file valido, anche in sottocartelle, è risolto con il suo percorso relativo normalizzato. | `ACTIVITY-LOGFILE-INV-4` |
-| ACTIVITY-LOGFILE-INV-5 | Cartella base mancante = errore esplicito (`baseDirectoryMissing`), non un percorso vuoto. | `ACTIVITY-LOGFILE-INV-5` |
+`ResolveLogFilePathAction` e' **deprecata**: ha lo stesso codice di `GetLogFilePathAction` (verificato con `diff` il
+2026-12-26: cambiano il nome della classe, il docblock e la gemella `ResolveLogDirectoryAction` al posto di
+`GetLogDirectoryAction`), non ha chiamanti in `app/` e il prefisso `Resolve*` e' vietato
+dall'[ADR Xot 0016](../../../Xot/docs/adr/0016-action-names-get-not-resolve.md). Le invarianti `ACTIVITY-LOGFILE-INV-1` ... `-INV-5`
+sono definite una volta sola, nel contratto canonico [get-log-file-path-action.md](get-log-file-path-action.md)
+(`ContractInvariantsAreProvenTest`: un ID, un contratto). Il test `tests/Unit/Actions/Log/ResolveLogFilePathActionTest.php`
+porta ancora quei group e prova questa classe.
 
 ## Effetti collaterali
 

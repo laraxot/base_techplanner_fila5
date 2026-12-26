@@ -22,6 +22,10 @@ use function Safe\realpath;
  * - `realpath()` risolve `..` e link simbolici: se il risultato non e' dentro la cartella base
  *   (per esempio un link simbolico verso /etc) il file e' rifiutato.
  *
+ * Deprecata: gemella di {@see GetLogFilePathAction} con lo stesso codice e nessun chiamante in app/; il prefisso
+ * Resolve e' vietato dall'ADR Xot 0016. Niente tag deprecated finche' il suo test la chiama: phpstan-deprecation-rules
+ * lo segnalerebbe.
+ *
  * @contract docs/contracts/resolve-log-file-path-action.md
  */
 class ResolveLogFilePathAction

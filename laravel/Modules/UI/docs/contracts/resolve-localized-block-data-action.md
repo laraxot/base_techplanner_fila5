@@ -31,14 +31,13 @@ Perché è fatta così:
 
 ## Invarianti
 
-| ID | Regola | Group Pest |
-|---|---|---|
-| UI-BLOCKDATA-INV-1 | Con il resolver di Cms disponibile, l'output è il suo risultato (UI non aggiunge né toglie chiavi). Il nome del resolver è una stringa: un test controlla che la classe esista davvero quando Cms è installato. | `UI-BLOCKDATA-INV-1` |
-| UI-BLOCKDATA-INV-2 | Senza resolver utilizzabile l'input esce identico: l'assenza di Cms non è un errore. | `UI-BLOCKDATA-INV-2` |
-| UI-BLOCKDATA-INV-3 | Le chiavi dell'output sono sempre stringhe (diventano variabili della vista). | `UI-BLOCKDATA-INV-3` |
-| UI-BLOCKDATA-INV-4 | Nessun file di `UI/app` importa una classe `Modules\Cms\`: Cms è raggiunto solo per nome stringa. | `UI-BLOCKDATA-INV-4` |
-
-Test: `tests/Unit/Actions/Block/GetLocalizedBlockDataActionTest.php` (il resolver di Cms è sostituito nel container: si prova la delega, non la localizzazione). I group sono dimostrati sulla gemella `GetLocalizedBlockDataAction`, non su questa classe: per `ResolveLocalizedBlockDataAction` valgono per identità del codice, non per un test proprio.
+`ResolveLocalizedBlockDataAction` e' **deprecata**: gemella di `GetLocalizedBlockDataAction` (stesso codice, cambia solo il
+nome stringa del resolver di Cms; verificato con `diff` il 2026-12-26) e il prefisso `Resolve*` e' vietato
+dall'[ADR Xot 0016](../../../Xot/docs/adr/0016-action-names-get-not-resolve.md). Le invarianti `UI-BLOCKDATA-INV-1` ... `-INV-4`
+sono definite una volta sola, nel contratto canonico [get-localized-block-data-action.md](get-localized-block-data-action.md)
+(`ContractInvariantsAreProvenTest`: un ID, un contratto). I group sono dimostrati sulla gemella: per questa classe valgono per
+identita' del codice, non per un test proprio. Chiamante rimasto (2026-12-26):
+`Themes/TwentyOne/resources/views/components/blocks/footer_links/data_driven.blade.php`, da portare a `GetLocalizedBlockDataAction`.
 
 ## Effetti collaterali
 

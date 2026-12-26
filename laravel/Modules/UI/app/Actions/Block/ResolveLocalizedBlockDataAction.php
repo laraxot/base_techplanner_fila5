@@ -10,6 +10,10 @@ use UnexpectedValueException;
 /**
  * Risolve dati block localizzati; delega al modulo Cms se presente.
  *
+ * Deprecata: gemella di {@see GetLocalizedBlockDataAction} con lo stesso codice; il prefisso Resolve e' vietato
+ * dall'ADR Xot 0016. Il codice nuovo usa GetLocalizedBlockDataAction. Niente tag deprecated finche' test e viste dei
+ * temi la chiamano: phpstan-deprecation-rules segnalerebbe ogni chiamata.
+ *
  * @see docs/contracts/resolve-localized-block-data-action.md
  *
  * @contract docs/contracts/resolve-localized-block-data-action.md
