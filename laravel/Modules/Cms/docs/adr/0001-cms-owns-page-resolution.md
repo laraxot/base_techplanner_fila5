@@ -3,7 +3,7 @@ title: "ADR — CMS e middleware possiedono la risoluzione delle pagine Folio"
 type: decision
 status: accepted
 created: 2026-11-24
-updated: 2026-11-26
+updated: 2026-12-26
 decision-makers: [team Laraxot]
 module: Cms
 ---
@@ -92,6 +92,9 @@ Fixcity/Ticket"). Misurato il 2026-11-26:
   middleware risponde 503 se la protezione non è determinabile, applica `auth` e `throttle`, lascia passare se nessuna pagina
   CMS corrisponde (invarianti `CMS-PAGE-SLUG-INV-1` ... `-INV-3`, `-INV-5`, `-INV-7`, `-INV-8`, `-INV-9` del
   [contratto](../contracts/page-slug-middleware.md); `-INV-6` e `-INV-10` non sono dimostrate).
+- `Modules/Cms/tests/Unit/Middleware/PageSlugMiddlewareTest.php`: il middleware lascia passare la richiesta se nessuna pagina
+  CMS corrisponde e applica la protezione dichiarata dal JSON (riportato dalla copia senza numero `cms-owns-page-resolution.md`,
+  ora stub).
 - `Modules/Cms/tests/Unit/Actions/ResolvePageActionTest.php`: ordine di risoluzione dello slug (`CMS-RESOLVE-PAGE-INV-6`).
 - `Modules/Cms/tests/Unit/Views/PageComponentDataMergeTest.php`: `<x-page>` unisce il contesto di rotta nel data bag dei
   blocchi senza trasformare gli identificativi in slug.

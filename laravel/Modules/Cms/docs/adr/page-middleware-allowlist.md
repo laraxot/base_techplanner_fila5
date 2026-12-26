@@ -1,68 +1,46 @@
 ---
-title: "ADR — I middleware dichiarati nel JSON di una pagina passano da un'allowlist di configurazione"
+title: "Stub — I middleware dichiarati nel JSON di una pagina passano da un'allowlist di configurazione (superseded)"
 type: decision
+status: superseded
 module: Cms
-tags: [adr, cms, sicurezza, middleware, folio, dcp-283]
 created: 2026-11-24
-updated: 2026-11-24
-status: accepted
-related:
-  - ../../app/Actions/ValidatePageMiddlewareAction.php
-  - ../../app/Http/Middleware/PageSlugMiddleware.php
-  - ../../config/config.php
+updated: 2026-12-26
+superseded_by: ./0004-page-middleware-allowlist.md
+qmd: "stub superseded ADR Cms page-middleware-allowlist → 0004-page-middleware-allowlist"
 ---
 
-# ADR: i middleware dichiarati nel JSON di una pagina passano da un'allowlist di configurazione
+# Stub — I middleware dichiarati nel JSON di una pagina passano da un'allowlist di configurazione (superseded)
+
+STUB → [0004-page-middleware-allowlist.md](0004-page-middleware-allowlist.md)
 
 ## Contesto
 
-- Ogni pagina CMS e' un JSON (`config/<tenant>/database/content/pages/*.json`) con un campo `middleware`, che
-  `PageSlugMiddleware` applica alla richiesta (es. `auth`, `throttle:10,1`).
-- Il JSON e' un dato modificabile (editor, import, merge): senza un controllo, chi lo scrive farebbe eseguire qualunque
-  classe con un metodo `handle` come middleware (DCP-283, punto C-03).
-- Misurato: i JSON del repository usano solo `auth` e `throttle` (piu' `web`, gia' applicato dallo stack Folio).
-
-Domanda: come lasciare ai JSON la scelta della protezione senza dar loro il potere di eseguire codice arbitrario?
+Questo file era una copia senza numero della decisione registrata in `0004-page-middleware-allowlist.md`. Il canone dei moduli usa basename
+`NNNN-slug.md` (`AdrFilenamesAreNumberedTest`) e un solo ADR vivo per decisione, come già fatto per
+`Geo/docs/adr/geo-uses-proxy-for-osm.md`.
 
 ## Driver della decisione
 
-Riportati dalla versione numerata [0004-page-middleware-allowlist](0004-page-middleware-allowlist.md), che registra la stessa decisione.
-
-- Un dato modificabile non deve poter nominare codice da eseguire (stessa famiglia di DCP-283 C-04, vedi
-  [0002](0002-container0-model-allowlist.md)).
-- Un errore su una pagina protetta deve chiudere la pagina, mai aprirla: un refuso (`auht`) non rende pubblica una pagina
-  pensata per `auth`.
-- Nessuna risposta 500 con dettagli per una protezione incerta; il log non deve contenere dati personali.
-- Il Cms non conosce i domini applicativi: i moduli aggiungono i propri middleware da configurazione, non da codice del Cms
-  ([0001](0001-cms-owns-page-resolution.md)).
-
-## Decisione
-
-- `ValidatePageMiddlewareAction` confronta il nome prima dei due punti con `cms.config.page_middleware_allowlist`
-  (`config/config.php`, oggi `['auth', 'throttle']`); `web` passa sempre (`FOLIO_APPLIED_GROUPS`) e non fa nulla.
-- Un solo nome fuori elenco rifiuta l'intera lista (`InvalidArgumentException`).
-- `PageSlugMiddleware` tratta qualsiasi errore nel determinare la protezione come **503** con log: una pagina con protezione
-  incerta non si serve, ne' aperta ne' con un 500 che espone dettagli.
-- L'allowlist si estende solo da configurazione, mai dal JSON.
+- Un solo ADR vivo per la stessa decisione (DRY): le due copie divergevano nel tempo.
+- I link storici al nome senza numero devono continuare a funzionare.
 
 ## Alternative scartate
 
-- Fidarsi del JSON: esecuzione di classi arbitrarie da un dato.
-- Denylist (vietare `guest`, `api`, classi FQCN): ogni middleware nuovo del framework o di un modulo diventerebbe
-  ammesso per default.
-- Ammettere i nomi registrati nel Kernel (alias): includono `guest` (bloccherebbe i loggati) e alias di moduli pensati per
-  altre rotte.
-- In caso di errore servire la pagina senza protezione: una pagina pensata per `auth` diventerebbe pubblica.
+- Tenere due ADR vivi sulla stessa decisione: doppia fonte di verità.
+- Cancellare il file: rompe i link al nome senza numero (e i file non si cancellano).
+- Rinominarlo con `git mv` al prossimo numero libero: duplicherebbe la stessa decisione sotto due numeri.
+
+## Decisione
+
+Questo file è **superseded**. Canonico: [0004-page-middleware-allowlist.md](0004-page-middleware-allowlist.md). Le righe che c'erano solo qui sono state riportate nel
+canonico il 2026-12-26; il testo precedente resta nella storia Git di questo percorso.
 
 ## Conseguenze
 
-- Pro: il JSON sceglie tra protezioni note; un errore di battitura (`auht`) chiude la pagina invece di aprirla.
-- Contro: un middleware nuovo richiede di aggiornare la config del modulo o del tenant.
-- Chi aggiunge una pagina con un middleware nuovo deve prima estendere l'allowlist; il test sui JSON lo segnala.
+- Pro: un solo ADR da aggiornare; il nome senza numero resta un puntatore.
+- Contro: chi apre questo file deve seguire il link al canonico.
 
-## Verifica
+## Conferma
 
-- `Modules/Cms/tests/Unit/Actions/ValidatePageMiddlewareActionTest.php` (group `CMS-PAGE-MIDDLEWARE-INV-1` ... `-INV-4`):
-  nomi fuori elenco, maiuscole, spazi, prefissi, `guest`, `api`, FQCN rifiutati; `web` ammesso; elenco solo da config.
-- `Modules/Cms/tests/Unit/Content/PageJsonMiddlewareAllowlistTest.php`: ogni JSON di pagina del repository dichiara solo
-  middleware in allowlist.
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/AdrFilenamesAreNumberedTest.php`: accetta questo file solo come
+  stub (`status: superseded`).

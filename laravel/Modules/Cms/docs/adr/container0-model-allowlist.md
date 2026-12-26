@@ -1,63 +1,46 @@
 ---
-title: "ADR — Le rotte /{container0}/{slug0} caricano un modello solo da un elenco esplicito e con la policy view"
+title: "Stub — Le rotte /{container0}/{slug0} caricano un modello solo da un elenco esplicito e con la policy view (superseded)"
 type: decision
+status: superseded
 module: Cms
-tags: [adr, cms, sicurezza, folio, routing, policy, dcp-283]
 created: 2026-11-24
-updated: 2026-11-24
-status: accepted
-related:
-  - ../../app/Actions/GetPageAction.php
-  - ../../config/config.php
-  - ../contracts/get-page-action.md
+updated: 2026-12-26
+superseded_by: ./0002-container0-model-allowlist.md
+qmd: "stub superseded ADR Cms container0-model-allowlist → 0002-container0-model-allowlist"
 ---
 
-# ADR: le rotte `/{container0}/{slug0}` caricano un modello solo da un elenco esplicito e con la policy `view`
+# Stub — Le rotte /{container0}/{slug0} caricano un modello solo da un elenco esplicito e con la policy view (superseded)
+
+STUB → [0002-container0-model-allowlist.md](0002-container0-model-allowlist.md)
 
 ## Contesto
 
-- La pagina Folio del tema `[container0]/[slug0]` chiede a `GetPageAction` cosa mostrare. In origine l'Action ricavava
-  un modello Eloquent dal primo segmento (ramo `profile`, euristica del singolare: `users` -> `User`).
-- Misurato (DCP-283, C-04): `/it/profile/<uuid>` e `/it/user/<uuid>` rispondevano 200 per un utente reale, anche a un ospite,
-  e 404 per uno inesistente (oracolo di esistenza); lo snapshot Livewire portava classe e chiave del modello.
-
-Domanda: quali modelli puo' raggiungere un URL pubblico, e a quali condizioni?
+Questo file era una copia senza numero della decisione registrata in `0002-container0-model-allowlist.md`. Il canone dei moduli usa basename
+`NNNN-slug.md` (`AdrFilenamesAreNumberedTest`) e un solo ADR vivo per decisione, come già fatto per
+`Geo/docs/adr/geo-uses-proxy-for-osm.md`.
 
 ## Driver della decisione
 
-Riportati dalla versione numerata [0002-container0-model-allowlist](0002-container0-model-allowlist.md), che registra la stessa decisione.
-
-- Un URL pubblico non deve poter nominare un modello qualsiasi dell'applicazione (superficie esplicita, default negato).
-- Nessun oracolo di esistenza: un record vietato deve essere indistinguibile da uno inesistente.
-- Gli scope globali e la policy `view` del modello devono continuare a valere: l'Action non ne reimplementa la logica.
-- Il Cms è condiviso con altri progetti: la mappa contenitore -> modello è configurazione del progetto ospite, non codice del
-  Cms.
-
-## Decisione
-
-In `app/Actions/GetPageAction.php`:
-
-- `blog` ed `events` passano solo dai finder dei contenuti pubblicati del modulo Blog (`findPublishedPostBySlug`,
-  `findPublishedEventBySlug`), se il modulo e' installato: un post non si legge come evento e viceversa.
-- Ogni altro contenitore carica un modello solo se elencato in `cms.config.container0_models` (alias storico
-  `xra.container0_model_map`) e la classe e' un `Model`. Default: mappa vuota, nessun modello.
-- Il record si legge con `resolveRouteBinding()` (chiave di rotta e scope globali) ed e' esposto solo se
-  `Gate::allows('view', $item)` per chi guarda, ospite compreso. Negato, assente o senza policy = `null`, come non trovato.
+- Un solo ADR vivo per la stessa decisione (DRY): le due copie divergevano nel tempo.
+- I link storici al nome senza numero devono continuare a funzionare.
 
 ## Alternative scartate
 
-- Euristica sul nome del contenitore: ogni modello dell'applicazione diventa raggiungibile da un URL.
-- Denylist dei modelli sensibili (User, ...): un modello nuovo e' esposto per default.
-- 403 per un record negato: distingue "esiste ma non puoi" da "non esiste", cioe' l'oracolo che si voleva chiudere.
+- Tenere due ADR vivi sulla stessa decisione: doppia fonte di verità.
+- Cancellare il file: rompe i link al nome senza numero (e i file non si cancellano).
+- Rinominarlo con `git mv` al prossimo numero libero: duplicherebbe la stessa decisione sotto due numeri.
+
+## Decisione
+
+Questo file è **superseded**. Canonico: [0002-container0-model-allowlist.md](0002-container0-model-allowlist.md). Le righe che c'erano solo qui sono state riportate nel
+canonico il 2026-12-26; il testo precedente resta nella storia Git di questo percorso.
 
 ## Conseguenze
 
-- Pro: superficie esplicita; gli scope dei modelli valgono; nessun oracolo di esistenza.
-- Contro: un progetto che voleva pagine-modello deve elencarle in config e scrivere la policy `view`.
-- Chi aggiunge un contenitore non scrive codice in `GetPageAction`: aggiunge la voce di config e la policy.
+- Pro: un solo ADR da aggiornare; il nome senza numero resta un puntatore.
+- Contro: chi apre questo file deve seguire il link al canonico.
 
-## Verifica
+## Conferma
 
-- `Modules/Cms/tests/Feature/ResolvePageModelExposureTest.php` (group `CMS-RESOLVE-PAGE-INV-1` ... `-INV-5`): contenitore non
-  elencato, `profile`/`user`/`users` senza modello, policy che nega o assente, scope globale, voce non-modello ignorata,
-  finder Blog. I casi con utenti reali richiedono il DB del modulo User.
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/AdrFilenamesAreNumberedTest.php`: accetta questo file solo come
+  stub (`status: superseded`).

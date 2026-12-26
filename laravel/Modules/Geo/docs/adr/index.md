@@ -21,3 +21,5 @@ Indice operativo della cartella owner-local. Il formato e la governance condivis
 - [0008-get-by-vs-resolve-naming.md](0008-get-by-vs-resolve-naming.md)
 
 Stub superseded (punta al canonico): [geo-uses-proxy-for-osm.md](geo-uses-proxy-for-osm.md) → `0003-osm-proxy-tile-nominatim.md`.
+Altri stub superseded dal 2026-12-26: `map-components-lit-light-dom.md` → 0001, `geocoding-preferred-provider-with-fallback.md` → 0002,
+`osm-proxy-tile-nominatim.md` → 0003, `no-service-geo-integrations.md` → 0004, `route-cache-includes-proxy.md` → 0005.

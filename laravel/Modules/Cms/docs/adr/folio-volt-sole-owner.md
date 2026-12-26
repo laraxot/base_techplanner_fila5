@@ -1,64 +1,46 @@
 ---
-title: "ADR — FolioVoltServiceProvider del modulo Cms e' l'unico punto che monta Folio e Volt"
+title: "Stub — FolioVoltServiceProvider del modulo Cms e' l'unico punto che monta Folio e Volt (superseded)"
 type: decision
+status: superseded
 module: Cms
-tags: [adr, cms, folio, volt, routing, provider]
 created: 2026-11-24
-updated: 2026-11-24
-status: accepted
-related:
-  - ../../app/Providers/FolioVoltServiceProvider.php
-  - ../bmad/folio-volt-sole-owner.md
+updated: 2026-12-26
+superseded_by: ./0003-folio-volt-sole-owner.md
+qmd: "stub superseded ADR Cms folio-volt-sole-owner → 0003-folio-volt-sole-owner"
 ---
 
-# ADR: `FolioVoltServiceProvider` del modulo Cms e' l'unico punto che monta Folio e Volt
+# Stub — FolioVoltServiceProvider del modulo Cms e' l'unico punto che monta Folio e Volt (superseded)
+
+STUB → [0003-folio-volt-sole-owner.md](0003-folio-volt-sole-owner.md)
 
 ## Contesto
 
-- Le pagine del front office arrivano da piu' sorgenti: `resources/views/pages` del tema attivo (`pub_theme`, per ogni
-  locale), `resources/views/pages` di ogni modulo abilitato, `pages/api` con prefisso `/api`.
-- L'installer di Laravel Folio genera `app/Providers/FolioServiceProvider.php`; documenti vecchi lo citavano come owner.
-  Due provider che montano Folio = rotte duplicate o in ordine diverso a seconda dell'ordine di boot (vedi
-  `../bmad/folio-volt-sole-owner.md`).
-
-Domanda: chi registra i percorsi Folio e Volt?
+Questo file era una copia senza numero della decisione registrata in `0003-folio-volt-sole-owner.md`. Il canone dei moduli usa basename
+`NNNN-slug.md` (`AdrFilenamesAreNumberedTest`) e un solo ADR vivo per decisione, come già fatto per
+`Geo/docs/adr/geo-uses-proxy-for-osm.md`.
 
 ## Driver della decisione
 
-Riportati dalla versione numerata [0003-folio-volt-sole-owner](0003-folio-volt-sole-owner.md), che registra la stessa decisione.
-
-- Un solo posto per ordine di registrazione, locali e middleware: Folio registra una rotta catch-all `fallback` e Laravel, tra
-  più fallback, sceglie la prima registrata; il provider rimanda la registrazione a `booted()` perché la fallback di Folio
-  finisca in coda (commento a `FolioVoltServiceProvider.php:42-50`, caso della home di un pannello Filament multi-tenant).
-- Le pagine sono montate una volta per lingua con `SetFolioLocale` e il gruppo `web`: un secondo montaggio senza questi
-  middleware serve le stesse pagine in modo diverso. È già successo: il vecchio `App\Providers\FolioServiceProvider`
-  rimontava le pagine del tema senza il gruppo `web` ed è stato rimosso dal commit `1205c31d49` (2026-11-11).
-- Il Cms deve restare l'unico modulo che sa come si monta il front office (le pagine dei moduli sono solo cartelle).
-
-## Decisione
-
-- Solo `Modules\Cms\Providers\FolioVoltServiceProvider` (`app/Providers/FolioVoltServiceProvider.php`), registrato dal
-  modulo Cms: monta in `booted()` le pagine del tema per locale, quelle dei moduli e `pages/api`, e fa `Volt::mount` sugli
-  stessi percorsi.
-- Non esiste `App\Providers\FolioServiceProvider`; i provider dei moduli non chiamano `Folio::path`.
+- Un solo ADR vivo per la stessa decisione (DRY): le due copie divergevano nel tempo.
+- I link storici al nome senza numero devono continuare a funzionare.
 
 ## Alternative scartate
 
-- Provider Folio dell'applicazione (default dell'installer): un secondo cervello di routing fuori dai moduli, ignaro di tema
-  e locali.
-- Un `Folio::path` in ogni modulo: stessa logica di locale e middleware ripetuta N volte.
+- Tenere due ADR vivi sulla stessa decisione: doppia fonte di verità.
+- Cancellare il file: rompe i link al nome senza numero (e i file non si cancellano).
+- Rinominarlo con `git mv` al prossimo numero libero: duplicherebbe la stessa decisione sotto due numeri.
+
+## Decisione
+
+Questo file è **superseded**. Canonico: [0003-folio-volt-sole-owner.md](0003-folio-volt-sole-owner.md). Le righe che c'erano solo qui sono state riportate nel
+canonico il 2026-12-26; il testo precedente resta nella storia Git di questo percorso.
 
 ## Conseguenze
 
-- Pro: un solo posto per ordine, locali e middleware delle pagine.
-- Contro: Folio dipende dal modulo Cms; senza Cms non ci sono pagine.
-- Chi aggiunge pagine a un modulo le mette in `resources/views/pages` del modulo, senza toccare provider.
-- Violazione aperta (misurata il 2026-11-24): `laravel/app/Providers/FolioServiceProvider.php` esiste (monta
-  `resources/views/pages`) anche se non e' elencato in `bootstrap/providers.php`; il test qui sotto e' rosso finche' non
-  viene rimosso.
+- Pro: un solo ADR da aggiornare; il nome senza numero resta un puntatore.
+- Contro: chi apre questo file deve seguire il link al canonico.
 
-## Verifica
+## Conferma
 
-- `Modules/Cms/tests/Unit/Providers/FolioVoltSoleOwnerTest.php`: `app/Providers/FolioServiceProvider.php` non esiste e
-  `FolioVoltServiceProvider` c'e'.
-- Solo revisione: `grep -rn "Folio::path" laravel/Modules/*/app/Providers` trova solo `FolioVoltServiceProvider`.
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/AdrFilenamesAreNumberedTest.php`: accetta questo file solo come
+  stub (`status: superseded`).

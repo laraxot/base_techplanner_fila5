@@ -65,12 +65,12 @@ Se il codice di oggi contraddice la decisione si aggiunge `## Stato attuale`. Gl
 - [Scope modulo Cms](0001-module-scope.md) — contenuti e route pubbliche; ordini via contract Restaurant e signed routes.
 - [Le icone del sito sono configurazione del tenant](0005-tenant-site-icons.md) — favicon, SVG, icona iOS e manifest in `config/<tenant>/metatag.php`; tema e public root solo come ripiego.
 
-Copie con path senza numero (`status: accepted`; il canonico resta il numerato):
+Stub superseded con path senza numero (dal 2026-12-26 solo puntatori per i link storici; il canonico è il numerato):
 
-- [cms-owns-page-resolution](cms-owns-page-resolution.md) — 0001.
-- [container0-model-allowlist](container0-model-allowlist.md) — 0002.
-- [folio-volt-sole-owner](folio-volt-sole-owner.md) — 0003.
-- [page-middleware-allowlist](page-middleware-allowlist.md) — 0004.
+- [cms-owns-page-resolution](cms-owns-page-resolution.md) → [0001](0001-cms-owns-page-resolution.md).
+- [container0-model-allowlist](container0-model-allowlist.md) → [0002](0002-container0-model-allowlist.md).
+- [folio-volt-sole-owner](folio-volt-sole-owner.md) → [0003](0003-folio-volt-sole-owner.md).
+- [page-middleware-allowlist](page-middleware-allowlist.md) → [0004](0004-page-middleware-allowlist.md).
 
 L'indice machine-readable con stato e titoli e' in [index.md](index.md); il modello e' [0000-template.md](0000-template.md).
 

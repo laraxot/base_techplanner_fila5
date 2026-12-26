@@ -1,67 +1,46 @@
 ---
-title: "ADR — Componenti mappa Lit in Light DOM con pane Leaflet protetto"
+title: "Stub — Componenti mappa Lit in Light DOM con pane Leaflet protetto (superseded)"
 type: decision
-status: accepted
+status: superseded
 module: Geo
-tags: [adr, geo, lit, leaflet, light-dom, livewire, wizard]
 created: 2026-04-22
-updated: 2026-11-24
-related:
-  - ../../resources/js/components/coordinate-picker-lit.js
-  - ../../resources/js/components/location-picker-lit.js
-  - ../../resources/js/components/map-picker-lit.js
+updated: 2026-12-26
+superseded_by: ./0001-map-components-lit-light-dom.md
+qmd: "stub superseded ADR Geo map-components-lit-light-dom → 0001-map-components-lit-light-dom"
 ---
 
-# ADR: componenti mappa Lit in Light DOM, con il pane Leaflet protetto da `guard`
+# Stub — Componenti mappa Lit in Light DOM con pane Leaflet protetto (superseded)
+
+STUB → [0001-map-components-lit-light-dom.md](0001-map-components-lit-light-dom.md)
 
 ## Contesto
 
-- I campi mappa del modulo (picker di coordinate, luogo, geopoint, mappa) vivono dentro form Filament a più step (wizard)
-  e tab, ridisegnati da Livewire a ogni aggiornamento di stato.
-- Con lo Shadow DOM i componenti soffrivano di: mappa grigia quando nascono in uno step nascosto (Leaflet misura un
-  contenitore di 0 px), istanza della mappa persa quando Lit ridisegna il template dopo un aggiornamento Livewire, CSS di
-  Leaflet e icone non applicati dentro la shadow root.
-- Il componente usato dal pannello è `coordinate-picker-lit` (`vite.config.js`, `app/Providers/Filament/AdminPanelProvider.php`,
-  viste `resources/views/filament/forms/components/*.blade.php`).
-
-Domanda: come rendere stabili le mappe Leaflet dentro componenti Lit montati e ridisegnati da Livewire?
+Questo file era una copia senza numero della decisione registrata in `0001-map-components-lit-light-dom.md`. Il canone dei moduli usa basename
+`NNNN-slug.md` (`AdrFilenamesAreNumberedTest`) e un solo ADR vivo per decisione, come già fatto per
+`Geo/docs/adr/geo-uses-proxy-for-osm.md`.
 
 ## Driver della decisione
 
-Riportati dalla versione numerata [0001-map-components-lit-light-dom](0001-map-components-lit-light-dom.md), che registra la stessa decisione.
-
-- La mappa deve sopravvivere a step, tab e ridisegni Livewire senza perdersi o restare grigia.
-- Il CSS di Leaflet e del tema deve applicarsi senza workaround di stile iniettato.
-- Nessuna dipendenza JavaScript obbligatoria per il rendering della mappa.
-
-## Decisione
-
-- Light DOM: i componenti mappa definiscono `createRenderRoot() { return this; }`, così CSS di Leaflet e del tema si
-  applicano e Livewire vede il markup.
-- Il contenitore della mappa è avvolto in `guard([], () => html\`…\`)`: Lit non lo ridisegna mai, l'istanza Leaflet sopravvive.
-- `ResizeObserver` + `map.invalidateSize()`: la mappa si ricalcola quando lo step o il tab diventa visibile.
-- Le icone sono template `html`, non stringhe, per non essere escapate.
-- Classi CSS specifiche (es. `.map-picker-leaflet-pane`) al posto di `:host`/`::part`, perché in Light DOM lo stile è globale.
+- Un solo ADR vivo per la stessa decisione (DRY): le due copie divergevano nel tempo.
+- I link storici al nome senza numero devono continuare a funzionare.
 
 ## Alternative scartate
 
-- Shadow DOM con `::part` e stili iniettati: era la situazione di partenza, con i difetti sopra.
-- `wire:ignore` sul solo wrapper senza `guard`: Livewire smette di toccare il nodo ma Lit continua a ridisegnare il
-  proprio template e a ricreare il contenitore della mappa.
-- Ricreare la mappa a ogni `updated()`: perde zoom, posizione e marker trascinati dall'utente, e ricarica i tile.
+- Tenere due ADR vivi sulla stessa decisione: doppia fonte di verità.
+- Cancellare il file: rompe i link al nome senza numero (e i file non si cancellano).
+- Rinominarlo con `git mv` al prossimo numero libero: duplicherebbe la stessa decisione sotto due numeri.
+
+## Decisione
+
+Questo file è **superseded**. Canonico: [0001-map-components-lit-light-dom.md](0001-map-components-lit-light-dom.md). Le righe che c'erano solo qui sono state riportate nel
+canonico il 2026-12-26; il testo precedente resta nella storia Git di questo percorso.
 
 ## Conseguenze
 
-- Pro: mappe stabili negli step e nei tab; lo stile si governa con CSS normale.
-- Contro: in Light DOM il CSS è globale: nomi di classe specifici obbligatori.
-- Debito misurato (2026-11-24, `grep` su `resources/js`): dei 22 file con `extends LitElement`, 17 usano Light DOM,
-  9 usano `guard(` e 12 `ResizeObserver`; restano varianti storiche (`geo-map-lit-new.js`, `geo-map-lit-final.js`,
-  `coordinate-picker-lit-stable.js`) da consolidare. Copiare il componente montato dal pannello (`coordinate-picker-lit.js`),
-  non le varianti.
+- Pro: un solo ADR da aggiornare; il nome senza numero resta un puntatore.
+- Contro: chi apre questo file deve seguire il link al canonico.
 
-## Verifica
+## Conferma
 
-Solo revisione: nessun test JS né browser controlla la regola (l'unico spec in `tests/Browser` riguarda i cluster della
-mappa di elenco). Controllo rapido su un componente nuovo o modificato: `grep -c "createRenderRoot\|guard(\|ResizeObserver"
-resources/js/components/<file>.js` deve trovare tutti e tre; a mano, aprire un wizard con la mappa in uno step non
-iniziale e verificare che non resti grigia.
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/AdrFilenamesAreNumberedTest.php`: accetta questo file solo come
+  stub (`status: superseded`).

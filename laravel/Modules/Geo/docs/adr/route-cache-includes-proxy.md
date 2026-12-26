@@ -1,66 +1,46 @@
 ---
-title: "ADR — Il proxy Geo resta nella cache delle rotte"
+title: "Stub — Il proxy Geo resta nella cache delle rotte (superseded)"
 type: decision
-status: accepted
+status: superseded
 module: Geo
 created: 2026-11-23
-updated: 2026-11-23
-issues: []
+updated: 2026-12-26
+superseded_by: ./0005-route-cache-includes-proxy.md
+qmd: "stub superseded ADR Geo route-cache-includes-proxy → 0005-route-cache-includes-proxy"
 ---
 
-# Il proxy Geo resta nella cache delle rotte
+# Stub — Il proxy Geo resta nella cache delle rotte (superseded)
+
+STUB → [0005-route-cache-includes-proxy.md](0005-route-cache-includes-proxy.md)
 
 ## Contesto
 
-Le mappe del front office chiedono tile e geocoding al dominio applicativo.
-Le rotte di `Modules/Geo/routes/api.php` sono registrate dal provider del
-modulo; una cache delle rotte generata prima della registrazione del provider
-nasconde `/api/geo/tiles/osm/...` e restituisce il fallback HTML 404.
+Questo file era una copia senza numero della decisione registrata in `0005-route-cache-includes-proxy.md`. Il canone dei moduli usa basename
+`NNNN-slug.md` (`AdrFilenamesAreNumberedTest`) e un solo ADR vivo per decisione, come già fatto per
+`Geo/docs/adr/geo-uses-proxy-for-osm.md`.
 
 ## Driver della decisione
 
-Riportati dalla versione numerata [0005-route-cache-includes-proxy](0005-route-cache-includes-proxy.md), che registra la stessa decisione.
-
-- Il proxy OSM esiste solo se la rotta e' registrata: con una cache delle rotte vecchia le tile rispondono 404 HTML, sintomo facile da
-  scambiare per una tile fuori griglia.
-- Con `mcamara/laravel-localization` il `route:cache` semplice non copre le rotte tradotte: serve `route:trans:cache`.
-- Una sola fonte per l'API: nessuna rotta o alias duplicati nel tema per compensare una cache obsoleta.
-- La cache delle rotte resta attiva in produzione (prestazioni e prevedibilita').
-
-## Decisione
-
-Il deploy rigenera la cache con `php artisan route:trans:cache`, con fallback a
-`php artisan route:clear` quando il comando localizzato non è disponibile.
-Non si aggiungono alias o controller nel tema per compensare una cache obsoleta.
+- Un solo ADR vivo per la stessa decisione (DRY): le due copie divergevano nel tempo.
+- I link storici al nome senza numero devono continuare a funzionare.
 
 ## Alternative scartate
 
-- Chiamare direttamente `tile.openstreetmap.org` dal browser: viola il proxy
-  privacy e aggira il contratto del modulo Geo.
-- Aggiungere una rotta duplicata nel tema: crea due owner per la stessa API.
-- Disabilitare la cache in produzione: peggiora prestazioni e prevedibilità.
+- Tenere due ADR vivi sulla stessa decisione: doppia fonte di verità.
+- Cancellare il file: rompe i link al nome senza numero (e i file non si cancellano).
+- Rinominarlo con `git mv` al prossimo numero libero: duplicherebbe la stessa decisione sotto due numeri.
+
+## Decisione
+
+Questo file è **superseded**. Canonico: [0005-route-cache-includes-proxy.md](0005-route-cache-includes-proxy.md). Le righe che c'erano solo qui sono state riportate nel
+canonico il 2026-12-26; il testo precedente resta nella storia Git di questo percorso.
 
 ## Conseguenze
 
-- Dopo modifiche ai provider o alle rotte è necessario rigenerare la cache.
-- La rotta deve mantenere `Content-Type: image/png` per le tile valide.
-- Un 404 HTML su una tile è un segnale di bootstrap/cache non aggiornato, non
-  una tile geografica invalida.
+- Pro: un solo ADR da aggiornare; il nome senza numero resta un puntatore.
+- Contro: chi apre questo file deve seguire il link al canonico.
 
 ## Conferma
 
-```bash
-cd laravel
-php artisan route:trans:cache
-php artisan route:list --path=api/geo
-```
-
-Devono comparire `geo.nominatim` e `geo.osm.tile`.
-
-## Verifica
-
-- Controllo del deploy (la Conferma sopra): `php artisan route:list --path=api/geo` deve mostrare `geo.osm.tile` e `geo.nominatim`,
-  definite in `Modules/Geo/routes/api.php`. `route:trans:cache` e' il comando di `mcamara/laravel-localization`.
-- `cd laravel && vendor/bin/pest Modules/Geo/tests/Feature/OsmProxyTest.php` (`Modules/Geo/tests/Feature/OsmProxyTest.php`): una tile
-  valida risponde 200 con `image/png` sull'URL `/api/geo/tiles/osm/...`; con la cache obsoleta risponderebbe 404 HTML.
-  La rigenerazione della cache resta un controllo di deploy: nessun test citato la copre.
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/AdrFilenamesAreNumberedTest.php`: accetta questo file solo come
+  stub (`status: superseded`).

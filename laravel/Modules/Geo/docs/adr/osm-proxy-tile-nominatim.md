@@ -1,84 +1,46 @@
 ---
-qmd: "adr proxy openstreetmap tile nominatim privacy consenso"
-title: "ADR — Tile e geocoding OpenStreetMap passano dal nostro server"
+title: "Stub — Tile e geocoding OpenStreetMap passano dal nostro server (superseded)"
 type: decision
+status: superseded
 module: Geo
-tags: [adr, geo, openstreetmap, nominatim, privacy, gdpr, consenso]
 created: 2026-11-17
-updated: 2026-11-24
-status: accepted
-issues:
-  - "https://github.com/laraxot/theme_sixteen_fila5/issues/106"
-related:
-  - ../../../Gdpr/docs/stories/0019-dcp-454-terze-parti-prima-del-consenso-gravatar-e-openstreetmap.story.md
-  - ../../app/Actions/Osm/FetchOsmTileAction.php
-  - ../../app/Actions/Osm/QueryNominatimAction.php
-  - ../contracts/fetch-osm-tile-action.md
-  - ../contracts/query-nominatim-action.md
-  - ../../tests/Feature/OsmProxyTest.php
+updated: 2026-12-26
+superseded_by: ./0003-osm-proxy-tile-nominatim.md
+qmd: "stub superseded ADR Geo osm-proxy-tile-nominatim → 0003-osm-proxy-tile-nominatim"
 ---
 
-# ADR: tile e geocoding OpenStreetMap passano dal nostro server
+# Stub — Tile e geocoding OpenStreetMap passano dal nostro server (superseded)
+
+STUB → [0003-osm-proxy-tile-nominatim.md](0003-osm-proxy-tile-nominatim.md)
 
 ## Contesto
 
-- Le mappe del front office (home, elenco, dettaglio, wizard) chiedevano i tile a `{a,b,c}.tile.openstreetmap.org` e gli
-  indirizzi a `nominatim.openstreetmap.org` direttamente dal browser: OSMF riceveva l'IP del cittadino prima di ogni scelta
-  sui cookie (misurato con Playwright il 2026-11-17).
-- LG Muenchen 3 O 17493/20: passare l'IP a un terzo senza consenso e' illecito quando il terzo non serve, perche' il servizio
-  si puo' ottenere senza contattarlo. Il titolare e' un Comune: il rischio e la responsabilita' sono suoi.
-- La ricerca indirizzi interrogava Nominatim mentre si digitava: la Nominatim Usage Policy vieta l'autocompletamento e chiede
-  al massimo 1 richiesta al secondo per l'intera applicazione.
-- La mappa e' il cuore del servizio (dove sta il problema): non puo' sparire finche' il cittadino non accetta.
+Questo file era una copia senza numero della decisione registrata in `0003-osm-proxy-tile-nominatim.md`. Il canone dei moduli usa basename
+`NNNN-slug.md` (`AdrFilenamesAreNumberedTest`) e un solo ADR vivo per decisione, come già fatto per
+`Geo/docs/adr/geo-uses-proxy-for-osm.md`.
 
 ## Driver della decisione
 
-Riportati dalla versione numerata [0003-osm-proxy-tile-nominatim](0003-osm-proxy-tile-nominatim.md), che registra la stessa decisione.
-
-- Privacy: zero richieste a domini terzi prima di una scelta del cittadino (DCP-454, issue theme_sixteen_fila5#106).
-- Policy di OSMF: User-Agent identificabile con contatto, cache di almeno 7 giorni con richieste condizionali, nessun
-  pre-scaricamento, 1 richiesta al secondo a Nominatim per tutta l'applicazione, niente autocompletamento.
-- La mappa deve restare disponibile anche a chi non accetta i cookie (e' il modo di indicare dove sta il problema).
-- Costo e manutenzione proporzionati al traffico di un Comune: niente infrastruttura di tile da gestire per ogni installazione.
-- Il geocoding deve potersi spegnere senza deploy, come chiede la Nominatim Usage Policy.
-
-## Decisione
-
-- Tile e Nominatim passano da rotte API del modulo Geo (`/api/geo/tiles/osm/...`, `/api/geo/nominatim/{search,reverse}`),
-  senza sessione: il browser parla solo con il nostro dominio.
-- Il server rispetta le policy di OSMF: User-Agent con contatto, Referer inoltrato, cache su disco di almeno 7 giorni con
-  richieste condizionali, 1 richiesta al secondo a Nominatim, cache dei risultati, parametri filtrati.
-- La ricerca parte solo con Invio o con il pulsante.
-- Il modulo resta agnostico: il proxy si usa solo se il layout lo dichiara su `<html data-geo-tile-url data-geo-nominatim-url>`;
-  Nominatim si spegne da configurazione (`geo.config.osm_proxy.nominatim.enabled`), senza deploy.
+- Un solo ADR vivo per la stessa decisione (DRY): le due copie divergevano nel tempo.
+- I link storici al nome senza numero devono continuare a funzionare.
 
 ## Alternative scartate
 
-- Mappa dietro il banner dei cookie: il cittadino che non accetta non puo' indicare dove sta il problema, cioe' non puo' usare
-  il servizio.
-- Lasciare e dichiarare in informativa: per lo stesso schema la giurisprudenza tedesca ha ritenuto illecito il trasferimento
-  non necessario; e l'autocompletamento resterebbe vietato dalla policy di Nominatim.
-- Server di tile proprio (OpenMapTiles, tileserver): nessun terzo, ma servono decine di GB di dati e un servizio da mantenere
-  per ogni installazione; sproporzionato per il traffico di un Comune.
-- Fornitore commerciale (Mapbox, MapTiler): sposta l'IP a un altro terzo, aggiunge un contratto e una chiave.
+- Tenere due ADR vivi sulla stessa decisione: doppia fonte di verità.
+- Cancellare il file: rompe i link al nome senza numero (e i file non si cancellano).
+- Rinominarlo con `git mv` al prossimo numero libero: duplicherebbe la stessa decisione sotto due numeri.
+
+## Decisione
+
+Questo file è **superseded**. Canonico: [0003-osm-proxy-tile-nominatim.md](0003-osm-proxy-tile-nominatim.md). Le righe che c'erano solo qui sono state riportate nel
+canonico il 2026-12-26; il testo precedente resta nella storia Git di questo percorso.
 
 ## Conseguenze
 
-- Pro: zero richieste a domini terzi prima della scelta (13 pagine misurate); mappa piu' veloce (tile dallo stesso dominio, in
-  cache: 0,19 s contro 0,69 s alla prima richiesta); meno carico su OSMF; conformita' alle policy di tile e Nominatim.
-- Contro: il nostro server porta il traffico dei tile e occupa disco (`storage/app/geo/osm-tiles`, cresce con le zone viste);
-  la Tile Usage Policy dice che un proxy e' «generally not recommended»: se OSMF lo chiedesse, si cambia `tiles.upstream`.
-- Gli strati scelti esplicitamente dal cittadino (satellitare e topografico Esri, umanitario OSM France) restano diretti: partono
-  solo per una sua scelta, e informativa e cookie policy lo dicono.
-- Da fare se il traffico cresce: pulizia periodica della cache dei tile piu' vecchi; valutare un tile server proprio.
+- Pro: un solo ADR da aggiornare; il nome senza numero resta un puntatore.
+- Contro: chi apre questo file deve seguire il link al canonico.
 
-## Verifica
+## Conferma
 
-- `cd laravel && vendor/bin/pest Modules/Geo/tests/Feature/OsmProxyTest.php` (11 test): tile servito dal nostro dominio
-  senza cookie con User-Agent e Referer, cache di almeno 7 giorni con richiesta condizionale, copia scaduta se OSM è giù,
-  404 fuori griglia senza chiamare OSM, Nominatim in JSON con parametri filtrati e cache, 422 senza chiamata, spegnimento
-  da config (503), mai più di 1 richiesta al secondo. Le singole regole hanno un group: vedi le tabelle Invarianti di
-  [FetchOsmTileAction](../contracts/fetch-osm-tile-action.md) e [QueryNominatimAction](../contracts/query-nominatim-action.md).
-- Solo revisione: che i layout che vogliono zero terze parti dichiarino `data-geo-tile-url` / `data-geo-nominatim-url` su
-  `<html>` (lettura in `resources/js/components/map/endpoints.js`) e che nessun componente JS chiami Nominatim mentre si
-  digita. Nessun test controlla oggi le richieste del browser.
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/AdrFilenamesAreNumberedTest.php`: accetta questo file solo come
+  stub (`status: superseded`).

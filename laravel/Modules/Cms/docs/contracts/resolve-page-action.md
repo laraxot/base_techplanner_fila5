@@ -10,7 +10,7 @@ updated: 2026-11-24
 # ResolvePageAction
 
 Contratto di comportamento (regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`).
-Sorgente: `app/Actions/ResolvePageAction.php`. Perche': [ADR](../adr/container0-model-allowlist.md).
+Sorgente: `app/Actions/ResolvePageAction.php`. Perche': [ADR](../adr/0002-container0-model-allowlist.md).
 Chiamante: pagina Folio del tema `[container0]/[slug0]`.
 
 ## Input

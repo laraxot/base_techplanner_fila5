@@ -51,11 +51,11 @@ Frontmatter: `title`, `type: decision`, `status`, `module`, `decision-makers`, `
 | [0007-validita-temporale-catalogo-geografico](0007-validita-temporale-catalogo-geografico.md) | proposed | Validità temporale e versione del catalogo geografico (registro versioni, `valid_from`/`valid_to`, data di riferimento, `catalog_version` negli export); non approvata, nessuna migrazione creata. | nessuna: test di non-regressione REQ-12 da scrivere |
 | [0008-get-by-vs-resolve-naming](0008-get-by-vs-resolve-naming.md) | accepted | Lookup per chiave: `Get{Entita}By{Chiave}Action`, mai `Resolve*` (`GetComuneByCapAction`). | `rg` e PHPStan (vedi Conferma) |
 | [geo-uses-proxy-for-osm](geo-uses-proxy-for-osm.md) | superseded | Stub: la versione breve di 0003, tenuta solo per i link storici. | - |
-| [map-components-lit-light-dom](map-components-lit-light-dom.md) | accepted | Variante senza numero di 0001. | - |
-| [geocoding-preferred-provider-with-fallback](geocoding-preferred-provider-with-fallback.md) | accepted | Variante senza numero di 0002. | - |
-| [osm-proxy-tile-nominatim](osm-proxy-tile-nominatim.md) | accepted | Variante senza numero di 0003. | - |
-| [no-service-geo-integrations](no-service-geo-integrations.md) | accepted | Variante senza numero di 0004. | - |
-| [route-cache-includes-proxy](route-cache-includes-proxy.md) | accepted | Variante senza numero di 0005. | - |
+| [map-components-lit-light-dom](map-components-lit-light-dom.md) | superseded | Stub (dal 2026-12-26): puntatore a 0001, tenuto per i link storici. | - |
+| [geocoding-preferred-provider-with-fallback](geocoding-preferred-provider-with-fallback.md) | superseded | Stub (dal 2026-12-26): puntatore a 0002, tenuto per i link storici. | - |
+| [osm-proxy-tile-nominatim](osm-proxy-tile-nominatim.md) | superseded | Stub (dal 2026-12-26): puntatore a 0003, tenuto per i link storici. | - |
+| [no-service-geo-integrations](no-service-geo-integrations.md) | superseded | Stub (dal 2026-12-26): puntatore a 0004, tenuto per i link storici. | - |
+| [route-cache-includes-proxy](route-cache-includes-proxy.md) | superseded | Stub (dal 2026-12-26): puntatore a 0005, tenuto per i link storici. | - |
 | [0000-template](0000-template.md) | - | Modello per i nuovi ADR. | - |
 | [INDEX](INDEX.md), [index](index.md) | - | Inventari machine-readable della cartella. | - |
 

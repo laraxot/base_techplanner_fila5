@@ -5,7 +5,7 @@ status: accepted
 module: Geo
 decision-makers: [team back office]
 created: 2026-11-23
-updated: 2026-11-26
+updated: 2026-12-26
 ---
 
 # Integrazioni Geo come Actions
@@ -60,6 +60,15 @@ owner, ciascuna con il proprio contratto in `docs/contracts/`.
 ## Stato attuale
 
 Misurato il 2026-11-26: **la decisione e' accettata ma non e' applicata**.
+
+Aggiornamento del 2026-12-26 (riportato dalla copia senza numero `no-service-geo-integrations.md`, ora stub): `BaseGeoService`
+non esiste piu'. Il file e' stato cancellato nel commit `fd2cb9573` (2026-12-10) insieme a `GeoDataService`, `GeoDataValidator` e
+`HereService`; il commit non ha un messaggio descrittivo, il motivo e' scritto nel commento della chiave `services` di
+`Modules/Geo/tests/Arch/debt.php` (classe astratta, soli membri protected, nessuna sottoclasse, successore
+`Modules/Geo/app/Actions/GoogleMaps/GoogleMapsHttpAction.php`). Restano in `app/Services`, elencate in `debt.php`, `GeoService`,
+`GeocodingService`, `GoogleMapsService` e `MapService`; il nome `Modules\Geo\Services\BaseGeoService` e' ancora nella lista
+`security` dello stesso file: voce rimasta dopo la cancellazione, da togliere. L'elenco degli 8 file qui sotto e' la misura del
+2026-11-26.
 
 - `Modules/Geo/app/Services/` contiene 8 file: `BaseGeoService.php`, `GeoDataService.php`, `GeoDataValidator.php`, `GeoService.php`,
   `GeocodingService.php`, `GoogleMapsService.php`, `HereService.php`, `MapService.php`. `BaseGeoService.php:18` dichiara ancora
