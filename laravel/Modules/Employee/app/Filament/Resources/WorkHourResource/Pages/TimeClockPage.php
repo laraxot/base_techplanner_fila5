@@ -36,7 +36,6 @@ class TimeClockPage extends XotBasePage implements HasTable
 
     protected static string $resource = WorkHourResource::class;
 
-
     public function table(Table $table): Table
     {
         return $table
@@ -239,10 +238,10 @@ class TimeClockPage extends XotBasePage implements HasTable
         }
 
         return match ($lastAction->type) {
-            WorkHourTypeEnum::CLOCK_IN->value => 'clocked_in',
-            WorkHourTypeEnum::CLOCK_OUT->value => 'clocked_out',
-            WorkHourTypeEnum::BREAK_START->value => 'on_break',
-            WorkHourTypeEnum::BREAK_END->value => 'working',
+            WorkHourTypeEnum::CLOCK_IN => 'clocked_in',
+            WorkHourTypeEnum::CLOCK_OUT => 'clocked_out',
+            WorkHourTypeEnum::BREAK_START => 'on_break',
+            WorkHourTypeEnum::BREAK_END => 'working',
             default => 'unknown',
         };
     }

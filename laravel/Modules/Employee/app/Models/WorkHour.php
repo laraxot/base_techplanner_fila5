@@ -234,7 +234,7 @@ class WorkHour extends BaseModel
      */
     public function isClockIn(): bool
     {
-        return $this->type === WorkHourTypeEnum::CLOCK_IN->value;
+        return $this->type === WorkHourTypeEnum::CLOCK_IN;
     }
 
     /**
@@ -242,7 +242,7 @@ class WorkHour extends BaseModel
      */
     public function isClockOut(): bool
     {
-        return $this->type === WorkHourTypeEnum::CLOCK_OUT->value;
+        return $this->type === WorkHourTypeEnum::CLOCK_OUT;
     }
 
     /**
@@ -250,7 +250,7 @@ class WorkHour extends BaseModel
      */
     public function isBreakStart(): bool
     {
-        return $this->type === WorkHourTypeEnum::BREAK_START->value;
+        return $this->type === WorkHourTypeEnum::BREAK_START;
     }
 
     /**
@@ -258,7 +258,7 @@ class WorkHour extends BaseModel
      */
     public function isBreakEnd(): bool
     {
-        return $this->type === WorkHourTypeEnum::BREAK_END->value;
+        return $this->type === WorkHourTypeEnum::BREAK_END;
     }
 
     /**
@@ -289,10 +289,10 @@ class WorkHour extends BaseModel
         }
 
         return match ($lastEntry->type) {
-            WorkHourTypeEnum::CLOCK_IN->value => WorkHourTypeEnum::BREAK_START->value,
-            WorkHourTypeEnum::BREAK_START->value => WorkHourTypeEnum::BREAK_END->value,
-            WorkHourTypeEnum::BREAK_END->value => WorkHourTypeEnum::CLOCK_OUT->value,
-            WorkHourTypeEnum::CLOCK_OUT->value => WorkHourTypeEnum::CLOCK_IN->value,
+            WorkHourTypeEnum::CLOCK_IN => WorkHourTypeEnum::BREAK_START->value,
+            WorkHourTypeEnum::BREAK_START => WorkHourTypeEnum::BREAK_END->value,
+            WorkHourTypeEnum::BREAK_END => WorkHourTypeEnum::CLOCK_OUT->value,
+            WorkHourTypeEnum::CLOCK_OUT => WorkHourTypeEnum::CLOCK_IN->value,
             default => WorkHourTypeEnum::CLOCK_IN->value,
         };
     }
@@ -350,22 +350,22 @@ class WorkHour extends BaseModel
                 continue;
             }
             switch ($entry->type) {
-                case WorkHourTypeEnum::CLOCK_IN->value:
+                case WorkHourTypeEnum::CLOCK_IN:
                     $clockInTime = $entry->timestamp;
                     break;
 
-                case WorkHourTypeEnum::BREAK_START->value:
+                case WorkHourTypeEnum::BREAK_START:
                     if ($clockInTime) {
                         $totalMinutes += $clockInTime->diffInMinutes($entry->timestamp);
                     }
                     $clockInTime = null;
                     break;
 
-                case WorkHourTypeEnum::BREAK_END->value:
+                case WorkHourTypeEnum::BREAK_END:
                     $clockInTime = $entry->timestamp; // Resume work
                     break;
 
-                case WorkHourTypeEnum::CLOCK_OUT->value:
+                case WorkHourTypeEnum::CLOCK_OUT:
                     if ($clockInTime) {
                         $totalMinutes += $clockInTime->diffInMinutes($entry->timestamp);
                         $clockInTime = null;
@@ -389,10 +389,10 @@ class WorkHour extends BaseModel
         }
 
         return match ($lastEntry->type) {
-            WorkHourTypeEnum::CLOCK_IN->value => 'clocked_in',
-            WorkHourTypeEnum::BREAK_START->value => 'on_break',
-            WorkHourTypeEnum::BREAK_END->value => 'clocked_in',
-            WorkHourTypeEnum::CLOCK_OUT->value => 'clocked_out',
+            WorkHourTypeEnum::CLOCK_IN => 'clocked_in',
+            WorkHourTypeEnum::BREAK_START => 'on_break',
+            WorkHourTypeEnum::BREAK_END => 'clocked_in',
+            WorkHourTypeEnum::CLOCK_OUT => 'clocked_out',
             default => 'not_clocked_in',
         };
     }
