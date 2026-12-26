@@ -97,7 +97,17 @@ abstract class TestCase extends XotBaseTestCase
                 continue;
             }
 
-            $id = spl_object_id($database->connection($name));
+            $connection = $database->connection($name);
+            // `mysql` e' nell'elenco perche' altrove e' la default; qui la default e' sqlite e `mysql` punta a un
+            // server che non c'e': aprirci una transazione dava "Connection refused" a tutti i 309 test del modulo.
+            // Una connessione irraggiungibile non puo' contenere righe del test, quindi non va avvolta.
+            try {
+                $connection->getPdo();
+            } catch (\PDOException) {
+                continue;
+            }
+
+            $id = spl_object_id($connection);
             if (isset($seen[$id])) {
                 continue;
             }

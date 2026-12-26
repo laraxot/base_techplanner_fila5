@@ -18,6 +18,11 @@ abstract class TestCase extends XotBaseTestCase
 
     protected function setUp(): void
     {
+        // Prima di parent::setUp(): DatabaseTransactions apre subito la transazione su `user`, che senza
+        // DB_DATABASE_USER e' una connessione mysql verso nessun server ("Connection refused"). Il ripiego su
+        // sqlite condiviso va applicato prima, come nei TestCase di Media ed Employee.
+        $this->prepareSharedSqliteForTesting();
+
         parent::setUp();
 
         $database = self::sharedSqlitePath();
