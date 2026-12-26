@@ -4,7 +4,7 @@ type: index
 owner: Rating
 tags: [contracts, actions, rating, pivot]
 created: 2026-11-18
-updated: 2026-11-26
+updated: 2026-12-26
 qmd: "Rating contract comportamentali valutazioni dati personali policy aggregazioni invarianti RATING-INV"
 ---
 
@@ -23,6 +23,11 @@ Per le Action: frontmatter `type: contract` e `action: "Modules\\Rating\\Actions
 ## Contratti
 
 - [has-ratings-trait](has-ratings-trait.md) — scrittura dei voti sulla pivot: `syncRatingsFormData`, `clearEvaluation`, `ratingMorphTypes` (`RATING-WRITE-INV-1..8`; INV-4 non dimostrata). Group dei test e `@contract` del trait ripristinati il 2026-12-26: erano stati tolti dal commit di sincronizzazione `36c3cd633` (2026-12-10), che aveva lasciato il file del contratto.
+- [get-count-by-model-rating-id-action](get-count-by-model-rating-id-action.md) — conta i voti di un modello, opzionalmente per `rating_id` (`RATING-VOTES-COUNT-INV-*`).
+- [get-sum-by-model-rating-id-action](get-sum-by-model-rating-id-action.md) — somma i punti dei voti di un modello, opzionalmente per `rating_id` (`RATING-VOTES-SUM-INV-*`).
+- [get-rating-opts-by-model-action](get-rating-opts-by-model-action.md) — opzioni di valutazione di un modello (pivot senza utente) come `ratings.id => ratings.title` (`RATING-OPTS-INV-*`).
+
+I tre contratti delle Action di aggregazione erano stati tolti dallo stesso commit `36c3cd633` (insieme a `INDEX.md` e ai group `RATING-VOTES-COUNT-INV-3` e `RATING-VOTES-SUM-INV-4`); ripristinati il 2026-12-26 dalla storia Git, testo invariato.
 
 I contratti di **module_rating_fila5** restano accanto alle Action, interfacce o superfici di questo package; root e Xot definiscono lo standard, non copiano le promesse. Un contratto comportamentale esplicita **Input, Output, Invarianti, Effetti collaterali, Errori, Non fa**; ogni ID di invariante punta a un group Pest effettivo oppure segnala `non dimostrata`. Se esiste la classe, il docblock deve rimandare al file con `@contract` e `@see`; per temi senza classi PHP non inventare Action/contratti.
 

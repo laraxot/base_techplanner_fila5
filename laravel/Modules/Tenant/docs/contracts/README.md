@@ -3,7 +3,7 @@ title: "Contratti — modulo Tenant"
 type: index
 tags: [contracts, actions, interfaces, tenant]
 created: 2026-11-18
-updated: 2026-12-08
+updated: 2026-12-26
 qmd: "contratti tenant metodo harness contratto comportamento action input output invarianti effetti collaterali"
 ---
 
@@ -37,28 +37,29 @@ Contratto, codice e test cambiano nello stesso commit.
 
 ## Contratti
 
-Verificato il 2026-12-08: in `docs/contracts/` ci sono solo i file qui collegati. Le voci senza link restano come inventario (sono citate
-da `@contract` nel codice); il testo di quei contratti non è in cartella e si recupera dalla storia Git del modulo.
+I contratti delle Action di config, JSON, domini, markdown e traduzioni erano stati tolti dal commit di sincronizzazione `36c3cd633`
+(2026-12-10, messaggio «.»), mentre le Action e i loro `@contract` restavano. Ripristinati il 2026-12-26 dalla storia Git
+(`git checkout 36c3cd633^`), testo invariato.
 
-- `GetTenantNameAction` (`get-tenant-name-action.md`) — risolve il nome del tenant corrente dall'host; da qui dipende l'isolamento di tutti i file tenant (5 invarianti, 2 dimostrate).
-- `GetTenantFilePathAction` (`get-tenant-file-path-action.md`) — percorso assoluto di un file tenant, con difesa da path traversal e isolamento dei JSON nei test (3 invarianti, 3 dimostrate).
-- `SaveTenantConfigAction` (`save-tenant-config-action.md`) — fonde dati nuovi nel file di config del tenant e lo riscrive (file versionato del sito) (4 invarianti, 3 dimostrate).
-- `CreateJsonFileByRecordAction` (`create-json-file-by-record-action.md`) — aggiunge al JSON del tenant la riga di un record Sushi in creazione (3 invarianti, 2 dimostrate).
-- `UpdateJsonFileByRecordAction` (`update-json-file-by-record-action.md`) — sostituisce nel JSON del tenant la riga di un record Sushi in aggiornamento (4 invarianti, 1 dimostrate).
-- `DeleteJsonFileByRecordAction` (`delete-json-file-by-record-action.md`) — rimuove dal JSON del tenant la riga di un record Sushi in cancellazione (3 invarianti, 0 dimostrate).
+- [`GetTenantNameAction`](get-tenant-name-action.md) — risolve il nome del tenant corrente dall'host; da qui dipende l'isolamento di tutti i file tenant (5 invarianti, 2 dimostrate).
+- [`GetTenantFilePathAction`](get-tenant-file-path-action.md) — percorso assoluto di un file tenant, con difesa da path traversal e isolamento dei JSON nei test (3 invarianti, 3 dimostrate).
+- [`SaveTenantConfigAction`](save-tenant-config-action.md) — fonde dati nuovi nel file di config del tenant e lo riscrive (file versionato del sito) (4 invarianti, 3 dimostrate).
+- [`CreateJsonFileByRecordAction`](create-json-file-by-record-action.md) — aggiunge al JSON del tenant la riga di un record Sushi in creazione (3 invarianti, 2 dimostrate).
+- [`UpdateJsonFileByRecordAction`](update-json-file-by-record-action.md) — sostituisce nel JSON del tenant la riga di un record Sushi in aggiornamento (4 invarianti, 1 dimostrate).
+- [`DeleteJsonFileByRecordAction`](delete-json-file-by-record-action.md) — rimuove dal JSON del tenant la riga di un record Sushi in cancellazione (3 invarianti, 0 dimostrate).
 - [GetEnteDataAction](get-ente-data-action.md) — legge `config('ente')` e restituisce i dati dell'ente già normalizzati e validati per il front office (7 invarianti, tutte con group Pest; conteggio ricontato il 2026-12-26, prima l'indice diceva 6).
 - [GetTenantConfigValueAction](get-tenant-config-value-action.md) — valore di config con i valori del tenant sovrapposti a quelli base (4 invarianti, 3 dimostrate).
 - [GetTenantModelClassAction](get-tenant-model-class-action.md) — risolve la classe di un model dal nome, usando la morph map del tenant e persistendola se manca (5 invarianti, 3 dimostrate).
 - [GetTenantModelInstanceAction](get-tenant-model-instance-action.md) — istanza nuova del model risolto dal nome (2 invarianti, 0 dimostrate).
-- `GetTenantConfigArrayAction` (`get-tenant-config-array-action.md`) — legge un file di config del tenant come array, senza errori (3 invarianti, 0 dimostrate).
-- `GetTenantConfigNamesAction` (`get-tenant-config-names-action.md`) — elenca i file `.php` di config del tenant corrente (2 invarianti, 2 dimostrate).
-- `GetTenantConfigPathAction` (`get-tenant-config-path-action.md`) — prefissa una chiave di config con il percorso del tenant in notazione a punti (2 invarianti, 1 dimostrate).
-- `GetTenantModulesAction` (`get-tenant-modules-action.md`) — elenca i moduli abilitati nel `modules_statuses.json` del tenant (2 invarianti, 0 dimostrate).
-- `GetDomainsArrayAction` (`get-domains-array-action.md`) — elenca i domini dei tenant scansionando le cartelle di `config_path()` (3 invarianti, 2 dimostrate).
-- `GetLocalizedMarkdownPathAction` (`get-localized-markdown-path-action.md`) — percorso del markdown del tenant nella lingua corrente, con ripiego sul file senza lingua (4 invarianti, 3 dimostrate).
-- `TranslateTenantKeyAction` (`translate-tenant-key-action.md`) — traduce una chiave dai file di lingua del tenant (3 invarianti, 1 dimostrate).
-- `FilterConfigStringKeysAction` (`filter-config-string-keys-action.md`) — tiene solo le voci con chiave stringa di un array di config (3 invarianti, 0 dimostrate).
-- `MergeRecursiveStringKeyConfigAction` (`merge-recursive-string-key-config-action.md`) — fonde più array di config tenendo solo le chiavi stringa (2 invarianti, 0 dimostrate).
+- [`GetTenantConfigArrayAction`](get-tenant-config-array-action.md) — legge un file di config del tenant come array, senza errori (3 invarianti, 0 dimostrate).
+- [`GetTenantConfigNamesAction`](get-tenant-config-names-action.md) — elenca i file `.php` di config del tenant corrente (2 invarianti, 2 dimostrate).
+- [`GetTenantConfigPathAction`](get-tenant-config-path-action.md) — prefissa una chiave di config con il percorso del tenant in notazione a punti (2 invarianti, 1 dimostrate).
+- [`GetTenantModulesAction`](get-tenant-modules-action.md) — elenca i moduli abilitati nel `modules_statuses.json` del tenant (2 invarianti, 0 dimostrate).
+- [`GetDomainsArrayAction`](get-domains-array-action.md) — elenca i domini dei tenant scansionando le cartelle di `config_path()` (3 invarianti, 2 dimostrate).
+- [`GetLocalizedMarkdownPathAction`](get-localized-markdown-path-action.md) — percorso del markdown del tenant nella lingua corrente, con ripiego sul file senza lingua (4 invarianti, 3 dimostrate).
+- [`TranslateTenantKeyAction`](translate-tenant-key-action.md) — traduce una chiave dai file di lingua del tenant (3 invarianti, 1 dimostrate).
+- [`FilterConfigStringKeysAction`](filter-config-string-keys-action.md) — tiene solo le voci con chiave stringa di un array di config (3 invarianti, 0 dimostrate).
+- [`MergeRecursiveStringKeyConfigAction`](merge-recursive-string-key-config-action.md) — fonde più array di config tenendo solo le chiavi stringa (2 invarianti, 0 dimostrate).
 
 - [index](index.md) — registro operativo: operazione, classe, invarianti, copertura, comando.
 
