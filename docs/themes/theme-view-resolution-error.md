@@ -101,9 +101,9 @@ XotData.pub_theme property is not set to "Sixteen"
 ## Documentation Updates Required
 
 ### Update Existing Docs
-- [pub_theme_namespace_rule.md](./pub_theme_namespace_rule.md) - Add troubleshooting section
-- [cms_system.md](./cms_system.md) - Add namespace resolution details
-- [theme_components.md](./theme_components.md) - Add error resolution patterns
+- [pub_theme_namespace_rule.md](./pub-theme-namespace-rule.md) - Add troubleshooting section
+- [cms_system.md](../modules/cms-system.md) - Add namespace resolution details
+- [theme_components.md](./theme-components.md) - Add error resolution patterns
 
 ### Create New Docs
 - Theme service provider configuration guide
@@ -133,4 +133,4 @@ XotData.pub_theme property is not set to "Sixteen"
 **Created**: 2025-09-01
 **Status**: Analysis Complete - Solution Pending
 **Priority**: Critical - Blocks application functionality
-**Related**: [pub_theme_namespace_rule.md](./pub_theme_namespace_rule.md), [cms_system.md](./cms_system.md)
+**Related**: [pub_theme_namespace_rule.md](./pub-theme-namespace-rule.md), [cms_system.md](../modules/cms-system.md)

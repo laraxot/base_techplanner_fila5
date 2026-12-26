@@ -130,7 +130,7 @@ Il `ThemeServiceProvider` del tema Sixteen registra:
 
 ## 🔗 Riferimenti
 
-- [Documentazione Temi Laraxot](laraxot.md#views-e-temi)
+- [Documentazione Temi Laraxot](../architecture/laraxot.md#views-e-temi)
 - [XotBaseThemeServiceProvider](../../laravel/Modules/Xot/app/Providers/XotBaseThemeServiceProvider.php)
 - [Configurazione Tema](../../laravel/config/local/techplanner/xra.php)
 - [ServiceProvider Tema Sixteen](../../laravel/Themes/Sixteen/app/Providers/ThemeServiceProvider.php)

@@ -229,12 +229,12 @@ Ogni volta che si lavora con temi e CMS, consultare questa regola per garantire 
 
 ## Collegamenti
 
-- [CMS System Documentation](./cms_system.md)
-- [Theme Components](./theme_components.md)
-- [CMS System Documentation](./cms_system.md)
-- [Theme Components](./theme_components.md)
-- [Configurazione Tema](../laravel/config/local/techplanner/xra.php)
-- [ThemeServiceProvider Sixteen](../laravel/Themes/Sixteen/app/Providers/ThemeServiceProvider.php)
-- [CmsServiceProvider](../laravel/Modules/Cms/app/Providers/CmsServiceProvider.php)
+- [CMS System Documentation](../modules/cms-system.md)
+- [Theme Components](./theme-components.md)
+- [CMS System Documentation](../modules/cms-system.md)
+- [Theme Components](./theme-components.md)
+- [Configurazione Tema](../../laravel/config/local/techplanner/xra.php)
+- [ThemeServiceProvider Sixteen](../../laravel/Themes/Sixteen/app/Providers/ThemeServiceProvider.php)
+- [CmsServiceProvider](../../laravel/Modules/Cms/app/Providers/CmsServiceProvider.php)
 
 *Ultimo aggiornamento: Gennaio 2025*

@@ -80,9 +80,9 @@ The solution maintains the core Laraxot philosophy:
 
 ## Related Documentation
 
-- [pub_theme_namespace_rule.md](./pub_theme_namespace_rule.md) - Core namespace rules
-- [cms_system.md](./cms_system.md) - CMS system overview
-- [theme_components.md](./theme_components.md) - Theme component patterns
+- [pub_theme_namespace_rule.md](./pub-theme-namespace-rule.md) - Core namespace rules
+- [cms_system.md](../modules/cms-system.md) - CMS system overview
+- [theme_components.md](./theme-components.md) - Theme component patterns
 
 ---
 
