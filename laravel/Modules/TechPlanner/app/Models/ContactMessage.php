@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\TechPlanner\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
-use Modules\TechPlanner\Database\Factories\ContactMessageFactory;
 use Modules\TechPlanner\Enums\ContactMessageStatusEnum;
 use Override;
 
@@ -28,12 +26,11 @@ use Override;
  * @property Carbon|null $forwarded_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ *
+ * La factory (`ContactMessageFactory`) arriva da HasXotFactory di XotBaseModel, per convenzione di nome.
  */
 class ContactMessage extends BaseModel
 {
-    /** @use HasFactory<ContactMessageFactory> */
-    use HasFactory;
-
     protected $fillable = [
         'name',
         'email',
@@ -46,11 +43,6 @@ class ContactMessage extends BaseModel
         'privacy_accepted_at',
         'forwarded_at',
     ];
-
-    protected static function newFactory(): ContactMessageFactory
-    {
-        return ContactMessageFactory::new();
-    }
 
     /**
      * @return array<string, string>

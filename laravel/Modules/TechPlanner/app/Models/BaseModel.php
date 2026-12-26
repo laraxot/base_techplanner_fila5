@@ -7,16 +7,17 @@ namespace Modules\TechPlanner\Models;
 // use GeneaLabs\LaravelModelCaching\Traits\Cachable;
 // //use Laravel\Scout\Searchable;
 
-use Illuminate\Database\Eloquent\Model;
-use Modules\Xot\Traits\Updater;
+use Modules\Xot\Models\XotBaseModel;
 
 /**
- * Class BaseModel.
+ * Base dei model di TechPlanner: come gli altri moduli estende XotBaseModel
+ * (factory via HasXotFactory, RelationX, Updater) e resta sulla connessione `tech_planner`.
+ *
+ * `casts()` NON eredita quelli di XotBaseModel: lì `id` è `string` (uuid), qui le chiavi sono
+ * interi autoincrementali, e un cast a stringa romperebbe confronti e relazioni.
  */
-abstract class BaseModel extends Model
+abstract class BaseModel extends XotBaseModel
 {
-    use Updater;
-
     /**
      * Indicates whether attributes are snake cased on arrays.
      *
