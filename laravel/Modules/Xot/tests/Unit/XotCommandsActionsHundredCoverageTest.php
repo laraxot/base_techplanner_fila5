@@ -20,7 +20,8 @@ test('memory optimization command exposes safe analysis flags', function (): voi
     expect($command->getName())->toBe('filament:optimize-memory')
         ->and($definition->hasOption('analyze'))->toBeTrue()
         ->and($definition->hasOption('clear-cache'))->toBeTrue()
-        ->and($definition->hasOption('verbose'))->toBeTrue();
+        // `--verbose` e' globale di Artisan: se il comando la dichiarasse, Artisan fallirebbe con "already exists".
+        ->and($definition->hasOption('verbose'))->toBeFalse();
 });
 
 test('Filament generators leave unsupported files unchanged', function (): void {
@@ -30,8 +31,8 @@ test('Filament generators leave unsupported files unchanged', function (): void 
     File::put($path, 'unchanged');
     $file = new SplFileInfo($path, '', 'resource.txt');
 
-    expect((new GenerateFormByFileAction)->execute($file))->toBe(0);
-    (new GenerateTableColumnsByFileAction)->execute($file);
+    expect((new GenerateFormByFileAction())->execute($file))->toBe(0);
+    (new GenerateTableColumnsByFileAction())->execute($file);
 
     expect(File::get($path))->toBe('unchanged');
 

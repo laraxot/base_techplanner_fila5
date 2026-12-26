@@ -24,7 +24,8 @@ class OptimizeFilamentMemoryCommand extends Command
      *
      * @var string
      */
-    // `--verbose` non si dichiara: e' gia' un'opzione globale di Artisan (`option('verbose')` la legge).
+    // `--verbose` non si dichiara: e' gia' un'opzione globale di Artisan (dichiararla la duplica e Artisan non parte).
+    // Il livello si legge dall'output (`isVerbose()`), che vale per -v/-vv/-vvv e anche fuori dall'applicazione Artisan.
     protected $signature = 'filament:optimize-memory
                             {--clear-cache : Clear all caches before optimization}
                             {--analyze : Only analyze without applying changes}';
@@ -46,7 +47,7 @@ class OptimizeFilamentMemoryCommand extends Command
 
         $analyzeOnly = (bool) $this->option('analyze');
         $clearCache = (bool) $this->option('clear-cache');
-        $verbose = (bool) $this->option('verbose');
+        $verbose = $this->output->isVerbose();
 
         if ($clearCache) {
             $this->clearAllCaches();

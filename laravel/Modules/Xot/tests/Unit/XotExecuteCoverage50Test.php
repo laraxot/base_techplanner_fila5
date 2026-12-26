@@ -81,6 +81,7 @@ use Modules\Xot\Tests\TestCase;
 use Modules\Xot\Traits\HasCsrfToken;
 use PHPUnit\Framework\Assert;
 use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Output\NullOutput;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Finder\SplFileInfo;
@@ -257,11 +258,10 @@ describe('Xot execute coverage floor 50', function (): void {
                 Assert::assertNotEmpty($m->invoke($command));
             }
 
-            $exitCode = $command->run(
-                new ArrayInput(['--analyze' => true, '--verbose' => true]),
-                new NullOutput()
-            );
+            $output = new BufferedOutput(OutputInterface::VERBOSITY_VERBOSE);
+            $exitCode = $command->run(new ArrayInput(['--analyze' => true]), $output);
             Assert::assertSame(0, $exitCode);
+            Assert::assertStringContainsString('Dettagli heavy_widgets', $output->fetch());
         } finally {
             File::swap($original);
             Mockery::close();
