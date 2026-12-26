@@ -4,7 +4,7 @@ type: decision
 status: accepted
 date: 2026-12-11
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-26
 decision-makers: [Marco Sottana]
 module: Notify
 qmd: "adr notify RESEND_API_KEY RESEND_KEY POSTMARK_API_KEY MJ_APIKEY_PUBLIC MAILGUN_SECRET MAILTRAP_API_KEY nomi env ufficiali provider email MailerEnum requirements"
@@ -50,7 +50,7 @@ Come si evita che un nome sbagliato arrivi di nuovo all'utente?
 
 ## Decision Outcome
 
-Scelta l'opzione 2.
+Chosen option: "2. nomi ufficiali in `MailerEnum::requirements()`, config allineata con fallback legacy, test che li lega", because il nome giusto è quello che l'utente legge nel pannello del provider e nella sua documentazione, senza rompere i `.env` che usano i nomi vecchi (Decision Drivers).
 
 - `MailerEnum::requirements()`: variabile `.env` con nome ufficiale ⇒ chiavi di config che la leggono (ne basta una valorizzata).
   `missingConfiguration()` restituisce i nomi delle variabili, mai i valori.

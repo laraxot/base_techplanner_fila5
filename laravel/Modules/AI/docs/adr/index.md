@@ -22,3 +22,4 @@ Indice operativo della cartella owner-local. Il formato e la governance condivis
 - [0003-user-ids-are-strings.md](0003-user-ids-are-strings.md)
 - [0004-phpstan-zero-errori.md](0004-phpstan-zero-errori.md)
 - [0005-phpstan-gate-immutabile.md](0005-phpstan-gate-immutabile.md)
+- [0006-module-scope.md](0006-module-scope.md)

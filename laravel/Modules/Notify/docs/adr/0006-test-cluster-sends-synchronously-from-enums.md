@@ -4,7 +4,7 @@ type: decision
 status: accepted
 date: 2026-12-11
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-26
 decision-makers: [Marco Sottana]
 module: Notify
 qmd: "adr notify cluster test sincrono MailerEnum SmsDriverEnum send email send sms mailtrap redirect pagine legacy"
@@ -54,7 +54,7 @@ Ogni altra classe nel cluster e' un redirect (`RedirectsToCanonicalPage`) alla p
 
 ## Decision Outcome
 
-Scelta: **pagina per canale + Action sincrone + enum**, perche' e' l'unica opzione in cui
+Chosen option: "pagina per canale + Action sincrone + enum", because e' l'unica opzione in cui
 la pagina riporta l'esito del provider e in cui aggiungere un mailer/driver e' un solo case.
 
 - `MailerEnum` (`smtp`, `mailtrap`, `mailjet`, `mailgun`, `ses`, `postmark`, `resend`, `sendmail`,

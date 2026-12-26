@@ -5,7 +5,7 @@ status: accepted
 module: Geo
 decision-makers: [Marco Sottana]
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-26
 issues:
   - "https://github.com/laraxot/module_geo_fila5/issues/103"
   - "https://github.com/laraxot/module_geo_fila5/issues/104"
@@ -14,7 +14,7 @@ issues:
 
 # Una sola strategia di geolocalizzazione per i telefoni
 
-## Contesto
+## Context and Problem Statement
 
 Marco (2026-12-09): «su qualche cellulare la geolocalizzazione da' problemi». Nel codice:
 
@@ -52,14 +52,25 @@ Marco (2026-12-09): «su qualche cellulare la geolocalizzazione da' problemi». 
   sicurezza > Localizzazione ([Apple](https://support.apple.com/it-it/HT6338)) e la voce dei siti web di Safari
   ([Apple](https://www.apple.com/legal/privacy/data/en/location-services/)).
 
-## Driver della decisione
+## Decision Drivers
 
 - il cittadino deve avere un punto in pochi secondi su qualsiasi telefono, anche al chiuso;
 - nessun prompt di posizione non chiesto (consensi persi, Chrome che smette di chiedere);
 - quando la posizione non arriva, il cittadino deve sapere perche' e cosa fare;
 - un solo codice per sito e app, nessun servizio esterno con i dati del cittadino.
 
-## Decisione
+## Considered Options
+
+- **Una sola strategia in `resources/js/components/map/geolocation-strategy.js`** (punti 1–12 sotto): scelta, vedi Decision Outcome.
+- **Alzare il timeout del GPS** (30 s): il cittadino aspetta mezzo minuto e al chiuso il GPS non arriva comunque.
+- **Solo `enableHighAccuracy: false`:** punti a centinaia di metri anche all'aperto.
+- **Elemento `<geolocation>` di Chrome subito:** solo Chrome 144+, serve comunque il percorso per Safari e Firefox;
+  rimandato (issue da aprire quando altri browser lo adottano).
+- **Geolocalizzazione per indirizzo IP:** servizio esterno con i dati del cittadino e precisione da citta'.
+
+## Decision Outcome
+
+Chosen option: "una sola strategia in `geolocation-strategy.js`, prima la posizione veloce e poi quella precisa", because il cittadino deve avere un punto in pochi secondi su qualsiasi telefono, anche al chiuso, senza prompt di posizione non chiesti (Decision Drivers).
 
 `resources/js/components/map/geolocation-strategy.js` e' l'unico punto che chiama la Geolocation API:
 
@@ -98,15 +109,7 @@ Marco (2026-12-09): «su qualche cellulare la geolocalizzazione da' problemi». 
     modelli; questo dice quali falliscono davvero.
 12. Le view Blade che non importano moduli usano `window.fixcityGeolocation` (stessa strategia, nessuna copia).
 
-## Alternative scartate
-
-- **Alzare il timeout del GPS** (30 s): il cittadino aspetta mezzo minuto e al chiuso il GPS non arriva comunque.
-- **Solo `enableHighAccuracy: false`:** punti a centinaia di metri anche all'aperto.
-- **Elemento `<geolocation>` di Chrome subito:** solo Chrome 144+, serve comunque il percorso per Safari e Firefox;
-  rimandato (issue da aprire quando altri browser lo adottano).
-- **Geolocalizzazione per indirizzo IP:** servizio esterno con i dati del cittadino e precisione da citta'.
-
-## Conseguenze
+### Consequences
 
 - Il punto arriva in 1-2 s quasi ovunque; al chiuso resta quello di rete con l'avviso se e' approssimativo.
 - Meno prompt negati d'istinto sulle pagine pubbliche (Chrome dopo alcuni rifiuti smette di chiedere).
@@ -117,7 +120,7 @@ Marco (2026-12-09): «su qualche cellulare la geolocalizzazione da' problemi». 
 - `Permissions-Policy: geolocation=(self)` (`Xot SecurityMiddleware`): un Comune che incorpora FixCity in un iframe non
   avra' la posizione; serve aprire la pagina, non l'iframe.
 
-## Conferma
+### Confirmation
 
 - `cd laravel && node --test Modules/Geo/tests/js/*.test.mjs` — strategia (17 casi) e **matrice dei telefoni** (10 profili:
   iPhone con e senza Posizione esatta, Safari dopo un ricaricamento, Firefox Android al chiuso, Huawei senza servizi Google,

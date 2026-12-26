@@ -14,7 +14,7 @@ related:
 
 # MFA facoltativa si', aggirabile no: il codice si chiede a ogni ingresso nei pannelli
 
-## Contesto
+## Context and Problem Statement
 
 La modalita' MFA si sceglie per dominio (ADR 0047, default `required`). Il 2026-12-09 il titolare di un progetto ha
 deciso che nel suo dominio l'MFA e' **facoltativa per tutti i pannelli**: nessuno e' obbligato, ognuno la attiva o la
@@ -25,20 +25,23 @@ solo nella sua pagina di login. Una sessione aperta da un altro ingresso (login 
 di login, cookie «ricordami») entrava nei pannelli senza codice, e il middleware del pannello controllava solo che
 l'MFA fosse *configurata*, non che il codice fosse stato chiesto.
 
-## Driver della decisione
+## Decision Drivers
 
 - La scelta facoltativa/obbligatoria resta del dominio (ADR 0047), non del codice condiviso.
 - Chi ha attivato il secondo fattore deve inserirlo sempre, da qualunque ingresso arrivi.
 - Un solo punto di controllo per tutti i pannelli; nessun login da modificare uno per uno.
 
-## Alternative scartate
+## Considered Options
 
+- **Un middleware di autenticazione persistente in `XotBasePanelProvider` e `XotBaseMainPanelProvider`**: scelta, vedi Decision Outcome.
 - **Cambiare il default di `XotData` in `optional`**: Xot e' condiviso, altri progetti perderebbero l'obbligo senza
   deciderlo. Il progetto mette `optional` nel suo `xra.php`.
 - **Bloccare ogni login non Filament** (sito, widget, Livewire, API): tanti punti, ognuno nuovo va ricordato.
 - **Override in ogni PanelProvider**: duplicazione.
 
-## Decisione
+## Decision Outcome
+
+Chosen option: "`EnsureMultiFactorChallengePassedMiddleware` come auth middleware persistente di tutti i pannelli", because chi ha attivato il secondo fattore deve inserirlo sempre, da qualunque ingresso arrivi, con un solo punto di controllo per tutti i pannelli (Decision Drivers).
 
 - `EnsureMultiFactorChallengePassedMiddleware` (auth middleware persistente in `XotBasePanelProvider` e
   `XotBaseMainPanelProvider`, quindi anche per le richieste Livewire):
@@ -52,7 +55,7 @@ l'MFA fosse *configurata*, non che il codice fosse stato chiesto.
   quando il login riesce, cioe' dopo il codice per chi l'ha attivo. Il pannello principale usa anch'esso `PanelLogin`.
 - La segnatura vale solo per l'utente che l'ha ottenuta (confronto con `hash_equals`).
 
-## Conseguenze
+### Consequences
 
 - Chi ha l'MFA attiva e accede dal sito, entrando in un pannello torna al login del pannello e inserisce il codice
   una volta per sessione.
@@ -60,7 +63,7 @@ l'MFA fosse *configurata*, non che il codice fosse stato chiesto.
 - `optional` e `required` restano una riga di `xra.php`; `required` rimette l'obbligo per tutti.
 - Le pagine pubbliche del sito non sono pannelli: il controllo protegge le aree di lavoro, non il sito.
 
-## Conferma
+### Confirmation
 
 - In revisione: un login dei pannelli che non estende `XotBaseLogin` si respinge con rimando a questo ADR.
 

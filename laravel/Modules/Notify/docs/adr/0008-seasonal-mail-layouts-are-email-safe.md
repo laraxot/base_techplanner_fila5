@@ -4,7 +4,7 @@ type: decision
 status: accepted
 date: 2026-12-11
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-26
 decision-makers: [Marco Sottana]
 module: Notify
 qmd: "adr notify layout email natale email-safe svg gif gmail outlook mustache body mascotte elefante emoji html_layout_path"
@@ -48,7 +48,7 @@ symlink. Avevano tre difetti strutturali:
 
 ## Decision Outcome
 
-Opzione 3.
+Chosen option: "3. sorgenti SVG versionate, esportate in GIF animata o PNG; layout a tabelle generati da un solo script", because conta ciò che i clienti vedono in Gmail, Outlook e Apple Mail, l'informazione chiave deve funzionare anche senza immagini e la grafica resta modificabile in un solo punto (Decision Drivers).
 
 - **Mascotte:** l'elefante è un SVG animato con CSS, un loop da 2,4 s in cui tutte le durate dividono
   il loop. Chrome headless ne rende 16 fotogrammi, codificati in una GIF da 300 KB a 1200×640 (2×).

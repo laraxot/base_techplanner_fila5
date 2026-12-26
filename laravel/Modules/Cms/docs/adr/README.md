@@ -62,7 +62,7 @@ Se il codice di oggi contraddice la decisione si aggiunge `## Stato attuale`. Gl
 - [FolioVoltServiceProvider e' l'unico owner di Folio e Volt](0003-folio-volt-sole-owner.md) — niente `App\Providers\FolioServiceProvider`, niente `Folio::path` nei moduli.
 - [Modelli da URL solo da un elenco esplicito e con la policy view](0002-container0-model-allowlist.md) — `cms.config.container0_models`, nessuna euristica, nessun oracolo di esistenza.
 - [Middleware dei JSON di pagina da un'allowlist](0004-page-middleware-allowlist.md) — solo nomi in `cms.config.page_middleware_allowlist`; protezione incerta = 503.
-- [Scope modulo Cms](0001-module-scope.md) — contenuti e route pubbliche; ordini via contract Restaurant e signed routes.
+- [Scope modulo Cms](0006-module-scope.md) (rinumerato da `0001-module-scope.md` il 2026-12-26: 0001 era già usato) — contenuti e route pubbliche; ordini via contract Restaurant e signed routes.
 - [Le icone del sito sono configurazione del tenant](0005-tenant-site-icons.md) — favicon, SVG, icona iOS e manifest in `config/<tenant>/metatag.php`; tema e public root solo come ripiego.
 
 Stub superseded con path senza numero (dal 2026-12-26 solo puntatori per i link storici; il canonico è il numerato):

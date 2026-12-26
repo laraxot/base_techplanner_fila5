@@ -3,7 +3,7 @@ title: "ADR — TechPlanner è il modulo cliente di sottana.com: le personalizza
 type: decision
 status: accepted
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-26
 related:
   - ../../public/brand
   - ../../public/icons
@@ -14,7 +14,7 @@ related:
 
 # ADR: TechPlanner è il modulo cliente, le personalizzazioni di sottana.com stanno qui
 
-## Contesto
+## Context and Problem Statement
 
 - Xot, Cms, User, Notify, Geo, Seo e gli altri moduli (e i temi) sono usati in molti progetti. TechPlanner no: è il modulo
   «cliente» di sottana.com (Marco, 2026-12-14).
@@ -23,19 +23,22 @@ related:
 
 Domanda: dove vanno codice, asset e contenuti che valgono solo per sottana.com?
 
-## Driver della decisione
+## Decision Drivers
 
 - Un modulo condiviso non deve mai cambiare comportamento o aspetto per un solo cliente.
 - Gli asset seguono una sola convenzione: `Modules/<Modulo>/public` pubblicato da `public_html/assets/<modulo>` (symlink relativo).
 - La configurazione di runtime del sito resta in `config/local/techplanner` (letta da `GetTenantConfigArrayAction`).
 
-## Alternative scartate
+## Considered Options
 
+- **Tutto ciò che è di sottana.com nel modulo cliente TechPlanner** (`Modules/TechPlanner/public`, config del tenant per i riferimenti): scelta, vedi Decision Outcome.
 - Asset in `config/local/techplanner/public` con symlink dedicati: funziona, ma è una seconda convenzione per gli asset e
   mescola configurazione e file binari.
 - Personalizzazioni nel tema o nei moduli condivisi dietro un `if` sul dominio: ogni altro progetto se le porta dietro.
 
-## Decisione
+## Decision Outcome
+
+Chosen option: "le personalizzazioni di sottana.com stanno nel modulo cliente TechPlanner", because un modulo condiviso non deve mai cambiare comportamento o aspetto per un solo cliente (Decision Drivers).
 
 - **TechPlanner può contenere ogni personalizzazione di sottana.com**: logo (`public/brand`), icone (`public/icons`), immagini,
   blocchi, testi, azioni.
@@ -43,13 +46,13 @@ Domanda: dove vanno codice, asset e contenuti che valgono solo per sottana.com?
   i moduli condivisi leggono solo chiavi opzionali con un default neutro (Cms ADR 0005).
 - Nessun modulo condiviso contiene l'identità del sito (dominio `sottana.com`, «Sottana Service», `studio@sottana`).
 
-## Conseguenze
+### Consequences
 
 - Positiva: un solo posto per tutto ciò che è di sottana.com; gli altri progetti non ereditano niente.
 - Negativa/debito: i file in `Modules/TechPlanner/public` vanno versionati con `git add -f` (`public/` è in `.gitignore`).
 - I temi non sono coperti da questo ADR: `Themes/Two` contiene ancora testi e l'elefantino dell'header di sottana.com.
 
-## Conferma
+### Confirmation
 
 - `Modules/TechPlanner/tests/Unit/Architecture/SiteIdentityStaysInClientModuleTest.php`: nessun modulo condiviso contiene i
   marcatori d'identità del sito.

@@ -4,7 +4,7 @@ type: decision
 module: Cms
 tags: [adr, cms, head, favicon, tenant, branding]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-26
 status: accepted
 related:
   - ../../app/View/Components/Head.php
@@ -16,7 +16,7 @@ related:
 
 # ADR: le icone del sito sono configurazione del tenant
 
-## Contesto
+## Context and Problem Statement
 
 - Moduli e temi sono condivisi fra più siti. `Head::applyIcons` cercava le icone solo nel tema (`Themes/<T>/public`) e,
   per il favicon, nel `favicon.ico` del public root: nessun sito poteva avere le proprie icone senza toccare un file
@@ -27,22 +27,22 @@ related:
 
 Domanda: dove si dichiara l'identità visiva di un sito?
 
-## Driver della decisione
+## Decision Drivers
 
 - Moduli e temi condivisi: nessuna identità di un sito dentro codice o asset comuni.
 - Configurazione di un sito solo nel tenant (`config/<tenant>`), letta a runtime senza `config:cache`.
 - Gli altri tenant non devono cambiare comportamento.
 - Mai linkare un file che non esiste o che sta fuori dal public root.
 
-## Alternative considerate
+## Considered Options
 
 - Icone nel tema (`Themes/Two/public`): il tema è condiviso, l'elefantino comparirebbe su ogni sito che lo usa.
 - Sostituire `public_html/favicon.ico`: file tracciato e condiviso dai checkout dello stesso repository.
 - **Icone dichiarate dal tenant in `metatag.php`, file nel modulo cliente del sito** (scelta).
 
-## Decisione
+## Decision Outcome
 
-Scelta: **icone dichiarate dal tenant**, perché tenant e modulo cliente sono gli unici posti che appartengono a un solo sito.
+Chosen option: "icone dichiarate dal tenant", because tenant e modulo cliente sono gli unici posti che appartengono a un solo sito.
 
 
 - Il tenant dichiara le icone in `config/<tenant>/metatag.php`: `favicon` (ICO 16/32/48), `favicon_svg`,
@@ -56,13 +56,13 @@ Scelta: **icone dichiarate dal tenant**, perché tenant e modulo cliente sono gl
   tutte le personalizzazioni; Cms, Xot, i temi e gli altri moduli servono molti progetti e restano neutri.
 - `MetatagData` legge il file del tenant a ogni richiesta (`GetTenantConfigArrayAction`): non serve `config:cache`.
 
-## Conseguenze
+### Consequences
 
 - Positiva: ogni sito ha la sua identità senza toccare codice condiviso; gli altri tenant non cambiano (proprietà null).
 - Negativa/debito: i file del modulo cliente in `public/` vanno versionati con `git add -f` (`public/` è in `.gitignore`).
 - `public_html/favicon.ico` resta raggiungibile a `/favicon.ico` per i client che non leggono i `<link>`.
 
-## Conferma
+### Confirmation
 
 - `Modules/Cms/tests/Feature/Head/SiteIconsTest.php`: icone del tenant linkate (SVG compreso), ripiego invariato senza,
   percorsi mancanti / `modulo::` / con `..` mai linkati.

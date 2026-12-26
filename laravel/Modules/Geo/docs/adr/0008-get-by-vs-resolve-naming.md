@@ -6,7 +6,7 @@ decision-makers: [owner]
 
 # ADR — Lookup per chiave: `Get{Entita}By{Chiave}Action`, non `Resolve{Entita}From{Chiave}Action`
 
-## Contesto e problema
+## Context and Problem Statement
 
 Issue #144 (CAP → Comune): creata `ResolveComuneFromCapAction` perché il problema è
 "risolvere" un CAP in comune. Ma l'Action fa un lookup diretto: normalizza la chiave
@@ -16,20 +16,21 @@ Censimento monorepo: ~51 `Get*By*Action` (lookup per chiave) contro 22 `Resolve*
 usati per risoluzione da contesto/configurazione (fallback, default, selezione provider,
 derivazioni da request/auth), mai per `WHERE campo = chiave`.
 
-## Driver della decisione
+## Decision Drivers
 
 - Ricerca per convenzione: chi cerca "il comune dato il CAP" guarda `GetComuneByCap*`, non `Resolve*From*`.
 - `Resolve` promette risoluzione di ambiguità/contesto; `From` promette trasformazione da sorgente (es. `GetPropertiesFromMethodsByModelAction`: From = sorgente, By = chiave).
 - La classe era untracked e senza caller: rinominare ora costa zero, dopo il wiring sarebbe breaking.
 
-## Alternative considerate
+## Considered Options
 
+- **`GetComuneByCapAction`** (singolare, lookup per chiave): scelta, vedi Decision Outcome.
 - Tenere `ResolveComuneFromCapAction` (nome del problema #144): respinta, descrive l'intento dell'issue, non la semantica dell'Action.
 - `GetComuniByCapAction` (plurale, restituisce Collection): respinta per direttiva owner 2026-12-11 — singolare come il modello `Comune` e gli altri prototipi `Get{Entita}By*` (es. `GetModelClassByModelNameAction`).
 
-## Decisione
+## Decision Outcome
 
-Scelta: **`GetComuneByCapAction`** (`Modules\Geo\app\Actions\GetComuneByCapAction`), perché è un lookup per chiave scalare, prototipo `GetCoordinatesByAddressAction`.
+Chosen option: "GetComuneByCapAction", because è un lookup per chiave scalare, prototipo `GetCoordinatesByAddressAction` (classe `Modules\Geo\app\Actions\GetComuneByCapAction`).
 
 Criterio generale: lookup deterministico per chiave → `Get{Entita}By{Chiave}Action`;
 ogni altra lettura o derivazione (fallback, contesto, config) → `Get*Action`, mai `Resolve*` (ADR Xot 0016); estrazione/parse da input →
@@ -40,12 +41,12 @@ nessuno è un lookup `WHERE campo = chiave`. Questa versione dell'ADR ne conclud
 rename» e teneva `Resolve*` per le risoluzioni da contesto: **superato**, vedi
 «Correzione 2026-12-11» in fondo.
 
-## Conseguenze
+### Consequences
 
 - Positiva: naming allineato al prototipo; `grep GetComuneByCap` ritrova classe, story, backlog, ADR.
 - Negativa/debito: il titolo dell'issue/story #144 resta "resolver" (è il nome del problema, non della classe); il wiring di `uniqueIstatCode()` resta decisione aperta (#144 decision-needed invariata).
 
-## Conferma
+### Confirmation
 
 - `rg ResolveComuneFromCap` in `app/` e `tests/` → 0 occorrenze (solo menzioni storiche in questo ADR e nella story #144).
 - `php -l app/Actions/GetComuneByCapAction.php` OK; PHPStan sul file senza errori.
