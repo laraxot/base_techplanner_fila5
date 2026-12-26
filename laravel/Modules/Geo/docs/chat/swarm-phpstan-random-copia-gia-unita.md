@@ -1,12 +1,13 @@
 ---
-title: "swarm phpstan random 2026 06 16"
+title: "swarm-phpstan-random (copia gia unita in swarm-phpstan-random.md)"
 type: note
 tags: [documentation]
-created: 2026-09-26
+created: 2026-06-16
 updated: 2026-09-26
-qmd: "swarm phpstan random 2026 06 16"
+qmd: "swarm-phpstan-random copia gia unita"
 issues: []
 discussions: []
+duplicate-of: ./swarm-phpstan-random.md
 ---
 
 # Swarm PHPStan Random Analysis — 2026-06-16

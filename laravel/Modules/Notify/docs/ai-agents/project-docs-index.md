@@ -1663,7 +1663,7 @@ Indice generato automaticamente da file markdown in cartelle docs (esclusi vendo
 - `laravel/Modules/Cms/docs/cleanup-log.md` — Cms Module Cleanup - [DATE]
 - `laravel/Modules/Cms/docs/cms-driven-pages-system.md` — CMS-Driven Pages System
 - `laravel/Modules/Cms/docs/cms.md` — Documentazione Frontend
-- `laravel/Modules/Cms/docs/code-quality-analysis-2025-11-24.md` — Code Quality Analysis - CMS Module - November 2025
+- `laravel/Modules/Cms/docs/code-quality-analysis-november-cms.md` — Code Quality Analysis - CMS Module - November 2025
 - `laravel/Modules/Cms/docs/code-quality-analysis-legacy.md` — Code Quality Analysis - CMS Module - November 2025
 - `laravel/Modules/Cms/docs/code-quality-analysis-november.md` — Code Quality Analysis - CMS Module - November 2025
 - `laravel/Modules/Cms/docs/code-quality-analysis.md` — Code Quality Analysis - CMS Module - November 2025
@@ -2736,7 +2736,7 @@ Indice generato automaticamente da file markdown in cartelle docs (esclusi vendo
 - `laravel/Modules/Geo/docs/phpstan-error-resolution-roadmap.md` — PHPStan Error Resolution Roadmap - Modulo Geo - Gennaio 2026
 - `laravel/Modules/Geo/docs/phpstan-error-resolution.md` — Risoluzione Errori PHPStan - 8 Gennaio 2025
 - `laravel/Modules/Geo/docs/phpstan-errors-resolution-roadmap.md` — Geo Module - PHPStan Level 10 Errors Resolution Roadmap
-- `laravel/Modules/Geo/docs/phpstan-errors-roadmap-2026-01-12.md` — PHPStan Level Max Errors Roadmap - Geo Module
+- `laravel/Modules/Geo/docs/phpstan-errors-roadmap-copia-gia-unita.md` — PHPStan Level Max Errors Roadmap - Geo Module
 - `laravel/Modules/Geo/docs/phpstan-errors-roadmap.md` — PHPStan Level Max Errors Roadmap - Geo Module
 - `laravel/Modules/Geo/docs/phpstan-errors.md` — PHPStan Errors - Geo Module
 - `laravel/Modules/Geo/docs/phpstan-fixes-2.md` — PHPStan Fixes for Geo Module

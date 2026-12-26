@@ -1,12 +1,13 @@
 ---
-title: "handoff phpstan session 2026 06 16"
+title: "handoff-phpstan-session (copia gia unita in handoff-phpstan-session.md)"
 type: note
 tags: [documentation]
-created: 2026-09-26
+created: 2026-06-16
 updated: 2026-09-26
-qmd: "handoff phpstan session 2026 06 16"
+qmd: "handoff-phpstan-session copia gia unita"
 issues: []
 discussions: []
+duplicate-of: ./handoff-phpstan-session.md
 ---
 
 # Handoff: PHPStan Complete Session (2026-06-16)

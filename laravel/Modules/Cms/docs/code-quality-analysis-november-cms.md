@@ -1,10 +1,10 @@
 ---
-title: "code quality analysis 2025 11 24"
+title: "Code quality analysis modulo Cms (novembre 2025)"
 type: note
 tags: [documentation]
-created: 2026-09-26
+created: 2025-11-24
 updated: 2026-09-26
-qmd: "code quality analysis 2025 11 24"
+qmd: "code quality analysis cms novembre 2025 phpstan phpmd rector"
 issues: []
 discussions: []
 ---

@@ -1,12 +1,13 @@
 ---
-title: "phpstan xot user analysis 2026 06 15"
+title: "phpstan-xot-user-analysis (copia gia unita in phpstan-xot-user-analysis.md)"
 type: note
 tags: [documentation]
-created: 2026-09-26
+created: 2026-06-15
 updated: 2026-09-26
-qmd: "phpstan xot user analysis 2026 06 15"
+qmd: "phpstan-xot-user-analysis copia gia unita"
 issues: []
 discussions: []
+duplicate-of: ./phpstan-xot-user-analysis.md
 ---
 
 # PHPStan Analysis: Xot + User — 2026-06-15

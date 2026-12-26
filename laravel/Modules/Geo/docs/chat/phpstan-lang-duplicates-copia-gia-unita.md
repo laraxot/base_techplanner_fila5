@@ -1,12 +1,13 @@
 ---
-title: "phpstan lang duplicates 2026 06 15"
+title: "phpstan-lang-duplicates (copia gia unita in phpstan-lang-duplicates.md)"
 type: note
 tags: [documentation]
-created: 2026-09-26
+created: 2026-06-15
 updated: 2026-09-26
-qmd: "phpstan lang duplicates 2026 06 15"
+qmd: "phpstan-lang-duplicates copia gia unita"
 issues: []
 discussions: []
+duplicate-of: ./phpstan-lang-duplicates.md
 ---
 
 # PHPStan Audit — Job, Lang, Gdpr

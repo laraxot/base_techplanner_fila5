@@ -1,12 +1,13 @@
 ---
-title: "sigma phpstan analysis 2026 06 15"
+title: "sigma-phpstan-analysis (copia gia unita in sigma-phpstan-analysis.md)"
 type: note
 tags: [documentation]
-created: 2026-09-26
+created: 2026-06-15
 updated: 2026-09-26
-qmd: "sigma phpstan analysis 2026 06 15"
+qmd: "sigma-phpstan-analysis copia gia unita"
 issues: []
 discussions: []
+duplicate-of: ./sigma-phpstan-analysis.md
 ---
 
 # Analisi PHPStan Modulo Sigma — 2026-06-15

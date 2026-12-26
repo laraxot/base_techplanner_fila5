@@ -20,7 +20,7 @@ tags: [phpstan, geo, method.staticCall, filament, schemas, enum]
 Riferimenti correlati (story precedenti sullo stesso modulo, non cancellate, questa
 le aggiorna): `Modules/Geo/docs/stories/0001-phpstan-geo-fix.md`,
 `Modules/Geo/docs/stories/0015-phpstan-batch.story.md`,
-`Modules/Geo/docs/stories/0016-phpstan-fix-1788762467.story.md` (stub vuoti, mai
+`Modules/Geo/docs/stories/0016-phpstan-fix-stub-vuoto.story.md` (stub vuoti, mai
 completati da chi li ha creati).
 
 ## Contesto

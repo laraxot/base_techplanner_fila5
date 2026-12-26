@@ -1,12 +1,13 @@
 ---
-title: "phpstan errors roadmap 2026 01 12"
+title: "phpstan errors roadmap (copia gia unita in phpstan-errors-roadmap.md)"
 type: note
 tags: [documentation]
-created: 2026-09-26
+created: 2026-01-12
 updated: 2026-09-26
-qmd: "phpstan errors roadmap 2026 01 12"
+qmd: "phpstan errors roadmap geo copia gia unita"
 issues: []
 discussions: []
+duplicate-of: ./phpstan-errors-roadmap.md
 ---
 
 # PHPStan Level Max Errors Roadmap - Geo Module

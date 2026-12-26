@@ -9541,11 +9541,11 @@ la maggior parte dei "variabile mai letta" nei test erano test **senza asserzion
 |------|------------------|-------------------------------|
 | `BuildPageSchemaAction` / `PageSchemaBuilder` | JSON-LD `Per
 
-### `stories/0015-phpstan-fix-1788762467.story.md` — phpstan-fix-1788762467.story
+### `stories/0015-phpstan-fix-stub-vuoto.story.md` — phpstan-fix-1788762467.story
 
 
 
-### `stories/0016-phpstan-fix-1788768735.story.md` — phpstan-fix-1788768735.story
+### `stories/0016-phpstan-fix-stub-vuoto-bis.story.md` — phpstan-fix-1788768735.story
 
 
 

@@ -1,12 +1,13 @@
 ---
-title: "handoff phpstan modules zero 2026 07 07"
+title: "handoff-phpstan-modules-zero (copia gia unita in handoff-phpstan-modules-zero.md)"
 type: note
 tags: [documentation]
-created: 2026-09-26
+created: 2026-07-07
 updated: 2026-09-26
-qmd: "handoff phpstan modules zero 2026 07 07"
+qmd: "handoff-phpstan-modules-zero copia gia unita"
 issues: []
 discussions: []
+duplicate-of: ./handoff-phpstan-modules-zero.md
 ---
 
 # Handoff — PHPStan Modules zero errori

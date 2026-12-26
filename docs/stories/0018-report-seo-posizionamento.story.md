@@ -16,7 +16,7 @@ scendiamo, e le parole chiave che dovremmo avere (es. «controlli radiografici V
 
 ## Decisione
 
-- Report [../seo/report-posizionamento-2026-12-14.md](../seo/report-posizionamento-2026-12-14.md) e foglio
+- Report [../seo/report-posizionamento.md](../seo/report-posizionamento.md) e foglio
   [../seo/parole-chiave.csv](../seo/parole-chiave.csv) (59 parole chiave, pagina obiettivo, priorità, colonne per
   Search Console).
 - Posizioni Google reali non misurate: nessuna Search Console, nessuna API SERP, lo scraping di google.it viola i termini.

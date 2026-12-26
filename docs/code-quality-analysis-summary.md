@@ -141,7 +141,7 @@
 - ✅ `docs/business-logic-analysis.md` - Analisi logica business
 
 ### CMS Module
-- ✅ `docs/code-quality-analysis-2025-11-24.md` - Report completo
+- ✅ `docs/code-quality-analysis-november-cms.md` - Report completo
 - ✅ `docs/phpmd-report.md` - Report PHPMD precedente
 - ✅ `docs/filament_integration.md` - Integrazione Filament
 
