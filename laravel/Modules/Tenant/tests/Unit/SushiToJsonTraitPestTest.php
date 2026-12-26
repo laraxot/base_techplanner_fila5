@@ -7,8 +7,11 @@ namespace Modules\Tenant\Tests\Unit;
 use Exception;
 use Illuminate\Support\Facades\File;
 use Modules\Tenant\Models\TestSushiModel;
+use Modules\Tenant\Tests\TestCase;
 
 use function Safe\json_encode;
+
+uses(TestCase::class);
 
 /**
  * @property TestSushiModel $model
@@ -17,7 +20,7 @@ use function Safe\json_encode;
  */
 beforeEach(function () {
     // Configura il modello di test
-    $this->model = new TestSushiModel;
+    $this->model = new TestSushiModel();
 
     // Configura percorsi di test
     $this->testDirectory = storage_path('tests/sushi-json');

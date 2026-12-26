@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\File;
 use Modules\Tenant\Tests\Fixtures\TestSushiModelForPath;
+use Modules\Tenant\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
 use function Safe\json_decode;
+
+uses(TestCase::class);
 
 beforeEach(function () {
     // Configura il modello di test con path JSON esplicito
@@ -18,7 +21,7 @@ beforeEach(function () {
         File::makeDirectory($this->testDirectory, 0o755, true, true);
     }
 
-    $this->model = (new TestSushiModelForPath)->setJsonPath($this->testJsonPath);
+    $this->model = (new TestSushiModelForPath())->setJsonPath($this->testJsonPath);
 });
 
 afterEach(function () {
