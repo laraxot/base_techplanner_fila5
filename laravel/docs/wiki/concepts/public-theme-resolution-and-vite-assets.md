@@ -101,6 +101,6 @@ php -r '$m=json_decode(file_get_contents("public_html/themes/Two/manifest.json")
 
 ## Collegamenti
 
-- [pub_theme namespace rule](../../../../docs/pub_theme_namespace_rule.md)
+- [pub_theme namespace rule](../../../../docs/themes/pub-theme-namespace-rule.md)
 - [Tenant: nome → pub_theme](../../../Modules/Tenant/docs/tenant-name-to-pub-theme.md)
-- [Prevenzione GH008 push](../../../../docs/git-lfs-push-gh008-prevention.md)
+- [Prevenzione GH008 push](../../../../docs/git/git-lfs-push-gh008-prevention.md)

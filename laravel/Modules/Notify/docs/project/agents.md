@@ -35,7 +35,7 @@ This file contains comprehensive guidelines and commands for AI agents working o
 ### PHPMD e PHPInsights — SOLO .phar
 - **NON** installare con Composer
 - Usare .phar: `php phpmd.phar`, `php phpinsights.phar`
-- Logica: indipendenza, portabilità, leggerezza. Vedi docs/quality-tools-setup.md
+- Logica: indipendenza, portabilità, leggerezza. Vedi docs/quality/quality-tools-setup.md
 
 ### MIXED (tipo di dato) - SOLO COME ULTIMA SPIAGGIA
 - Il tipo **mixed** deve essere usato **SOLO come ultima spiaggia**

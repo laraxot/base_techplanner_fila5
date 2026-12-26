@@ -659,7 +659,7 @@ php artisan view:clear
 - Verify permissions in CI/CD pipeline
 
 **Related Files**:
-- `docs/deployment-and-environment-configuration.md` - General deployment guide
+- `docs/deployment/deployment-and-environment-configuration.md` - General deployment guide
 - `deploy.sh` - Deployment script (should include permission fix)
 
 #### Missing getTableColumns() Method Error

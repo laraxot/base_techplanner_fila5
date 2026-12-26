@@ -110,7 +110,7 @@ docblock con `@contract docs/contracts/<azione>.md`.
 - [Laravel AGENTS](laravel/AGENTS.md)
 - [ADR di progetto](docs/adr/README.md)
 - [Contratti di progetto](docs/contracts/README.md)
-- [Report degli oggetti Git](docs/git-repositories-object-report.md)
+- [Report degli oggetti Git](docs/git/git-repositories-object-report.md)
 
 Ogni modulo e tema attivo mantiene:
 

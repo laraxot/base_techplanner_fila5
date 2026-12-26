@@ -233,7 +233,7 @@
 ### 已创建的文档
 - ✅ `docs/current-site-full.png` - 当前网站截图
 - ✅ `docs/target-site-full.png` - 目标网站截图
-- ✅ `docs/site-replication-complete-summary.md` - 完成总结
+- ✅ `docs/reports/site-replication-complete-summary.md` - 完成总结
 
 ### 待创建的文档
 - 需要创建详细的实现文档记录所有差异和修复

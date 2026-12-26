@@ -414,7 +414,7 @@ Indice generato automaticamente da file markdown in cartelle docs (esclusi vendo
 - `docs/debugbar-best-practices.md` — Laravel Debugbar Configuration - Best Practices
 - `docs/debugbar-validation-results.md` — DEBUGBAR Rule Validation Results
 - `docs/documentation-conformity-report.md` — Report Conformità Documentazione
-- `docs/dry-kiss-analysis.md` — Analisi DRY & KISS - Progetto Completo
+- `docs/quality/dry-kiss-analysis.md` — Analisi DRY & KISS - Progetto Completo
 - `docs/filament-extension-rules.md` — Filament Class Extension Rules - Laraxot Framework
 - `docs/final-code-quality-summary.md` — Code Quality Improvement Summary
 - `docs/final-implementation-summary.md` — 🎯 Implementazione Completa DRY/KISS + PHPStan Level 10
@@ -472,7 +472,7 @@ Indice generato automaticamente da file markdown in cartelle docs (esclusi vendo
 - `docs/operational-rules/template-naming-convention.md` — Template Naming Convention - Regole di Nominatura Template
 - `docs/operational-rules/template-organization-principle.md` — Template Organization Principle - Struttura Template Corretta
 - `docs/phpinsights-timeout-issue.md` — PHP Insights Timeout Issue
-- `docs/phpstan-analysis-report.md` — PHPStan Analysis Report
+- `docs/phpstan/phpstan-analysis-report.md` — PHPStan Analysis Report
 - `docs/phpstan-fix-summary.md` — PHPStan Fix for User Class Configuration Issue
 - `docs/phpstan-fixes-session-february-2026.md` — PHPStan Fixes Session - February 5, 2026
 - `docs/phpstan-fixes-session.md` — PHPStan Fixes - Sessione 5 Novembre 2025
@@ -502,7 +502,7 @@ Indice generato automaticamente da file markdown in cartelle docs (esclusi vendo
 - `docs/risultati-sessione.md` — 🎉 RISULTATI SESSIONE COMPLETA - 2025-10-22
 - `docs/session-4-breakthrough-2025-11-15.md` — 🚀 SESSION 4 - BREAKTHROUGH DISCOVERIES!
 - `docs/session-final-summary.md` — 🏆 final summary - sessione supermucca 5 novembre 2025
-- `docs/session-summary.md` — Sessione Potenziamento Confidenza - 5 Novembre 2025
+- `docs/session-reports/session-summary.md` — Sessione Potenziamento Confidenza - 5 Novembre 2025
 - `docs/skills.md` — AI Agent Skills Index
 - `docs/summary-complete.md` — riepilogo completo sessione 5 novembre 2025
 - `docs/super-mucca-database-complete-fix.md` — SUPER MUCCA METHODOLOGY - Database Configuration Complete Fix

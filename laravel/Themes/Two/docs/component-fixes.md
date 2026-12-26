@@ -57,8 +57,8 @@ cp /var/www/_bases/base_techplanner_fila5/laravel/Themes/Sixteen/resources/views
 
 ### Files Updated:
 1. ✅ `laravel/Themes/Two/docs/00-index.md` - Added analysis-complete-summary.md
-2. ✅ `docs/modules_master_index.md` - Added Notify inbound marketing strategy
-3. ✅ `docs/modules_master_index.md` - Added component-specific rules section
+2. ✅ `docs/modules/modules-master-index.md` - Added Notify inbound marketing strategy
+3. ✅ `docs/modules/modules-master-index.md` - Added component-specific rules section
 
 ---
 

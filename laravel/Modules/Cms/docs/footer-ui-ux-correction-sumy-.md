@@ -73,7 +73,7 @@ Tutto il testo ora è conforme WCAG AA (minimo 4.5:1)
 2. `laravel/Modules/Cms/docs/footer-ui-ux-analysis-[DATE].md` (nuovo)
 3. `laravel/Modules/Cms/docs/footer-ui-ux-fixes-applied-[DATE].md` (nuovo)
 4. `laravel/Modules/Cms/docs/00-index.md` (aggiornato)
-5. `docs/modules_master_index.md` (aggiornato)
+5. `docs/modules/modules-master-index.md` (aggiornato)
 
 ## 🎯 Come Verificare
 

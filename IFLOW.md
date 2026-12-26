@@ -350,7 +350,7 @@ class PagesController extends Controller {
 }
 ```
 
-**DOCUMENTAZIONE**: [docs/critical-frontend-rules.md](docs/critical-frontend-rules.md)
+**DOCUMENTAZIONE**: [docs/rules/critical-frontend-rules.md](docs/rules/critical-frontend-rules.md)
 
 ### Blade Type Safety - htmlspecialchars() Error
 
@@ -408,7 +408,7 @@ done
 5. git push
 ```
 
-**DOCUMENTAZIONE**: [docs/continuous-improvement-lessons.md](docs/continuous-improvement-lessons.md)
+**DOCUMENTAZIONE**: [docs/session-reports/continuous-improvement-lessons.md](docs/session-reports/continuous-improvement-lessons.md)
 
 ### Cache Clearing Strategy
 

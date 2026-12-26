@@ -45,7 +45,7 @@ Dopo aver lavorato su frontend replication, ho identificato e implementato migli
 
 ### 1. Component Validation Check
 
-**File**: `docs/continuous-improvement-lessons.md`
+**File**: `docs/session-reports/continuous-improvement-lessons.md`
 
 ```bash
 # Component validation script
@@ -65,7 +65,7 @@ done
 
 ### 2. Data Structure Standardization
 
-**File**: `docs/continuous-improvement-lessons.md`
+**File**: `docs/session-reports/continuous-improvement-lessons.md`
 
 ```php
 // Standard conversion pattern
@@ -89,7 +89,7 @@ function convertItemsToFields(array $items, string $typeField, string $valueFiel
 
 ### 3. WCAG Contrast Validation
 
-**File**: `docs/critical-frontend-rules.md`
+**File**: `docs/rules/critical-frontend-rules.md`
 
 ```php
 // Contrast calculator
@@ -118,7 +118,7 @@ if (getContrastRatio('#9CA3AF', 1.0, '#0F3460', 1.0) < 4.5) {
 
 ### 4. Git Workflow Automation
 
-**File**: `docs/continuous-improvement-lessons.md`
+**File**: `docs/session-reports/continuous-improvement-lessons.md`
 
 ```bash
 # Automated git workflow

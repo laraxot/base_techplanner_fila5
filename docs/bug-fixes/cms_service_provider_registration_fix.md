@@ -117,8 +117,8 @@ rm -f bootstrap/cache/config.php bootstrap/cache/services.php bootstrap/cache/pa
 4. `project_docs/bug-fixes/cms_service_provider_registration_fix.md` - Questo documento
 
 ### Collegamenti
-- [Regola Namespace pub_theme](../pub_theme_namespace_rule.md)
-- [Componenti Tema](../theme_components.md)
+- [Regola Namespace pub_theme](../themes/pub-theme-namespace-rule.md)
+- [Componenti Tema](../themes/theme-components.md)
 - [CmsServiceProvider](../../laravel/Modules/Cms/app/Providers/CmsServiceProvider.php)
 - [Configurazione Tema](../../laravel/config/local/techplanner/xra.php)
 

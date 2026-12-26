@@ -278,8 +278,8 @@ test('it can create and manage tenants', function (): void {
 
 ### Documentazione Qualità
 - ✅ Creato `Modules/Tenant/docs/quality-analysis.md`
-- ✅ Creato `docs/quality-tools-setup.md` (setup strumenti)
-- ✅ Creato `docs/module-quality-report.md` (report completo)
+- ✅ Creato `docs/quality/quality-tools-setup.md` (setup strumenti)
+- ✅ Creato `docs/quality/module-quality-report.md` (report completo)
 
 ### Script Controlli Qualità
 - ✅ `bashscripts/quality/check-module-quality.sh` - Controllo singolo modulo

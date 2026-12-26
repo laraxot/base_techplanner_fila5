@@ -50,7 +50,7 @@ nascosti, non solo chiudere l'elenco noto.
 
 | Ambito | Agente | Stato |
 |---|---|---|
-| Docs radice | swarm-docs-root | in corso |
+| Docs radice | swarm-docs-root | fatto |
 
 ## Esito
 
@@ -67,6 +67,7 @@ Lock rilasciati: tutti gli agenti hanno finito.
   - Verdi: MADR, ADR numerati (le copie diventano stub superseded), invarianti dei contratti (58 contratti ricostruiti, 35 tolti dal sync ripristinati), story MADR, archivi, email reali.
   - Restano per Marco: tetto docs (conta solo moduli con `.git` propria; Geo 2021 file), manuali attori e screenshot (servono catture vere), 6 copie già unite in Geo `docs/chat` (cancellarle richiede il suo ok), nomi di progetto ancora nei docs dei moduli (764 file «fixcity», 1089 `<nome progetto>` lasciati da una sostituzione di massa).
 - **Nomi `.md` con date**: 18 rinominati, date nel frontmatter.
+- **Docs radice**: da 194 a 9 `.md` in `docs/`; 185 file spostati con `git mv` in 15 cartelle di argomento (nuove: `rules/`, `phpstan/`, `quality/`, `deployment/`, `git/`, `session-reports/`, `documentation/`), nomi kebab-case senza date, ognuna con `README.md`; `docs/README.md` e' l'indice. Link riscritti in 19 file fuori da `docs/` e nei file spostati (link rotti misurati da 829 a 804). 17 copie identiche marcate `superseded`, nessuna cancellata: le 5 rimaste in radice aspettano l'ok di Marco. Test docs Xot invariati (8 falliti, 41 passati).
 - **Codice agnostico**: tolti i residui `<nome progetto>` della sostituzione di massa (mittente Notify `noreply@fixcity.eu`, chiavi `fixcity::` in Geo, morph map TechPlanner impossibili).
 
 ## Accettazione

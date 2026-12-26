@@ -16,7 +16,7 @@ Ultimo aggiornamento: 2025-01-13
 
 ### File Chiave
 - `docs/techplanner.local.conf`: Configurazione Apache del virtual host
-- `docs/certificate.md`: Istruzioni per la configurazione SSL
+- `docs/deployment/certificate.md`: Istruzioni per la configurazione SSL
 - `.gitmodules`: Configurazione dei submoduli Git
 
 ### Configurazioni

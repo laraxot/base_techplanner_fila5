@@ -187,7 +187,7 @@ L'implementazione riflette una comprensione profonda delle implicazioni:
 
 ### Filosofici
 - [Architettura Sistema](../../../../docs/architettura_sistema.md)
-- [Rules](../../../../docs/rules.md)
+- [Rules](../../../../docs/rules/action-naming-conventions.md)
 - [README Principale](../../../../docs/README.md)
 
 ## ✅ Checklist Completamento

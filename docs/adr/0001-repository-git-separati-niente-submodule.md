@@ -56,4 +56,4 @@ appartengono (config, docs radice, `.harness/`).
 - `git -C laravel/Modules/<M> rev-parse --show-toplevel` restituisce il path del
   modulo, non la root.
 - `git submodule status` alla root non elenca i moduli.
-- Report oggetti: `docs/git-repositories-object-report.md`.
+- Report oggetti: `docs/git/git-repositories-object-report.md`.

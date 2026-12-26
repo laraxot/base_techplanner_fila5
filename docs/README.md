@@ -1,4 +1,78 @@
+---
+title: "Documentazione del progetto TechPlanner (sottana.com)"
+type: index
+status: active
+updated: 2026-12-26
+qmd: "docs radice indice techplanner sottana.com cartelle architettura regole filament phpstan qualita deployment git report moduli temi"
+---
+
 # TechPlanner Laravel Application Documentation
+
+## Indice della documentazione
+
+Riordinata il 2026-12-26 (story [0019](stories/0019-porta-tutto-al-top.story.md), issue #446): i file sciolti
+della radice sono stati spostati per argomento con `git mv` e nomi kebab-case, senza cambiarne il contenuto
+salvo i link. Ogni cartella ha il suo `README.md` con l'elenco dei file.
+
+### Punti d'ingresso
+
+- [manuale-utente-techplanner.md](manuale-utente-techplanner.md) — manuale d'uso (bozza)
+- [memento.md](memento.md) — promemoria della struttura del progetto
+- [changelog.md](changelog.md) — changelog
+- Documentazione di ogni modulo e tema: `laravel/Modules/<Modulo>/docs/`, `laravel/Themes/<Tema>/docs/`
+
+### Per argomento
+
+| Cartella | Contenuto |
+|---|---|
+| [architecture/](architecture/README.md) | Architettura, multi-tenant, classi base, regole ed errori XotBase |
+| [rules/](rules/README.md) | Regole di sviluppo storiche (molte sovrapposte; la fonte corrente e' `AGENTS.md`) |
+| [filament/](filament/README.md) | Filament: resource, colonne, form, navigazione, widget, upgrade v4 |
+| [development/](development/README.md) | Testing, cast dei modelli, note di sviluppo |
+| [modules/](modules/README.md) | Indici e documenti trasversali sui moduli |
+| [themes/](themes/README.md) | Componenti dei temi, `pub_theme::`, risoluzione delle view |
+| [phpstan/](phpstan/README.md) | Report delle campagne PHPStan (storici) |
+| [quality/](quality/README.md) | Report di qualita' del codice (storici) |
+| [deployment/](deployment/README.md) | Ambienti, deployment, SSL, server |
+| [git/](git/README.md) | Conflitti git, Git LFS, oggetti dei repository |
+| [session-reports/](session-reports/README.md) | Report di sessione (storici) |
+| [documentation/](documentation/README.md) | Standard e indici storici della documentazione |
+| [project/](project/README.md) | Panoramica, piano, milestone GitHub, server MCP |
+| [seo/](seo/README.md) | Parole chiave, posizionamento, URL PageSpeed |
+| [array-parameters-census/](array-parameters-census/README.md) | Censimento dei metodi con parametri `array` |
+
+### Governance e lavoro in corso
+
+| Cartella | Contenuto |
+|---|---|
+| [adr/](adr/README.md) | Decisioni architetturali del progetto |
+| [contracts/](contracts/README.md) | Contratti del progetto |
+| [stories/](stories/) | Story BMAD numerate (`NNNN-slug.story.md`) |
+| [audits/](audits/) | Audit: Pest per modulo, audit completo del progetto, ownership della wiki condivisa |
+| [audit/](audit/README.md) | Audit TechPlanner del 2026-11-05 |
+| [bmad/](bmad/) | Story e incidenti BMAD |
+| [wiki/](wiki/index.md) | Second brain: link alla wiki di `bashscripts` |
+| [chat/](chat/) | Archivio in sola lettura (dal 2026-10-27) |
+
+### Altre cartelle (non riordinate in questo passaggio)
+
+`bug-fixes/`, `critical_fixes/`, `critical_rules/`, `fixes/`, `git-conflict-resolution/`, `git-conflicts/`,
+`handoff/`, `migration/`, `patterns/`, `research/`, `shared/`, `updates/`, `_DOCS_TEMPLATE/`.
+`project_docs/` e `refactored/` contengono in gran parte copie di file che stavano in radice: vanno
+confrontate e unite prima di decidere cosa tenere.
+
+### Copie in attesa di decisione
+
+Questi cinque file in radice sono copie (identiche, o con soli percorsi assoluti e spazi diversi) di file con lo
+stesso nome in [filament/](filament/README.md); hanno `status: superseded` nel frontmatter. Non sono stati
+cancellati: serve l'ok di Marco.
+
+- [filament-column-implementation-critical-errors.md](filament-column-implementation-critical-errors.md)
+- [filament-contact-columns-best-practices.md](filament-contact-columns-best-practices.md)
+- [filament-provider-rules.md](filament-provider-rules.md)
+- [filament-viewcolumn-vs-textcolumn-patterns.md](filament-viewcolumn-vs-textcolumn-patterns.md)
+- [filament-widgets-vs-livewire-critical-error.md](filament-widgets-vs-livewire-critical-error.md)
+
 
 ## Project Overview
 
@@ -114,7 +188,7 @@ The application is built using Nwidart Laravel Modules package with the followin
 ### Deployment e validazione (sottana.net)
 - Sito in produzione: https://sottana.net
 - Push su branch `master` attiva l’auto-deploy
-- Dopo modifiche: verificare su produzione le pagine coinvolte (es. [deployment-and-validation.md](deployment-and-validation.md))
+- Dopo modifiche: verificare su produzione le pagine coinvolte (es. [deployment-and-validation.md](deployment/deployment-and-validation.md))
 
 ## 🔍 Pre-Implementation Checklist
 
@@ -161,7 +235,10 @@ php artisan test --filter="User"
 php artisan test --coverage
 ```
 
-## 📚 Documentation Structure
+## 📚 Documentation Structure (storica)
+
+> Struttura scritta prima del riordino: molte cartelle e file citati qui sotto non esistono nel repository
+> (verificato il 2026-12-26). L'indice corrente e' [Indice della documentazione](#indice-della-documentazione).
 
 ### 🏛️ Core Concepts (Start Here)
 - [`PROJECT_ARCHITECTURE_OVERVIEW.md`](./PROJECT_ARCHITECTURE_OVERVIEW.md) - A comprehensive overview of the entire project architecture, including the modular design, multi-tenancy, and key technologies.
@@ -212,9 +289,9 @@ php artisan test --coverage
   - Various analysis files for specific implementations and corrections
 
 ### 🎯 Site Replication Documentation
-- [`site-replication-complete-summary.md`](./site-replication-complete-summary.md) - ⭐ NEW: Complete summary of site replication from target site
-- [`site-comparison-analysis.md`](./site-comparison-analysis.md) - Analysis of differences between sites
-- [`site-comparison.md`](./site-comparison.md) - Site comparison overview
+- [`site-replication-complete-summary.md`](./session-reports/site-replication-complete-summary.md) - ⭐ NEW: Complete summary of site replication from target site
+- [`site-comparison-analysis.md`](./session-reports/site-comparison-analysis.md) - Analysis of differences between sites
+- [`site-comparison.md`](./session-reports/site-comparison.md) - Site comparison overview
 
 ### 🔧 Maintenance and Troubleshooting
 - [`maintenance/`](./maintenance/) - Maintenance procedures and operational guides
