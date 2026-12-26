@@ -150,7 +150,7 @@ cd /var/www/_bases/base_techplanner_fila4_mono/laravel
 
 - [Tools Analysis Report](./tools-analysis-report.md)
 - [Module Analysis Report](./module-analysis-report.md)
-- [Final PHPStan Corrections](./final-phpstan-corrections.md)
+- [Final PHPStan Corrections](../phpstan/final-phpstan-corrections.md)
 - [Complete Analysis Summary](./complete-analysis-summary.md)
 
 

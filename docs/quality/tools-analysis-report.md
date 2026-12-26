@@ -73,6 +73,6 @@ Analisi in corso...
 
 - [Module Analysis Report](./module-analysis-report.md)
 - [Complete Analysis Summary](./complete-analysis-summary.md)
-- [Final PHPStan Corrections](./final-phpstan-corrections.md)
+- [Final PHPStan Corrections](../phpstan/final-phpstan-corrections.md)
 
 

@@ -137,8 +137,8 @@
 - ✅ Path mysql-db-connector.js corretto
 
 ### Documentazione
-- ✅ `docs/quality-tools-setup.md` - Setup strumenti
-- ✅ `docs/module-quality-report.md` - Report completo
+- ✅ `docs/quality/quality-tools-setup.md` - Setup strumenti
+- ✅ `docs/quality/module-quality-report.md` - Report completo
 - ✅ `Modules/Tenant/docs/quality-analysis.md` - Analisi Tenant
 - ✅ `Modules/Xot/docs/phpstan-analysis-2025-01-27.md` - Aggiornato
 

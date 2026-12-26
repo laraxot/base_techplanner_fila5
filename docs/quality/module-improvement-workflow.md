@@ -91,7 +91,7 @@ Migliorare sistematicamente tutti i moduli utilizzando PHPStan livello 10, PHPMD
 ## Collegamenti
 
 - [Complete Tools Analysis](./complete-tools-analysis.md)
-- [Git Conflicts Resolution](./git-conflicts-resolution.md)
+- [Git Conflicts Resolution](../git/git-conflicts-resolution.md)
 - [Module Analysis Report](./module-analysis-report.md)
 
 *Ultimo aggiornamento: 2025-01-06*
