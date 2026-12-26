@@ -49,7 +49,7 @@ Prima di proclamare `done`:
 
 ## Fonti e manutenzione
 
-- [BMAD checkpoint della sessione](../bmad/ci-evidence-integrity.story.md).
+- [BMAD checkpoint della sessione](../bmad/0001-ci-evidence-integrity.story.md).
 - [Issue qualità CI](https://github.com/laraxot/base_techplanner_fila5/issues/66), [issue Pint](https://github.com/laraxot/base_techplanner_fila5/issues/177).
 - [PHPStan documentazione](https://phpstan.org/documentation), [Laravel testing](https://laravel.com/docs/13.x/testing), [Filament 5 styling](https://filamentphp.com/docs/5.x/styling/overview).
 
