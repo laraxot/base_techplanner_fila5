@@ -22,22 +22,22 @@ beforeEach(function (): void {
 });
 
 test('cancels one pending proposal and rejects a repeated cancellation', function (): void {
-    $proposal = new AiActionProposal;
+    $proposal = new AiActionProposal();
     $proposal->forceFill([
         'type' => 'noop',
         'payload' => [],
         'status' => AiActionProposalStatusEnum::PENDING,
     ]);
 
-    $action = new CancelAiActionProposalAction;
+    $action = new CancelAiActionProposalAction();
     $action->execute($proposal);
 
     Assert::assertSame(AiActionProposalStatusEnum::CANCELLED, $proposal->status);
     expect(fn () => $action->execute($proposal))->toThrow(RuntimeException::class, 'only PENDING');
-})->group('AI-PROPOSAL-INV-42');
+})->group('AI-CANCEL-INV-1', 'AI-CANCEL-INV-3');
 
 test('never cancels confirmed, executed, failed or already cancelled proposals', function (): void {
-    $action = new CancelAiActionProposalAction;
+    $action = new CancelAiActionProposalAction();
 
     foreach ([
         AiActionProposalStatusEnum::CONFIRMED,
@@ -45,7 +45,7 @@ test('never cancels confirmed, executed, failed or already cancelled proposals',
         AiActionProposalStatusEnum::FAILED,
         AiActionProposalStatusEnum::CANCELLED,
     ] as $status) {
-        $proposal = new AiActionProposal;
+        $proposal = new AiActionProposal();
         $proposal->forceFill([
             'type' => 'noop',
             'payload' => [],
@@ -55,4 +55,4 @@ test('never cancels confirmed, executed, failed or already cancelled proposals',
         expect(fn () => $action->execute($proposal))->toThrow(RuntimeException::class, 'only PENDING');
         Assert::assertSame($status, $proposal->status);
     }
-})->group('AI-PROPOSAL-INV-42');
+})->group('AI-CANCEL-INV-3');

@@ -6,12 +6,13 @@ namespace Modules\AI\Tests\Unit\Prospecting;
 
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
+use Modules\AI\Console\Commands\AuditProspectHtmlCommand;
 use Modules\AI\Tests\TestCase;
 
 uses(TestCase::class);
 
 /**
- * @see \Modules\AI\Console\Commands\AuditProspectHtmlCommand::handle() — l'output JSON è il contratto dell'audit offline
+ * @see AuditProspectHtmlCommand::handle() — l'output JSON è il contratto dell'audit offline
  */
 test('offline HTML audit emits evidence and never touches the network', function (): void {
     Http::fake();
@@ -36,7 +37,7 @@ test('offline HTML audit emits evidence and never touches the network', function
         ->and($ranking['score'])->toBe(10)
         ->and(array_column($signals, 'code'))->toContain('has-booking');
     Http::assertNothingSent();
-})->group('AI-PROSPECTING-INV-33');
+})->group('AI-PROSPECTING-SSRF');
 
 test('offline audit rejects metadata URLs pointing to local services', function (): void {
     Http::fake();
@@ -46,4 +47,4 @@ test('offline audit rejects metadata URLs pointing to local services', function 
     ]);
     expect($status)->toBe(0);
     Http::assertNothingSent();
-})->group('AI-PROSPECTING-INV-33');
+})->group('AI-PROSPECTING-SSRF');

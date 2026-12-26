@@ -38,7 +38,7 @@ perché è nell'[ADR](../adr/0001-ai-proposes-human-confirms.md).
 | AI-CONFIRM-INV-2 | Con un handler registrato per `type` la proposta finisce `executed`, con `executed_at` e il `result` restituito dall'handler. | `AI-CONFIRM-INV-2` |
 | AI-CONFIRM-INV-3 | Se nessun handler è registrato per `type`, o se l'handler fallisce, la proposta finisce `failed` con `error` valorizzato e, nel caso senza handler, con `executed_at` nullo; l'Action non lancia per fallimenti handler. | `AI-CONFIRM-INV-3` |
 | AI-CONFIRM-INV-4 | Un'eccezione dell'handler non risale al chiamante: il messaggio dell'eccezione finisce in `error`. | `AI-CONFIRM-INV-4` |
-| AI-CONFIRM-INV-5 | Solo `PENDING` può essere confermato. Stati `executed` / `failed` / `cancelled` / `confirmed` producono `RuntimeException` e **zero** chiamate all'handler. | `AI-CONFIRM-INV-5`, `AI-PROSPECTING-INV-42` |
+| AI-CONFIRM-INV-5 | Solo `PENDING` può essere confermato. Stati `executed` / `failed` / `cancelled` / `confirmed` producono `RuntimeException` e **zero** chiamate all'handler. | `AI-CONFIRM-INV-5` |
 | AI-CONFIRM-INV-6 | Se `$proposal->exists`, il passaggio a `confirmed` avviene con UPDATE condizionale `WHERE status = pending` (compare-and-swap). Se `affected !== 1`, RuntimeException (lost race). Path in-memory (`!exists`) usa `forceFill`+`save` per i test unitari. | — (host DB concurrent ancora da dimostrare) |
 
 Test: `tests/Unit/Actions/ConfirmAiActionProposalActionTest.php` (registry e handler finti).

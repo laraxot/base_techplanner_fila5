@@ -25,7 +25,7 @@ beforeEach(function (): void {
 
 function confirmableProposal(string $type): AiActionProposal
 {
-    $proposal = new AiActionProposal;
+    $proposal = new AiActionProposal();
     $proposal->forceFill(['type' => $type, 'payload' => ['x' => 1], 'status' => AiActionProposalStatusEnum::PENDING]);
 
     return $proposal;
@@ -37,7 +37,7 @@ function confirmHandler(string $type, ?\Throwable $failure = null): ConfirmTestH
 }
 
 test('_confirms_with_the_uuid_of_the_user_and_executes_the_registered_handler', function (): void {
-    $registry = (new AiActionHandlerRegistry)->register(confirmHandler('noop'));
+    $registry = (new AiActionHandlerRegistry())->register(confirmHandler('noop'));
     $uuid = '0b6f1c1e-6a2b-4c1d-9f3e-2a7d5c8b9e10';
 
     $proposal = (new ConfirmAiActionProposalAction($registry))->execute(confirmableProposal('noop'), $uuid);
@@ -50,7 +50,7 @@ test('_confirms_with_the_uuid_of_the_user_and_executes_the_registered_handler', 
 })->group('AI-CONFIRM-INV-1', 'AI-CONFIRM-INV-2');
 
 test('_marks_the_proposal_failed_when_no_handler_is_registered_for_its_type', function (): void {
-    $proposal = (new ConfirmAiActionProposalAction(new AiActionHandlerRegistry))->execute(confirmableProposal('unknown'), 'user-1');
+    $proposal = (new ConfirmAiActionProposalAction(new AiActionHandlerRegistry()))->execute(confirmableProposal('unknown'), 'user-1');
 
     Assert::assertSame(AiActionProposalStatusEnum::FAILED, $proposal->status);
     $error = $proposal->getAttribute('error');
@@ -60,7 +60,7 @@ test('_marks_the_proposal_failed_when_no_handler_is_registered_for_its_type', fu
 })->group('AI-CONFIRM-INV-3');
 
 test('_stores_the_handler_error_instead_of_throwing_it', function (): void {
-    $registry = (new AiActionHandlerRegistry)->register(confirmHandler('boom', new \RuntimeException('dominio non disponibile')));
+    $registry = (new AiActionHandlerRegistry())->register(confirmHandler('boom', new RuntimeException('dominio non disponibile')));
 
     $proposal = (new ConfirmAiActionProposalAction($registry))->execute(confirmableProposal('boom'), 'user-1');
 
@@ -69,13 +69,13 @@ test('_stores_the_handler_error_instead_of_throwing_it', function (): void {
 })->group('AI-CONFIRM-INV-3', 'AI-CONFIRM-INV-4');
 
 /**
- * @see \Modules\AI\Actions\ConfirmAiActionProposalAction::execute() — una proposta non PENDING non deve invocare l'handler
+ * @see ConfirmAiActionProposalAction::execute() — una proposta non PENDING non deve invocare l'handler
  */
 test('_rejects_confirm_when_proposal_is_not_pending_to_prevent_replay', function (): void {
     $handler = confirmHandler('noop');
-    $registry = (new AiActionHandlerRegistry)->register($handler);
+    $registry = (new AiActionHandlerRegistry())->register($handler);
 
-    $proposal = new AiActionProposal;
+    $proposal = new AiActionProposal();
     $proposal->forceFill([
         'type' => 'noop',
         'payload' => ['x' => 1],
@@ -90,4 +90,4 @@ test('_rejects_confirm_when_proposal_is_not_pending_to_prevent_replay', function
     }
 
     Assert::assertSame(0, $handler->calls);
-})->group('AI-CONFIRM-INV-5', 'AI-PROSPECTING-INV-42');
+})->group('AI-CONFIRM-INV-5');

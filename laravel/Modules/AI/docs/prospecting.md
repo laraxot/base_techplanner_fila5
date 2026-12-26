@@ -92,6 +92,8 @@ php artisan ai:prospects:forecast <workspace> --month=2026-12            # previ
 - `tests/Unit/Prospecting/ProspectPipelineRulesTest.php`: approvazione, risposte, solleciti, riattivazione, previsione.
 - `tests/Unit/Prospecting/ProspectWorkflowTest.php`: consenso, registro append-only, effetti delle risposte, fasi.
 - `tests/Unit/Prospecting/FetchPublicPageActionTest.php` (gruppo `AI-PROSPECTING-SSRF`): URL e indirizzi rifiutati.
+- `tests/Unit/Prospecting/AuditProspectHtmlCommandTest.php` (stesso gruppo): l'audit offline di `ai:prospects:audit-html` non
+  fa richieste di rete e non segue URL di servizi locali.
 - Suite AI nell'host TechPlanner: 1173 test verdi; PHPStan `Modules/AI` a 0 errori.
 
 ## Da fare

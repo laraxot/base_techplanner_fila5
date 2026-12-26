@@ -33,9 +33,9 @@ proposte (`Filament/Resources/AiActionProposalResource/Tables/AiActionProposalsT
 
 | ID | Regola | Group Pest |
 |---|---|---|
-| AI-CANCEL-INV-1 | Una proposta `pending` diventa `cancelled` (cambiamento in memoria testato; persistenza non testata). | `AI-PROPOSAL-INV-42` |
+| AI-CANCEL-INV-1 | Una proposta `pending` diventa `cancelled` (cambiamento in memoria testato; persistenza non testata). | `AI-CANCEL-INV-1` |
 | AI-CANCEL-INV-2 | Nessun handler gira e `result`, `error`, `executed_at` non vengono toccati: annullare non esegue nulla. | — (non dimostrato) |
-| AI-CANCEL-INV-3 | Una cancellazione tardiva/ripetuta (`confirmed`, `executed`, `failed`, `cancelled`) è rifiutata senza modificare stato. | `AI-PROPOSAL-INV-42` |
+| AI-CANCEL-INV-3 | Una cancellazione tardiva/ripetuta (`confirmed`, `executed`, `failed`, `cancelled`) è rifiutata senza modificare stato. | `AI-CANCEL-INV-3` |
 
 ## Effetti collaterali
 
