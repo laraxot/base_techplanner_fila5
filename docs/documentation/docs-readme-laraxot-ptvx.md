@@ -5,7 +5,7 @@ Benvenuto nella documentazione del progetto **Laraxot PTVX**!
 ## 🚀 Start Here
 
 ### Indice Principale
-**[📖 DOCUMENTATION_INDEX.md](./DOCUMENTATION_INDEX.md)** - Mappa completa di tutta la documentazione del progetto
+**[📖 DOCUMENTATION_INDEX.md](./documentation-index.md)** - Mappa completa di tutta la documentazione del progetto
 
 Questo è il punto di partenza per navigare l'intera documentazione. Include:
 - Panoramica del progetto
@@ -19,7 +19,7 @@ Questo è il punto di partenza per navigare l'intera documentazione. Include:
 
 ### 📘 Guida al Progetto
 - **[CLAUDE.md](./CLAUDE.md)** - Architettura progetto e regole di sviluppo
-- **[DOCUMENTATION_INDEX.md](./DOCUMENTATION_INDEX.md)** - Indice completo documentazione
+- **[DOCUMENTATION_INDEX.md](./documentation-index.md)** - Indice completo documentazione
 
 ### 🔧 Moduli Core
 
@@ -205,7 +205,7 @@ php artisan module:make ModuleName
 ## 📞 Supporto
 
 ### Hai Domande?
-1. Controlla **[DOCUMENTATION_INDEX.md](./DOCUMENTATION_INDEX.md)** per trovare la documentazione specifica
+1. Controlla **[DOCUMENTATION_INDEX.md](./documentation-index.md)** per trovare la documentazione specifica
 2. Consulta le guide nei singoli moduli
 3. Verifica i troubleshooting nei moduli interessati
 4. Chiedi al team su Slack/Discord

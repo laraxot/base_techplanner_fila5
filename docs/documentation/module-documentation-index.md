@@ -7,36 +7,36 @@ This document provides a comprehensive index of all Laravel modules in the TechP
 
 ### Core Modules
 
-#### [Xot](../laravel/Modules/Xot/docs/README.md)
+#### [Xot](../../laravel/Modules/Xot/docs/README.md)
 The core framework module providing base functionality and utilities.
-- **Documentation**: [Xot Docs](../laravel/Modules/Xot/docs/)
+- **Documentation**: [Xot Docs](../../laravel/Modules/Xot/docs/)
 - **Key Features**: Base models, services, and core functionality
 
-#### [User](../laravel/Modules/User/docs/README.md)
+#### [User](../../laravel/Modules/User/docs/README.md)
 User management and authentication module.
-- **Documentation**: [User Docs](../laravel/Modules/User/docs/)
+- **Documentation**: [User Docs](../../laravel/Modules/User/docs/)
 - **Key Features**: Authentication, roles, permissions, profiles
 
-#### [Cms](../laravel/Modules/Cms/docs/README.md)
+#### [Cms](../../laravel/Modules/Cms/docs/README.md)
 Content management system module.
-- **Documentation**: [CMS Docs](../laravel/Modules/Cms/docs/)
+- **Documentation**: [CMS Docs](../../laravel/Modules/Cms/docs/)
 - **Key Features**: Pages, content management, menus
 
 ### Business Modules
 
-#### [Activity](../laravel/Modules/Activity/docs/README.md)
+#### [Activity](../../laravel/Modules/Activity/docs/README.md)
 Activity logging and tracking module.
-- **Documentation**: [Activity Docs](../laravel/Modules/Activity/docs/)
+- **Documentation**: [Activity Docs](../../laravel/Modules/Activity/docs/)
 - **Key Features**: Activity logs, audit trails
 
-#### [Employee](../laravel/Modules/Employee/docs/README.md)
+#### [Employee](../../laravel/Modules/Employee/docs/README.md)
 Employee management module.
-- **Documentation**: [Employee Docs](../laravel/Modules/Employee/docs/)
+- **Documentation**: [Employee Docs](../../laravel/Modules/Employee/docs/)
 - **Key Features**: Employee records, HR functions
 
-#### [Job](../laravel/Modules/Job/docs/README.md)
+#### [Job](../../laravel/Modules/Job/docs/README.md)
 Job queue and scheduling module.
-- **Documentation**: [Job Docs](../laravel/Modules/Job/docs/)
+- **Documentation**: [Job Docs](../../laravel/Modules/Job/docs/)
 - **Key Features**: Queue management, job scheduling
 
 #### [Notify](../laravel/Modules/Notify/docs/00-INDEX.md)
@@ -44,50 +44,50 @@ Notification system module.
 - **Documentation**: [Notify Docs](../laravel/Modules/Notify/docs/00-INDEX.md)
 - **Key Features**: Multi-channel notifications (email, SMS, push)
 
-#### [TechPlanner](../laravel/Modules/TechPlanner/docs/README.md)
+#### [TechPlanner](../../laravel/Modules/TechPlanner/docs/README.md)
 Tech planning module.
-- **Documentation**: [TechPlanner Docs](../laravel/Modules/TechPlanner/docs/)
+- **Documentation**: [TechPlanner Docs](../../laravel/Modules/TechPlanner/docs/)
 - **Key Features**: Technology planning tools
 
 ### Infrastructure Modules
 
-#### [Geo](../laravel/Modules/Geo/docs/README.md)
+#### [Geo](../../laravel/Modules/Geo/docs/README.md)
 Geographical data and location services module.
-- **Documentation**: [Geo Docs](../laravel/Modules/Geo/docs/)
+- **Documentation**: [Geo Docs](../../laravel/Modules/Geo/docs/)
 - **Key Features**: Geolocation, maps, address handling
 
-#### [Lang](../laravel/Modules/Lang/docs/README.md)
+#### [Lang](../../laravel/Modules/Lang/docs/README.md)
 Language and localization module.
-- **Documentation**: [Lang Docs](../laravel/Modules/Lang/docs/)
+- **Documentation**: [Lang Docs](../../laravel/Modules/Lang/docs/)
 - **Key Features**: Multi-language support, translations
 
 #### [Media](../laravel/Modules/Media/docs/README.md)
 Media management module.
-- **Documentation**: [Media Docs](../laravel/Modules/Media/docs/)
+- **Documentation**: [Media Docs](../../laravel/Modules/Media/docs/)
 - **Key Features**: File uploads, media processing
 
-#### [Tenant](../laravel/Modules/Tenant/docs/README.md)
+#### [Tenant](../../laravel/Modules/Tenant/docs/README.md)
 Multi-tenancy module.
-- **Documentation**: [Tenant Docs](../laravel/Modules/Tenant/docs/)
+- **Documentation**: [Tenant Docs](../../laravel/Modules/Tenant/docs/)
 - **Key Features**: Multi-tenant architecture
 
-#### [UI](../laravel/Modules/UI/docs/README.md)
+#### [UI](../../laravel/Modules/UI/docs/README.md)
 User interface components module.
-- **Documentation**: [UI Docs](../laravel/Modules/UI/docs/)
+- **Documentation**: [UI Docs](../../laravel/Modules/UI/docs/)
 - **Key Features**: UI components, themes
 
 ### Compliance Modules
 
-#### [Gdpr](../laravel/Modules/Gdpr/docs/README.md)
+#### [Gdpr](../../laravel/Modules/Gdpr/docs/README.md)
 GDPR compliance module.
-- **Documentation**: [GDPR Docs](../laravel/Modules/Gdpr/docs/)
+- **Documentation**: [GDPR Docs](../../laravel/Modules/Gdpr/docs/)
 - **Key Features**: Data protection, GDPR compliance
 
 ## Documentation Standards
 
 All module documentation follows the standards outlined in:
-- [CRITICAL_RULES.md](CRITICAL_RULES.md)
-- [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md)
+- [CRITICAL_RULES.md](../rules/critical-rules.md)
+- [DOCUMENTATION_INDEX.md](documentation-index.md)
 
 ## Quick Navigation
 

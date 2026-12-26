@@ -44,7 +44,7 @@ Added three comprehensive documentation files:
    - Emergency procedures
 
 ### Documentation Style Guide
-Created a comprehensive style guide (`docs/documentation-style-guide.md`) for all modules:
+Created a comprehensive style guide (`docs/documentation/documentation-style-guide.md`) for all modules:
 - File naming conventions (lowercase with hyphens)
 - File organization standards
 - Content guidelines

@@ -14,8 +14,8 @@ Quick reference for finding what you need.
 
 ### Frontend Engineer
 1. **Start here**: [UI PHILOSOPHY](../laravel/Modules/UI/docs/PHILOSOPHY.md) — design system, Tailwind, components
-2. **Then**: [Seo PHILOSOPHY](../laravel/Modules/Seo/docs/PHILOSOPHY.md) — meta tags, OG, structured data
-3. **Content**: [Cms PHILOSOPHY](../laravel/Modules/Cms/docs/PHILOSOPHY.md) — headless CMS, blocks
+2. **Then**: [Seo PHILOSOPHY](../../laravel/Modules/Seo/docs/PHILOSOPHY.md) — meta tags, OG, structured data
+3. **Content**: [Cms PHILOSOPHY](../../laravel/Modules/Cms/docs/PHILOSOPHY.md) — headless CMS, blocks
 4. **Reference**: [Xot](../laravel/Modules/Xot/docs/PHILOSOPHY.md) for shared patterns
 
 ### DevOps/Platform
@@ -32,8 +32,8 @@ Quick reference for finding what you need.
 
 ### Product Manager
 1. **Domain**: [TechPlanner PHILOSOPHY](../laravel/Modules/TechPlanner/docs/PHILOSOPHY.md) — core business logic
-2. **Logistics**: [Geo PHILOSOPHY](../laravel/Modules/Geo/docs/PHILOSOPHY.md) — mapping, dispatch
-3. **Users**: [Employee PHILOSOPHY](../laravel/Modules/Employee/docs/PHILOSOPHY.md) — workforce
+2. **Logistics**: [Geo PHILOSOPHY](../../laravel/Modules/Geo/docs/PHILOSOPHY.md) — mapping, dispatch
+3. **Users**: [Employee PHILOSOPHY](../../laravel/Modules/Employee/docs/PHILOSOPHY.md) — workforce
 4. **Communications**: [Notify PHILOSOPHY](../laravel/Modules/Notify/docs/PHILOSOPHY.md) — multi-channel
 5. **Future**: [AI PHILOSOPHY](../laravel/Modules/AI/docs/PHILOSOPHY.md) — intelligence layer
 
@@ -57,20 +57,20 @@ Quick reference for finding what you need.
 - **Multi-tenancy**: [Tenant](../laravel/Modules/Tenant/docs/PHILOSOPHY.md) (separate DB per tenant)
 
 ### Geography & Mapping
-- **Coordinates**: [Geo](../laravel/Modules/Geo/docs/PHILOSOPHY.md) (71 actions, polymorph addresses)
-- **Dispatch**: [Geo](../laravel/Modules/Geo/docs/PHILOSOPHY.md) (distance, routing prep)
+- **Coordinates**: [Geo](../../laravel/Modules/Geo/docs/PHILOSOPHY.md) (71 actions, polymorph addresses)
+- **Dispatch**: [Geo](../../laravel/Modules/Geo/docs/PHILOSOPHY.md) (distance, routing prep)
 
 ### Business Logic
 - **Core Domain**: [TechPlanner](../laravel/Modules/TechPlanner/docs/PHILOSOPHY.md) (15 models, DDD)
-- **Workforce**: [Employee](../laravel/Modules/Employee/docs/PHILOSOPHY.md) (STI, state machine, timesheets)
+- **Workforce**: [Employee](../../laravel/Modules/Employee/docs/PHILOSOPHY.md) (STI, state machine, timesheets)
 
 ### Communications
 - **Notifications**: [Notify](../laravel/Modules/Notify/docs/PHILOSOPHY.md) (46 actions, async, multi-channel)
 - **Email/SMS**: [Notify](../laravel/Modules/Notify/docs/PHILOSOPHY.md) (queueable, fallback, preferences)
 
 ### Content & SEO
-- **Pages**: [Cms](../laravel/Modules/Cms/docs/PHILOSOPHY.md) (headless, blocks, translations)
-- **Meta Tags**: [Seo](../laravel/Modules/Seo/docs/PHILOSOPHY.md) (adapter pattern, request-scoped)
+- **Pages**: [Cms](../../laravel/Modules/Cms/docs/PHILOSOPHY.md) (headless, blocks, translations)
+- **Meta Tags**: [Seo](../../laravel/Modules/Seo/docs/PHILOSOPHY.md) (adapter pattern, request-scoped)
 - **UI**: [UI](../laravel/Modules/UI/docs/PHILOSOPHY.md) (components, Tailwind, Filament)
 
 ### Async & Scheduling
@@ -82,7 +82,7 @@ Quick reference for finding what you need.
 - **Audit Trails**: [Activity](../laravel/Modules/Activity/docs/PHILOSOPHY.md) (immutable, 7-year retention)
 
 ### Localization
-- **i18n**: [Lang](../laravel/Modules/Lang/docs/PHILOSOPHY.md) (3 languages, PHP files, Filament auto-labels)
+- **i18n**: [Lang](../../laravel/Modules/Lang/docs/PHILOSOPHY.md) (3 languages, PHP files, Filament auto-labels)
 
 ### AI & Intelligence
 - **LLM Integration**: [AI](../laravel/Modules/AI/docs/PHILOSOPHY.md) (32 actions, token budgets, fallbacks)
@@ -142,20 +142,20 @@ Quick reference for finding what you need.
 - ...add a domain entity? → [TechPlanner](../laravel/Modules/TechPlanner/docs/PHILOSOPHY.md)
 - ...track something for audit? → [Activity](../laravel/Modules/Activity/docs/PHILOSOPHY.md)
 - ...handle GDPR request? → [Gdpr](../laravel/Modules/Gdpr/docs/PHILOSOPHY.md)
-- ...add a page? → [Cms](../laravel/Modules/Cms/docs/PHILOSOPHY.md)
-- ...optimize for SEO? → [Seo](../laravel/Modules/Seo/docs/PHILOSOPHY.md)
+- ...add a page? → [Cms](../../laravel/Modules/Cms/docs/PHILOSOPHY.md)
+- ...optimize for SEO? → [Seo](../../laravel/Modules/Seo/docs/PHILOSOPHY.md)
 - ...create UI component? → [UI](../laravel/Modules/UI/docs/PHILOSOPHY.md)
 - ...queue async work? → [Job](../laravel/Modules/Job/docs/PHILOSOPHY.md)
-- ...translate content? → [Lang](../laravel/Modules/Lang/docs/PHILOSOPHY.md)
-- ...work with geo data? → [Geo](../laravel/Modules/Geo/docs/PHILOSOPHY.md)
-- ...manage employees? → [Employee](../laravel/Modules/Employee/docs/PHILOSOPHY.md)
+- ...translate content? → [Lang](../../laravel/Modules/Lang/docs/PHILOSOPHY.md)
+- ...work with geo data? → [Geo](../../laravel/Modules/Geo/docs/PHILOSOPHY.md)
+- ...manage employees? → [Employee](../../laravel/Modules/Employee/docs/PHILOSOPHY.md)
 - ...use AI? → [AI](../laravel/Modules/AI/docs/PHILOSOPHY.md)
 
 ---
 
 ## 📊 Master Summary
 
-See [MASTER_PHILOSOPHY.md](./MASTER_PHILOSOPHY.md) for:
+See [MASTER_PHILOSOPHY.md](../architecture/master-philosophy.md) for:
 - Architectural patterns synthesis
 - Cross-module best practices
 - Dependency matrix
@@ -170,23 +170,23 @@ See [MASTER_PHILOSOPHY.md](./MASTER_PHILOSOPHY.md) for:
 |--------|------|-----|--------|---------|------|
 | Xot | Foundation | 42.7K | 45 | 220 | [→](../laravel/Modules/Xot/docs/PHILOSOPHY.md) |
 | User | Auth | 38.6K | 104 | 57 | [→](../laravel/Modules/User/docs/PHILOSOPHY.md) |
-| Geo | Mapping | 18.2K | 34 | 71 | [→](../laravel/Modules/Geo/docs/PHILOSOPHY.md) |
+| Geo | Mapping | 18.2K | 34 | 71 | [→](../../laravel/Modules/Geo/docs/PHILOSOPHY.md) |
 | Notify | Comms | 16.8K | 29 | 46 | [→](../laravel/Modules/Notify/docs/PHILOSOPHY.md) |
 | Media | Files | 8.8K | 8 | 49 | [→](../laravel/Modules/Media/docs/PHILOSOPHY.md) |
 | Job | Async | 8.5K | 34 | 15 | [→](../laravel/Modules/Job/docs/PHILOSOPHY.md) |
-| Cms | Content | 8.3K | 21 | 10 | [→](../laravel/Modules/Cms/docs/PHILOSOPHY.md) |
-| Employee | Workforce | 7.4K | 10 | 10 | [→](../laravel/Modules/Employee/docs/PHILOSOPHY.md) |
+| Cms | Content | 8.3K | 21 | 10 | [→](../../laravel/Modules/Cms/docs/PHILOSOPHY.md) |
+| Employee | Workforce | 7.4K | 10 | 10 | [→](../../laravel/Modules/Employee/docs/PHILOSOPHY.md) |
 | UI | Design | 6.3K | 5 | 6 | [→](../laravel/Modules/UI/docs/PHILOSOPHY.md) |
 | TechPlanner | Domain | 5.7K | 15 | 1 | [→](../laravel/Modules/TechPlanner/docs/PHILOSOPHY.md) |
-| Lang | i18n | 4.6K | 14 | 14 | [→](../laravel/Modules/Lang/docs/PHILOSOPHY.md) |
+| Lang | i18n | 4.6K | 14 | 14 | [→](../../laravel/Modules/Lang/docs/PHILOSOPHY.md) |
 | AI | Intelligence | 4.4K | 4 | 32 | [→](../laravel/Modules/AI/docs/PHILOSOPHY.md) |
 | Tenant | Multi-tenant | 3.6K | 15 | 15 | [→](../laravel/Modules/Tenant/docs/PHILOSOPHY.md) |
 | Activity | Audit | 3.5K | 10 | 18 | [→](../laravel/Modules/Activity/docs/PHILOSOPHY.md) |
 | Gdpr | Privacy | 3.4K | 13 | 7 | [→](../laravel/Modules/Gdpr/docs/PHILOSOPHY.md) |
-| Seo | SEO | 1.6K | 0 | 4 | [→](../laravel/Modules/Seo/docs/PHILOSOPHY.md) |
+| Seo | SEO | 1.6K | 0 | 4 | [→](../../laravel/Modules/Seo/docs/PHILOSOPHY.md) |
 
 ---
 
 **Last updated**: 2026-09-06  
-**Master Index**: [INDEX.md](../laravel/Modules/INDEX.md)  
-**Master Philosophy**: [MASTER_PHILOSOPHY.md](./MASTER_PHILOSOPHY.md)
+**Master Index**: [INDEX.md](../../laravel/Modules/INDEX.md)  
+**Master Philosophy**: [MASTER_PHILOSOPHY.md](../architecture/master-philosophy.md)

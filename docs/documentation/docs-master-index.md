@@ -6,10 +6,10 @@
 
 ## Quality Analysis Reports
 
-- [PHPStan Compliance Report](./phpstan-compliance-report.md) - Complete PHPStan Level 10 analysis of all modules
-- [PHP Insights Quality Report](./php-insights-quality-report.md) - Code quality metrics and improvement recommendations  
-- [PHPMD Quality Report](./phpmd-quality-report.md) - Code analysis and design pattern issues
-- [Comprehensive Quality Analysis](./comprehensive-quality-analysis-report.md) - Complete quality overview with action plan
+- [PHPStan Compliance Report](../phpstan/phpstan-compliance-report.md) - Complete PHPStan Level 10 analysis of all modules
+- [PHP Insights Quality Report](../quality/php-insights-quality-report.md) - Code quality metrics and improvement recommendations  
+- [PHPMD Quality Report](../quality/phpmd-quality-report.md) - Code analysis and design pattern issues
+- [Comprehensive Quality Analysis](../quality/comprehensive-quality-analysis-report.md) - Complete quality overview with action plan
 
 ## 🏗️ Module Documentation
 
