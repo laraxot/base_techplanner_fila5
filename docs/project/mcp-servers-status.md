@@ -122,6 +122,6 @@ grep -c "mcp-package-docs" .windsurf/mcp.json .cursor/mcp.json
 
 - [MCP Configuration](../laravel/Modules/Xot/docs/mcp-configuration-optimized.md)
 - [Memoria Rimozione](../.cursor/memories/mcp-package-docs-removed.md)
-- [MCP UI/UX Tema Two](../laravel/Themes/Two/docs/mcp-ui-ux.md)
+- [MCP UI/UX Tema Two](../../laravel/Themes/Two/docs/mcp-ui-ux.md)
 - [Configurazione Windsurf](../.windsurf/mcp.json)
 - [Prompt MCP](../bashscripts/tools/prompts/mcp.txt)

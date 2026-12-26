@@ -1,6 +1,6 @@
 # Modulo Gdpr — metodi con parametro `array`
 
-[← Torna all'indice](../array-parameters-census.md)
+[← Torna all'indice](README.md)
 
 Totale metodi trovati: **15**
 
