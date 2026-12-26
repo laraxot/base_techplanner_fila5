@@ -61,7 +61,8 @@ test('il nome del file sqlite di test non e cablato', function (): void {
     $offenders = [];
 
     foreach (modulePhpFiles() as $file) {
-        if (str_contains($file, 'XotBaseTestCase')) {
+        // XotBaseTestCase::sharedSqlitePath() delega a GetSharedSqlitePathAction: la SSoT vive li'.
+        if (str_contains($file, 'XotBaseTestCase') || str_contains($file, 'GetSharedSqlitePathAction')) {
             continue;
         }
 
