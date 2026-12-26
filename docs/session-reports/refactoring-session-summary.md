@@ -167,7 +167,7 @@ SendNotificationBulkAction (Filament UI)
 
 ### Project Docs
 - `CLAUDE.md` - Updated with decision-making autonomy rule
-- `docs/refactoring-session-summary.md` - This document
+- `docs/session-reports/refactoring-session-summary.md` - This document
 
 ---
 

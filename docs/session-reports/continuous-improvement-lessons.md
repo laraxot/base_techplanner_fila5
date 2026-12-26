@@ -443,7 +443,7 @@ components/
 
 ## 📚 Related Documentation
 
-- [Critical Frontend Rules](./critical-frontend-rules.md)
+- [Critical Frontend Rules](../rules/critical-frontend-rules.md)
 - [Critical Architecture Rules](../laravel/Modules/Xot/docs/critical-architecture-rules.md)
 - [Footer Error Resolution](../laravel/Modules/Cms/docs/footer-error-resolution-2026-02-08.md)
 

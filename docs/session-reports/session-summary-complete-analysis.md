@@ -45,7 +45,7 @@ L'utente ha richiesto un lavoro esaustivo in **quattro fasi distinte** con enfas
 
 ### **Fase 4: Summary Request (Quarta Richiesta)**
 - **Richiesta**: Creare summary dettagliato seguendo struttura a 10 punti specifica
-- **Documentazione**: Creare `docs/session-summary.md` con cronologia completa
+- **Documentazione**: Creare `docs/session-reports/session-summary.md` con cronologia completa
 
 ### **Fase 5: Continuation & New Summary (Quinta Richiesta - Più Recente)**
 - **Richiesta**: Creare NUOVO summary dettagliato seguendo struttura a 9 punti specifica

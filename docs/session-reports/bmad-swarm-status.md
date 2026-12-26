@@ -24,7 +24,7 @@
 ### 🔧 Second Brain - Stato Finale
 - **Rules on-demand**: 47-rules-ondemand.md attivo ✅
 - **Skills**: 15/15 verificate ✅
-- **Memory docs**: docs/core-rules.md + naming-convention-rules.md ✅
+- **Memory docs**: docs/rules/core-rules.md + naming-convention-rules.md ✅
 - **Wiki**: docs/wiki/index.md, log.md, llm-wiki.md ✅
 - **BMAD**: swarm-plan.md in /tmp/bmad-swarm/swarms/ ✅
 - **Lock system**: bashscripts/lock/ verificato ✅
@@ -41,7 +41,7 @@
 Tutti i componenti sono operativi:
 1. ✅ Rules on-demand: `47-rules-ondemand.md` è referenziale
 2. ✅ Skills catalog: 15 skill caricate e verificabili
-3. **Memory**: docs/core-rules.md + naming-convention-rules.md aggiornate
+3. **Memory**: docs/rules/core-rules.md + naming-convention-rules.md aggiornate
 4. ✅ Wiki: docs/wiki/index.md, log.md, llm-wiki.md sincronizzate
 5. ✅ BMAD: swarm-plan.md in /tmp/bmad-swarm/swarms/ pronto per l'uso
 6. ✅ Lock system: bashscripts/lock/ funzionale

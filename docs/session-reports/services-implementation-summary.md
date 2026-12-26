@@ -111,8 +111,8 @@ Transform the existing TechPlanner services section into a comprehensive, modern
 1. `Themes/Two/resources/views/pages/pages/services/index.blade.php` - Major enhancements
 
 ### Documentation
-1. `docs/services-enhancement-plan.md` - Comprehensive implementation plan
-2. `docs/enhanced-services-documentation.md` - Technical documentation
+1. `docs/modules/services-enhancement-plan.md` - Comprehensive implementation plan
+2. `docs/modules/enhanced-services-documentation.md` - Technical documentation
 
 ## 🎨 Design System Compliance
 
@@ -263,8 +263,8 @@ Transform the existing TechPlanner services section into a comprehensive, modern
 ## 📞 Support Information
 
 For technical support or questions about this implementation:
-- **Documentation**: See `docs/enhanced-services-documentation.md`
+- **Documentation**: See `docs/modules/enhanced-services-documentation.md`
 - **Code Comments**: Comprehensive inline documentation
-- **Implementation Plan**: See `docs/services-enhancement-plan.md`
+- **Implementation Plan**: See `docs/modules/services-enhancement-plan.md`
 
 **Project Status**: ✅ **COMPLETE** - Ready for production deployment

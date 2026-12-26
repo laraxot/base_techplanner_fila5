@@ -53,7 +53,7 @@
 ### 文档
 1. `laravel/Themes/Two/docs/website-differences-analysis-and-fixes.md`
 2. `laravel/Themes/Two/docs/final-completion-report.md`
-3. `docs/site-replication-complete-summary.md` (本文档)
+3. `docs/session-reports/site-replication-complete-summary.md` (本文档)
 
 ## 匹配度验证
 

@@ -36,12 +36,12 @@ console.error('MySQL MCP Server started ');
 **File**: `bashscripts/utilities/organize_bashscripts.sh`
 
 ### 4. ✅ Documentazione Aggiornata
-**Aggiornamento**: Aggiornata la documentazione in `docs/script-organization.md` con:
+**Aggiornamento**: Aggiornata la documentazione in `docs/rules/script-organization.md` con:
 - Guidelines per l'uso dello script di organizzazione
 - Checklist di cleanup pre-commit
 - Istruzioni per gestire file legacy
 
-**File**: `docs/script-organization.md`
+**File**: `docs/rules/script-organization.md`
 
 ## Struttura Target
 
@@ -106,7 +106,7 @@ ls -1 bashscripts/*.sh 2>/dev/null | wc -l    # Dovrebbe essere 0
 
 ## Riferimenti
 
-- [Script Organization Rules](./script-organization.md)
+- [Script Organization Rules](../rules/script-organization.md)
 - [Super Cow Methodology](../laravel/Modules/Xot/docs/super-cow-methodology.md)
 
 ---
