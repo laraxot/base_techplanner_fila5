@@ -242,7 +242,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 | `auto-label-action.md` | 3 / 0 | Applica a un componente Filament la label letta dalle traduzioni del modulo. Marcata WIP. |
 | `generate-form-by-file-action.md` | 3 / 0 | Dato il file di una Resource, conta i campi fillable del modello che corrispondono a metodi della Resource. Nome "Generate" ma non genera. Marcata WIP. |
 | `generate-table-columns-by-file-action.md` | 3 / 0 | Riscrive il sorgente di una Resource Filament: sostituisce il contenuto di `columns()` e `schema()` con segnaposto `TODO` e, se il modello ha `anno`, inserisce un filtro… |
-| `get-modules-navigation-items.md` | 3 / 0 | Costruisce le voci di navigazione Filament per i moduli abilitati al tenant, e una variante cache dei dati di configurazione. |
+| [`get-modules-navigation-items.md`](get-modules-navigation-items.md) | 2 / 1 | Costruisce le voci di navigazione Filament per i moduli abilitati al tenant, e una variante cache dei dati di configurazione. |
 | `get-navigation-item-by-modulename.md` | 3 / 0 | Costruisce la voce di navigazione Filament di un singolo modulo. Lancia se la config manca. |
 | `get-panels-navigation-items.md` | 2 / 0 | Costruisce una voce di navigazione per ogni pannello Filament registrato. |
 | `get-related-resource-class-action.md` | 3 / 0 | Risolve la `XotBaseResource` del modello mostrato da una pagina di gestione dei record correlati. |
@@ -642,7 +642,7 @@ Contano come test solo i file `*Test.php` / `*Tests.php`: guardie di architettur
 - `get-module-name-by-model-class-action.md` (1): `tests/Unit/Actions/Module/GetModuleNameActionsTest.php` — INV-2 è una nota sul codice, non una regola testabile
 - `get-module-path-action.md` (2): `tests/Unit/Actions/File/GetModulePathActionTest.php`, `tests/Unit/Actions/File/AssetActionsTest.php` — INV-2 e INV-4 senza test
 - `get-module-path-by-generator-action.md` (3): `tests/Unit/Actions/Module/GetModuleConfigActionTest.php` — i test citati mockano questa Action: nessuno la esegue
-- `get-modules-navigation-items.md` (3): `tests/Unit/XotExecuteCoverage50Test.php` — `XotExecuteCoverage50Test.php` (riga 665): solo `assertNotEmpty`
+- `get-modules-navigation-items.md`: FIL-NAVMOD-INV-2 provato da `tests/Unit/Actions/Filament/GetModulesNavigationItemsVisibilityTest.php`; INV-1 senza test dedicato.
 - `get-pdf-content-by-record-action.md` (4): `tests/Feature/Actions/Pdf/GetPdfContentByRecordActionTest.php` — INV-2 e INV-5: test saltati (`markTestSkipped`, righe 146-150, 180-184); INV-3 senza test; INV-4: i test su `generateFilename` non provano «non restituito né salvato»
 - `get-products-array-dummy-action.md` (2): `tests/Unit/Actions/Dummy/GetProductsArrayDummyActionTest.php` — INV-1: `Http::fake` non distingue il metodo HTTP; INV-2 senza test
 - `get-pronounceable-password-action.md` (1): `tests/Unit/Actions/String/GetPronounceablePasswordActionTest.php` — INV-3 (alternanza consonante/vocale) non asserita

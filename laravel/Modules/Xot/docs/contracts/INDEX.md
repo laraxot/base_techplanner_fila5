@@ -107,7 +107,7 @@ Formati e regole: [README](README.md), [contract-authoring-standard](contract-au
 - [GetModuleNameByModelClassAction — contratto](../../archive/docs-legacy/contracts/get-module-name-by-model-class-action.md)
 - [GetModulePathAction (File) — contratto](../../archive/docs-legacy/contracts/get-module-path-action.md)
 - [GetModulePathByGeneratorAction — contratto](../../archive/docs-legacy/contracts/get-module-path-by-generator-action.md)
-- [GetModulesNavigationItems — contratto](../../archive/docs-legacy/contracts/get-modules-navigation-items.md)
+- [GetModulesNavigationItems — contratto](get-modules-navigation-items.md)
 - [GetNavigationItemByModulename — contratto](../../archive/docs-legacy/contracts/get-navigation-item-by-modulename.md)
 - [GetPaFilamentPaletteAction — contratto](../../archive/docs-legacy/contracts/get-pa-filament-palette-action.md)
 - [GetPanelsNavigationItems — contratto](../../archive/docs-legacy/contracts/get-panels-navigation-items.md)

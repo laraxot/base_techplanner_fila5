@@ -7,6 +7,7 @@ namespace Modules\Xot\Filament\Widgets;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Modules\Xot\Actions\Filament\GetModulesNavigationItems;
+use Modules\Xot\Contracts\UserContract;
 
 /**
  * Widget per mostrare una panoramica dei moduli disponibili.
@@ -34,26 +35,9 @@ class ModulesOverviewWidget extends XotBaseWidget
             usort($configs, static fn (array $a, array $b) => ($a['sort'] <=> $b['sort']));
 
             $user = Auth::user();
-            $hasRoleFn = static function (string $role) use ($user): bool {
-                if (! $user) {
-                    return false;
-                }
-                if (! method_exists($user, 'hasRole')) {
-                    return true; // fallback: mostra se non abbiamo sistema ruoli
-                }
-                try {
-                    // Usa reflection per evitare errori di linting
-                    $reflection = new \ReflectionMethod($user, 'hasRole');
-
-                    return (bool) $reflection->invoke($user, $role);
-                } catch (\Throwable $e) {
-                    return false;
-                }
-            };
 
             foreach ($configs as $cfg) {
-                $role = $cfg['module_low'].'::admin';
-                if (! $hasRoleFn($role)) {
+                if (! $user instanceof UserContract || ! $user->canAdministerModule($cfg['module'])) {
                     continue;
                 }
 

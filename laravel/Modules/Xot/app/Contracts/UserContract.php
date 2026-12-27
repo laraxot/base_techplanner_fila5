@@ -186,6 +186,13 @@ interface UserContract extends Authenticatable, HasMedia, HasName, HasTenants, M
      */
     public function getModules(): array;
 
+    public function canAdministerModule(string $moduleName): bool;
+
+    /**
+     * @return array<string, Module>
+     */
+    public function getAdministrableModules(): array;
+
     /**
      * Find the user instance for the given username (Passport).
      */

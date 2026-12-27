@@ -7,6 +7,7 @@ namespace Modules\Xot\Filament\Pages;
 use Filament\Panel;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Modules\Xot\Filament\Widgets\ModulesOverviewWidget;
 use Nwidart\Modules\Laravel\Module;
 use Webmozart\Assert\Assert;
 
@@ -15,7 +16,6 @@ use Webmozart\Assert\Assert;
  */
 class MainDashboard extends XotBaseDashboard
 {
-
     // protected static string $routePath = 'main';
 
     protected static ?string $title = 'Main Dashboard';
@@ -37,8 +37,7 @@ class MainDashboard extends XotBaseDashboard
     {
         $user = Auth::user();
         Assert::notNull($user, '['.__LINE__.']['.class_basename($this).']');
-        // Usa roles() come metodo invece della magic property per type safety
-        $modules = $user->getModules();
+        $modules = $user->getAdministrableModules();
 
         if (count($modules) === 0) {
             $url = '/'.app()->getLocale();
@@ -61,13 +60,13 @@ class MainDashboard extends XotBaseDashboard
     }
 
     /**
-     * Ottiene i widget da visualizzare nella dashboard.
+     * Con due o più pannelli raggiungibili la dashboard mostra le schede dei moduli (mount() reindirizza negli altri casi).
      *
-     * @return array<string, mixed>
+     * @return array<int, class-string<ModulesOverviewWidget>>
      */
     public function getWidgets(): array
     {
-        return [];
+        return [ModulesOverviewWidget::class];
     }
 
     /**

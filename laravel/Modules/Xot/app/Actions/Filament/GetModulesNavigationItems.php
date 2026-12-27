@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\Xot\Actions\Filament;
 
 use Filament\Navigation\NavigationItem;
-use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
@@ -14,6 +13,7 @@ use Modules\Tenant\Actions\Modules\GetTenantModulesAction;
 use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\Module\GetModulePathByGeneratorAction;
+use Modules\Xot\Contracts\UserContract;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
@@ -75,9 +75,6 @@ class GetModulesNavigationItems
             $icon = $config['icon'] ?? 'heroicon-o-question-mark-circle';
             Assert::string($icon, "L'icona deve essere una stringa");
 
-            // $role è sempre stringa non vuota (concatenazione di stringhe non vuote), check ridondante rimosso
-            $role = $module_low.'::admin';
-
             $navigation_sort = $config['navigation_sort'] ?? 1;
             Assert::integerish($navigation_sort, 'navigation_sort deve essere un intero');
             $navigation_sort = (int) $navigation_sort;
@@ -88,21 +85,10 @@ class GetModulesNavigationItems
                 ->icon($icon)
                 ->group('Modules')
                 ->sort($navigation_sort)
-                ->visible(static function () use ($role): bool {
-                    /**
-                     * @var Authenticatable|null $user
-                     */
+                ->visible(static function () use ($module): bool {
                     $user = Auth::user();
-                    if ($user === null) {
-                        return false;
-                    }
 
-                    // Verifichiamo che il metodo hasRole esista
-                    if (! method_exists($user, 'hasRole')) {
-                        return false;
-                    }
-
-                    return (bool) $user->hasRole($role);
+                    return $user instanceof UserContract && $user->canAdministerModule($module);
                 });
 
             $navs[] = $nav;
