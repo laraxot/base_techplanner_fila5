@@ -49,7 +49,7 @@ grep -n "XotBaseMainPanelProvider" ../laravel/app/Providers/Filament/AdminPanelP
 ### Related Documentation
 - [Laraxot Architecture Rules](./laraxot.md)
 - [Provider Documentation](./development_rules.md)
-- [Filament Integration Guidelines](./filament_resources.md)
+- [Filament Integration Guidelines](../../filament/filament-resources.md)
 
 ### Anti-Patterns (FORBIDDEN)
 ```php

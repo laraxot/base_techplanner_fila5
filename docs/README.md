@@ -67,11 +67,11 @@ Questi cinque file in radice sono copie (identiche, o con soli percorsi assoluti
 stesso nome in [filament/](filament/README.md); hanno `status: superseded` nel frontmatter. Non sono stati
 cancellati: serve l'ok di Marco.
 
-- [filament-column-implementation-critical-errors.md](filament-column-implementation-critical-errors.md)
-- [filament-contact-columns-best-practices.md](filament-contact-columns-best-practices.md)
-- [filament-provider-rules.md](filament-provider-rules.md)
-- [filament-viewcolumn-vs-textcolumn-patterns.md](filament-viewcolumn-vs-textcolumn-patterns.md)
-- [filament-widgets-vs-livewire-critical-error.md](filament-widgets-vs-livewire-critical-error.md)
+- [filament-column-implementation-critical-errors.md](filament/filament-column-implementation-critical-errors.md)
+- [filament-contact-columns-best-practices.md](filament/filament-contact-columns-best-practices.md)
+- [filament-provider-rules.md](filament/filament-provider-rules.md)
+- [filament-viewcolumn-vs-textcolumn-patterns.md](filament/filament-viewcolumn-vs-textcolumn-patterns.md)
+- [filament-widgets-vs-livewire-critical-error.md](filament/filament-widgets-vs-livewire-critical-error.md)
 
 
 ## Project Overview

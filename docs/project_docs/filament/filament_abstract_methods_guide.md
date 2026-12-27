@@ -237,7 +237,7 @@ class ClockWidget extends XotBaseWidget
 ## Riferimenti e Collegamenti
 
 - [Regole XotBase Extension](xotbase_extension_rules.md)
-- [Errori Route Page Filament](filament_page_route_errors.md)
+- [Errori Route Page Filament](../../filament/filament-page-route-errors.md)
 - [Best Practices Modelli](model_inheritance_best_practices.md)
 
 ---

@@ -91,7 +91,7 @@ class PreviewNotificationTemplate extends XotBasePage
 ## 📚 Documentazione Correlata
 
 - [XotBase Extension Rules](xotbase_extension_rules.md)
-- [Abstract Methods Guide](filament_abstract_methods_guide.md)
+- [Abstract Methods Guide](../../filament/filament-abstract-methods-guide.md)
 - [Model Inheritance Best Practices](model_inheritance_best_practices.md)
 
 ---

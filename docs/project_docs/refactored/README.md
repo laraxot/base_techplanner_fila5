@@ -15,8 +15,8 @@ Questo progetto implementa un sistema completo di gestione dipendenti con tracci
 ### Guide Tecniche
 - [XotBase Extension Rules](xotbase_extension_rules.md) - Regole per estendere classi XotBase
 - [Model Inheritance Best Practices](model_inheritance_best_practices.md) - Best practices per l'ereditarietà dei modelli
-- [Filament Abstract Methods Guide](filament_abstract_methods_guide.md) - Guida per implementare metodi astratti
-- [Filament Page Route Errors](filament_page_route_errors.md) - Risoluzione errori di routing nelle pagine Filament
+- [Filament Abstract Methods Guide](../../filament/filament-abstract-methods-guide.md) - Guida per implementare metodi astratti
+- [Filament Page Route Errors](../../filament/filament-page-route-errors.md) - Risoluzione errori di routing nelle pagine Filament
 - [Employee Language Standards](employee_language_standards.md) - Standard per le lingue del modulo Employee
 - [SVG Icon System Standards](svg_icon_system_standards.md) - Standard per il sistema di icone SVG
 - [PHPStan Level 10 Fixes](PHPSTAN_LEVEL10_FIXES.md) - Correzioni per PHPStan livello 10
