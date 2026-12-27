@@ -1,7 +1,7 @@
 ---
 title: "Audit UI/UX di front office e back office con ui-ux-pro-max, Taste e Impeccable; Filament 5 al massimo"
 type: story
-status: in-progress
+status: review
 created: 2026-12-26
 updated: 2026-12-27
 issue: 447
@@ -57,15 +57,17 @@ chiesti tutti.
 |---|---|---|
 | Front office (tema Two, pagine Folio) | swarm-fo | fatto |
 | Back office (pannelli Filament, TechPlanner BaseModel, factory, Filament 5.12.7) | swarm-bo | fatto |
-| Coordinamento, second brain | coordinatore | in corso |
+| Coordinamento, second brain | coordinatore | fatto |
 
 ## Accettazione
 
-- [ ] Report [../audits/ui-ux-front-office.md](../audits/ui-ux-front-office.md) e
+- [x] Report [../audits/ui-ux-front-office.md](../audits/ui-ux-front-office.md) e
   [../audits/ui-ux-back-office.md](../audits/ui-ux-back-office.md), problemi P0–P3 con screenshot.
-- [ ] P0 e P1 corretti con test; P2/P3 corretti o motivati.
-- [ ] Filament all'ultima patch; funzioni di Filament 5 adottate dove servono, tramite XotBase.
-- [ ] PHPStan Modules a 0, `composer harness:check` verde, Pest dei moduli toccati senza nuovi fallimenti.
+- [ ] P0 e P1 corretti con test; P2/P3 corretti o motivati. Aperto: BO-26 (ricompilare `app.css` del front office
+  perde i blocchi dei moduli: servono `@source` e verifica visiva del sito).
+- [x] Filament all'ultima patch (5.12.7); tema Filament 5 dei pannelli, ricerca globale, avviso modifiche non salvate,
+  campanella, filtri richiudibili, tramite XotBase.
+- [x] PHPStan Modules a 0 (2026-12-27), `composer harness:check` verde, Pest dei moduli toccati senza nuovi fallimenti.
 
 ## Confirmation
 
@@ -89,3 +91,12 @@ testo tagliato o immagini mancanti, test Pest dei pannelli e delle pagine.
   di Filament). Filament 5.12.7, BaseModel su XotBaseModel, factory allo schema, `DemoTechPlannerSeeder`. Pest
   TechPlanner da 233 a 277 passed. Commit 1e2c7ac28, 0d740a70f, 7a1296a71, 5504ef114, b4a607e15, 878135ff1, 31125e392,
   8be580c9a, 166d6c891, a327f7fdd.
+- Coordinatore (2026-12-27):
+  - BO-11 corretto (b768fce1d): `canAdministerModule()`/`getAdministrableModules()`; la dashboard principale mostra i
+    moduli.
+  - BO-05 corretto nel seeder (c6a0265d4).
+  - Tema Filament 5 dei pannelli da Two con `adm_theme` (1f28a820e), più `SecurityHeadersMiddleware` sul pannello radice.
+  - Icone Tenant/Job/Geo ripristinate (d97333783).
+  - Etichette italiane al posto delle chiavi (fd8bf51d9).
+  - `resources/images` di Two allineata alle immagini ottimizzate (57ee00163).
+  - Lezioni nel second brain: `bashscripts/ai/wiki/memories/audit-type-traps-sync-damage-fresh-install.md`.
