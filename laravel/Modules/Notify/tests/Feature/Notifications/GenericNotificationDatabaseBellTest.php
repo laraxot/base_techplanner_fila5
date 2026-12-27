@@ -25,6 +25,21 @@ function bellReminder(): GenericNotification
     );
 }
 
+/**
+ * @param  array<string, mixed>  $payload
+ * @return array<array-key, mixed>
+ */
+function firstBellAction(array $payload): array
+{
+    $actions = $payload['actions'] ?? null;
+    $first = is_array($actions) ? ($actions[0] ?? null) : null;
+    if (! is_array($first)) {
+        throw new RuntimeException('Il payload deve avere almeno un\'azione');
+    }
+
+    return $first;
+}
+
 it('scrive il payload database nel formato delle notifiche Filament', function (): void {
     $payload = bellReminder()->toDatabase(new stdClass());
 
@@ -34,8 +49,10 @@ it('scrive il payload database nel formato delle notifiche Filament', function (
         ->toHaveKey('duration', 'persistent')
         ->and($payload['body'])->toContain('3 controlli entro il 31/01/2027<br />')
         ->and($payload['actions'])->toHaveCount(1)
-        ->and($payload['actions'][0]['url'])->toBe('https://example.test/techplanner/admin/controls')
-        ->and($payload['actions'][0]['label'])->toBe('Apri i controlli');
+        ->and(firstBellAction($payload))->toMatchArray([
+            'url' => 'https://example.test/techplanner/admin/controls',
+            'label' => 'Apri i controlli',
+        ]);
 })->group('BO-14');
 
 it('mantiene le chiavi storiche message, data e created_at', function (): void {
@@ -43,7 +60,7 @@ it('mantiene le chiavi storiche message, data e created_at', function (): void {
 
     expect($payload)->toHaveKeys(['message', 'data', 'created_at'])
         ->and($payload['message'])->toBe("3 controlli entro il 31/01/2027\n- annual: 3")
-        ->and($payload['data']['action_text'])->toBe('Apri i controlli');
+        ->and($payload['data'])->toMatchArray(['action_text' => 'Apri i controlli']);
 })->group('BO-14');
 
 it('senza azione non aggiunge pulsanti e il testo viene escapato', function (): void {
@@ -62,7 +79,11 @@ it('il promemoria salvato compare tra le notifiche lette dalla campanella', func
 
     expect($row)->not->toBeNull();
 
-    $notification = FilamentNotification::fromDatabase($row);
+    $data = $row?->getAttribute('data');
+    if (! is_array($data)) {
+        throw new RuntimeException('La notifica salvata deve avere data come array');
+    }
+    $notification = FilamentNotification::fromArray(array_combine(array_map(strval(...), array_keys($data)), $data));
 
     expect($notification->getTitle())->toBe('Controlli in scadenza')
         ->and($notification->getActions())->toHaveCount(1);

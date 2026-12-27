@@ -49,7 +49,9 @@ it('salva le coordinate valide e rifiuta quelle mancanti', function (): void {
 
     livewire(CoordinatesWidget::class)
         ->call('updateCoordinates')
-        ->assertNotDispatched('sort-by-distance')
+        ->assertNotDispatched('sort-by-distance');
+
+    livewire(CoordinatesWidget::class)
         ->set('latitude', '45.4')
         ->set('longitude', '11.9')
         ->call('updateCoordinates')

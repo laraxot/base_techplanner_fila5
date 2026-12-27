@@ -6,8 +6,8 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
+use Modules\TechPlanner\Filament\Resources\DeviceResource\Pages\ListDevices;
 use Modules\TechPlanner\Filament\Resources\DeviceResource\Schemas\DeviceInfolist;
 use Modules\TechPlanner\Filament\Resources\DeviceResource\Tables\DevicesTable;
 use Modules\TechPlanner\Tests\TestCase;
@@ -26,7 +26,7 @@ function deviceNumberColumn(string $name): TextColumn
         throw new RuntimeException("{$name} deve essere una TextColumn");
     }
 
-    return $column->table(Table::make(Mockery::mock(HasTable::class)));
+    return $column->table(Table::make(new ListDevices()));
 }
 
 it('mostra kV e mA nella tabella con la virgola decimale e senza zeri finali', function (string $name, string $raw, string $expected): void {
@@ -47,10 +47,18 @@ it('formatta kV e mA anche nel dettaglio dell\'apparecchio', function (): void {
         throw new RuntimeException('device_information deve essere una Section');
     }
 
-    $entries = collect($section->getDefaultChildComponents())
-        ->filter(fn ($entry): bool => $entry instanceof TextEntry && in_array($entry->getName(), ['kv', 'ma'], true))
-        ->each(fn (TextEntry $entry) => $entry->container(Schema::make()));
+    $children = $section->getDefaultChildComponents();
+    if (! is_array($children)) {
+        throw new RuntimeException('device_information deve avere componenti, non uno schema');
+    }
 
-    expect($entries)->toHaveCount(2)
-        ->and($entries->map(fn (TextEntry $entry): ?string => $entry->formatState('84.50'))->values()->all())->toBe(['84,5', '84,5']);
+    $formatted = [];
+    foreach ($children as $entry) {
+        if ($entry instanceof TextEntry && in_array($entry->getName(), ['kv', 'ma'], true)) {
+            $state = $entry->container(Schema::make())->formatState('84.50');
+            $formatted[$entry->getName()] = is_string($state) ? $state : null;
+        }
+    }
+
+    expect($formatted)->toBe(['kv' => '84,5', 'ma' => '84,5']);
 })->group('BO-15');

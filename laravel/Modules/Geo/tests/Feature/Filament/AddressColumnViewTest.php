@@ -11,6 +11,7 @@ uses(TestCase::class);
  * dell'indirizzo arrivano dal database e vanno escapate. La cella di Filament e' nowrap: il contenuto deve andare a capo.
  */
 
+/** @param  array<string, string>  $record */
 function renderAddressColumn(array $record): string
 {
     return view('geo::filament.tables.columns.address', ['getRecord' => static fn (): array => $record])->render();
