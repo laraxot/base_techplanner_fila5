@@ -1,24 +1,14 @@
-/* @import '../../vendor/filament/filament/resources/css/theme.css'; */
+/*
+ * Tema dei pannelli Filament 5 per i domini con `adm_theme => 'Two'` (xra.php), applicato da
+ * Modules/Xot/app/Actions/Panel/ApplyAdminThemeToPanelAction.php e compilato con `npm run build` in questo tema.
+ *
+ * Filament compila solo le classi Tailwind che trova nelle @source: senza queste righe le viste custom dei moduli
+ * (widget, colonne, pagine Blade) perdono gli stili. Percorsi relativi a questo file (laravel/ = sei livelli su).
+ */
 @import '../../../../../../vendor/filament/filament/resources/css/theme.css';
-/*
 
-
-@import '../../vendor/awcodes/filament-tiptap-editor/resources/css/plugin.css';
-*/
-
-@import 'tippy.js/dist/tippy.css';
-
-/*
-@config './tailwind.config.js';
-*/
-/* Section Component */
-
-.fi-section-content-ctn {
-    background-color: #f4f4f5;
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-}
-
-.dark .fi-section-content-ctn {
-    background-color: #161617;
-}
+@source '../../../../../../Modules/*/app/Filament/**/*.php';
+@source '../../../../../../Modules/*/resources/views/filament/**/*.blade.php';
+@source '../../../../../../Modules/*/resources/views/components/**/*.blade.php';
+@source '../../../../../../Modules/*/resources/views/livewire/**/*.blade.php';
+@source '../../../../../../Themes/Two/resources/views/filament/**/*.blade.php';

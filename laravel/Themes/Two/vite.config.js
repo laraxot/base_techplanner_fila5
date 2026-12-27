@@ -5,7 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            // Il terzo input e' il tema dei pannelli Filament (xra.php `adm_theme`, ApplyAdminThemeToPanelAction).
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/css/filament/admin/theme.css'],
             //publicDirectory: '../../../public_html',
             //buildDirectory: 'themes/Two',
             buildDirectory: '.',

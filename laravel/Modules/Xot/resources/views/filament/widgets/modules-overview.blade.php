@@ -28,8 +28,8 @@ declare(strict_types=1);
                     >
                         <div class="flex flex-col items-center text-center space-y-1">
                             <div class="flex-shrink-0">
-                                <div class="w-6 h-6 bg-primary-50 dark:bg-primary-900/20 rounded flex items-center justify-center group-hover:bg-primary-100 dark:group-hover:bg-primary-900/40 transition-colors duration-150">
-                                    <x-dynamic-component :component="$module['icon']" class="h-3 w-3 text-primary-600 dark:text-primary-400" />
+                                <div class="w-9 h-9 bg-primary-50 dark:bg-primary-900/20 rounded flex items-center justify-center group-hover:bg-primary-100 dark:group-hover:bg-primary-900/40 transition-colors duration-150">
+                                    <x-dynamic-component :component="$module['icon']" class="h-5 w-5 text-primary-600 dark:text-primary-400" />
                                 </div>
                             </div>
                             

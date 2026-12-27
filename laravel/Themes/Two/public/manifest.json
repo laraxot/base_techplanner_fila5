@@ -9,5 +9,10 @@
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
+  },
+  "resources/css/filament/admin/theme.css": {
+    "file": "assets/theme-KbsCcTMM.css",
+    "src": "resources/css/filament/admin/theme.css",
+    "isEntry": true
   }
 }

@@ -22,6 +22,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Modules\User\Filament\Pages\MyProfilePage;
 use Modules\Xot\Actions\Filament\GetModulesNavigationItems;
 use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
+use Modules\Xot\Actions\Panel\ApplyAdminThemeToPanelAction;
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
 use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
 use Modules\Xot\Datas\XotData;
@@ -29,6 +30,7 @@ use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
 use Modules\Xot\Filament\Pages\Auth\PanelLogin;
 use Modules\Xot\Filament\Pages\MainDashboard;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
+use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 
 abstract class XotBaseMainPanelProvider extends PanelProvider
@@ -64,6 +66,8 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
             ->execute($panel, XotData::make()->multi_factor_authentication);
 
         $panel = app(ApplyMetatagToPanelAction::class)->execute(panel: $panel);
+        // Stesso tema Filament dei pannelli modulo (xra.php `adm_theme`).
+        $panel = app(ApplyAdminThemeToPanelAction::class)->execute($panel, XotData::make()->adm_theme);
 
         // Discovery sicura: verifica che le directory esistano
         $resourcesPath = app_path('Filament/Resources');
@@ -109,6 +113,8 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
+                // Header di sicurezza come nei pannelli modulo (XotBasePanelProvider, REQ-33): mancavano sul pannello radice.
+                SecurityHeadersMiddleware::class,
             ])
             ->authMiddleware([
                 Authenticate::class,

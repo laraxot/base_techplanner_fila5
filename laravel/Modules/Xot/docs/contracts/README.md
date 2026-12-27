@@ -33,6 +33,7 @@ scrivere un'Action simile (che invece di imitare il codice dovrebbe riusarle).
 
 Scritti dai test che portavano già un group `<ID>-INV-<N>` senza un contratto che lo definisse:
 
+- [ApplyAdminThemeToPanelAction](apply-admin-theme-to-panel-action.md) — tema Filament compilato del dominio (`xra.php` `adm_theme`) sui pannelli; senza tema le classi Tailwind delle viste custom non sono compilate (BO, issue #447).
 - [ApplyMultiFactorAuthenticationToPanelAction](apply-multi-factor-authentication-to-panel-action.md) — modalità MFA del
   dominio applicata al pannello (`XOT-MFA-MODE-INV-1..4`, ADR 0047).
 - [MFA del pannello principale e del profilo](main-panel-multi-factor-authentication.md) — `XOT-MFA-OPTIONAL-INV-1..4`.

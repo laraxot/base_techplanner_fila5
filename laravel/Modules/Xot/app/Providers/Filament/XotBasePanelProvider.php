@@ -24,6 +24,7 @@ use Modules\User\Filament\Pages\Auth\PasswordExpired;
 use Modules\User\Http\Middleware\PasswordExpiryMiddleware;
 use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
 // Remove if not used elsewhere implicitly
+use Modules\Xot\Actions\Panel\ApplyAdminThemeToPanelAction;
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
 use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
 use Modules\Xot\Datas\XotData;
@@ -111,6 +112,8 @@ abstract class XotBasePanelProvider extends PanelProvider
         // MFA scelta dal dominio (xra.php `multi_factor_authentication`): vedi Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
         $panel = app(ApplyMultiFactorAuthenticationToPanelAction::class)->execute($panel, $xot->multi_factor_authentication);
         $panel = app(ApplyMetatagToPanelAction::class)->execute(panel: $panel);
+        // Tema Filament del dominio (xra.php `adm_theme`): senza, le classi Tailwind delle viste custom non sono compilate.
+        $panel = app(ApplyAdminThemeToPanelAction::class)->execute($panel, $xot->adm_theme);
         // ---------------------
         $panel->maxContentWidth('full')
             ->topNavigation($this->topNavigation)
