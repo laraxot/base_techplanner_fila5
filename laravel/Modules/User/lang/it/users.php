@@ -51,6 +51,12 @@ return [
         'password_expires_at' => [
             'label' => 'Password scade il',
         ],
+        'two_factor' => [
+            'label' => 'Verifica in due passaggi',
+        ],
+        'two_factor_secret' => [
+            'label' => 'App di autenticazione',
+        ],
     ],
     'actions' => [
         'create' => [
@@ -101,6 +107,9 @@ return [
         'change_password' => [
             'label' => 'Cambia password',
             'tooltip' => 'Imposta una nuova password',
+        ],
+        'reset_two_factor' => [
+            'label' => 'Azzera verifica in due passaggi',
         ],
     ],
 ];

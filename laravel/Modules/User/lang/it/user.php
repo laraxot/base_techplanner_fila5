@@ -354,6 +354,9 @@ return [
         'x' => [
             'label' => 'x',
         ],
+        'value' => [
+            'label' => 'Valore',
+        ],
     ],
     'actions' => [
         'change_password' => 'Cambia password',
@@ -449,13 +452,15 @@ return [
         ],
         'applyTableColumnManager' => [
             'icon' => 'applyTableColumnManager',
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'resetFilters' => [
             'icon' => 'resetFilters',
+            'label' => 'Azzera filtri',
         ],
         'applyFilters' => [
             'icon' => 'applyFilters',
+            'label' => 'Applica filtri',
         ],
         'openFilters' => [
             'icon' => 'openFilters',
