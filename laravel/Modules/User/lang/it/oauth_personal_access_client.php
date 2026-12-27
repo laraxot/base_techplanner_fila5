@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Personal Access Client',
-        'plural_label' => 'Personal Access Client',
+        'label' => 'Client di accesso personale',
+        'plural_label' => 'Client di accesso personale',
         'group' => 'OAuth',
         'icon' => 'heroicon-o-key',
         'sort' => 6,
     ],
-    'label' => 'Personal Access Client',
-    'plural_label' => 'Personal Access Client',
+    'label' => 'Client di accesso personale',
+    'plural_label' => 'Client di accesso personale',
     'fields' => [
         'client_id' => [
             'label' => 'Client OAuth',
@@ -41,29 +41,29 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Personal Access Client',
+            'label' => 'Nuovo client di accesso personale',
             'tooltip' => 'Crea un nuovo personal access client',
             'helper_text' => 'Crea un nuovo personal access client',
             'description' => 'Azione per creare',
-            'success' => 'Personal Access Client creato con successo',
-            'error' => 'Errore durante la creazione del Personal Access Client',
+            'success' => 'Client di accesso personale creato con successo',
+            'error' => 'Errore durante la creazione del client di accesso personale',
         ],
         'edit' => [
-            'label' => 'Modifica Personal Access Client',
+            'label' => 'Modifica client di accesso personale',
             'tooltip' => 'Modifica il personal access client',
             'helper_text' => 'Modifica il personal access client',
             'description' => 'Azione per modificare',
-            'success' => 'Personal Access Client aggiornato con successo',
-            'error' => 'Errore durante l\'aggiornamento del Personal Access Client',
+            'success' => 'Client di accesso personale aggiornato con successo',
+            'error' => 'Errore durante l\'aggiornamento del client di accesso personale',
         ],
         'delete' => [
-            'label' => 'Elimina Personal Access Client',
+            'label' => 'Elimina client di accesso personale',
             'tooltip' => 'Elimina il personal access client',
             'helper_text' => 'Elimina il personal access client',
             'description' => 'Azione per eliminare',
-            'success' => 'Personal Access Client eliminato con successo',
-            'error' => 'Errore durante l\'eliminazione del Personal Access Client',
-            'confirmation' => 'Sei sicuro di voler eliminare questo Personal Access Client?',
+            'success' => 'Client di accesso personale eliminato con successo',
+            'error' => 'Errore durante l\'eliminazione del client di accesso personale',
+            'confirmation' => 'Sei sicuro di voler eliminare questo client di accesso personale?',
         ],
         'logout' => [
             'label' => 'Logout',
@@ -74,8 +74,8 @@ return [
         ],
     ],
     'messages' => [
-        'created' => 'Personal Access Client creato con successo',
-        'updated' => 'Personal Access Client aggiornato con successo',
-        'deleted' => 'Personal Access Client eliminato con successo',
+        'created' => 'Client di accesso personale creato con successo',
+        'updated' => 'Client di accesso personale aggiornato con successo',
+        'deleted' => 'Client di accesso personale eliminato con successo',
     ],
 ];

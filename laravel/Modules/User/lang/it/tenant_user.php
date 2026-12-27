@@ -8,20 +8,20 @@ return [
         'plural' => 'Utenti Tenant',
         'label' => 'Utenti Tenant',
         'group' => [
-            'name' => 'Tenants',
+            'name' => 'Tenant',
             'description' => 'Gestione degli utenti associati ai tenant',
         ],
         'sort' => 87,
         'icon' => 'heroicon-o-building-office',
     ],
-    'label' => 'Tenant User',
-    'plural_label' => 'Tenant User (Plurale)',
+    'label' => 'Utente del tenant',
+    'plural_label' => 'Utenti del tenant',
     'fields' => [
         'edit' => [
-            'label' => 'Modifica Tenant User',
+            'label' => 'Modifica utente del tenant',
         ],
         'delete' => [
-            'label' => 'Elimina Tenant User',
+            'label' => 'Rimuovi utente dal tenant',
             'icon' => 'delete',
         ],
         'resetColumnManager' => [

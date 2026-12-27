@@ -8,14 +8,14 @@ return [
         'plural' => 'Utenti Team',
         'label' => 'Utenti Team',
         'group' => [
-            'name' => 'Teams',
+            'name' => 'Team',
             'description' => 'Gestione degli utenti associati ai team',
         ],
         'sort' => 65,
         'icon' => 'heroicon-o-user-group',
     ],
-    'label' => 'Team User',
-    'plural_label' => 'Team User (Plurale)',
+    'label' => 'Utente del team',
+    'plural_label' => 'Utenti del team',
     'fields' => [
         'id' => [
             'label' => 'Identificativo',
@@ -51,14 +51,14 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Team User',
+            'label' => 'Aggiungi utente al team',
             'icon' => 'create',
         ],
         'edit' => [
-            'label' => 'Modifica Team User',
+            'label' => 'Modifica utente del team',
         ],
         'delete' => [
-            'label' => 'Elimina Team User',
+            'label' => 'Rimuovi utente dal team',
             'icon' => 'delete',
         ],
         'logout' => [

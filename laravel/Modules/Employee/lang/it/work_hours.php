@@ -10,8 +10,10 @@ return [
         'in_progress' => 'In corso',
         'no_entries' => 'Nessuna timbratura',
     ],
+    'title' => 'Timbrature',
     'navigation' => [
         'group' => 'Timbrature',
+        'icon' => 'heroicon-o-clock',
     ],
     'weekly_summary' => 'Riepilogo Settimanale',
     'total_hours' => 'Ore Totali',

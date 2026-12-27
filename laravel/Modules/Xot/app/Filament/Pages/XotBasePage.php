@@ -13,12 +13,13 @@ use Filament\Pages\Page;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Schema;
 use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Modules\Xot\Actions\File\SvgExistsAction;
+use Modules\Xot\Actions\GetTranslatedTextAction;
 use Modules\Xot\Actions\View\GetViewByClassAction;
 use Modules\Xot\Filament\Traits\TransTrait;
 
@@ -124,36 +125,52 @@ abstract class XotBasePage extends Page implements HasForms
     }
 
     /**
-     * Ottiene il gruppo di navigazione.
+     * Voce di menu dal file lang della pagina: `navigation.label`, poi `title`, poi il default di Filament.
      *
-     * @return \UnitEnum|string|null Il gruppo di navigazione
+     * Senza, Filament usa il nome della classe e il menu mostrava «Work Hours Page», «Socialite Provider Settings
+     * Page» anche in italiano (BO-12, BO-13).
      */
-    public static function getNavigationGroup(): \UnitEnum|string|null
+    public static function getNavigationLabel(): string|Htmlable
     {
-        return static::transFunc(__FUNCTION__);
+        $text = app(GetTranslatedTextAction::class);
+
+        return $text->execute(static::getKeyTrans('navigation.label'))
+            ?? $text->execute(static::getKeyTrans('title'))
+            ?? parent::getNavigationLabel();
     }
 
     /**
-     * Icona di navigazione dalla chiave lang `navigation.icon` della pagina.
+     * Gruppo di navigazione dal file lang della pagina (`navigation.group`), se tradotto; altrimenti nessun gruppo.
      *
-     * Stessa risoluzione di `NavigationLabelTrait` (Resources e Cluster): la foglia non dichiara
+     * Prima una chiave mancante veniva scritta nel file lang col proprio nome e mostrata come gruppo
+     * («absence request.navigation», BO-24): un segnaposto non e' un gruppo.
+     */
+    public static function getNavigationGroup(): \UnitEnum|string|null
+    {
+        return app(GetTranslatedTextAction::class)->execute(static::getKeyTrans('navigation.group'))
+            ?? parent::getNavigationGroup();
+    }
+
+    /**
+     * Icona di navigazione dalla chiave lang `navigation.icon` della pagina, se e' un'icona esistente.
+     *
+     * Stessa chiave di `NavigationLabelTrait` (Resources e Cluster): la foglia non dichiara
      * `protected static $navigationIcon` (ADR Xot 0050, regola complementare). Le classi che usano
      * `NavigationLabelTrait` nella catena mantengono la risoluzione del trait (precedenza PHP:
      * il metodo del trait nella classe discendente vince su quello ereditato dalla base).
+     * Una chiave mancante non si scrive piu' nel file lang (diventava il testo «work hours.navigation»).
      *
      * @see Modules/Xot/docs/adr/0050-view-per-convenzione-mai-dichiarata.md
      */
     public static function getNavigationIcon(): \BackedEnum|string|null
     {
-        $default = 'heroicon-o-question-mark-circle';
+        $icon = app(GetTranslatedTextAction::class)->execute(static::getKeyTrans('navigation.icon'));
 
-        $icon = static::transFunc(__FUNCTION__);
-
-        if (app(SvgExistsAction::class)->execute($icon)) {
+        if ($icon !== null && app(SvgExistsAction::class)->execute($icon)) {
             return $icon;
         }
 
-        return $default;
+        return 'heroicon-o-question-mark-circle';
     }
 
     /**
@@ -435,7 +452,7 @@ abstract class XotBasePage extends Page implements HasForms
         }
 
         /** @var class-string<Model> $modelClass */
-        $instance = new $modelClass;
+        $instance = new $modelClass();
         if (! $instance instanceof Model) {
             throw new \LogicException("Class {$modelClass} must extend Eloquent Model");
         }

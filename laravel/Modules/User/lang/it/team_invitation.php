@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Team Invitations',
-        'group' => 'Teams',
+        'label' => 'Inviti ai team',
+        'group' => 'Team',
         'icon' => 'heroicon-o-envelope',
         'sort' => 34,
     ],
-    'label' => 'Team Invitation',
-    'plural_label' => 'Team Invitation (Plurale)',
+    'label' => 'Invito al team',
+    'plural_label' => 'Inviti ai team',
     'fields' => [
         'id' => [
             'label' => 'Identificativo',
@@ -33,13 +33,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Team Invitation',
+            'label' => 'Nuovo invito al team',
         ],
         'edit' => [
-            'label' => 'Modifica Team Invitation',
+            'label' => 'Modifica invito',
         ],
         'delete' => [
-            'label' => 'Elimina Team Invitation',
+            'label' => 'Elimina invito',
         ],
     ],
 ];

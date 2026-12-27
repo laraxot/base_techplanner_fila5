@@ -24,6 +24,7 @@ use Illuminate\Support\Str;
 use Modules\Media\Actions\GetAttachmentsSchemaAction;
 use Modules\Xot\Actions\Filament\GetResourceClassNameByModelClassAction;
 use Modules\Xot\Actions\GetTransKeyAction;
+use Modules\Xot\Actions\GetTranslatedTextAction;
 use Modules\Xot\Actions\ModelClass\CountAction;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
@@ -78,19 +79,11 @@ abstract class XotBaseResource extends FilamentResource
     /**
      * Testo del file lang della risorsa solo se tradotto davvero, altrimenti null (chi chiama ripiega su Filament).
      *
-     * Chiave mancante: trans() restituisce la chiave stessa (contiene "::"), un segnaposto "fix:" o il nome di un
-     * segmento della chiave scritto da AutoLabelAction ('create', 'label', 'title').
+     * @see GetTranslatedTextAction quando una traduzione conta come mancante
      */
     public static function getTranslatedText(string $key): ?string
     {
-        $text = static::trans($key);
-        $segments = array_map(strtolower(...), array_slice(explode('.', $key), -2));
-
-        if ($text === '' || str_contains($text, '::') || str_starts_with($text, 'fix:') || in_array(strtolower($text), $segments, true)) {
-            return null;
-        }
-
-        return $text;
+        return app(GetTranslatedTextAction::class)->execute(static::getKeyTrans($key));
     }
 
     /**

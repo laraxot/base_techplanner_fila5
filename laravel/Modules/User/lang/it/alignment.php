@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 return [
+    'title' => 'Allineamento',
     'fields' => [
         'heading' => [
             'label' => 'Allineamento titolo',

@@ -85,6 +85,20 @@ proprietaria dal namespace, tagliando su `\Tables\`; `getModelClass()` delega a
 vera: chi consuma `HasXotTable` in un contesto Livewire la fornisce a runtime. Dichiararla
 ricreerebbe un conflitto di composizione gia' risolto.
 
+### `XotBasePage` — le pagine standalone
+
+`Modules/Xot/app/Filament/Pages/XotBasePage.php`
+
+**Garantisce** (BO-12, BO-13, issue #448)
+
+- Voce di menu da `<modulo>::<pagina>.navigation.label`, poi `.title`, poi il default di Filament (il nome della
+  classe: «Work Hours Page»). Gruppo da `.navigation.group` (anche un gruppo `['name' => ...]`), altrimenti nessun
+  gruppo. Icona da `.navigation.icon` se e' un'icona esistente, altrimenti il punto di domanda.
+- Una chiave mancante **non** si scrive nel file lang: prima gruppo e icona passavano da `transFunc()`, che salvava
+  il nome della chiave come testo («absence request.navigation») e lo mostrava. La regola «tradotto davvero» e'
+  `GetTranslatedTextAction`, la stessa di `XotBaseResource::getTranslatedText()`.
+- Le pagine che usano `NavigationLabelTrait` tengono la risoluzione del trait.
+
 ### `XotBaseModel` — i modelli
 
 `Modules/Xot/app/Models/XotBaseModel.php`

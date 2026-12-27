@@ -3,8 +3,11 @@
 declare(strict_types=1);
 
 return [
+    'title' => 'Impostazioni dei provider social',
     'navigation' => [
         'group' => 'Impostazioni provider socialite',
+        'label' => 'Provider social',
+        'icon' => 'heroicon-o-key',
     ],
     'fields' => [
         'google' => [
