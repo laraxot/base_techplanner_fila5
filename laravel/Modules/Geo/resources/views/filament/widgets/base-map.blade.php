@@ -333,7 +333,12 @@ $mapId = 'geo-map-'.\Illuminate\Support\Str::random(8);
                     mapMarker.bindPopup(marker.popup || '');
                 });
 
-            if (Number.isFinite(Number(origin.latitude)) && Number.isFinite(Number(origin.longitude))) {
+            /*
+             * Number(null) vale 0: senza origine (latitudine/longitudine null) il marker finiva a 0,0 nel golfo di
+             * Guinea e i bounds allargavano la mappa a mezzo mondo (audit UI/UX back office, BO-06).
+             */
+            const hasCoordinate = (value) => value !== null && value !== '' && Number.isFinite(Number(value));
+            if (hasCoordinate(origin.latitude) && hasCoordinate(origin.longitude)) {
                 const latitude = Number(origin.latitude);
                 const longitude = Number(origin.longitude);
                 window.L.marker([latitude, longitude], {
