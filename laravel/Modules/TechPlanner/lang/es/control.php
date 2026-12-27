@@ -10,6 +10,11 @@ return [
         'sort' => 40,
     ],
     'fields' => [
+        'client' => [
+            'company_name' => [
+                'label' => 'Cliente',
+            ],
+        ],
         'client_id' => ['label' => 'Cliente'],
         'device_id' => ['label' => 'Dispositivo'],
         'worker_id' => ['label' => 'Técnico'],
@@ -38,4 +43,6 @@ return [
         'body' => ':count controles vencen antes del :date (:expired ya vencidos).',
         'action_text' => 'Ver controles',
     ],
+    'label' => 'Control',
+    'plural_label' => 'Controles',
 ];

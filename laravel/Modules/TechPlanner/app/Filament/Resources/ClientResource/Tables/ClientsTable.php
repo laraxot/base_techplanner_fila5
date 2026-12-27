@@ -42,13 +42,34 @@ class ClientsTable extends TechPlannerBaseTable
     public function getTableColumns(): array
     {
         return [
+            /*
+             * Ordine: chi e' (ragione sociale, attivita'), quanto dista, poi le scadenze, indirizzo e contatti.
+             * Prima la distanza (vuota senza punto di partenza) stava in prima colonna e la ragione sociale in
+             * settima, tagliata a destra a 1440 px (docs/audits/ui-ux-back-office.md, BO-07).
+             */
+            // Telefono: la card ha una riga per colonna. Di un cliente servono nome, distanza, indirizzo e contatti
+            // (chiamare/navigare); l'attivita' merceologica compare da `md`.
+            'company_name' => TextColumn::make('company_name')
+                ->searchable()
+                ->sortable()
+                ->wrap(),
+            'activity' => TextColumn::make('activity')
+                ->searchable()
+                ->sortable()
+                ->wrap()
+                ->visibleFrom('md'),
+            // Senza punto di partenza la distanza e' null: Filament non chiama formatStateUsing e la cella
+            // restava un link senza testo (axe link-name, 8 righe). Il segnaposto la rende leggibile.
             'distance' => TextColumn::make('distance')
+                ->placeholder('—')
                 ->width('5rem')
                 ->extraAttributes(['class' => 'whitespace-nowrap'])
                 ->sortable()
                 ->formatStateUsing(static function (string|int|float|null $state): string {
                     return is_numeric($state) ? number_format((float) $state, 2, ',', '.').' km' : '—';
                 }),
+            'address' => AddressColumn::make('address'),
+            'contacts' => ContactColumn::make('contacts'),
             'last_rx_control_date' => TextColumn::make('last_rx_control_date')
                 ->label(__('techplanner::client.fields.last_rx_control_date.label'))
                 ->date()->sortable()->placeholder('—'),
@@ -98,17 +119,6 @@ class ClientsTable extends TechPlannerBaseTable
             'longitude' => TextColumn::make('longitude')->sortable()->toggleable(isToggledHiddenByDefault: true),
             'latitude' => TextColumn::make('latitude')->sortable()->toggleable(isToggledHiddenByDefault: true),
             'business_closed' => TextColumn::make('business_closed')->toggleable(isToggledHiddenByDefault: true),
-            // Telefono: la card ha una riga per colonna. Di un cliente servono nome, distanza, indirizzo e contatti
-            // (chiamare/navigare); l'attivita' merceologica compare da `md`.
-            'activity' => TextColumn::make('activity')
-                ->searchable()
-                ->sortable()
-                ->wrap()
-                ->visibleFrom('md'),
-            'company_name' => TextColumn::make('company_name')
-                ->searchable()
-                ->sortable()
-                ->wrap(),
             'fiscal_code' => TextColumn::make('fiscal_code')->toggleable(isToggledHiddenByDefault: true),
             /*
             'full_address' => TextColumn::make('full_address')
@@ -123,8 +133,6 @@ class ClientsTable extends TechPlannerBaseTable
             'created_at' => TextColumn::make('created_at')->toggleable(isToggledHiddenByDefault: true)->sortable(),
 
             */
-            'address' => AddressColumn::make('address'),
-            'contacts' => ContactColumn::make('contacts'),
         ];
     }
 

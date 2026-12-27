@@ -9,6 +9,7 @@ use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreAction;
 use Filament\Actions\RestoreBulkAction;
+use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Filters\TrashedFilter;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -25,6 +26,18 @@ use Override;
  */
 abstract class TechPlannerBaseTable extends XotBaseResourceTable
 {
+    /**
+     * Filtri sopra la tabella ma chiusi: il default XotBase (`AboveContent`) li teneva sempre aperti, e nei clienti
+     * 14 filtri spingevano la prima riga oltre i 1300 px; anche dove c'era solo «Record eliminati» il riquadro
+     * occupava mezzo schermo. Chiusi, i filtri attivi restano visibili come etichette sopra le righe
+     * (docs/audits/ui-ux-back-office.md, BO-08).
+     */
+    #[Override]
+    protected function getTableFiltersLayout(): FiltersLayout
+    {
+        return FiltersLayout::AboveContentCollapsible;
+    }
+
     #[Override]
     public function getTableFilters(): array
     {

@@ -10,6 +10,11 @@ return [
         'sort' => 40,
     ],
     'fields' => [
+        'client' => [
+            'company_name' => [
+                'label' => 'Client',
+            ],
+        ],
         'client_id' => ['label' => 'Client'],
         'device_id' => ['label' => 'Device'],
         'worker_id' => ['label' => 'Technician'],
@@ -38,4 +43,6 @@ return [
         'body' => ':count controls expiring by :date (:expired already expired).',
         'action_text' => 'View controls',
     ],
+    'label' => 'Control',
+    'plural_label' => 'Controls',
 ];

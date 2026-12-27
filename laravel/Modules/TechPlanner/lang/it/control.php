@@ -4,12 +4,22 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'group' => 'techplanner',
+        'group' => 'Lavoro quotidiano',
         'label' => 'Controlli',
         'icon' => 'techplanner-control',
         'sort' => 40,
     ],
     'fields' => [
+        'client' => [
+            'company_name' => [
+                'label' => 'Cliente',
+            ],
+        ],
+        'device' => [
+            'name' => [
+                'label' => 'Apparecchio',
+            ],
+        ],
         'client_id' => [
             'label' => 'Cliente',
         ],
@@ -187,6 +197,13 @@ return [
             'icon' => 'reorder',
             'tooltip' => '',
         ],
+        'back' => [
+            'label' => 'back',
+        ],
+        'save' => [
+            'label' => 'save',
+        ],
     ],
-    'label' => 'control',
+    'label' => 'Controllo',
+    'plural_label' => 'Controlli',
 ];

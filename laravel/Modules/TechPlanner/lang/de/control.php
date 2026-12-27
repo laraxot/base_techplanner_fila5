@@ -10,6 +10,11 @@ return [
         'sort' => 40,
     ],
     'fields' => [
+        'client' => [
+            'company_name' => [
+                'label' => 'Kunde',
+            ],
+        ],
         'client_id' => ['label' => 'Kunde'],
         'device_id' => ['label' => 'Gerät'],
         'worker_id' => ['label' => 'Techniker'],
@@ -38,4 +43,6 @@ return [
         'body' => ':count Kontrollen laufen bis :date ab (:expired bereits abgelaufen).',
         'action_text' => 'Kontrollen ansehen',
     ],
+    'label' => 'Kontrolle',
+    'plural_label' => 'Kontrollen',
 ];

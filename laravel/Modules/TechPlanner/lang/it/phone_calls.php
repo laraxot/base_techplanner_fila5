@@ -13,7 +13,7 @@ return [
             'label' => 'Data e ora',
         ],
         'duration' => [
-            'label' => 'Durata (secondi)',
+            'label' => 'Durata',
         ],
         'notes' => [
             'label' => 'Note',

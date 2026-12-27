@@ -16,16 +16,16 @@ class ControlInfolist extends XotBaseResourceInfolist
     public function getInfolistSchema(): array
     {
         return [
-            'control_type' => TextEntry::make('control_type'),
+            'control_type' => TextEntry::make('control_type')->badge(),
             'client.company_name' => TextEntry::make('client.company_name'),
-            'device.name' => TextEntry::make('device.name'),
-            'worker.full_name' => TextEntry::make('worker.full_name'),
-            'appointment.date' => TextEntry::make('appointment.date')->dateTime(),
-            'status' => TextEntry::make('status'),
+            'device.name' => TextEntry::make('device.name')->placeholder('—'),
+            'worker.full_name' => TextEntry::make('worker.full_name')->placeholder('—'),
+            'appointment.date' => TextEntry::make('appointment.date')->dateTime()->placeholder('—'),
+            'status' => TextEntry::make('status')->placeholder('—'),
             'control_date' => TextEntry::make('control_date')->date(),
-            'next_control_date' => TextEntry::make('next_control_date')->date(),
-            'result' => TextEntry::make('result'),
-            'notes' => TextEntry::make('notes'),
+            'next_control_date' => TextEntry::make('next_control_date')->date()->placeholder('—'),
+            'result' => TextEntry::make('result')->placeholder('—'),
+            'notes' => TextEntry::make('notes')->placeholder('—'),
             'created_at' => TextEntry::make('created_at')->dateTime(),
             'updated_at' => TextEntry::make('updated_at')->dateTime(),
         ];
