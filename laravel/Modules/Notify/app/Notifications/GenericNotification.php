@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Notifications;
 
+use Filament\Actions\Action;
+use Filament\Notifications\Notification as FilamentNotification;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Model;
@@ -15,7 +17,7 @@ use Modules\Xot\Actions\Cast\SafeEloquentCastAction;
 
 /**
  * Notifica generica configurabile per il sistema il progetto.
- * Supporta l'invio tramite email, SMS (Twilio) e database.
+ * Supporta l'invio tramite email, SMS (Twilio) e database (nel formato della campanella Filament).
  *
  * Rate-limit e tracking HTML restano disponibili alle sottoclassi
  * (config `notify.rate_limiting` / `notify.tracking`).
@@ -80,7 +82,7 @@ class GenericNotification extends Notification implements ShouldQueue
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $mail = (new MailMessage)
+        $mail = (new MailMessage())
             ->subject($this->title)
             ->greeting('Gentile '.$this->getRecipientName($notifiable))
             ->line($this->message);
@@ -134,15 +136,32 @@ class GenericNotification extends Notification implements ShouldQueue
     /**
      * Ottiene la rappresentazione database della notifica.
      *
-     * @return array{title: string, message: string, data: array<string, mixed>, created_at: string}
+     * Nel formato delle notifiche Filament (`format => filament`, `body`, `actions`, `duration`...), perche' la
+     * campanella dei pannelli legge solo le righe con `data->format = filament`: prima i promemoria finivano nella
+     * tabella `notifications` senza mai comparire (BO-14). Le chiavi storiche `message`, `data` e `created_at`
+     * restano per chi legge la tabella direttamente.
+     *
+     * @return array<string, mixed>
      */
     public function toDatabase(object $notifiable): array
     {
-        return [
-            'title' => $this->title,
+        $notification = FilamentNotification::make()
+            ->title($this->title)
+            ->body(nl2br(e($this->message)));
+
+        $actionText = $this->data['action_text'] ?? null;
+        $actionUrl = $this->data['action_url'] ?? null;
+        if (is_string($actionText) && $actionText !== '' && is_string($actionUrl) && $actionUrl !== '') {
+            $notification->actions([
+                Action::make('open')->label($actionText)->url($actionUrl)->markAsRead(),
+            ]);
+        }
+
+        return array_merge($notification->getDatabaseMessage(), [
             'message' => $this->message,
             'data' => $this->data,
-            'created_at' => now()->toIso8601String()];
+            'created_at' => now()->toIso8601String(),
+        ]);
     }
 
     /**

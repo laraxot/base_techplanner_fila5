@@ -45,3 +45,12 @@ se nessun consumer nel fleet. Mai probe; ignore solo con ADR. Canone:
 - [has-tenant-notifications.md](./has-tenant-notifications.md)
 - [../no-notification-tracking-controller.md](../no-notification-tracking-controller.md)
 - [phpstan-modules-zero-handoff.md](../../../Xot/docs/bmad/stories/phpstan-modules-zero-handoff.md)
+
+## Canale database: formato Filament (BO-14, issue #448)
+
+`GenericNotification::toDatabase()` scrive il payload di `Filament\Notifications\Notification::getDatabaseMessage()`
+(`format => filament`, `title`, `body`, `actions`, `duration => persistent`): la campanella dei pannelli
+(`databaseNotifications()`) legge solo le righe con `data->format = filament`. Il messaggio va nel `body` escapato,
+con gli a capo in `<br />`; `action_text` + `action_url` diventano un pulsante che segna la notifica come letta. Restano le
+chiavi storiche `message`, `data`, `created_at`. Gli altri canali (mail, Twilio) non cambiano.
+Test: `tests/Feature/Notifications/GenericNotificationDatabaseBellTest.php` (`--group=BO-14`).
