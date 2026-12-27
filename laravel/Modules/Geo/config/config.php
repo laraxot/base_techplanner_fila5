@@ -4,6 +4,9 @@ declare(strict_types=1);
 use Illuminate\Support\Env;
 
 return [
+    'name' => 'Geo',
+    'description' => 'Geocoding, mappe e indirizzi',
+    'icon' => 'geo-icon',
     /*
      * |--------------------------------------------------------------------------
      * | API Keys
