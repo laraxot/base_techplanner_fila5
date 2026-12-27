@@ -44,7 +44,7 @@ middleware(['guest']);
                 {{-- Logo --}}
                 <a href="{{ url('/'.app()->getLocale()) }}"
                    class="inline-flex items-center gap-3 mb-12 group focus:outline-none focus:ring-2 focus:ring-white/50 rounded-lg"
-                   aria-label="{{ __('pub_theme::ui.actions.back_to_home.label') }}">
+                   aria-label="{{ __('pub_theme::header.brand.name') }} — {{ __('pub_theme::ui.actions.back_to_home.label') }}">
                     <x-pub_theme::ui.brand tone="light" class="h-14 w-14" />
                 </a>
 
