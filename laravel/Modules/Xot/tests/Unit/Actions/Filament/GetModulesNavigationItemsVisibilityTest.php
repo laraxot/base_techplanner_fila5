@@ -19,7 +19,9 @@ function moduleNavigationVisibility(): array
     $visible = [];
     foreach (app(GetModulesNavigationItems::class)->execute() as $item) {
         Assert::assertInstanceOf(NavigationItem::class, $item);
-        $visible[$item->getLabel()] = $item->isVisible();
+        $label = $item->getLabel();
+        Assert::assertIsString($label);
+        $visible[$label] = $item->isVisible();
     }
 
     return $visible;
