@@ -12,6 +12,7 @@ use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Field;
 use Filament\Forms\Components\TimePicker;
 use Filament\Infolists\Components\Entry;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 use Filament\Support\Components\Component;
 use Filament\Support\Facades\FilamentColor;
@@ -188,7 +189,11 @@ class XotServiceProvider extends XotBaseServiceProvider
             fn (DatePicker $component) => $component->timezone($timezone)->displayFormat($date_format)->native(false),
         );
         TimePicker::configureUsing(fn (TimePicker $component) => $component->timezone($timezone));
-        TextColumn::configureUsing(fn (TextColumn $column) => $column->timezone($timezone));
+        // Segnaposto «—» per i valori vuoti: una cella vuota di una riga cliccabile diventava un link senza testo
+        // (axe link-name, decine di nodi per pagina) e nei dettagli un'etichetta senza valore sembrava un errore.
+        // Una colonna o voce con il proprio placeholder() lo sovrascrive (audit UI/UX back office, BO-09).
+        TextColumn::configureUsing(fn (TextColumn $column) => $column->timezone($timezone)->placeholder('—'));
+        TextEntry::configureUsing(fn (TextEntry $entry) => $entry->placeholder('—'));
         // Colonne e voci con ->date()/->dateTime() senza formato: stesso formato dei campi data, non
         // quello di Filament (`M j, Y`), che in italiano dava «dic 19, 2026» (#114).
         Table::configureUsing(fn (Table $table) => $table->defaultDateDisplayFormat($date_format)->defaultDateTimeDisplayFormat($date_format.' H:i'));
