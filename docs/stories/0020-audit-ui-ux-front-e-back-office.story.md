@@ -3,7 +3,7 @@ title: "Audit UI/UX di front office e back office con ui-ux-pro-max, Taste e Imp
 type: story
 status: in-progress
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 issue: 447
 tags: [bmad, ui, ux, audit, filament, accessibilita, front-office, back-office, impeccable, taste-skill, ui-ux-pro-max]
 qmd: "audit ui ux front office back office sottana tema Two pannelli Filament 5 impeccable detect taste-skill ui-ux-pro-max accessibilita contrasto focus responsive"
@@ -56,7 +56,7 @@ chiesti tutti.
 | Ambito | Agente | Stato |
 |---|---|---|
 | Front office (tema Two, pagine Folio) | swarm-fo | fatto |
-| Back office (pannelli Filament, TechPlanner BaseModel, factory, Filament 5.12.7) | swarm-bo | in corso |
+| Back office (pannelli Filament, TechPlanner BaseModel, factory, Filament 5.12.7) | swarm-bo | fatto |
 | Coordinamento, second brain | coordinatore | in corso |
 
 ## Accettazione
@@ -80,3 +80,12 @@ testo tagliato o immagini mancanti, test Pest dei pannelli e delle pagine.
   `ui.icon`), Esc del menu mobile, placeholder, bersagli del footer, hero blog viola, colonna dei testi, H1 della home.
   Resta il CLS al primo accesso causato dalla barra cookie di `Modules/Gdpr` (fuori dal tema). Commit 87d948344,
   9dc7e81ff, 5d00117a1; test `Modules/TechPlanner/tests/Feature/FrontOfficeAccessibilityTest.php`.
+- Back office (swarm-bo, 2026-12-27): [report](../audits/ui-ux-back-office.md) con matrice delle funzioni di Filament 5
+  per pannello. 20 rilievi (P1 9, P2 7, P3 4): 9 corretti nel codice con test, BO-05 (login demo senza ruoli)
+  sistemato solo nell'ambiente; resta aperto il P1 BO-11 (`/admin` porta il super-admin alla home pubblica: tocca
+  User e Xot condivisi), gli altri aperti con motivo. Adottati nel pannello TechPlanner: ricerca
+  globale Ctrl/Cmd+K, avviso modifiche non salvate, campanella, filtri richiudibili; in Xot il segnaposto «—» di
+  default, in Geo l'origine della mappa e i nomi dei marker. axe serious da 42 nodi (3 regole) a 17 (2 regole, markup
+  di Filament). Filament 5.12.7, BaseModel su XotBaseModel, factory allo schema, `DemoTechPlannerSeeder`. Pest
+  TechPlanner da 233 a 277 passed. Commit 1e2c7ac28, 0d740a70f, 7a1296a71, 5504ef114, b4a607e15, 878135ff1, 31125e392,
+  8be580c9a, 166d6c891, a327f7fdd.

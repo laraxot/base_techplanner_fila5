@@ -1,0 +1,519 @@
+{
+ "tool": "Playwright 1.63 + Chrome (script bo-audit.mjs fuori dalla repo), tolto il laravel-debugbar locale dal DOM; tema scuro via localStorage theme=dark",
+ "note": "working tree condiviso con altri agenti: il commit indica l'ultimo commit di questo ambito al momento della cattura",
+ "shots": [
+  {
+   "name": "tp-login-1440-light",
+   "path": "/techplanner/admin/login",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "ospite non autenticato",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:11:04Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/login",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x540",
+    "bytes": 9103,
+    "sha256": "ac3128ee4b5787cea44d4bdd0b440214913ec270ea985089b4be3f44484c4331"
+   }
+  },
+  {
+   "name": "tp-dashboard-1440-light",
+   "path": "/techplanner/admin",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:11:11Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x883",
+    "bytes": 39109,
+    "sha256": "ca7091378af480682e42725b52972ba42eeab2b22758c8dbb5fcba324049f7bf"
+   }
+  },
+  {
+   "name": "tp-dashboard-1440-dark",
+   "path": "/techplanner/admin",
+   "viewport": "1440px",
+   "theme": "scuro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:11:15Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x883",
+    "bytes": 39065,
+    "sha256": "be5fd8e27570c9e05aa6632f11c1ac6bcdf1a4063ab57c311270f91e188cf47f"
+   }
+  },
+  {
+   "name": "tp-dashboard-375-light",
+   "path": "/techplanner/admin",
+   "viewport": "375px",
+   "theme": "chiaro",
+   "fullPage": false,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:11:18Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 100%, palette 64 colori, 375x812",
+    "bytes": 11914,
+    "sha256": "bdc26d91aa4090ba9652af6db7e2c5d40010062000ca76a5c77ba82e45b0401a"
+   }
+  },
+  {
+   "name": "tp-dashboard-375-dark",
+   "path": "/techplanner/admin",
+   "viewport": "375px",
+   "theme": "scuro",
+   "fullPage": false,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:11:21Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 100%, palette 64 colori, 375x812",
+    "bytes": 11142,
+    "sha256": "8c5b2ef05a5b7a52832288a1ea23220fb47b8f4aed324ec4f7b21f21ee0577b2"
+   }
+  },
+  {
+   "name": "tp-clients-list-1440-light",
+   "path": "/techplanner/admin/clients",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:01Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/clients",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x1441",
+    "bytes": 146459,
+    "sha256": "567ed604b09dc0e69011214d50138e651df85edaefccc16ee279831fb5987692"
+   }
+  },
+  {
+   "name": "tp-clients-list-1440-dark",
+   "path": "/techplanner/admin/clients",
+   "viewport": "1440px",
+   "theme": "scuro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:05Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/clients",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x1441",
+    "bytes": 142398,
+    "sha256": "7d4d1dd6482cb851974efa94836cc1aa76d79bd4724bd656851881793734c520"
+   }
+  },
+  {
+   "name": "tp-clients-list-375-light",
+   "path": "/techplanner/admin/clients",
+   "viewport": "375px",
+   "theme": "chiaro",
+   "fullPage": false,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:09Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/clients",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 100%, palette 64 colori, 375x812",
+    "bytes": 59760,
+    "sha256": "247f26cba8b1c34233b5b516542ee79927d52f7f12864cd75522051578a84284"
+   }
+  },
+  {
+   "name": "tp-clients-create-1440-light",
+   "path": "/techplanner/admin/clients/create",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:13Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/clients/create",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x1301",
+    "bytes": 46152,
+    "sha256": "d42516868e4d3388bbf136047a22d00781e13bb06c364664c6f696aa52d0fe30"
+   }
+  },
+  {
+   "name": "tp-clients-create-375-light",
+   "path": "/techplanner/admin/clients/create",
+   "viewport": "375px",
+   "theme": "chiaro",
+   "fullPage": false,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:16Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/clients/create",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 100%, palette 64 colori, 375x812",
+    "bytes": 10453,
+    "sha256": "37462fb0d4133bb5b4430e75a1070617b2659abf17d41ce01830e90a284ba2fb"
+   }
+  },
+  {
+   "name": "tp-clients-view-1440-light",
+   "path": "/techplanner/admin/clients/1",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:21Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/clients/1",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x983",
+    "bytes": 33409,
+    "sha256": "a5347796c7dc728ba03ff05f9731664d9947f0c8039e99d78ff4e58e30770a95"
+   }
+  },
+  {
+   "name": "tp-clients-view-1440-dark",
+   "path": "/techplanner/admin/clients/1",
+   "viewport": "1440px",
+   "theme": "scuro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:24Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/clients/1",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x983",
+    "bytes": 33847,
+    "sha256": "fb717c3dc3ee52948aefd369dbb847c00d1fd64ae3657b96aa59d9d77804b1cb"
+   }
+  },
+  {
+   "name": "tp-clients-view-375-light",
+   "path": "/techplanner/admin/clients/1",
+   "viewport": "375px",
+   "theme": "chiaro",
+   "fullPage": false,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:27Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/clients/1",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 100%, palette 64 colori, 375x812",
+    "bytes": 12638,
+    "sha256": "eba3535512c4747c38dca16a7eb709edf605d8878141e612e7b3532babfe4ce2"
+   }
+  },
+  {
+   "name": "tp-clients-edit-1440-light",
+   "path": "/techplanner/admin/clients/1/edit",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:31Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/clients/1/edit",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x1661",
+    "bytes": 112745,
+    "sha256": "468dc3747ed9c39d9d44ea83261351fd6651b04ba78d14b9d9ed2627fbea75b8"
+   }
+  },
+  {
+   "name": "tp-devices-list-1440-light",
+   "path": "/techplanner/admin/devices",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:37Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/devices",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x676",
+    "bytes": 43680,
+    "sha256": "561f99bae9b7f78a3136484fbcbd2949a3a7b58029a84a55a70baca47dc3c120"
+   }
+  },
+  {
+   "name": "tp-devices-view-1440-light",
+   "path": "/techplanner/admin/devices/1",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:44Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/devices/1",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x746",
+    "bytes": 22848,
+    "sha256": "4919c47cbd6ec808411fa5d99fb9af80bcfd4de88e35a02a70627cd7704fb848"
+   }
+  },
+  {
+   "name": "tp-controls-list-1440-light",
+   "path": "/techplanner/admin/controls",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:12:53Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/controls",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x763",
+    "bytes": 44938,
+    "sha256": "58d56d0e86c1f0eaa9fe2b90313bd5b346eb16b531cf086d8f8a1663268337a7"
+   }
+  },
+  {
+   "name": "tp-controls-view-1440-light",
+   "path": "/techplanner/admin/controls/1",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:13:00Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/controls/1",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x560",
+    "bytes": 21079,
+    "sha256": "02b2014911cbfba3e4607818e905e1f364e4ce2519505cb3ec9b5286239bd360"
+   }
+  },
+  {
+   "name": "tp-appointments-list-1440-light",
+   "path": "/techplanner/admin/appointments",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:13:09Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/appointments",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x676",
+    "bytes": 43391,
+    "sha256": "18f115bde52cfaf97e94cba1861f998039a3b185369d580cb404f6a5fa4666d5"
+   }
+  },
+  {
+   "name": "tp-phone-calls-list-1440-light",
+   "path": "/techplanner/admin/phone-calls",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:13:24Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/phone-calls",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x667",
+    "bytes": 42440,
+    "sha256": "da90cbd17fe986953a36eb92718d12184f137a96578836ec8bf68cf1c2ff5938"
+   }
+  },
+  {
+   "name": "tp-medical-directors-list-1440-light",
+   "path": "/techplanner/admin/medical-directors",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:13:38Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/medical-directors",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x598",
+    "bytes": 30310,
+    "sha256": "9b5f532e1f4f4ae2ee35b64a3151d1dea30c6cc9c341cf02428bf21cf9f4fe3d"
+   }
+  },
+  {
+   "name": "tp-legal-offices-list-1440-light",
+   "path": "/techplanner/admin/legal-offices",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:14:09Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/legal-offices",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x608",
+    "bytes": 32316,
+    "sha256": "52ccb687e386005589b7dfc2b9b8c25f31f07a62a968ec25ca193bb4e5d06e22"
+   }
+  },
+  {
+   "name": "tp-contact-messages-list-1440-light",
+   "path": "/techplanner/admin/contact-messages",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:14:24Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/contact-messages",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x560",
+    "bytes": 22816,
+    "sha256": "c535e3e5de6659d9e80281d2e575eac1bc2eadcd073d1e336d92016dcff1ca69"
+   }
+  },
+  {
+   "name": "user-users-1440-light",
+   "path": "/user/admin/users",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "dopo le correzioni",
+   "captured": {
+    "at": "2026-12-27T14:11:43Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/user/admin/users",
+    "commit": "a327f7fdd",
+    "postprocess": "scala 60%, palette 64 colori, 864x689",
+    "bytes": 33214,
+    "sha256": "37d56ab5a5bfcc764e7f1b85dcc76e968b51874f5f551d7f411b6e75e1162a1c"
+   }
+  },
+  {
+   "name": "tp-clients-list-1440-light-prima",
+   "path": "/techplanner/admin/clients",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "prima delle correzioni",
+   "captured": {
+    "at": "2026-12-26T17:27:53Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/clients",
+    "commit": "5504ef114",
+    "postprocess": "scala 60%, palette 64 colori, 864x1659",
+    "bytes": 76567,
+    "sha256": "187dc0da950605b927ba0e2ee1cb12acd4dda842ea39220de2b62b416382951b"
+   }
+  },
+  {
+   "name": "tp-controls-view-1440-light-prima",
+   "path": "/techplanner/admin/controls/1",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "prima delle correzioni",
+   "captured": {
+    "at": "2026-12-26T17:28:36Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/controls/1",
+    "commit": "5504ef114",
+    "postprocess": "scala 60%, palette 64 colori, 864x560",
+    "bytes": 19370,
+    "sha256": "84c60e7572992372bd4b6479ed8ffd48d740a9fc1207e9f61682003d1fde9ff4"
+   }
+  },
+  {
+   "name": "tp-phone-calls-list-1440-light-prima",
+   "path": "/techplanner/admin/phone-calls",
+   "viewport": "1440px",
+   "theme": "chiaro",
+   "fullPage": true,
+   "user": "admin@example.test (super-admin, DemoUserSeeder)",
+   "data": "DemoTechPlannerSeeder",
+   "phase": "prima delle correzioni",
+   "captured": {
+    "at": "2026-12-26T17:28:55Z",
+    "status": 200,
+    "url": "http://techplanner.local:8000/techplanner/admin/phone-calls",
+    "commit": "5504ef114",
+    "postprocess": "scala 60%, palette 64 colori, 864x765",
+    "bytes": 44638,
+    "sha256": "e5208c477a9e2a5ab374b39791496d0b1d25874d360acf91237c0fe38cb97e68"
+   }
+  }
+ ]
+}
