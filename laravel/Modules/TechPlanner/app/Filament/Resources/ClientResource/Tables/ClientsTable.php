@@ -69,7 +69,8 @@ class ClientsTable extends TechPlannerBaseTable
                     return is_numeric($state) ? number_format((float) $state, 2, ',', '.').' km' : '—';
                 }),
             'address' => AddressColumn::make('address'),
-            'contacts' => ContactColumn::make('contacts'),
+            // Larghezza minima: le email vanno a capo (BO-16) ma una colonna troppo stretta le spezza a ogni riga.
+            'contacts' => ContactColumn::make('contacts')->extraCellAttributes(['style' => 'min-width: 16rem']),
             'last_rx_control_date' => TextColumn::make('last_rx_control_date')
                 ->label(__('techplanner::client.fields.last_rx_control_date.label'))
                 ->date()->sortable()->placeholder('—'),

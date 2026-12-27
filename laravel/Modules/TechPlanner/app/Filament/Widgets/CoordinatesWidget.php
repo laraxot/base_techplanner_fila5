@@ -14,7 +14,6 @@ use Modules\Xot\Filament\Widgets\XotBaseWidget;
 
 class CoordinatesWidget extends XotBaseWidget
 {
-
     public function __construct()
     {
         /** @var view-string $view */
@@ -24,9 +23,10 @@ class CoordinatesWidget extends XotBaseWidget
         parent::__construct();
     }
 
-    public string|float|null $latitude = '0';
+    /** Vuota finche' non c'e' un punto di partenza salvato: prima valeva «0», un punto nel golfo di Guinea (BO-16). */
+    public ?string $latitude = null;
 
-    public string|float|null $longitude = '0';
+    public ?string $longitude = null;
 
     /**
      * @return array<int, Component>
@@ -38,10 +38,16 @@ class CoordinatesWidget extends XotBaseWidget
 
     public function mount(): void
     {
-        $this->latitude = (string) app(SafeFloatCastAction::class)
-            ->execute(Session::get('user_latitude', Cookie::get('user_latitude', 0)));
-        $this->longitude = (string) app(SafeFloatCastAction::class)
-            ->execute(Session::get('user_longitude', Cookie::get('user_longitude', 0)));
+        $this->latitude = self::storedCoordinate('user_latitude');
+        $this->longitude = self::storedCoordinate('user_longitude');
+    }
+
+    /** Coordinata salvata in sessione o nel cookie, null se non c'e' o non e' un numero. */
+    private static function storedCoordinate(string $key): ?string
+    {
+        $value = Session::get($key, Cookie::get($key));
+
+        return is_numeric($value) ? (string) app(SafeFloatCastAction::class)->execute($value) : null;
     }
 
     public function updateCoordinates(): void
@@ -88,9 +94,6 @@ class CoordinatesWidget extends XotBaseWidget
     #[On('coordinates-updated')]
     public function refreshCoordinates(): void
     {
-        $this->latitude = (string) app(SafeFloatCastAction::class)
-            ->execute(Session::get('user_latitude', Cookie::get('user_latitude', 0)));
-        $this->longitude = (string) app(SafeFloatCastAction::class)
-            ->execute(Session::get('user_longitude', Cookie::get('user_longitude', 0)));
+        $this->mount();
     }
 }
