@@ -33,8 +33,8 @@ class DemoUserSeeder extends Seeder
         $userClass = XotData::make()->getUserClass();
         \assert(is_subclass_of($userClass, User::class));
 
-        $userTable = (new $userClass)->getTable();
-        $userConnection = (new $userClass)->getConnectionName() ?? 'user';
+        $userTable = (new $userClass())->getTable();
+        $userConnection = (new $userClass())->getConnectionName() ?? 'user';
 
         DB::connection($userConnection)
             ->table($userTable)
@@ -92,8 +92,17 @@ class DemoUserSeeder extends Seeder
                 ],
             );
 
-            $role = Role::query()->where('name', $roleName)->where('guard_name', 'web')->first();
-            if ($role !== null && ! $user->hasRole($roleName)) {
+            // super-admin e user esistono in ogni progetto: si creano se mancano, altrimenti l'admin demo non entra
+            // in nessun pannello (BO-05). Gli altri ruoli sono del progetto: se mancano lo si dice, non si tace.
+            $role = in_array($roleName, [Role::SUPER_ADMIN, 'user'], true)
+                ? Role::findOrCreate($roleName, 'web')
+                : Role::query()->where('name', $roleName)->where('guard_name', 'web')->first();
+            if ($role === null) {
+                $this->command?->warn("DemoUserSeeder: ruolo {$roleName} assente, {$demo['email']} resta senza ruolo (esegui prima il seeder dei ruoli del progetto).");
+
+                continue;
+            }
+            if (! $user->hasRole($roleName)) {
                 $user->assignRole($role);
             }
         }
