@@ -315,10 +315,17 @@ $mapId = 'geo-map-'.\Illuminate\Support\Str::random(8);
                         iconSize: [14, 14],
                         iconAnchor: [7, 7],
                     });
-                    const mapMarker = window.L.marker([latitude, longitude], { icon }).addTo(markerLayer);
+                    // title: nome accessibile anche quando il cluster crea l'elemento dopo (axe aria-command-name).
+                    const mapMarker = window.L.marker([latitude, longitude], { icon, title: marker.label, alt: marker.label }).addTo(markerLayer);
                     bounds.push([latitude, longitude]);
+                    /*
+                     * Con il cluster il marker entra nel DOM solo quando si apre il gruppo: getElement() qui e' null e
+                     * gli attributi non venivano mai messi. Si applicano a ogni aggiunta del marker alla mappa.
+                     */
+                    const applyMarkerA11y = () => {
                     const markerEl = mapMarker.getElement();
-                    if (markerEl) {
+                    if (markerEl && ! markerEl.dataset.a11y) {
+                        markerEl.dataset.a11y = '1';
                         markerEl.setAttribute('tabindex', '0');
                         markerEl.setAttribute('role', 'button');
                         markerEl.setAttribute('aria-label', marker.label);
@@ -329,6 +336,9 @@ $mapId = 'geo-map-'.\Illuminate\Support\Str::random(8);
                             }
                         });
                     }
+                    };
+                    applyMarkerA11y();
+                    mapMarker.on('add', applyMarkerA11y);
                     // popup: HTML costruito server-side (già escapato)
                     mapMarker.bindPopup(marker.popup || '');
                 });
@@ -348,6 +358,7 @@ $mapId = 'geo-map-'.\Illuminate\Support\Str::random(8);
                         iconSize: [18, 18],
                         iconAnchor: [9, 9],
                     }),
+                    title: origin.label || '',
                 }).addTo(map).bindPopup({ content: origin.label || '' });
                 bounds.push([latitude, longitude]);
             }
