@@ -105,7 +105,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Nuovo Dispositivo',
+            'label' => 'Nuovo apparecchio',
             'icon' => 'create',
             'tooltip' => '',
         ],
@@ -216,4 +216,9 @@ return [
     ],
     'label' => 'Apparecchio',
     'plural_label' => 'Apparecchi',
+    'pages' => [
+        'create' => [
+            'title' => 'Nuovo apparecchio',
+        ],
+    ],
 ];

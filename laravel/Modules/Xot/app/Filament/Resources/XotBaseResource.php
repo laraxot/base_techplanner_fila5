@@ -75,6 +75,33 @@ abstract class XotBaseResource extends FilamentResource
         return Str::before(Str::after(static::class, 'Modules\\'), '\\');
     }
 
+    /**
+     * Testo del file lang della risorsa solo se tradotto davvero, altrimenti null (chi chiama ripiega su Filament).
+     *
+     * Chiave mancante: trans() restituisce la chiave stessa (contiene "::"), un segnaposto "fix:" o il nome di un
+     * segmento della chiave scritto da AutoLabelAction ('create', 'label', 'title').
+     */
+    public static function getTranslatedText(string $key): ?string
+    {
+        $text = static::trans($key);
+        $segments = array_map(strtolower(...), array_slice(explode('.', $key), -2));
+
+        if ($text === '' || str_contains($text, '::') || str_starts_with($text, 'fix:') || in_array(strtolower($text), $segments, true)) {
+            return null;
+        }
+
+        return $text;
+    }
+
+    /**
+     * Il titolo in maiuscolo a ogni parola («Nuova Sede Legale», «Richieste Dal Sito») e' una convenzione inglese:
+     * Filament la applica a tutte le lingue. Qui vale solo per l'inglese; una risorsa puo' comunque spegnerla.
+     */
+    public static function hasTitleCaseModelLabel(): bool
+    {
+        return static::$hasTitleCaseModelLabel && str_starts_with(app()->getLocale(), 'en');
+    }
+
     public function hasCombinedRelationManagerTabsWithContent(): bool
     {
         return true;

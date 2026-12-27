@@ -14,7 +14,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'create',
+            'label' => 'Nuovo rappresentante legale',
             'icon' => 'create',
             'tooltip' => '',
         ],
@@ -153,4 +153,9 @@ return [
     ],
     'label' => 'Rappresentante legale',
     'plural_label' => 'Rappresentanti legali',
+    'pages' => [
+        'create' => [
+            'title' => 'Nuovo rappresentante legale',
+        ],
+    ],
 ];

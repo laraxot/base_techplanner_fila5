@@ -83,7 +83,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'create',
+            'label' => 'Nuovo controllo',
             'icon' => 'create',
             'tooltip' => '',
         ],
@@ -206,4 +206,9 @@ return [
     ],
     'label' => 'Controllo',
     'plural_label' => 'Controlli',
+    'pages' => [
+        'create' => [
+            'title' => 'Nuovo controllo',
+        ],
+    ],
 ];

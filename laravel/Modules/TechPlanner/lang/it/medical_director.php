@@ -69,7 +69,7 @@ return [
             'icon' => 'reorderRecords',
         ],
         'create' => [
-            'label' => 'create',
+            'label' => 'Nuovo direttore sanitario',
             'icon' => 'create',
             'tooltip' => '',
         ],
@@ -156,4 +156,9 @@ return [
     ],
     'label' => 'Direttore sanitario',
     'plural_label' => 'Direttori sanitari',
+    'pages' => [
+        'create' => [
+            'title' => 'Nuovo direttore sanitario',
+        ],
+    ],
 ];

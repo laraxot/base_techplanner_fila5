@@ -26,7 +26,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea',
+            'label' => 'Nuova chiamata',
             'icon' => 'create',
             'tooltip' => '',
         ],
@@ -320,4 +320,9 @@ return [
     ],
     'label' => 'Chiamata',
     'plural_label' => 'Chiamate',
+    'pages' => [
+        'create' => [
+            'title' => 'Nuova chiamata',
+        ],
+    ],
 ];

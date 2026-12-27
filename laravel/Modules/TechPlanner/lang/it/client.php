@@ -18,7 +18,7 @@ return [
             'unbanned' => ['title' => ':name riammesso', 'body' => 'Torna nella lista dei clienti.'],
         ],
         'create' => [
-            'label' => 'Nuovo Cliente',
+            'label' => 'Nuovo cliente',
             'tooltip' => '',
             'icon' => 'create',
         ],
@@ -582,5 +582,10 @@ return [
         'google_maps' => 'Apri in Google Maps',
         'viamichelin' => 'Apri in ViaMichelin',
         'missing' => 'Coordinate non disponibili. Completa l’indirizzo e usa “Aggiorna da indirizzo” nella sezione Coordinate.',
+    ],
+    'pages' => [
+        'create' => [
+            'title' => 'Nuovo cliente',
+        ],
     ],
 ];

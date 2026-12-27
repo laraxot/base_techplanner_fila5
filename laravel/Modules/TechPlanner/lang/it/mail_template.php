@@ -75,10 +75,10 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Nuovo template email',
+            'label' => 'Nuovo modello e-mail',
             'icon' => 'heroicon-o-plus',
             'color' => 'primary',
-            'tooltip' => 'Crea un nuovo template email per TechPlanner.',
+            'tooltip' => 'Crea un nuovo modello e-mail per TechPlanner.',
             'modal' => [
                 'heading' => 'Crea nuovo template email',
                 'description' => 'Definisci nome, slug e contenuti del template email.',
@@ -222,4 +222,9 @@ return [
     ],
     'label' => 'Modello e-mail',
     'plural_label' => 'Modelli e-mail',
+    'pages' => [
+        'create' => [
+            'title' => 'Nuovo modello e-mail',
+        ],
+    ],
 ];

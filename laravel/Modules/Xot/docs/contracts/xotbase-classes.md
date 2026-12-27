@@ -52,6 +52,13 @@ indovina diverso.
   nell'interfaccia e quindi si corregge.
 - `getNavigationBadge()` non propaga mai un'eccezione: in caso di errore riporta `'--'` e segnala
   l'eccezione con `report()`. Un badge non deve poter rompere la navigazione.
+- `getTranslatedText(string $key): ?string` — il testo del file lang della risorsa solo se tradotto
+  davvero: `null` per chiave mancante, `fix:` o segnaposto di AutoLabelAction (un segmento della chiave,
+  es. `create`). Lo usano il pulsante «Nuovo» di `XotBaseListRecords` (`actions.create.label`) e il titolo
+  di `XotBaseCreateRecord` (`pages.create.title`): in italiano «Nuovo :label» di Filament sbaglia il genere
+  («Nuovo chiamata»), quindi ogni risorsa li dichiara; senza, restano quelli di Filament (BO-17, issue #448).
+- `hasTitleCaseModelLabel()` — il maiuscolo a ogni parola dei titoli («Richieste Dal Sito») solo con
+  lingua inglese; una risorsa puo' spegnerlo anche li' con `$hasTitleCaseModelLabel = false`.
 
 **Pretende**
 

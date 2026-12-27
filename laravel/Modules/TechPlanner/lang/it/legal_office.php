@@ -20,10 +20,10 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Nuovo Studio Legale',
+            'label' => 'Nuova sede legale',
             'icon' => 'heroicon-o-plus',
             'color' => 'primary',
-            'tooltip' => 'Crea un nuovo studio legale',
+            'tooltip' => 'Crea una nuova sede legale',
         ],
         'edit' => [
             'label' => 'Modifica',
@@ -191,4 +191,9 @@ return [
     ],
     'label' => 'Sede legale',
     'plural_label' => 'Sedi legali',
+    'pages' => [
+        'create' => [
+            'title' => 'Nuova sede legale',
+        ],
+    ],
 ];

@@ -106,7 +106,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Nuovo Appuntamento',
+            'label' => 'Nuovo appuntamento',
             'icon' => 'heroicon-o-plus',
             'color' => 'primary',
             'tooltip' => 'Crea un nuovo appuntamento',
@@ -411,5 +411,10 @@ return [
         'admin_subject' => 'Agenda appuntamenti del :date',
         'admin_body' => 'Appuntamenti previsti (:count):',
         'action_text' => 'Vedi appuntamenti',
+    ],
+    'pages' => [
+        'create' => [
+            'title' => 'Nuovo appuntamento',
+        ],
     ],
 ];

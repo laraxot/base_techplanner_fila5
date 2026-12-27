@@ -5,11 +5,27 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Resources\Pages;
 
 use Filament\Resources\Pages\CreateRecord as FilamentCreateRecord;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Xot\Filament\Links\RecordAnchor;
+use Modules\Xot\Filament\Resources\XotBaseResource;
 
 abstract class XotBaseCreateRecord extends FilamentCreateRecord
 {
+    /**
+     * Titolo dal file lang della risorsa (`<modulo>::<risorsa>.pages.create.title`), se tradotto.
+     *
+     * Filament compone «Nuovo :label» per ogni modello: in italiano il genere cambia («Nuova chiamata», non «Nuovo
+     * Chiamata»), quindi ogni risorsa lo dichiara nel proprio file lang. Senza, resta il titolo di Filament.
+     */
+    public function getTitle(): string|Htmlable
+    {
+        $resource = static::getResource();
+        $title = is_subclass_of($resource, XotBaseResource::class) ? $resource::getTranslatedText('pages.create.title') : null;
+
+        return $title ?? parent::getTitle();
+    }
+
     protected function getRecordReturnUrl(string $fallback): string
     {
         $record = $this->getRecord();
