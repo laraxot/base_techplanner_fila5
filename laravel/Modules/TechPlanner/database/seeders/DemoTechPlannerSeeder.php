@@ -18,6 +18,7 @@ use Modules\TechPlanner\Models\ContactMessage;
 use Modules\TechPlanner\Models\Control;
 use Modules\TechPlanner\Models\Device;
 use Modules\TechPlanner\Models\DeviceVerification;
+use Modules\TechPlanner\Models\LegalOffice;
 use Modules\TechPlanner\Models\LegalRepresentative;
 use Modules\TechPlanner\Models\MedicalDirector;
 use Modules\TechPlanner\Models\PhoneCall;
@@ -139,6 +140,15 @@ class DemoTechPlannerSeeder extends Seeder
             'specialization' => $data['activity'] === 'Veterinario' ? 'Medicina veterinaria' : 'Odontoiatria',
             'license_number' => 'ORD-'.$data['province'].'-'.substr($data['vat'], -4),
             'email' => strtolower($firstName.'.'.$lastName).'@example.test',
+            'phone' => $data['phone'],
+        ]);
+
+        LegalOffice::query()->updateOrCreate(['client_id' => $client->id], [
+            'name' => 'Sede legale '.$data['name'],
+            'address' => $data['street'],
+            'city' => $data['city'],
+            'postal_code' => $data['cap'],
+            'province' => $data['province'],
             'phone' => $data['phone'],
         ]);
 

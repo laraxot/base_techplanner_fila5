@@ -9,6 +9,7 @@ use Modules\TechPlanner\Models\ContactMessage;
 use Modules\TechPlanner\Models\Control;
 use Modules\TechPlanner\Models\Device;
 use Modules\TechPlanner\Models\DeviceVerification;
+use Modules\TechPlanner\Models\LegalOffice;
 use Modules\TechPlanner\Models\PhoneCall;
 use Modules\TechPlanner\Tests\TestCase;
 
@@ -35,6 +36,7 @@ beforeEach(function (): void {
         '2024_12_26_000000_create_phone_call_table.php',
         '2026_11_05_220020_create_medical_directors_table.php',
         '2024_12_26_230220_create_legal_representatives_table.php',
+        '2024_12_26_230221_create_legal_offices_table.php',
         '2026_11_06_000000_create_controls_table.php',
         '2026_11_01_000000_create_contact_messages_table.php',
     ] as $file) {
@@ -69,6 +71,7 @@ function tpDemoCounts(): array
         'appointments' => Appointment::query()->count(),
         'phone_calls' => PhoneCall::query()->count(),
         'contact_messages' => ContactMessage::query()->count(),
+        'legal_offices' => LegalOffice::query()->count(),
     ];
 }
 
@@ -91,6 +94,7 @@ it('creates Veneto studios with devices, due controls, appointments and calls', 
         'appointments' => 19,
         'phone_calls' => 16,
         'contact_messages' => 2,
+        'legal_offices' => 8,
     ]);
     expect(Client::query()->where('region', '!=', 'Veneto')->exists())->toBeFalse()
         ->and(Control::query()->whereDate('next_control_date', '<', today())->exists())->toBeTrue()
