@@ -46,8 +46,9 @@ class DevicesTable extends TechPlannerBaseTable
             'model' => TextColumn::make('model')->sortable()->searchable(),
             'headset_serial' => TextColumn::make('headset_serial')->sortable()->searchable(),
             'tube_serial' => TextColumn::make('tube_serial')->sortable()->searchable(),
-            'kv' => TextColumn::make('kv')->sortable()->searchable()->visibleFrom('md'),
-            'ma' => TextColumn::make('ma')->sortable()->searchable()->visibleFrom('md'),
+            // kV e mA sono decimal(5,2): con il formato numerico della lingua («84», «1,5»), non «84.00» (BO-15).
+            'kv' => TextColumn::make('kv')->numeric(maxDecimalPlaces: 2)->sortable()->searchable()->visibleFrom('md'),
+            'ma' => TextColumn::make('ma')->numeric(maxDecimalPlaces: 2)->sortable()->searchable()->visibleFrom('md'),
             'first_verification_date' => TextColumn::make('first_verification_date')
                 ->date('d/m/Y')
                 ->sortable()

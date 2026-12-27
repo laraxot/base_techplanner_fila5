@@ -24,8 +24,8 @@ class DeviceInfolist extends XotBaseResourceInfolist
                 TextEntry::make('model'),
                 TextEntry::make('headset_serial'),
                 TextEntry::make('tube_serial'),
-                TextEntry::make('kv'),
-                TextEntry::make('ma'),
+                TextEntry::make('kv')->numeric(maxDecimalPlaces: 2),
+                TextEntry::make('ma')->numeric(maxDecimalPlaces: 2),
             ]),
             'dates' => Section::make('dates')->schema([
                 TextEntry::make('first_verification_date')->date(),
