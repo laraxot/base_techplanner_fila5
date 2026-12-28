@@ -27,6 +27,9 @@
             /* Hero a tutta altezza: sotto l'header e sopra la barra cookie (le utility min-h-[calc(100dvh-...)] restano come ripiego). */
             .hero-fill { min-height: calc(100dvh - var(--site-header-h) - var(--cookie-bar-h)); }
 
+            /* Lo spazio dell'header c'e' gia' prima che l'header arrivi: con `:has(> header)` di app.css la pagina scendeva dopo il primo disegno (CLS, issue #449). */
+            body[data-fixed-header] > .gdpr-cookiebar[data-layout="flow"] { margin-top: var(--site-header-h); }
+
             /* Telefoni bassi (<= 40rem: 320x568, 360x640) con la barra fissa visibile: il primo schermo e' 100dvh - header - barra, quindi la hero si compatta
                (meno margini e testi un po' piu' piccoli) perche' titolo e CTA entrino sopra la barra. Torna normale appena la barra sparisce. */
             @media (max-height: 40rem) {

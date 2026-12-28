@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Widgets\Auth;
 
+use Filament\Schemas\Concerns\RestrictsFileUploadsToSchemaComponents;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Password;
 use Modules\User\Actions\Auth\ConsumeAuthSubmissionSlotAction;
@@ -20,6 +21,8 @@ use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
  */
 class ForgotPasswordWidget extends XotBaseSchemaWidget
 {
+    use RestrictsFileUploadsToSchemaComponents;
+
     /**
      * @return class-string<UserForm>
      *

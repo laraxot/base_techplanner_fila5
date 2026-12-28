@@ -19,6 +19,13 @@ declare(strict_types=1);
         </p>
     </div>
 
+    {{-- Senza questo esito chi inviava il modulo vedeva solo il campo svuotarsi (issue #449). Stesso testo anche per un indirizzo sconosciuto. --}}
+    <div role="status" aria-live="polite">
+        @if ($sent)
+            <p class="text-sm font-medium">{{ __('user::password_recovery.sent') }}</p>
+        @endif
+    </div>
+
     <form wire:submit="sendResetLink" class="space-y-6">
         {{ $this->form }}
 

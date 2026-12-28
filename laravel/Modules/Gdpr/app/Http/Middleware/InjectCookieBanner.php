@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Gdpr\Http\Middleware;
 
 use Closure;
+use Illuminate\Http\Response;
 use Modules\Gdpr\Datas\GdprData;
 use Statikbe\CookieConsent\CookieConsentMiddleware;
 
@@ -23,5 +24,18 @@ final class InjectCookieBanner extends CookieConsentMiddleware
         }
 
         return parent::handle($request, $next);
+    }
+
+    /**
+     * Un layout puo' stampare da se' la barra al suo posto (`@include('cookie-consent::index', ['inFlow' => true])` dopo lo skip link):
+     * allora non se ne aggiunge una seconda.
+     */
+    protected function addCookieConsentScriptToResponse(Response $response): Response
+    {
+        if (str_contains((string) $response->getContent(), 'data-cookiebar=')) {
+            return $response;
+        }
+
+        return parent::addCookieConsentScriptToResponse($response);
     }
 }

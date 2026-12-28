@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Widgets\Auth;
 
 use Filament\Notifications\Notification;
+use Filament\Schemas\Concerns\RestrictsFileUploadsToSchemaComponents;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -37,6 +38,8 @@ use Webmozart\Assert\Assert;
  */
 class RegisterWidget extends XotBaseSchemaWidget
 {
+    use RestrictsFileUploadsToSchemaComponents;
+
     protected static ?int $sort = 2;
 
     protected static ?string $maxHeight = '600px';

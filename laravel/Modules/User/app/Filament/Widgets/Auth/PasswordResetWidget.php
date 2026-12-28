@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Widgets\Auth;
 
 use Filament\Notifications\Notification;
+use Filament\Schemas\Concerns\RestrictsFileUploadsToSchemaComponents;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Session;
@@ -20,6 +21,8 @@ use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
  */
 class PasswordResetWidget extends XotBaseSchemaWidget
 {
+    use RestrictsFileUploadsToSchemaComponents;
+
     public ?array $data = [];
 
     public bool $emailSent = false;

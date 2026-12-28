@@ -69,7 +69,7 @@ test('the snow is light, invisible to screen readers, never in the way and can a
         ->and($html)->not->toContain('<svg')
         ->and($html)->toContain('@media (prefers-reduced-motion: reduce) { .seasonal-snow, .seasonal-snow-toggle { display: none; } }')
         ->and($html)->toContain('<button type="button" class="seasonal-snow-toggle"')
-        ->and($html)->toContain('❄ Ferma la neve')
+        ->and($html)->toContain('<span aria-hidden="true">❄</span> <span class="seasonal-snow-toggle__label">Ferma la neve</span>')
         ->and($html)->toContain("localStorage.setItem('seasonal:snow', 'off')");
 });
 

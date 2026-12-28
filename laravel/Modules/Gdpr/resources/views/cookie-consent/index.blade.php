@@ -13,6 +13,8 @@
     Il markup della barra segue il contratto di Bootstrap Italia (regione con aria-label, due controlli), senza Bootstrap.
     Posizione: fissa in basso, salvo che copra un controllo del primo schermo (o il viewport sia basso): allora data-layout="flow" la mette in
     flusso in cima alla pagina. Un tema con header fisso aggancia quell'attributo per spostarla sotto l'header (vedi Themes/Two/resources/css/app.css).
+    Un layout che la include da se' dopo lo skip link con `inFlow` = true la vuole gia' in flusso: la barra nasce al suo posto e non sposta la pagina
+    dopo il primo disegno (CLS, issue #449). Senza, la inserisce InjectCookieBanner a fine pagina e decide place().
     Se un layout usa CSP con nonce, aggiungere il nonce a <style> e <script>.
 --}}
 @php
@@ -86,6 +88,7 @@
 </style>
 
 <section class="gdpr-cookiebar" data-cookiebar="{{ $withConsent ? 'consent' : 'info' }}" role="region" aria-label="{{ $t('alert_aria') }}" hidden
+    @if ($inFlow ?? false) data-in-flow="1" data-layout="flow" @endif
     data-cookie-key="{{ config('cookie-consent.cookie_key') }}"
     data-cookie-value-analytics="{{ config('cookie-consent.cookie_value_analytics') }}"
     data-cookie-value-marketing="{{ config('cookie-consent.cookie_value_marketing') }}"
@@ -93,6 +96,12 @@
     data-cookie-value-none="{{ config('cookie-consent.cookie_value_none') }}"
     data-cookie-days="{{ $settings->consent_lifetime }}"
     data-cookie-secure="{{ request()->isSecure() ? '1' : '' }}">
+    @if ($inFlow ?? false)
+        {{-- Subito, prima che il browser disegni il resto: mostrarla dallo script in fondo spostava la pagina quando il primo disegno arrivava prima. --}}
+        <script>
+            ((bar) => { bar.hidden = document.cookie.includes(encodeURIComponent(bar.dataset.cookieKey) + '=') || /bot|crawl|spider|google|bing|yandex|duckduckbot/i.test(navigator.userAgent); })(document.currentScript.parentElement);
+        </script>
+    @endif
     <div class="gdpr-cookiebar__inner">
         <div class="gdpr-cookiebar__text">
             <p class="gdpr-cookiebar__title">{{ $t($withConsent ? 'alert_title_consent' : 'alert_title_info') }}</p>
@@ -181,6 +190,7 @@
     // Decide solo a pagina in cima (primo caricamento, rotazione): chi ha gia' scorso non deve vedere la barra sparire verso l'alto.
     const place = () => {
         if (bar.hidden) return;
+        if (d.inFlow) { pad(); return; }
         const short = matchMedia('(max-height: 30rem)').matches;
         if (short || scrollY < 1) {
             bar.removeAttribute('data-layout');
@@ -213,8 +223,10 @@
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     if (read() === null) {
         // dopo lo skip link (primo figlio del body), non prima: il link per saltare i blocchi deve essere il primo stop di Tab
-        const skip = document.querySelector('body > a[href^="#"], body > .skiplink');
-        skip ? skip.after(bar) : document.body.prepend(bar);
+        if (!d.inFlow) {
+            const skip = document.querySelector('body > a[href^="#"], body > .skiplink');
+            skip ? skip.after(bar) : document.body.prepend(bar);
+        }
         bar.hidden = false;
         place();
     }

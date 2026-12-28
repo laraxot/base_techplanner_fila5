@@ -49,6 +49,11 @@
             @keyframes seasonal-snow-fall { from { transform: translate3d(0, -2vh, 0); } to { transform: translate3d(var(--drift), 104vh, 0) rotate(var(--spin)); } }
             .seasonal-snow-toggle { position: fixed; left: 1rem; bottom: 1rem; z-index: 41; min-height: 2.75rem; padding: .5rem .9rem; border-radius: 999px;
                 border: 1px solid rgba(255, 255, 255, .6); background: rgba(15, 43, 70, .85); color: #fff; font-size: .8125rem; line-height: 1.2; cursor: pointer; }
+            /* Su telefono resta il solo fiocco, 44x44: la scritta copriva il pulsante della hero. Il nome accessibile non cambia. */
+            @media (max-width: 767px) {
+                .seasonal-snow-toggle { min-width: 2.75rem; padding: .5rem; font-size: 1.125rem; }
+                .seasonal-snow-toggle__label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+            }
             .seasonal-snow-toggle:hover { background: #0f2b46; }
             .seasonal-snow-toggle:focus-visible { outline: 3px solid #e6c27a; outline-offset: 2px; }
             html.seasonal-snow-off .seasonal-snow { display: none; }
@@ -62,7 +67,7 @@
             @endforeach
         </div>
         <button type="button" class="seasonal-snow-toggle"
-                data-stop-label="❄ {{ $stop_label }}" data-start-label="❄ {{ $start_label }}">❄ {{ $stop_label }}</button>
+                data-stop-label="{{ $stop_label }}" data-start-label="{{ $start_label }}"><span aria-hidden="true">❄</span> <span class="seasonal-snow-toggle__label">{{ $stop_label }}</span></button>
         <script>
             (() => {
                 const root = document.documentElement;
@@ -70,7 +75,7 @@
                 const read = () => { try { return localStorage.getItem('seasonal:snow'); } catch (e) { return null; } };
                 const apply = (off) => {
                     root.classList.toggle('seasonal-snow-off', off);
-                    button.textContent = off ? button.dataset.startLabel : button.dataset.stopLabel;
+                    button.lastElementChild.textContent = off ? button.dataset.startLabel : button.dataset.stopLabel;
                 };
                 apply(read() === 'off');
                 button.addEventListener('click', () => {
