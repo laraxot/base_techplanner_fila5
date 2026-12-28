@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Filament\Forms\Components\Field;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\Schema;
 use Modules\TechPlanner\Filament\Resources\AppointmentResource\Schemas\AppointmentForm;
 use Modules\TechPlanner\Filament\Resources\DeviceResource\RelationManagers\DeviceVerificationsRelationManager;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
+use Mockery\MockInterface;
 use Modules\TechPlanner\Models\Client;
 use Modules\TechPlanner\Models\Device;
 use Modules\TechPlanner\Models\DeviceVerification;
@@ -24,7 +25,7 @@ uses(TestCase::class);
 /** @param list<string> $roles */
 function tpUser(array $roles): UserContract
 {
-    /** @var UserContract&Mockery\MockInterface $user */
+    /** @var UserContract&MockInterface $user */
     $user = Mockery::mock(UserContract::class);
     $user->shouldReceive('hasRole')->andReturnUsing(
         static function (string|array $wanted) use ($roles): bool {

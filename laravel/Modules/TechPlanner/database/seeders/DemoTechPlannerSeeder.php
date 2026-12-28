@@ -45,7 +45,7 @@ class DemoTechPlannerSeeder extends Seeder
     /**
      * @var list<array{vat: string, name: string, activity: string, city: string, province: string, cap: string, street: string, lat: float, lng: float, phone: string, director: string, representative: string}>
      */
-    private const CLIENTS = [
+    private const array CLIENTS = [
         ['vat' => '04000000011', 'name' => 'Studio Dentistico Bellin', 'activity' => 'Odontoiatrico', 'city' => 'Padova', 'province' => 'PD', 'cap' => '35121', 'street' => 'Via Roma 12', 'lat' => 45.4064, 'lng' => 11.8768, 'phone' => '049 000 0101', 'director' => 'Giulia Bellin', 'representative' => 'Marco Bellin'],
         ['vat' => '04000000029', 'name' => 'Clinica Odontoiatrica Riviera', 'activity' => 'Odontoiatrico', 'city' => 'Venezia Mestre', 'province' => 'VE', 'cap' => '30171', 'street' => 'Corso del Popolo 45', 'lat' => 45.4904, 'lng' => 12.2420, 'phone' => '041 000 0202', 'director' => 'Paolo Zanetti', 'representative' => 'Anna Zanetti'],
         ['vat' => '04000000037', 'name' => 'Ambulatorio Veterinario San Marco', 'activity' => 'Veterinario', 'city' => 'Treviso', 'province' => 'TV', 'cap' => '31100', 'street' => 'Viale della Repubblica 8', 'lat' => 45.6669, 'lng' => 12.2430, 'phone' => '0422 000 303', 'director' => 'Luca Pavan', 'representative' => 'Luca Pavan'],
@@ -61,7 +61,7 @@ class DemoTechPlannerSeeder extends Seeder
      *
      * @var list<array{0: string, 1: string, 2: string, 3: float, 4: float, 5: int}>
      */
-    private const DEVICES = [
+    private const array DEVICES = [
         ['Endorale', 'Carestream', 'CS 2200', 70.0, 7.0, -20],
         ['Panoramico (OPT)', 'Planmeca', 'ProMax 2D', 84.0, 14.0, 25],
         ['Cone beam (CBCT)', 'Vatech', 'PaX-i3D', 90.0, 12.0, 200],

@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Modules\TechPlanner\Tests\Unit\Widgets;
 
 use Modules\TechPlanner\Filament\Widgets\ClientMapWidget;
-use Modules\TechPlanner\Filament\Resources\ClientResource\Pages\ListClients;
-use Modules\TechPlanner\Filament\Widgets\CoordinatesWidget;
 use Modules\TechPlanner\Models\Client;
 use Modules\TechPlanner\Tests\TestCase;
 
@@ -33,7 +31,7 @@ it('client map widget dispatches set-client-distance-origin event when client ha
 
     // The ClientMapWidget::setDistanceOrigin() method should dispatch 'set-client-distance-origin' event
     // Now it does (was fixed), previously it only dispatched 'coordinates-updated' and 'sort-by-distance'
-    
+
     expect(ClientMapWidget::class)->toBe(ClientMapWidget::class);
 });
 

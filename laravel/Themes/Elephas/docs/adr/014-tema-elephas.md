@@ -7,7 +7,7 @@
   (regola Marco: nome tema in inglese o latino). Sottana Service /
   sottana.com restano solo il riferimento visivo/brand, mai il nome del
   tema. L'attuazione resta condizionata al gate G0 sul clone
-  (§Verifica). Zero GitHub in questa lane (429); nessuna scrittura repo
+  (§Conferma). Zero GitHub in questa lane (429); nessuna scrittura repo
   da questo documento.
 - **Destinazione a regime:** `docs/wiki/adr/` del repo tema (o base se il
   census assegna lì le ADR di composizione), conteggio docs ≤100 `.md`
@@ -33,6 +33,12 @@ I temi dal nome generico vanno trattati come condivisi tra progetti
 Laraxot finché il census non prova il contrario: metterci dentro il
 brand Sottana li contamina per ogni altro riuso e lega l'identità
 Sottana agli aggiornamenti di un tema generico.
+
+## Driver della decisione
+
+- Il brand non deve finire in un tema generico condiviso con altri progetti Laraxot.
+- Riferimento visivo scelto da Marco: sottana.com.
+- Nome del tema in inglese o latino (regola di Marco).
 
 ## Decisione (Accepted, Marco 2026-12-26)
 
@@ -124,7 +130,7 @@ Dettaglio e punteggi in `02-confronto-6-temi.md`.
 - **C Da zero** — non scartata in assoluto: è il ramo automatico se G0
   boccia Two, a parità di nome/confini/gate.
 
-## Verifica (gate, in ordine)
+## Conferma (gate, in ordine)
 
 | Gate | Contenuto | Uscita misurabile |
 |---|---|---|

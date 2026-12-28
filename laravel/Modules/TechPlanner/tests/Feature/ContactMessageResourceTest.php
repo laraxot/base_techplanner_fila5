@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Mockery\MockInterface;
 use Modules\TechPlanner\Enums\ContactMessageStatusEnum;
 use Modules\TechPlanner\Filament\Resources\ContactMessageResource;
 use Modules\TechPlanner\Filament\Resources\ContactMessageResource\Tables\ContactMessagesTable;
@@ -19,7 +20,7 @@ uses(TestCase::class);
 
 function tpContactUser(string $role): UserContract
 {
-    /** @var UserContract&Mockery\MockInterface $user */
+    /** @var UserContract&MockInterface $user */
     $user = Mockery::mock(UserContract::class);
     $user->shouldReceive('hasRole')->andReturnUsing(
         static function (string|array $wanted) use ($role): bool {

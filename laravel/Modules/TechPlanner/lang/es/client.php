@@ -66,10 +66,10 @@ return [
         'coordinates_batch_warning' => 'Actualización de coordenadas completada con errores',
         'coordinates_batch_success' => 'Coordenadas actualizadas correctamente',
     ],
-    'sections' => [        'contacts' => [
-            'heading' => 'Contactos',
-            'label' => 'Contactos',
-        ],
+    'sections' => ['contacts' => [
+        'heading' => 'Contactos',
+        'label' => 'Contactos',
+    ],
         'address_info' => [
             'label' => 'Dirección',
         ],

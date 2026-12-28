@@ -6,7 +6,7 @@ tags:
   - qmd
   - techplanner
 created: "2026-06-06"
-updated: "2026-12-11"
+updated: "2026-12-28"
 qmd: "tp-wiki-root"
 issues:
   - "https://github.com/laraxot/base_techplanner_fila5/issues/11"
@@ -15,6 +15,11 @@ discussions:
 ---
 
 # TechPlanner LLM Wiki Log
+
+## 2026-12-28
+
+- **Audit completo front e back office (story [0022](../stories/0022-audit-completo-front-e-back-office.story.md), #449)** — recupero password rotto nel tema Two (connessione `liveuser_general` e componenti mancanti), 12 risorse Filament senza policy, JSON e lingue scritti in modo non atomico, sito senza header di sicurezza: corretti con test. [Rapporto](../audits/audit-completo-front-e-back-office.md).
+- **Un tema nuovo deve avere i componenti `pub_theme::components.pages.auth*`** che le pagine Folio del modulo User includono, altrimenti il link «nuova password» risponde 500 (`AuthPagesRenderTest`).
 
 ## 2026-12-14
 

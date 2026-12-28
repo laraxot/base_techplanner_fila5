@@ -342,10 +342,10 @@ return [
         'label' => 'Kunde',
         'plural' => 'Kunden',
     ],
-    'sections' => [        'contacts' => [
-            'heading' => 'Kontakte',
-            'label' => 'Kontakte',
-        ],
+    'sections' => ['contacts' => [
+        'heading' => 'Kontakte',
+        'label' => 'Kontakte',
+    ],
         'address_info' => [
             'label' => 'Adresse',
         ],

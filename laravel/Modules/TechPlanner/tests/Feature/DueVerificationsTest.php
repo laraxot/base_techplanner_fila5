@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Illuminate\Database\Migrations\Migration;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 use Modules\TechPlanner\Filament\Resources\DeviceResource\Tables\DevicesTable;
 use Modules\TechPlanner\Models\Client;
@@ -70,7 +70,7 @@ it('reads the next verification date from the latest verification', function ():
             $type = $d->getAttribute('type');
             $typeKey = is_string($type) ? $type : '';
             $next = $d->getAttribute('next_verification_date');
-            $date = $next instanceof \Carbon\CarbonInterface
+            $date = $next instanceof CarbonInterface
                 ? $next->toDateString()
                 : (is_string($next) ? $next : null);
 
@@ -98,7 +98,7 @@ it('ignores verifications in the trash', function (): void {
     expect($device)->toBeInstanceOf(Device::class);
     assert($device instanceof Device);
     $next = $device->getAttribute('next_verification_date');
-    $date = $next instanceof \Carbon\CarbonInterface
+    $date = $next instanceof CarbonInterface
         ? $next->toDateString()
         : (is_string($next) ? $next : null);
 

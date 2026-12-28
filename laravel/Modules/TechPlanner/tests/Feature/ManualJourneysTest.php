@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Filament\Actions\Action;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
-use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\Schema;
 use Modules\Geo\Enums\AddressItemEnum;
 use Modules\Notify\Enums\ContactTypeEnum;
