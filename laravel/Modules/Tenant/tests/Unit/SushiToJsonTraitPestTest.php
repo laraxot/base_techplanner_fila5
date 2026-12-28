@@ -8,8 +8,10 @@ use Exception;
 use Illuminate\Support\Facades\File;
 use Modules\Tenant\Models\TestSushiModel;
 use Modules\Tenant\Tests\TestCase;
+use Throwable;
 
 use function Safe\fclose;
+use function Safe\flock;
 use function Safe\fopen;
 use function Safe\json_encode;
 
@@ -57,21 +59,29 @@ describe('SushiToJson Trait', function () {
     })->group('getJsonFile', 'traits', 'sushi-json');
 
     it('keeps other requests out while it reads, changes and writes the file', function () {
-        $free = null;
         $lock = storage_path('framework/cache/sushi-'.sha1($this->testJsonPath).'.lock');
-
-        $guarded = function () use ($lock, &$free): void {
-            // Un altro processo ha un suo descrittore: `flock()` tra descrittori diversi si esclude anche qui dentro.
+        // Un altro processo ha un suo descrittore: `flock()` tra descrittori diversi si esclude anche qui dentro.
+        // `Safe\flock()` lancia un'eccezione se il file e' occupato: qui diventa un esito.
+        $isFree = static function () use ($lock): bool {
             $other = fopen($lock, 'c');
-            $free = \flock($other, LOCK_EX | LOCK_NB);
-            fclose($other);
+            try {
+                flock($other, LOCK_EX | LOCK_NB);
+
+                return true;
+            } catch (Throwable) {
+                return false;
+            } finally {
+                fclose($other);
+            }
+        };
+        $freeInside = null;
+        $guarded = function () use ($isFree, &$freeInside): void {
+            $freeInside = $isFree();
         };
         (fn () => $this->withJsonFileLock($guarded))->call($this->model);
 
-        expect($free)->toBeFalse();
-        $after = fopen($lock, 'c');
-        expect(\flock($after, LOCK_EX | LOCK_NB))->toBeTrue();
-        fclose($after);
+        expect($freeInside)->toBeFalse()
+            ->and($isFree())->toBeTrue();
     })->group('traits', 'sushi-json');
 
     it('loads existing data from json file', function () {

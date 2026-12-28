@@ -21,7 +21,8 @@ it('has a policy for the model of every panel resource', function (): void {
     foreach (Filament::getPanels() as $panel) {
         foreach ($panel->getResources() as $resource) {
             $checked++;
-            if (Gate::getPolicyFor($resource::getModel()) === null) {
+            $model = $resource::getModel();
+            if (! is_string($model) || Gate::getPolicyFor($model) === null) {
                 $missing[] = $panel->getId().' '.$resource;
             }
         }

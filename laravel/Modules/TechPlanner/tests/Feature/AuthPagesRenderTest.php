@@ -6,6 +6,9 @@ use Livewire\Livewire;
 use Modules\TechPlanner\Tests\TestCase;
 use Modules\User\Filament\Widgets\Auth\ForgotPasswordWidget;
 
+use function Safe\file_get_contents;
+use function Safe\preg_match_all;
+
 uses(TestCase::class);
 
 /*
@@ -17,7 +20,7 @@ it('has in the theme every component that the auth pages of the User module incl
     $included = [];
     foreach (['password/reset', 'password/[token]', 'password/confirm', 'verify'] as $page) {
         $found = [];
-        preg_match_all("/@include\\('(pub_theme::[^']+)'/", (string) file_get_contents($pages.'/'.$page.'.blade.php'), $found);
+        preg_match_all("/@include\\('(pub_theme::[^']+)'/", file_get_contents($pages.'/'.$page.'.blade.php'), $found);
         $included = [...$included, ...$found[1]];
     }
 
@@ -39,12 +42,12 @@ it('opens the new-password page from the link of the mail, with the scripts its 
 ]);
 
 it('keeps the reset tokens on a connection the project really has', function (): void {
-    $connection = config('auth.passwords.users.connection');
+    $connections = config('database.connections');
+    assert(is_array($connections));
 
-    expect(config('database.connections'))->toHaveKey($connection ?? config('database.default'));
+    expect(array_keys($connections))->toContain(config('auth.passwords.users.connection') ?? config('database.default'));
     foreach (['local/techplanner', 'localhost', 'net/sottana1'] as $tenant) {
-        $config = require config_path($tenant.'/auth.php');
-        expect($config['passwords']['users']['connection'] ?? null)->toBe('user', $tenant);
+        expect(data_get(require config_path($tenant.'/auth.php'), 'passwords.users.connection'))->toBe('user', $tenant);
     }
 });
 

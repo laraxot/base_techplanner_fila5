@@ -136,13 +136,14 @@ it('counts the records for the navigation badge, refreshing within a minute, and
 
     try {
         $probe->newQuery()->insert([['id' => 1], ['id' => 2]]);
-        Assert::assertSame('2', ProbeResource::getNavigationBadge());
-
         // Issue #449: il numero restava quello della prima visita, per sempre.
+        $badges = [ProbeResource::getNavigationBadge()];
         $probe->newQuery()->insert([['id' => 3]]);
-        Assert::assertSame('2', ProbeResource::getNavigationBadge());
+        $badges[] = ProbeResource::getNavigationBadge();
         $this->travel(2)->hours();
-        Assert::assertSame('3', ProbeResource::getNavigationBadge());
+        $badges[] = ProbeResource::getNavigationBadge();
+
+        Assert::assertSame(['2', '2', '3'], $badges);
     } finally {
         $schema->drop($probe->getTable());
     }
