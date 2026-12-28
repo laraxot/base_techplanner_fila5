@@ -31,7 +31,7 @@ class DemoUserSeeder extends Seeder
         }
 
         $userClass = XotData::make()->getUserClass();
-        \assert(is_subclass_of($userClass, User::class));
+        \assert(is_a($userClass, User::class, true));
 
         $userTable = (new $userClass())->getTable();
         $userConnection = (new $userClass())->getConnectionName() ?? 'user';

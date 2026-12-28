@@ -29,6 +29,12 @@ return [
     'page' => [
         'current_status' => [
             'label' => 'Status Attuale',
+            'values' => [
+                'not_clocked_in' => 'Non timbrato',
+                'clocked_in' => 'In servizio',
+                'on_break' => 'In pausa',
+                'clocked_out' => 'Uscito',
+            ],
         ],
         'hours_today' => [
             'label' => 'Ore Oggi',

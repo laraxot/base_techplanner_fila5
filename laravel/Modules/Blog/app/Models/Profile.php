@@ -186,12 +186,18 @@ class Profile extends BaseProfile
         return $this->hasManyThrough(Rating::class, RatingMorph::class, $firstKey, $secondKey, $localKey, $secondLocalKey);
         // ->withPivot(['value'])
     }
+    */
 
+    /**
+     * Voti dati dall'utente: li elenca `RatingMorphsRelationManager` nella scheda del profilo.
+     *
+     * @return HasMany<RatingMorph, $this>
+     */
     public function ratingMorphs(): HasMany
     {
         return $this->hasMany(RatingMorph::class, 'user_id', 'user_id');
     }
-    */
+
     /** @return Collection<int, int|string> */
     public function getArticleTraded(): Collection
     {

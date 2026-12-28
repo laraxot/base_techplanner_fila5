@@ -14,4 +14,15 @@ return [
         'scopes' => ['label' => 'Ambiti', 'tooltip' => 'Permessi richiesti', 'placeholder' => 'Ambiti', 'helper_text' => 'Ambiti di permesso richiesti', 'description' => 'Permessi associati'],
     ],
     'messages' => ['revoked' => 'Codice dispositivo revocato con successo'],
+    'filters' => [
+        'revoked' => 'Revocati',
+        'expired' => 'Scaduti',
+        'valid' => 'Validi',
+    ],
+    'actions' => [
+        'revoke' => [
+            'label' => 'Revoca',
+            'success' => 'Codice dispositivo revocato con successo',
+        ],
+    ],
 ];

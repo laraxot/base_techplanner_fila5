@@ -6,6 +6,12 @@ return [
     'page' => [
         'current_status' => [
             'label' => 'Estado actual',
+            'values' => [
+                'not_clocked_in' => 'Sin fichar',
+                'clocked_in' => 'Trabajando',
+                'on_break' => 'En pausa',
+                'clocked_out' => 'Salida fichada',
+            ],
         ],
         'hours_today' => [
             'label' => 'Horas de hoy',

@@ -27,6 +27,12 @@ return [
     'page' => [
         'current_status' => [
             'label' => 'Aktueller Status',
+            'values' => [
+                'not_clocked_in' => 'Nicht eingestempelt',
+                'clocked_in' => 'Eingestempelt',
+                'on_break' => 'In Pause',
+                'clocked_out' => 'Ausgestempelt',
+            ],
         ],
         'hours_today' => [
             'label' => 'Stunden heute',

@@ -27,6 +27,12 @@ return [
     'page' => [
         'current_status' => [
             'label' => 'Current Status',
+            'values' => [
+                'not_clocked_in' => 'Not clocked in',
+                'clocked_in' => 'Clocked in',
+                'on_break' => 'On break',
+                'clocked_out' => 'Clocked out',
+            ],
         ],
         'hours_today' => [
             'label' => 'Hours Today',

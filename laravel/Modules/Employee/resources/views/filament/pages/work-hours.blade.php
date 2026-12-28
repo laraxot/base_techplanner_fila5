@@ -10,7 +10,7 @@ declare(strict_types=1);
             <x-filament::section>
                 <x-slot name="heading">{{ __('employee::work_hours.page.current_status.label') }}</x-slot>
                 <div style="font-size:1.5rem;font-weight:700;">
-                    {{ __("employee::enums.work_hour_status.{$currentStatus}") }}
+                    {{ __('employee::work_hours.page.current_status.values.'.$currentStatus) }}
                 </div>
             </x-filament::section>
 
@@ -21,7 +21,5 @@ declare(strict_types=1);
                 </div>
             </x-filament::section>
         </div>
-
-        {{ $this->table }}
     </div>
 </x-filament-panels::page>

@@ -20,3 +20,16 @@ it('mostra la pagina delle timbrature in italiano, con un\'icona vera', function
         ->and(WorkHoursPage::getNavigationIcon())->toBe('heroicon-o-clock')
         ->and((new WorkHoursPage())->getTitle())->toBe('Timbrature');
 })->group('BO-12');
+
+/*
+ * Audit #449: la pagina rispondeva 500. La vista usava `$currentStatus`, `$workHoursToday` e `$this->table`, che nessuno le dava.
+ */
+it('dà alla vista stato e ore di oggi, con un testo per ogni stato', function (): void {
+    app()->setLocale('it');
+    $data = (fn (): array => $this->getViewData())->call(new WorkHoursPage());
+
+    expect($data)->toBe(['currentStatus' => 'not_clocked_in', 'workHoursToday' => '0']);
+    foreach (['not_clocked_in', 'clocked_in', 'on_break', 'clocked_out'] as $status) {
+        expect(__('employee::work_hours.page.current_status.values.'.$status))->not->toContain('employee::');
+    }
+});
