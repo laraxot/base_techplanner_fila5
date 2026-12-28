@@ -15,7 +15,8 @@ use Symfony\Component\HttpFoundation\Response;
  * - i **pannelli Filament** dichiarano la propria lista di middleware, senza il gruppo `web`,
  *   quindi `SecurityMiddleware` registrata su `web` non arrivava alle loro pagine;
  * - le **rotte API**, dove `SecurityMiddleware` romperebbe tutto: impone il token CSRF sulle
- *   POST, che un client con `client_credentials` non ha.
+ *   POST, che un client con `client_credentials` non ha;
+ * - il **sito pubblico** (gruppo `web`, da `RouteServiceProvider`), che dal 2026-12 non aveva piu' nessun header (issue #449).
  *
  * Niente `Cross-Origin-Embedder-Policy: require-corp`: blocca ogni immagine o font di un'altra
  * origine che non mandi `Cross-Origin-Resource-Policy`, cioe' proprio quello che la CSP ammette
@@ -23,15 +24,54 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SecurityHeadersMiddleware
 {
+    /** Parametro di rotta del sito pubblico: `SecurityHeadersMiddleware::class.':'.self::SITE`. */
+    public const string SITE = 'site';
+
     /**
      * @param  \Closure(Request): Response  $next
      */
-    public function handle(Request $request, \Closure $next): Response
+    public function handle(Request $request, \Closure $next, string $scope = ''): Response
     {
         $response = $next($request);
-        self::apply($response, $request);
+
+        if ($scope === self::SITE) {
+            self::applyToSite($response, $request);
+        } else {
+            self::apply($response, $request);
+        }
 
         return $response;
+    }
+
+    /**
+     * Stessi header dei pannelli, con quattro differenze che il sito pubblico richiede.
+     *
+     * - la CSP ammette i font e i video incorporati usati dai temi e il ritorno dei consensi OAuth verso il client (`form-action`);
+     * - il sito puo' stare in un iframe dello stesso dominio, non di altri;
+     * - HSTS vale per il solo host: `includeSubDomains; preload` impegna tutti i sottodomini del cliente ed e' una scelta sua;
+     * - una CSP gia' messa dalla risposta non si tocca.
+     */
+    public static function applyToSite(Response $response, Request $request): void
+    {
+        $ownPolicy = $response->headers->get('Content-Security-Policy');
+        self::apply($response, $request);
+
+        $response->headers->set('Content-Security-Policy', $ownPolicy ?? self::siteContentSecurityPolicy($request->secure()));
+        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+        if ($request->secure()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000');
+        }
+    }
+
+    public static function siteContentSecurityPolicy(bool $secure = false): string
+    {
+        return strtr(self::contentSecurityPolicy($secure), [
+            "style-src 'self' 'unsafe-inline'" => "style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://rsms.me https://unpkg.com",
+            "font-src 'self'" => "font-src 'self' data: https://fonts.bunny.net https://rsms.me",
+            "frame-src 'none'" => "frame-src 'self' https:",
+            "form-action 'self'" => "form-action 'self' https:",
+            "frame-ancestors 'none'" => "frame-ancestors 'self'",
+        ]);
     }
 
     public static function apply(Response $response, Request $request): void

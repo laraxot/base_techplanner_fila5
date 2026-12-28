@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Providers;
 
+use Illuminate\Contracts\Http\Kernel as HttpKernel;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Http\Kernel;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
+use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SetDefaultTenantForUrlsMiddleware;
 
 // public function boot(\Illuminate\Routing\Router $router)
@@ -61,6 +64,16 @@ class RouteServiceProvider extends ServiceProvider
     {
         $router->prependMiddlewareToGroup('web', SetDefaultTenantForUrlsMiddleware::class);
         $router->prependMiddlewareToGroup('api', SetDefaultTenantForUrlsMiddleware::class);
+
+        // Sul kernel e non solo sul router: il kernel risincronizza i gruppi e un push fatto solo sul router puo' andare perso (issue #449).
+        $siteHeaders = SecurityHeadersMiddleware::class.':'.SecurityHeadersMiddleware::SITE;
+        $kernel = $this->app->make(HttpKernel::class);
+        if ($kernel instanceof Kernel) {
+            $kernel->prependMiddlewareToGroup('web', $siteHeaders);
+
+            return;
+        }
+        $router->prependMiddlewareToGroup('web', $siteHeaders);
     }
 
     public function registerLang(): void

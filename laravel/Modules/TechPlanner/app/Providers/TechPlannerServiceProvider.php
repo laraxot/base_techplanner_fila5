@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Modules\TechPlanner\Providers;
 
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Gate;
+use Modules\TechPlanner\Models\Control;
+use Modules\TechPlanner\Models\Policies\ControlPolicy;
 use Modules\Xot\Providers\XotBaseServiceProvider;
 
 class TechPlannerServiceProvider extends XotBaseServiceProvider
@@ -14,6 +17,16 @@ class TechPlannerServiceProvider extends XotBaseServiceProvider
     protected string $module_dir = __DIR__;
 
     protected string $module_ns = __NAMESPACE__;
+
+    public function boot(): void
+    {
+        parent::boot();
+
+        // I controlli letti dal database sono istanze dei figli Parental (RxControl, IntraoralControl, ...): Laravel cerca una
+        // policy con il nome del figlio e non la trova, quindi Filament consentiva tutto. La registrazione esplicita vale per
+        // Control e per ogni sua sottoclasse.
+        Gate::policy(Control::class, ControlPolicy::class);
+    }
 
     public function register(): void
     {

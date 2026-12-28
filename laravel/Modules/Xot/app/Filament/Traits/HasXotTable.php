@@ -462,15 +462,20 @@ trait HasXotTable
     }
 
     /**
-     * Regola per record dell'azione di eliminazione di gruppo (audit DCP-181, A-1): come Filament, un modello SENZA policy resta consentito (la
-     * stringa `'delete'` lo negherebbe: `Gate::inspect` senza policy dice no); con una policy decide `delete()` su ogni record.
+     * Regola per record dell'azione di eliminazione di gruppo (audit DCP-181, A-1): la stessa di Filament per il pulsante di riga
+     * (`get_authorization_response()`). Decide `delete()` della policy; se la policy manca o non dichiara il metodo, vale l'accesso
+     * alla lista. `Gate::allows('delete')` da solo risponde no quando il metodo non esiste, anche al super-admin: l'eliminazione di
+     * gruppo non faceva nulla nelle risorse di User e Notify (issue #449).
      *
      * @return \Closure(Model): bool
      */
     public static function bulkDeleteRecordAuthorization(): \Closure
     {
-        return static fn (Model $record): bool => Gate::getPolicyFor($record) === null
-            || Gate::allows('delete', $record);
+        return static function (Model $record): bool {
+            $policy = Gate::getPolicyFor($record);
+
+            return ! is_object($policy) || ! method_exists($policy, 'delete') || Gate::allows('delete', $record);
+        };
     }
 
     /**
