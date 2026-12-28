@@ -28,8 +28,9 @@ class MenuFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name,
-            'items' => fake()->text,
+            // Schema Sushi di Menu: title/parent_id (niente name/items: colonne inesistenti).
+            'title' => fake()->words(2, true),
+            'parent_id' => null,
         ];
     }
 }
