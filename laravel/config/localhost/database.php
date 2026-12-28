@@ -54,6 +54,12 @@ return [
             'engine' => null,
         ],
         */
+        'user' => [
+            'driver' => 'sqlite',
+            'database' => database_path('database.sqlite'),
+            'prefix' => '',
+            'foreign_key_constraints' => false,
+        ],
         'user_sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DATABASE_URL'),

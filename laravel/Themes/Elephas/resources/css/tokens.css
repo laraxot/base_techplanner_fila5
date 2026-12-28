@@ -1,0 +1,21 @@
+/* Tema Elephas — token semantici brand (scaffold locale, DA VERIFICARE build su clone).
+   Contrasti calcolati (QA): bianco/teal 6.08, bianco/teal-scuro 8.42, bianco/navy 11.66,
+   ink/off-white 17.20, teal/off-white 5.68, muted/off-white 6.44 — tutti >= 4.5 (AA testo). */
+:root{
+  --elephas-off-white:#f7f7f7; --elephas-ink:#141414;
+  --elephas-teal:#006d77; --elephas-teal-dark:#00565e; --elephas-navy:#0b3b5e;
+  --color-bg:var(--elephas-off-white); --color-surface:#ffffff;
+  --color-text:var(--elephas-ink); --color-muted:#5a5a5a;
+  --color-primary:var(--elephas-teal); --color-primary-hover:var(--elephas-teal-dark);
+  --color-on-primary:#ffffff; --color-accent:var(--elephas-navy); --color-on-accent:#ffffff;
+  --color-border:#d8d8d8; --color-border-strong:#b9c4c6;
+  --color-focus:var(--elephas-navy); --color-focus-on-dark:#ffffff;
+  --color-footer-bg:var(--elephas-teal-dark); --color-footer-text:#f7f7f7;
+  --color-ok-bg:#e3f2e6; --color-ok-text:#14532d;
+  --color-warn-bg:#fdf0d5; --color-warn-text:#7a4a00;
+  --color-danger-bg:#fde3e3; --color-danger-text:#7f1d1d;
+  --color-info-bg:#e1ecf5; --color-info-text:#0b3b5e;
+  --radius:14px; --space:1rem; --maxw:72rem;
+  --target-min:44px; /* target minimo WCAG 2.2 AA */
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}

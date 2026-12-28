@@ -1,0 +1,65 @@
+{
+  "source": "prototipo statico tema Elephas (dati sintetici, non app reale)",
+  "files": [
+    {
+      "file": "prototipo-home-desktop.png",
+      "page": "index.html",
+      "view": "desktop",
+      "viewport": "1440x900@1x",
+      "png": "1440x2149",
+      "bytes": 221895,
+      "overflowX": 0,
+      "sha256": "ae1598dabc775f9262e5557b64a7181373ddc70d82795043795d09d89a8cd8a0"
+    },
+    {
+      "file": "prototipo-home-mobile.png",
+      "page": "index.html",
+      "view": "mobile",
+      "viewport": "390x844@2x",
+      "png": "780x7548",
+      "bytes": 511567,
+      "overflowX": 0,
+      "sha256": "d792e4aa2284def394a9e2c93ea31d8605dd8ce6a50080d99ef9c242ddbbc87a"
+    },
+    {
+      "file": "prototipo-agenda-desktop.png",
+      "page": "agenda.html",
+      "view": "desktop",
+      "viewport": "1440x900@1x",
+      "png": "1440x1153",
+      "bytes": 127108,
+      "overflowX": 0,
+      "sha256": "bf02bd1d8206a7293be5881bdd217442a2be39e8ed9e88f6bf8a9a5036fe7a5a"
+    },
+    {
+      "file": "prototipo-agenda-mobile.png",
+      "page": "agenda.html",
+      "view": "mobile",
+      "viewport": "390x844@2x",
+      "png": "780x3708",
+      "bytes": 244337,
+      "overflowX": 0,
+      "sha256": "612a9a60493bef4070319d826442d1901cb21962272c74fc4d55b62d0f00be3b"
+    },
+    {
+      "file": "prototipo-scheda-desktop.png",
+      "page": "scheda.html",
+      "view": "desktop",
+      "viewport": "1440x900@1x",
+      "png": "1440x1231",
+      "bytes": 128262,
+      "overflowX": 0,
+      "sha256": "e8ba19439e98840153a112340effad66985c04958ad4850761ef02fbc20ac368"
+    },
+    {
+      "file": "prototipo-scheda-mobile.png",
+      "page": "scheda.html",
+      "view": "mobile",
+      "viewport": "390x844@2x",
+      "png": "780x4154",
+      "bytes": 260322,
+      "overflowX": 0,
+      "sha256": "7bdae8b5d1d1c5656d32256366ce3f3713108e651875fad973b3572487b0ff8a"
+    }
+  ]
+}

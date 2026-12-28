@@ -1,0 +1,37 @@
+{
+    "name": "Elephas",
+    "version": "0.1.0",
+    "description": "Tema Elephas: front office Techplanner con brand Sottana Service (riferimento visivo sottana.com), Folio+Volt, token off-white/ink/teal, logo elefantino. ADR-014 Accepted (Marco 2026-12-26).",
+    "author": "Sottana Service",
+    "license": "proprietary",
+    "type": "frontend",
+    "framework": "blade",
+    "dependencies": {
+        "php": "^8.3",
+        "laravel/framework": "^12.0|^13.0",
+        "filament/filament": ">=5.12.2 <=5.12.7"
+    },
+    "assets": {
+        "css": [
+            "app.css"
+        ],
+        "js": [
+            "app.js"
+        ]
+    },
+    "config": {
+        "active": true,
+        "default": false
+    },
+    "providers": [
+        "Themes\\Elephas\\Providers\\ThemeServiceProvider"
+    ],
+    "brand": {
+        "offWhite": "#f7f7f7",
+        "ink": "#141414",
+        "primaryTeal": "#006d77",
+        "primaryTealDark": "#00565e",
+        "accentNavy": "#0b3b5e",
+        "logo": "resources/images/logo.jpg (elefantino, asset brand Marco; binario da landare via git, snapshot testuale lo esclude)"
+    }
+}
