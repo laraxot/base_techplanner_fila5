@@ -203,6 +203,7 @@ Formati e regole: [README](README.md), [contract-authoring-standard](contract-au
 - [SaveArrayAction — contratto](save-array-action.md)
 - [SaveJsonArrayAction — contratto](save-json-array-action.md)
 - [SavePhpArrayAction — contratto](save-php-array-action.md)
+- [WriteFileAtomicallyAction — contratto](write-file-atomically-action.md)
 - [SelectAction — contratto](../../archive/docs-legacy/contracts/select-action.md)
 - [SendMailByRecordAction — contratto](send-mail-by-record-action.md)
 - [SendMailByRecordsAction — contratto](../../archive/docs-legacy/contracts/send-mail-by-records-action.md)

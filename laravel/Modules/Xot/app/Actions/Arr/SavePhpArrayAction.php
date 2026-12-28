@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Arr;
 
+use Modules\Xot\Actions\File\WriteFileAtomicallyAction;
 use Spatie\QueueableAction\QueueableAction;
-
-use function Safe\file_put_contents;
 
 /**
  * Persiste un array PHP con **una chiave per riga** (mai array annidati inline).
@@ -34,7 +33,9 @@ class SavePhpArrayAction
         $exported = $this->exportArray($data, 0);
         $content = "<?php\n\ndeclare(strict_types=1);\n\nreturn ".$exported.";\n";
 
-        return (bool) file_put_contents($filename, $content);
+        app(WriteFileAtomicallyAction::class)->execute($filename, $content);
+
+        return true;
     }
 
     /**

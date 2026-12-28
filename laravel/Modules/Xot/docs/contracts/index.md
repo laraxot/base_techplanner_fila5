@@ -21,6 +21,7 @@ L'inventario completo (inclusi i contratti archiviati in
 | Salvare un array su file in formato php o json | [save-array-action](save-array-action.md) | `Modules\Xot\Actions\Arr\SaveArrayAction` | `XOT-SAVE-ARRAY-INV-1`, `XOT-SAVE-ARRAY-INV-2`, `XOT-SAVE-ARRAY-INV-3` |
 | Salvare un array come JSON su file | [save-json-array-action](save-json-array-action.md) | `Modules\Xot\Actions\Arr\SaveJsonArrayAction` | `XOT-SAVE-JSON-INV-1` (dimostrata); `XOT-SAVE-JSON-INV-2` (—) |
 | Salvare un array come file PHP `return [...]` | [save-php-array-action](save-php-array-action.md) | `Modules\Xot\Actions\Arr\SavePhpArrayAction` | `XOT-SAVE-PHP-INV-1`, `XOT-SAVE-PHP-INV-2`, `XOT-SAVE-PHP-INV-3` |
+| Scrivere un file senza lasciarlo mai a metà | [write-file-atomically-action](write-file-atomically-action.md) | `Modules\Xot\Actions\File\WriteFileAtomicallyAction` | `XOT-WRITE-ATOMIC-INV-1`, `XOT-WRITE-ATOMIC-INV-2`, `XOT-WRITE-ATOMIC-INV-3` |
 | Inviare la mail di un record con PDF e log | [send-mail-by-record-action](send-mail-by-record-action.md) | `Modules\Xot\Actions\Mail\SendMailByRecordAction` | `XOT-MAIL-RECORD-INV-1` (dimostrata); `XOT-MAIL-RECORD-INV-2`, `XOT-MAIL-RECORD-INV-3`, `XOT-MAIL-RECORD-INV-4` (—) |
 
 La prova minima di un'invariante: `vendor/bin/pest --group=<ID>` da `laravel/`.

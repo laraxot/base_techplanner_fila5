@@ -127,6 +127,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 | [save-array-action.md](save-array-action.md) | 3 / 3 | Punto di ingresso unico per salvare un array su file PHP (default) o JSON, sovrascrivendo; usato da Lang, Tenant e Xot. |
 | [save-json-array-action.md](save-json-array-action.md) | 2 / 1 | Scrive un array come JSON formattato (pretty-print) su file, creando la cartella se manca. |
 | [save-php-array-action.md](save-php-array-action.md) | 3 / 3 | Salva un array come file PHP `return [...]` con `strict_types`, una chiave per riga, senza array annidati inline, rileggibile con `require`. |
+| [write-file-atomically-action.md](write-file-atomically-action.md) | 3 / 3 | Scrive un file per intero o per niente (temporaneo e `rename()`): chi legge non trova mai un file vuoto o tagliato. |
 
 ### Actions/Artisan (7)
 

@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Modules\Tenant\Actions\Config\GetTenantFilePathAction;
+use Modules\Xot\Actions\File\WriteFileAtomicallyAction;
 use ReflectionObject;
 use Sushi\Sushi;
 use Symfony\Component\Finder\SplFileInfo;
@@ -246,7 +247,7 @@ trait SushiToJsons
             File::makeDirectory($dir, 0o755, true, true);
         }
 
-        File::put($file, json_encode($item, JSON_PRETTY_PRINT));
+        app(WriteFileAtomicallyAction::class)->execute($file, json_encode($item, JSON_PRETTY_PRINT));
     }
 
     private static function handleJsonUpdating(self $model): void
@@ -254,7 +255,7 @@ trait SushiToJsons
         $model->setAttribute('updated_at', now());
         $model->setAttribute('updated_by', authId());
 
-        File::put($model->getJsonFile(), $model->toJson(JSON_PRETTY_PRINT));
+        app(WriteFileAtomicallyAction::class)->execute($model->getJsonFile(), $model->toJson(JSON_PRETTY_PRINT));
     }
 
     private static function handleJsonDeleting(self $model): void

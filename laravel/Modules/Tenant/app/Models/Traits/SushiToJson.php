@@ -9,10 +9,14 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use InvalidArgumentException;
 use Modules\Tenant\Actions\Config\GetTenantFilePathAction;
+use Modules\Xot\Actions\File\WriteFileAtomicallyAction;
 use Sushi\Sushi;
 use Throwable;
 
+use function Safe\fclose;
 use function Safe\file_get_contents;
+use function Safe\flock;
+use function Safe\fopen;
 use function Safe\json_decode;
 use function Safe\json_encode;
 
@@ -227,7 +231,7 @@ trait SushiToJson
             }
 
             $content = json_encode($validatedData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-            File::put($file, $content);
+            app(WriteFileAtomicallyAction::class)->execute($file, $content);
 
             return true;
         } catch (Exception $e) {
@@ -267,7 +271,7 @@ trait SushiToJson
      */
     protected static function bootSushiToJson(): void
     {
-        static::creating(function (self $model): void {
+        static::creating(static fn (self $model) => $model->withJsonFileLock(function () use ($model): void {
             $file = $model->getJsonFile();
 
             // Load existing data and compute next ID
@@ -312,9 +316,9 @@ trait SushiToJson
             // Ensure directory exists and save
             $model->ensureDirectoryExists($file);
             $model->saveToJson($existingData);
-        });
+        }));
 
-        static::updating(function (self $model): void {
+        static::updating(static fn (self $model) => $model->withJsonFileLock(function () use ($model): void {
             $model->setAttribute('updated_at', now());
 
             // Set audit fields if available via helper
@@ -338,9 +342,9 @@ trait SushiToJson
                     $model->saveToJson($existingData);
                 }
             }
-        });
+        }));
 
-        static::deleting(function (self $model): void {
+        static::deleting(static fn (self $model) => $model->withJsonFileLock(function () use ($model): void {
             $rawId = $model->getAttribute('id');
             $id = is_numeric($rawId) ? ((int) $rawId) : 0;
 
@@ -354,7 +358,27 @@ trait SushiToJson
                     $model->saveToJson($existingData);
                 }
             }
-        });
+        }));
+    }
+
+    /**
+     * Esegue lettura, modifica e scrittura del file JSON una richiesta alla volta: due salvataggi insieme leggevano la stessa lista e
+     * l'ultimo cancellava la modifica del primo (issue #449). Il file di lock sta in `storage`, non accanto ai contenuti versionati.
+     *
+     * @param  \Closure(): void  $callback
+     */
+    protected function withJsonFileLock(\Closure $callback): void
+    {
+        $directory = storage_path('framework/cache');
+        File::ensureDirectoryExists($directory);
+        $handle = fopen($directory.'/sushi-'.sha1($this->getJsonFile()).'.lock', 'c');
+
+        try {
+            flock($handle, LOCK_EX);
+            $callback();
+        } finally {
+            fclose($handle);
+        }
     }
 
     /**

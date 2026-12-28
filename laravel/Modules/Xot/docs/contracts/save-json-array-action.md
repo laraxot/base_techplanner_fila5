@@ -31,7 +31,7 @@ con `'json'`; la usano i model che tengono le righe su file JSON del tenant (`Te
 ## Effetti collaterali
 
 - `File::ensureDirectoryExists(dirname($filename))`: può creare cartelle.
-- `Safe\file_put_contents` con `JSON_PRETTY_PRINT`: sovrascrive il file intero.
+- [WriteFileAtomicallyAction](write-file-atomically-action.md) con `JSON_PRETTY_PRINT`: sostituisce il file intero, senza mai lasciarlo a metà (issue #449).
 
 ## Errori
 
@@ -42,4 +42,4 @@ con `'json'`; la usano i model che tengono le righe su file JSON del tenant (`Te
 
 - Non usa `JSON_UNESCAPED_UNICODE` né `JSON_UNESCAPED_SLASHES`: accenti e `/` escono come `è` e `\/`.
 - Non distingue lista da oggetto per un array vuoto: `[]` si scrive come `[]`, mai `{}`.
-- Non scrive in modo atomico né prende lock.
+- Non prende lock: due richieste che leggono, modificano e riscrivono si sovrascrivono a vicenda.

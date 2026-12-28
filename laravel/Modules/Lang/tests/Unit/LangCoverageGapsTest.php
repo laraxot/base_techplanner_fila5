@@ -148,9 +148,7 @@ describe('Lang coverage gaps closeout', function (): void {
 
         file_put_contents($file, "<?php\nreturn 'scalar';\n");
         app(SaveTransAction::class)->execute('lang::x.y', 'v');
-        /** @var array<string, mixed> $loaded */
-        $loaded = require $file;
-        Assert::assertSame('v', $loaded['y']);
+        Assert::assertSame("<?php\nreturn 'scalar';\n", file_get_contents($file));
         unlink($file);
         TestCase::forgetSaveTransActionOverride();
     })->group('LANG-SAVETRANS-INV-7');

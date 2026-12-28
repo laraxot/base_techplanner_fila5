@@ -18,6 +18,7 @@ use Filament\Support\Components\Component;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -25,7 +26,6 @@ use Modules\Media\Actions\GetAttachmentsSchemaAction;
 use Modules\Xot\Actions\Filament\GetResourceClassNameByModelClassAction;
 use Modules\Xot\Actions\GetTransKeyAction;
 use Modules\Xot\Actions\GetTranslatedTextAction;
-use Modules\Xot\Actions\ModelClass\CountAction;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
@@ -341,7 +341,7 @@ abstract class XotBaseResource extends FilamentResource
             // tenant: numero sbagliato e dato di altri tenant esposto.
             $count = Filament::getTenant() !== null
                 ? static::getEloquentQuery()->count()
-                : app(CountAction::class)->execute(static::getModel());
+                : self::cachedModelCount();
 
             return number_format($count, 0).'';
         } catch (\Throwable $e) {
@@ -349,6 +349,20 @@ abstract class XotBaseResource extends FilamentResource
 
             return '--';
         }
+    }
+
+    /**
+     * Conteggio vero, ricalcolato al massimo una volta al minuto (oltre, si serve il valore vecchio mentre si aggiorna).
+     *
+     * `CountAction` salvava il primo conteggio in un JSON del repository e non lo aggiornava piu': il badge restava fermo e aprire una
+     * pagina del pannello scriveva un file versionato (issue #449).
+     */
+    private static function cachedModelCount(): int
+    {
+        $modelClass = static::getModel();
+        $key = implode(':', ['xot-navigation-badge', $modelClass::query()->getConnection()->getDatabaseName(), $modelClass]);
+
+        return Cache::flexible($key, [60, 3600], static fn (): int => $modelClass::query()->count());
     }
 
     /**

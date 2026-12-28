@@ -52,7 +52,7 @@ Il file è risolto da [GetTransPathAction](get-trans-path-action.md): `<cartella
 | LANG-SAVETRANS-INV-4 | `persist()` scrive anche con l'interruttore spento: il salvataggio dal pannello funziona in produzione. | `LANG-SAVETRANS-INV-4` |
 | LANG-SAVETRANS-INV-5 | Aggiungere una chiave conserva tutte le altre del file (lettura, `Arr::set`, riscrittura: `:78`, `:91-93`). | `LANG-SAVETRANS-INV-5` |
 | LANG-SAVETRANS-INV-6 | Una chiave senza nome file (`modulo::` o `modulo::.x`) non produce `lang/<locale>/.php`: l'errore va a `report()` e non si scrive (`:58-64`). | `LANG-SAVETRANS-INV-6` |
-| LANG-SAVETRANS-INV-7 | Un file di lingua esistente ma illeggibile (`getRequire` lancia `\Exception`) non viene riscritto: l'errore va a `report()` e la chiave si perde (`:77-85`). Se cade, il file viene sostituito dalla sola chiave nuova. | `LANG-SAVETRANS-INV-7` |
+| LANG-SAVETRANS-INV-7 | Un file di lingua esistente ma illeggibile (`getRequire` lancia `\Exception`) o che non ritorna un array (scrittura interrotta, issue #449) non viene riscritto: l'errore va a `report()` e la chiave si perde (`:77-85`). Se cade, il file viene sostituito dalla sola chiave nuova. | `LANG-SAVETRANS-INV-7` |
 | LANG-SAVETRANS-INV-8 | Una chiave senza parte dopo il nome del file con `$data` non array lancia `\Exception('Error in SaveTransAction')` e non scrive (`:91-100`). | `LANG-SAVETRANS-INV-8` |
 | LANG-SAVETRANS-INV-9 | Se il file non esiste, `persist()` lo crea e vi scrive la chiave annidata (`:70-75`). | `LANG-SAVETRANS-INV-9` |
 
@@ -70,7 +70,7 @@ In ordine, per `persist()` (a cui `execute()` arriva dopo il controllo dell'inte
 ## Errori
 
 - Chiave senza nome file: `report(InvalidArgumentException)`, nessuna eccezione al chiamante (`:60-61`).
-- File illeggibile: `report($e)` e ritorno senza scrivere (`:82-84`).
+- File illeggibile o senza array: `report()` e ritorno senza scrivere.
 - Contenuto finale non array: `\Exception('Error in SaveTransAction')` (`:99`), protegge INV-8.
 - Gli errori di scrittura di `SaveArrayAction` arrivano al chiamante.
 

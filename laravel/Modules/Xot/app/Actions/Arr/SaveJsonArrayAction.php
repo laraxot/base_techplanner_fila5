@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\Xot\Actions\Arr;
 
 use Illuminate\Support\Facades\File;
+use Modules\Xot\Actions\File\WriteFileAtomicallyAction;
 use Spatie\QueueableAction\QueueableAction;
 
-use function Safe\file_put_contents;
 use function Safe\json_encode;
 
 /**
@@ -34,6 +34,8 @@ class SaveJsonArrayAction
         // nuova: senza crearla la scrittura falliva e i badge di navigazione mostravano "--".
         File::ensureDirectoryExists(\dirname($filename));
 
-        return (bool) file_put_contents($filename, $content);
+        app(WriteFileAtomicallyAction::class)->execute($filename, $content);
+
+        return true;
     }
 }

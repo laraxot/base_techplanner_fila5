@@ -121,3 +121,14 @@ it('keeps the keys already in the file when it adds a new one', function (): voi
 
     Assert::assertSame(['esistente' => ['label' => 'Gia qui'], 'nuova' => ['label' => 'Nuova']], File::getRequire($this->target));
 })->group('LANG-SAVETRANS-INV-5');
+
+/*
+ * Audit #449: un file a meta scrittura che ritornava `1` invece di un array veniva riscritto con la sola chiave nuova.
+ */
+test('a language file that does not return an array is reported and left alone', function (): void {
+    File::put($this->target, "<?php\n");
+
+    app(SaveTransAction::class)->persist('lang::probe.key', 'valore');
+
+    Assert::assertSame("<?php\n", File::get($this->target));
+});

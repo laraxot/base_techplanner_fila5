@@ -1,10 +1,12 @@
 <?php
 
 declare(strict_types=1);
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\HtmlString;
 use Modules\Media\Actions\GetAttachmentsSchemaAction;
 use Modules\Xot\Actions\GetTransKeyAction;
-use Modules\Xot\Actions\ModelClass\CountAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Modules\Xot\Tests\Fixtures\Filament\Resources\ProbeResource;
 use Modules\Xot\Tests\Fixtures\Models\Probe;
@@ -121,25 +123,29 @@ it('covers translation helper exception branch', function (): void {
     Assert::assertTrue($threwException);
 });
 
-it('covers navigation badge success and fallback', function (): void {
-    app()->instance(CountAction::class, new class
-    {
-        public function execute(string $class): int
-        {
-            return 42;
-        }
-    });
-
-    Assert::assertSame('42', ProbeResource::getNavigationBadge());
-    app()->instance(CountAction::class, new class
-    {
-        public function execute(string $class): int
-        {
-            throw new Exception('boom');
-        }
-    });
-
+it('counts the records for the navigation badge, refreshing within a minute, and falls back when the table is missing', function (): void {
+    $probe = new Probe();
+    $schema = Schema::connection($probe->getConnectionName());
+    $schema->dropIfExists($probe->getTable());
+    Cache::flush();
     Assert::assertSame('--', ProbeResource::getNavigationBadge());
+
+    $schema->create($probe->getTable(), function (Blueprint $table): void {
+        $table->id();
+    });
+
+    try {
+        $probe->newQuery()->insert([['id' => 1], ['id' => 2]]);
+        Assert::assertSame('2', ProbeResource::getNavigationBadge());
+
+        // Issue #449: il numero restava quello della prima visita, per sempre.
+        $probe->newQuery()->insert([['id' => 3]]);
+        Assert::assertSame('2', ProbeResource::getNavigationBadge());
+        $this->travel(2)->hours();
+        Assert::assertSame('3', ProbeResource::getNavigationBadge());
+    } finally {
+        $schema->drop($probe->getTable());
+    }
 });
 
 it('covers get attachments schema branches', function (): void {

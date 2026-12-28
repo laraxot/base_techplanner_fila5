@@ -85,8 +85,11 @@ class SaveTransAction
             return;
         }
 
+        // Un file che non ritorna un array e' danneggiato: riscriverlo con la sola chiave nuova perderebbe tutte le altre (issue #449).
         if (! is_array($cont)) {
-            $cont = [];
+            report(new \UnexpectedValueException('File di lingua senza array: '.$filename));
+
+            return;
         }
 
         $piece = implode('.', array_slice(explode('.', $key), 1));

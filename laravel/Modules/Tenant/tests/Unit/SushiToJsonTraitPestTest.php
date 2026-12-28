@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\File;
 use Modules\Tenant\Models\TestSushiModel;
 use Modules\Tenant\Tests\TestCase;
 
+use function Safe\fclose;
+use function Safe\fopen;
 use function Safe\json_encode;
 
 uses(TestCase::class);
@@ -53,6 +55,24 @@ describe('SushiToJson Trait', function () {
         expect($path)->toBe($this->testJsonPath);
         expect($path)->toEndWith('test_sushi.json');
     })->group('getJsonFile', 'traits', 'sushi-json');
+
+    it('keeps other requests out while it reads, changes and writes the file', function () {
+        $free = null;
+        $lock = storage_path('framework/cache/sushi-'.sha1($this->testJsonPath).'.lock');
+
+        $guarded = function () use ($lock, &$free): void {
+            // Un altro processo ha un suo descrittore: `flock()` tra descrittori diversi si esclude anche qui dentro.
+            $other = fopen($lock, 'c');
+            $free = \flock($other, LOCK_EX | LOCK_NB);
+            fclose($other);
+        };
+        (fn () => $this->withJsonFileLock($guarded))->call($this->model);
+
+        expect($free)->toBeFalse();
+        $after = fopen($lock, 'c');
+        expect(\flock($after, LOCK_EX | LOCK_NB))->toBeTrue();
+        fclose($after);
+    })->group('traits', 'sushi-json');
 
     it('loads existing data from json file', function () {
         $testData = [

@@ -32,7 +32,7 @@ poi letti e modificati da persone e devono rispettare lo stile del repository.
 
 ## Effetti collaterali
 
-- `Safe\file_put_contents($filename, …)`: sovrascrive il file intero.
+- [WriteFileAtomicallyAction](write-file-atomically-action.md): sostituisce il file intero, senza mai lasciarlo a metà (issue #449).
 
 ## Errori
 
