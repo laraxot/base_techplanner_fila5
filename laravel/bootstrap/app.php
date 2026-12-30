@@ -17,5 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustHosts();
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // Sentry: attivo solo se SDK installato (Modules/Xot) e DSN in env server.
+        // @see docs/wiki/sentry-mcp.md
+        if (class_exists(\Sentry\Laravel\Integration::class)) {
+            \Sentry\Laravel\Integration::handles($exceptions);
+        }
     })->create();
